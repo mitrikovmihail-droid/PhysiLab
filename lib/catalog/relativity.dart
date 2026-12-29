@@ -1025,24 +1025,24 @@ final relativity = <Entry>[
           p('M', 'маса на лещата', 'lens mass', 'M☉', 1e12, 1e6, 1e14, scale: mS, log: true),
           p('D_l', 'разстояние до лещата (10⁹ св. г.)', 'distance to the lens (10⁹ ly)', '', 3, .5, 8),
           p('D_s', 'разстояние до източника (10⁹ св. г.)', 'distance to the source (10⁹ ly)', '', 10, 8.5, 20),
-          p('y', 'отместване на източника (в θ_energy)', 'source offset (in θ_energy)', '', .3, 0, 2),
+          p('y', 'отместване на източника (в θ_E)', 'source offset (in θ_E)', '', .3, 0, 2),
         ],
         [
           o(
-            'θ_energy',
+            'θ_E',
             'радиус на Айнщайн',
             'Einstein radius',
             'rad',
             (v) => sqrt(4 * K.gG * v['M'] / sq(K.c) * (v['D_s'] - v['D_l']) / (v['D_l'] * v['D_s'] * 1e9 * K.ly)),
           ),
-          o('θ_s', 'в дъгови секунди', 'in arcseconds', '″', (v) => deg(v['θ_energy']) * 3600),
-          o('x_1', 'външен образ (в θ_energy)', 'outer image (in θ_energy)', '', (v) => (v['y'] + sqrt(sq(v['y']) + 4)) / 2),
-          o('x_2', 'вътрешен образ (в θ_energy)', 'inner image (in θ_energy)', '', (v) => (v['y'] - sqrt(sq(v['y']) + 4)) / 2),
+          o('θ_s', 'в дъгови секунди', 'in arcseconds', '″', (v) => deg(v['θ_E']) * 3600),
+          o('x_1', 'външен образ (в θ_E)', 'outer image (in θ_E)', '', (v) => (v['y'] + sqrt(sq(v['y']) + 4)) / 2),
+          o('x_2', 'вътрешен образ (в θ_E)', 'inner image (in θ_E)', '', (v) => (v['y'] - sqrt(sq(v['y']) + 4)) / 2),
         ],
         (v) => [
           CalcStep(
             const Tx('Радиус на Айнщайн', 'Einstein radius'),
-            formula: r'θ_energy = \sqrt{\frac{4 G M}{c^2} \frac{D_s - D_l}{10^9 a D_l D_s}}',
+            formula: r'θ_E = \sqrt{\frac{4 G M}{c^2} \frac{D_s - D_l}{10^9 a D_l D_s}}',
             vars: const {'a': K.ly},
             unit: 'rad',
             note: const Tx('a – една светлинна година в метри', 'a – one light-year in metres'),
@@ -1075,7 +1075,7 @@ final relativity = <Entry>[
           s.ball(c, 8, C.orange);
           s.circle(c + Offset(y * R, 0), 4, C.teal);
           s.text(tr('истинско положение ○', 'true position ○'), const Offset(12, 262), size: 10, c: C.teal);
-          s.text('θ_energy = ${fmt(s['θ_s'], 3)}″', const Offset(12, 20), c: C.yellow, bold: true, size: 14);
+          s.text('θ_E = ${fmt(s['θ_s'], 3)}″', const Offset(12, 20), c: C.yellow, bold: true, size: 14);
           // Страничен изглед.
           const e = Offset(270, 230), l = Offset(320, 150), q = Offset(370, 60);
           s.ball(e, 5, C.green);
