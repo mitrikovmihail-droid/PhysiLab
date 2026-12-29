@@ -1898,9 +1898,6 @@ final mechanics = <Entry>[
   ),
 ];
 
-/// Логаритмична нормировка 0…1 за вектори с огромен обхват.
-double clampLog(double x, double lo, double hi) => clamp01(log(max(x, lo) / lo) / log(hi / lo));
-
 double _pull(double t) => smooth(2.5, 4.5, t) - smooth(8.5, 10.5, t);
 
 void _collisionScene(Pen s, double u1, double u2) {

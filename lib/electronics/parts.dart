@@ -233,7 +233,7 @@ class PartLib {
       group: PartGroup.passive,
       model: const ResistorModel(),
       color: 0xFFFF9F43,
-      params: const [_rP, PSpec('Rθ', Tx('топлинно съпротивление', 'thermal resistance'), 'K/W', 80, 1, 400, log: true)],
+      params: const [_rP, PSpec('Rθ', Tx('топлинно съпротивление', 'thermal resistance'), 'K/W', 10, 1, 400, log: true)],
       extras: (s) => [Readout(const Tx('температура', 'temperature'), 'T', 25 + s.power * s.p['Rθ']!, '°C')],
     ),
     const PartType(

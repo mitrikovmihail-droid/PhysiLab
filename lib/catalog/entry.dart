@@ -1,6 +1,7 @@
 import '../core/numerics.dart';
 import '../core/step.dart';
 import '../core/tx.dart';
+import '../circuit_solver/engine.dart' show Snapshot;
 import '../digital/logic.dart';
 import '../electronics/circuit_sim.dart';
 import '../electronics/parts.dart';
@@ -247,8 +248,18 @@ class CircuitCtx {
   final CircuitSim sim;
   final Map<String, double> env;
   final AcView? ac;
-  final List<dynamic>? run;
+  final List<Snapshot>? run;
   double p(String part, String key) => sim.sch.part(part).p[key]!;
+
+  /// Състояние на компонент в момент [t] от преходния процес (най-близкия изчислен).
+  PartState at(String part, double t) {
+    final r = run!, dt = r.last.t / (r.length - 1);
+    return sim.state(sim.indexOf(part), r[(t / dt).round().clamp(0, r.length - 1)]);
+  }
+
+  /// Стъпка с величините на схемата; [v] съдържа допълнителните стойности.
+  CalcStep st(String bg, String en, String f, String unit, [Map<String, double> v = const {}, String? nbg, String? nen, double tol = 1e-5]) =>
+      CalcStep(Tx(bg, en), formula: f, unit: unit, vars: {...env, ...v}, note: nbg == null ? null : Tx(nbg, nen!), tol: tol);
 }
 
 /// Ефективни стойности и фази от фазорното решение.

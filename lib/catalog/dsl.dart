@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+import 'dart:ui' show Offset;
 
+import '../core/numerics.dart' as num_;
 import '../electronics/parts.dart';
 import 'entry.dart';
 
@@ -58,3 +60,37 @@ double max(num a, num b) => math.max(a.toDouble(), b.toDouble());
 
 /// Отстранява числения шум около нулата при показване.
 double z0(double x, [double eps = 1e-9]) => x.abs() < eps ? 0 : x;
+
+final _memo = <String, (List<double>, Object?)>{};
+
+/// Запомня тежка подготовка (силови линии, решетки) за текущите параметри.
+T memo<T>(String id, List<double> key, T Function() f) {
+  final m = _memo[id];
+  if (m != null && m.$1.length == key.length) {
+    var same = true;
+    for (var i = 0; i < key.length; i++) {
+      if (m.$1[i] != key[i]) same = false;
+    }
+    if (same) return m.$2 as T;
+  }
+  final v = f();
+  _memo[id] = (key, v);
+  return v;
+}
+
+/// Синусоидална крива между две точки – за вълни и сигнали.
+List<Offset> wave(double x0, double x1, double y, double amp, double k, double phase, [int n = 160]) =>
+    [for (var i = 0; i <= n; i++) () {
+      final x = x0 + (x1 - x0) * i / n;
+      return Offset(x, y - amp * math.sin(k * (x - x0) - phase));
+    }()];
+
+/// Псевдослучайни, но повторяеми числа за частици.
+double rnd(int i, [int salt = 0]) {
+  final x = math.sin(i * 127.1 + salt * 311.7 + 11.3) * 43758.5453;
+  return x - x.floorToDouble();
+}
+
+/// Логаритмична нормировка 0…1 за вектори с огромен обхват.
+double clampLog(double x, double lo, double hi) => num_.clamp01(math.log(max(x, lo) / lo) / math.log(hi / lo));
+

@@ -14,7 +14,7 @@ import 'pen.dart' show RenderQuality;
 /// Поведението зависи само от [PartState]: ток, напрежение, температура и
 /// вътрешно състояние, получени от изчислителното ядро.
 class PartPainter {
-  PartPainter(this.c, this.s, this.time, this.q, {this.idle = false, this.highlight = false});
+  PartPainter(this.c, this.s, this.time, this.q, {this.idle = false, this.highlight = false, this.rot = 0});
   final Canvas c;
   final PartState s;
 
@@ -25,6 +25,9 @@ class PartPainter {
   /// Схемата още не е стартирана – само символът.
   final bool idle;
   final bool highlight;
+
+  /// Завъртане на компонента (×90°) – надписите остават изправени.
+  final int rot;
 
   late final Color color = _own(s);
   late final Paint ink = Paint()
@@ -97,6 +100,7 @@ class PartPainter {
     )..layout();
     c.save();
     c.translate(o.dx, o.dy);
+    c.rotate(-rot * math.pi / 2);
     c.scale(size / 20);
     tp.paint(c, Offset(-tp.width / 2, -tp.height / 2));
     c.restore();

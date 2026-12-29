@@ -25,7 +25,11 @@ Color partColor(Part p) => displayColor(p.type, p.id, p.p);
 class SchematicTransform {
   SchematicTransform(this.scale, this.offset);
   factory SchematicTransform.fit(Schematic s, Size size, {double pad = 1.6, double maxScale = 34}) {
-    final (x0, y0, x1, y1) = s.bounds;
+    var (x0, y0, x1, y1) = s.bounds;
+    // Място за надписите вдясно от вертикалните компоненти.
+    for (final p in s.parts) {
+      if (p.rot.isOdd && p.def.pins.length == 2) x1 = math.max(x1, p.at.x + 3.6);
+    }
     final w = x1 - x0 + 2 * pad, h = y1 - y0 + 2 * pad;
     final k = math.min(math.min(size.width / w, size.height / h), maxScale);
     return SchematicTransform(k, Offset(size.width / 2 - (x0 + x1) / 2 * k, size.height / 2 - (y0 + y1) / 2 * k));
@@ -100,7 +104,7 @@ class CircuitPainter extends CustomPainter {
       canvas.translate(o.dx, o.dy);
       canvas.rotate(p.rot * math.pi / 2);
       canvas.scale(tr.scale);
-      PartPainter(canvas, st, tick(), q, idle: !active, highlight: focus.contains(p.id) || selected == p.id).paint();
+      PartPainter(canvas, st, tick(), q, idle: !active, highlight: focus.contains(p.id) || selected == p.id, rot: p.rot).paint();
       canvas.restore();
       _partLabel(canvas, tr, p, active ? st : null);
     }

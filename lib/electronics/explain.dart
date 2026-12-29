@@ -73,6 +73,9 @@ class DcExplainer {
   final FlowTimeline flow;
   final Map<String, double> env;
 
+  /// Реалните уреди леко натоварват веригата – затова допускът е по-голям.
+  late final double _tol = sim.sch.parts.any((p) => p.type == 'voltmeter' || p.type == 'ammeter') ? 2e-3 : 1e-4;
+
   static const _resistive = {'resistor', 'rheostat', 'ntc', 'ptc', 'ldr'};
   static const _wireLike = {'ammeter', 'switch', 'button', 'voltmeter', 'gnd'};
 
@@ -251,7 +254,7 @@ class DcExplainer {
         vars: env,
         unit: 'A',
         focus: {s.id},
-        tol: 1e-4,
+        tol: _tol,
         note: ri == null
             ? Tx(
                 'Цялата верига е еквивалентна на едно съпротивление ${_plain(root)}.',
@@ -286,7 +289,7 @@ class DcExplainer {
               vars: env,
               unit: 'A',
               focus: {e.id!},
-              tol: 1e-4,
+              tol: _tol,
             ),
           ));
         } else {
@@ -298,7 +301,7 @@ class DcExplainer {
               vars: env,
               unit: 'V',
               focus: {e.id!},
-              tol: 1e-4,
+              tol: _tol,
               note: Tx('Токът през ${e.id} е $curKey.', 'The current through ${e.id} is $curKey.'),
             ),
           ));
@@ -323,7 +326,7 @@ class DcExplainer {
               vars: env,
               unit: 'A',
               focus: e.parts,
-              tol: 1e-4,
+              tol: _tol,
             ),
           ));
         }
@@ -344,7 +347,7 @@ class DcExplainer {
               vars: env,
               unit: 'V',
               focus: e.parts,
-              tol: 1e-4,
+              tol: _tol,
               note: const Tx('Общо за всички клонове на групата.', 'Common to all branches of the group.'),
             ),
           ));
@@ -423,7 +426,7 @@ class DcExplainer {
           formula: 'I_{${one.single.$1}} = ${many.map((e) => 'I_{${e.$1}}').join(' + ')}',
           vars: v,
           unit: 'A',
-          tol: 1e-4,
+          tol: _tol,
           focus: {for (final e in l) e.$1.split('.').first},
           note: const Tx(
             'Сумата на влизащите във възела токове е равна на сумата на излизащите.',
@@ -517,7 +520,7 @@ class DcExplainer {
         formula: 'P = ${uSym(src)} ${iSym(src)}',
         vars: {...env, 'P': given},
         unit: 'W',
-        tol: 1e-4,
+        tol: _tol,
         focus: {src},
         note: const Tx(
           'Отдадената от източника мощност е равна на сумата от мощностите на всички консуматори.',

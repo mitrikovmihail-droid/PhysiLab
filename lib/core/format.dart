@@ -24,9 +24,9 @@ String _trim(String s) {
   final a = v.abs();
   var e = (math.log(a) / math.ln10).floor();
   // Корекция при закръгляне нагоре (9,9996 → 10).
-  if (double.parse((a / math.pow(10, e)).toStringAsFixed(sig - 1)) >= 10) e++;
+  if (double.parse((a / math.pow(10.0, e)).toStringAsFixed(sig - 1)) >= 10) e++;
   if (e >= 6 || e < -3) {
-    return (_trim((v / math.pow(10, e)).toStringAsFixed(sig - 1)), e);
+    return (_trim((v / math.pow(10.0, e)).toStringAsFixed(sig - 1)), e);
   }
   final d = math.max(0, sig - 1 - e);
   return (_trim(v.toStringAsFixed(math.min(d, 12))), 0);
@@ -53,7 +53,7 @@ String fmtTex(double v, [int sig = 4]) {
 double shown(double v, [int sig = 4]) {
   if (v == 0 || !v.isFinite) return v;
   final (m, e) = _parts(v, sig);
-  return double.parse(m) * math.pow(10, e);
+  return double.parse(m) * math.pow(10.0, e);
 }
 
 /// Точно ли е представена стойността след закръгляне (избор между = и ≈).
@@ -91,5 +91,5 @@ String fq(double v, String unit, [int sig = 4]) {
   // 0,1…1 остава без представка само за единици, при които е обичайно.
   if (!_prefix.containsKey(p)) return '${fmt(v, sig)} $unit';
   if (p == -3 && v.abs() >= 0.1) p = 0;
-  return '${fmt(v / math.pow(10, p), sig)} ${_prefix[p]}$unit';
+  return '${fmt(v / math.pow(10.0, p), sig)} ${_prefix[p]}$unit';
 }
