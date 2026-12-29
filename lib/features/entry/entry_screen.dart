@@ -4,10 +4,12 @@ import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../catalog/entry.dart';
 import '../../catalog/sources.dart';
+import '../../core/format.dart';
 import '../../electronics/parts.dart';
 import '../../laboratory/lab_screen.dart';
 import '../../shared/section_art.dart';
 import '../../visualizations/formula_view.dart';
+import '../../visualizations/looks.dart';
 import '../../visualizations/palette.dart';
 import '../demo/demo_view.dart';
 import '../demo/panels.dart';
@@ -163,6 +165,7 @@ class _EntryScreenState extends State<EntryScreen> {
     final hasScope = _hasStrip(s);
     final h = (box.maxWidth * (hasScope ? 1.0 : .75)).clamp(180.0, box.maxHeight * (hasScope ? .56 : .46));
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+    final controls = 98 + 26 * (scale - 1);
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -171,13 +174,13 @@ class _EntryScreenState extends State<EntryScreen> {
         SliverPersistentHeader(
           pinned: true,
           delegate: _Pinned(
-            height: h + 98 + 46 * scale,
+            height: h + controls + 46 * scale,
             child: Material(
               color: Theme.of(context).colorScheme.surface,
               child: Column(
                 children: [
                   _stage(height: h),
-                  SizedBox(height: 98, child: _controls()),
+                  SizedBox(height: controls, child: _controls()),
                   Expanded(child: _tabs()),
                 ],
               ),
@@ -299,11 +302,13 @@ class _EntryScreenState extends State<EntryScreen> {
                       bottom: BorderSide(color: i == _tab ? scheme.primary : l.stroke, width: i == _tab ? 2.5 : 1),
                     ),
                   ),
-                  child: Text(
-                    names[i].s,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: i == _tab ? scheme.primary : l.dim),
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      names[i].s,
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: i == _tab ? scheme.primary : l.dim),
+                    ),
                   ),
                 ),
               ),
@@ -403,15 +408,7 @@ class _EntryScreenState extends State<EntryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (part != null)
-          Container(
-            height: 110,
-            margin: const EdgeInsets.only(bottom: 12),
-            decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(10)),
-            child: Center(
-              child: SizedBox(width: 90, height: 90, child: CustomPaint(painter: EntryGlyph(e, true))),
-            ),
-          ),
+        if (part != null || Looks.has(e.id)) _gallery(part),
         if (e.formula != null) sec(const Tx('Основна зависимост', 'Main relation'), FormulaView.src(e.formula!, color: scheme.onSurface, size: 22)),
         if (d is SceneDemo) sec(const Tx('Величини', 'Quantities'), _symbols(d)),
         if (part != null)
@@ -419,6 +416,7 @@ class _EntryScreenState extends State<EntryScreen> {
             const Tx('Изводи', 'Terminals'),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final p in part.pins) Text('${p.name} — ${p.role.s}')]),
           ),
+        if (part != null && part.params.isNotEmpty) sec(const Tx('Параметри на модела', 'Model parameters'), _partParams(part)),
         if (e.pins != null)
           sec(
             const Tx('Изводи', 'Terminals'),
@@ -451,6 +449,61 @@ class _EntryScreenState extends State<EntryScreen> {
           ),
         ),
         Text('${const Tx('Ниво', 'Level').s}: ${e.level.name_.s} · ID: ${e.id}', style: TextStyle(color: l.dim, fontSize: 12)),
+      ],
+    );
+  }
+
+  /// Външен вид и схемен символ, един до друг.
+  Widget _gallery(PartType? part) {
+    final l = Lab.of(context);
+    Widget tile(Tx t, CustomPainter p, double aspect) => Column(
+      children: [
+        Container(
+          height: 122,
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(10)),
+          child: AspectRatio(
+            aspectRatio: aspect,
+            child: CustomPaint(painter: p),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(t.s, style: TextStyle(color: l.dim, fontSize: 12)),
+      ],
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          if (Looks.has(e.id)) tile(const Tx('Външен вид', 'Appearance'), LookPainter(e.id), 1.72),
+          if (part != null) tile(const Tx('Схемен символ', 'Circuit symbol'), PartGlyph(part.id, true), 1),
+        ],
+      ),
+    );
+  }
+
+  Widget _partParams(PartType part) {
+    final l = Lab.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      children: [
+        for (final s in part.params)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              children: [
+                SizedBox(width: 52, child: ValuesPanel.symbol(s.key, scheme.primary)),
+                Expanded(child: Text(s.name.s)),
+                const SizedBox(width: 8),
+                Text(
+                  s.toggle ? const Tx('да / не', 'yes / no').s : '${fmt(s.min)} … ${fmt(s.max)}${s.unit.isEmpty ? '' : ' ${s.unit}'}',
+                  style: TextStyle(color: l.dim, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

@@ -28,6 +28,10 @@ ThemeData buildTheme(bool dark) {
           onPrimary: Color(0xFF04211B),
           secondary: Color(0xFF4DA3FF),
           tertiary: Color(0xFFFF9F43), //
+          secondaryContainer: Color(0xFF14564F),
+          onSecondaryContainer: Color(0xFFEAF4F8),
+          outline: Color(0xFF3A5878),
+          outlineVariant: Color(0xFF24405F),
           surface: navy,
           onSurface: Color(0xFFEAF4F8),
           error: Color(0xFFFF5E6C),
@@ -37,6 +41,10 @@ ThemeData buildTheme(bool dark) {
           onPrimary: Colors.white,
           secondary: Color(0xFF1C62B9),
           tertiary: Color(0xFFB65A00), //
+          secondaryContainer: Color(0xFFBFE8DE),
+          onSecondaryContainer: Color(0xFF10233A),
+          outline: Color(0xFF8CA0B5),
+          outlineVariant: Color(0xFFCBD8E4),
           surface: Color(0xFFF2F6FA),
           onSurface: Color(0xFF10233A),
           error: Color(0xFFC62F3E),

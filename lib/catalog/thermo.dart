@@ -145,8 +145,9 @@ final thermo = <Entry>[
           final d = (a - b) / 80;
           for (var i = 0; i < 4; i++) {
             final u = (s.t * .7 + i / 4) % 1;
-            if (d.abs() > .02)
+            if (d.abs() > .02) {
               s.vec(Offset(182 + d.sign * (u * 60 - 30), 75 + i * 23), d.sign * (8 + 16 * d.abs()), 0, C.yellow.withValues(alpha: 1 - u));
+            }
           }
           final pl = s.plot(const Rect.fromLTWH(60, 195, 280, 68), 0, 9, min(s['T_1'], s['T_2']) - 5, max(s['T_1'], s['T_2']) + 5, x: 't', y: 'T, K');
           pl.fn((t) => s['T'] + (s['T_1'] - s['T']) * exp(-t / 1.6), C.red);
@@ -801,8 +802,9 @@ final thermo = <Entry>[
           final m = b(s['λ_m']);
           for (var i = 0; i < 40; i++) {
             final l = 380 + i * 10.0;
-            if (l / 1000 < xm)
+            if (l / 1000 < xm) {
               s.line(pl.at(l / 1000, 0), pl.at(l / 1000, min(1.0, b(l * 1e-9) / m)), wavelengthColor(l).withValues(alpha: .6), 200 / xm * .01 + .6);
+            }
           }
           pl.fn((x) => b(x * 1e-6) / m, C.yellow, n: 220);
           pl.vline(s['λ_m'] * 1e6, C.dim, 'λ_m');
@@ -868,8 +870,9 @@ final thermo = <Entry>[
           s.rect(Rect.fromLTRB(42, 218 - lvl, 148, 218), C.blue.withValues(alpha: .5 * (1 - ice) + .1), fill: true);
           for (var i = 0; i < 6; i++) {
             final z = 30 * sqrt(ice);
-            if (ice > .02)
+            if (ice > .02) {
               s.block(Rect.fromCenter(center: Offset(62 + (i % 3) * 33, 200 - (i ~/ 3) * 36 + (1 - ice) * -8), width: z, height: z), C.blue);
+            }
           }
           if (qq > c) {
             for (var i = 0; i < 16; i++) {

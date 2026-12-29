@@ -61,7 +61,7 @@ List<CalcStep> _motorSteps(CircuitCtx c) {
     'τ_m': q('J') * r / d,
     'I': (q('M') + q('b') * w) / k,
   };
-  if (u / r * k <= q('M'))
+  if (u / r * k <= q('M')) {
     return [
       say(
         'Двигателят не тръгва',
@@ -71,6 +71,7 @@ List<CalcStep> _motorSteps(CircuitCtx c) {
         'The starting torque is below the load torque.',
       ),
     ];
+  }
   return [
     c.st(
       'Най-голям пусков ток',

@@ -151,6 +151,13 @@ class FormulaLayout {
           b.paint(cv, o);
           e.paint(cv, o.translate(b.w + size * .04, -rise));
         });
+      case FSub(:final base, :final sub):
+        final b = build(base, size), e = _subBuild(sub, size * .68);
+        final drop = size * (base is FOp ? .34 : .22);
+        return FormulaBox(b.w + e.w + size * .05, b.asc, math.max(b.desc, drop + e.desc), (cv, o) {
+          b.paint(cv, o);
+          e.paint(cv, o.translate(b.w + size * .02, drop));
+        });
       case FExp(:final arg):
         final b = _text('e', size), e = build(arg, size * .72);
         final rise = size * .42 + e.desc;

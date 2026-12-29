@@ -210,10 +210,11 @@ Schematic _push(double bias) {
     ..wire('21,7 21,8')
     ..wire('21,8 21,9')
     ..wire('21,8 23,8 23,9');
-  if (bias == 0)
+  if (bias == 0) {
     return s
       ..wire('4,5 9,5')
       ..wire('4,5 4,16 16,16 16,11 15,11');
+  }
   return s
     ..add('U4', 'vdc', 7, 5, rot: 2, p: {'U': bias})
     ..add('U5', 'vdc', 9, 16, p: {'U': bias})

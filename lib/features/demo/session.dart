@@ -8,6 +8,7 @@ import '../../core/linalg.dart';
 import '../../core/numerics.dart';
 import '../../digital/logic.dart';
 import '../../electronics/circuit_sim.dart';
+import '../../electronics/parts.dart';
 import '../../electronics/schematic.dart';
 import '../../simulation_engine/circuit_runtime.dart';
 import '../../simulation_engine/demo_controller.dart';
@@ -212,19 +213,21 @@ class CircuitSession extends DemoSession {
     ];
   }
 
-  List<Quantity> partQuantities(int k, Snapshot s) {
-    final st = rt.sim.state(k, s);
-    final two = st.type.pins.length == 2;
-    return [
-      if (two) ...[
-        Quantity('U_{${st.id}}', Tx('${st.id}: напрежение', '${st.id}: voltage'), 'V', st.u),
-        Quantity('I_{${st.id}}', Tx('${st.id}: ток', '${st.id}: current'), 'A', st.cur),
-        if (st.type.isLoad) Quantity('P_{${st.id}}', Tx('${st.id}: мощност', '${st.id}: power'), 'W', st.power),
-      ],
-      for (final r in st.type.extras?.call(st) ?? const []) Quantity(r.sym, Tx('${st.id}: ${r.name.bg}', '${st.id}: ${r.name.en}'), r.unit, r.value),
-    ];
-  }
+  List<Quantity> partQuantities(int k, Snapshot s) => quantitiesOf(rt.sim.state(k, s));
 }
+
+/// Паразитната проводимост 1 pS на решавача не се показва като ток.
+double _noLeak(PartState s) => s.cur.abs() < 2e-12 * (1 + s.v.fold(0.0, (m, v) => math.max(m, v.abs())) * 10) ? 0 : s.cur;
+
+/// Показанията на един компонент от решението на изчислителното ядро.
+List<Quantity> quantitiesOf(PartState st) => [
+  if (st.type.pins.length == 2) ...[
+    Quantity('U_{${st.id}}', Tx('${st.id}: напрежение', '${st.id}: voltage'), 'V', st.u),
+    Quantity('I_{${st.id}}', Tx('${st.id}: ток', '${st.id}: current'), 'A', _noLeak(st)),
+    if (st.type.isLoad) Quantity('P_{${st.id}}', Tx('${st.id}: мощност', '${st.id}: power'), 'W', st.power),
+  ],
+  for (final r in st.type.extras?.call(st) ?? const []) Quantity(r.sym, Tx('${st.id}: ${r.name.bg}', '${st.id}: ${r.name.en}'), r.unit, r.value),
+];
 
 class LogicSession extends DemoSession {
   LogicSession(super.entry, this.demo) : circuit = demo.build() {

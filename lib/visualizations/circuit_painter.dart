@@ -58,6 +58,7 @@ class CircuitPainter extends CustomPainter {
     this.editable,
     this.liveSnap,
     this.livePhase,
+    this.liveMax,
     super.repaint,
   });
 
@@ -82,6 +83,7 @@ class CircuitPainter extends CustomPainter {
   /// Моментно състояние от непрекъснатата симулация в лабораторията.
   final Snapshot? Function()? liveSnap;
   final double Function(int branch)? livePhase;
+  final ValueGetter<double>? liveMax;
 
   static const wireColor = Color(0xFF7F9BB8);
 
@@ -381,7 +383,7 @@ class CircuitPainter extends CustomPainter {
   void _continuous(Canvas c, SchematicTransform tr, Snapshot s, double t) {
     final g = rt!.graph, f = rt!.flow;
     final cur = g.currents(s.pins);
-    final max = liveSnap != null ? cur.fold(1e-12, (double m, e) => math.max(m, e.abs())) : rt!.maxCurrent;
+    final max = liveMax?.call() ?? rt!.maxCurrent;
     final th = math.max(FlowGraph.threshold(cur), max * 1e-4);
     for (var b = 0; b < f.branches.length; b++) {
       final br = f.branches[b];

@@ -390,7 +390,7 @@ final quantum = <Entry>[
           }
           s.text('λ, nm', const Offset(380, 230), align: 1, size: 10, c: C.dim);
           s.text(
-            h ? 'H: n = ${s['n'].round()} → 2:  λ = ${fmt(s['λ'] * 1e9, 5)} nm' : l.map((e) => fmt(e, 4)).take(8).join('; ') + ' nm',
+            h ? 'H: n = ${s['n'].round()} → 2:  λ = ${fmt(s['λ'] * 1e9, 5)} nm' : '${l.map((e) => fmt(e, 4)).take(8).join('; ')} nm',
             const Offset(200, 256),
             align: 0,
             bold: true,

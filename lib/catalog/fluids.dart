@@ -123,7 +123,7 @@ final fluids = <Entry>[
           final yEq = float_ ? 110 + a * s['k'] : 260.0,
               y = lerp(105, yEq, 1 - exp(-cyc(s.t, 8) * .9) * (float_ ? cos(cyc(s.t, 8) * 3) : 1)),
               b = min(y, 260);
-          s.block(Rect.fromLTRB(200 - a / 2, b - a, 200 + a / 2, b), C.orange, '${fmt(s['ρ_b'], 3)}');
+          s.block(Rect.fromLTRB(200 - a / 2, b - a, 200 + a / 2, b), C.orange, fmt(s['ρ_b'], 3));
           final k = 60 / max(s['G_t'], s['F_m']), sub = clamp01((b - 110) / a);
           s.vec(Offset(200 - 8, b - a / 2), 0, s['G_t'] * k + 6, C.red, label: 'G');
           if (sub > 0) s.vec(Offset(200 + 8, b - a / 2), 0, -s['F_m'] * sub * k - 6, C.teal, label: 'F_A');
@@ -238,8 +238,9 @@ final fluids = <Entry>[
         (s) {
           for (var i = 0; i < 150 * s.q.particles.clamp(.4, 1); i++) {
             final h = -log(rnd(i, 1) + 1e-6) * 8.4;
-            if (h < 12.5)
+            if (h < 12.5) {
               s.circle(Offset((rnd(i) * 170 + 6 * sin(s.t * 2 + i)) % 170 + 10, 250 - h * 18), 1.8, C.blue.withValues(alpha: .8), fill: true);
+            }
           }
           s.poly(
             [const Offset(10, 258), const Offset(60, 200), const Offset(90, 225), const Offset(130, 170), const Offset(180, 258)],

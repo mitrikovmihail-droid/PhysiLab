@@ -19,8 +19,13 @@ class ParamSlider extends StatelessWidget {
   final ParamRef r;
   final VoidCallback? onChanged;
 
+  /// Линеен плъзгач с много широк обхват (0…400 V при 9 V) се свива
+  /// квадратично, за да се избират лесно и малките стойности.
+  bool get _wide => !r.spec.log && r.spec.min >= 0 && r.spec.def > 0 && r.spec.max > 12 * r.spec.def;
+
   double _toUnit(double x) {
     final s = r.spec;
+    if (_wide) x *= x;
     var v = s.log ? s.min * math.pow(s.max / s.min, x) : s.min + (s.max - s.min) * x;
     if (s.integer) v = v.roundToDouble();
     // Плъзгачът дава „кръгли“ стойности с три значещи цифри.
@@ -30,7 +35,9 @@ class ParamSlider extends StatelessWidget {
   double _pos(double v) {
     final s = r.spec;
     final x = s.log ? math.log(v / s.min) / math.log(s.max / s.min) : (v - s.min) / (s.max - s.min);
-    return x.isFinite ? x.clamp(0.0, 1.0) : 0;
+    if (!x.isFinite) return 0;
+    final k = x.clamp(0.0, 1.0);
+    return _wide ? math.sqrt(k) : k;
   }
 
   @override
@@ -225,8 +232,9 @@ class _StepsPanelState extends State<StepsPanel> {
     final s = widget.session;
     if (s is! CircuitSession) return null;
     for (final p in s.sch.parts) {
-      if (key == keyOf(p.id) || key.endsWith('_${p.id}'))
+      if (key == keyOf(p.id) || key.endsWith('_${p.id}')) {
         return Color.lerp(partColor(p), Theme.of(context).colorScheme.onSurface, Theme.of(context).brightness == Brightness.dark ? .1 : .45);
+      }
     }
     return null;
   }
@@ -346,7 +354,7 @@ class ValuesPanel extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 7),
                   child: Row(
                     children: [
-                      SizedBox(width: 78, child: _sym(q[i].key, scheme.primary)),
+                      SizedBox(width: 78, child: symbol(q[i].key, scheme.primary)),
                       Expanded(
                         child: Text(q[i].name.s, style: TextStyle(color: l.dim, fontSize: 13)),
                       ),
@@ -366,7 +374,7 @@ class ValuesPanel extends StatelessWidget {
     );
   }
 
-  static Widget _sym(String key, Color c) {
+  static Widget symbol(String key, Color c) {
     try {
       return FormulaView.src(_tex(key), color: c, size: 16);
     } on FormulaError {

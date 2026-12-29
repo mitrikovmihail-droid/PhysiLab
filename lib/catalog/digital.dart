@@ -1465,7 +1465,7 @@ void _cpu(Pen s) {
 
   if (f) go([Offset(126, 45.0 + op * 29), Offset(145, 45.0 + op * 29), const Offset(145, 118), const Offset(160, 118)], C.teal);
   if (d) go(const [Offset(210, 140), Offset(210, 166)], C.violet);
-  if (e)
+  if (e) {
     go(
       alu
           ? const [Offset(260, 190), Offset(276, 190), Offset(276, 164), Offset(290, 164)]
@@ -1491,6 +1491,7 @@ void _cpu(Pen s) {
             ],
       C.pink,
     );
+  }
   s.caption(
     end
         ? tr('Програмата завърши: сборът е ${s['S'].round()}', 'The program has ended: the sum is ${s['S'].round()}')

@@ -574,12 +574,13 @@ final sensors = <Entry>[
           if (q < 1) {
             for (var i = 0; i < 4; i++) {
               final r = back ? (x1 - x) - i * 7 : (x - 62) - i * 7;
-              if (r > 3)
+              if (r > 3) {
                 s.path(
                   Path()..addArc(Rect.fromCircle(center: back ? Offset(x1, 120) : const Offset(62, 95), radius: r), back ? pi - .35 : -.35, .7),
                   (back ? C.yellow : C.teal).withValues(alpha: 1 - i * .22),
                   w: 2.4,
                 );
+              }
             }
           }
           s.dim(const Offset(62, 210), Offset(x1, 210), fq(s['d'], 'm', 3));

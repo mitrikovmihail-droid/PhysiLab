@@ -394,7 +394,7 @@ final semi = <Entry>[
           s.dim(Offset(312, yc), Offset(312, yv), 'E_g');
           s.glow(const Offset(360, 60), 30, col, .3 + s['I'] * 22);
           s.circle(const Offset(360, 60), 11, col, fill: true);
-          s.mid('${fq(s['U_g'], 'eV', 3)}', const Offset(345, 215), c: C.yellow, bold: true, size: 14);
+          s.mid(fq(s['U_g'], 'eV', 3), const Offset(345, 215), c: C.yellow, bold: true, size: 14);
           s.caption(tr('Всеки фотон отнася енергия, равна на ширината на зоната', 'Each photon carries away the band-gap energy'));
         },
         title: const Tx('Рекомбинация и фотони', 'Recombination and photons'),

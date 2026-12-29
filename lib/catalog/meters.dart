@@ -705,7 +705,7 @@ final meters = <Entry>[
             if (x > i + 1) s.mid('${b[i]}', Offset(g.at(i + .5, 0).dx, 33), size: 11, c: b[i] == 1 ? C.green : C.dim, bold: true);
           }
           final got = uartDecode(d, n);
-          if (x > 10)
+          if (x > 10) {
             s.mid(
               got == null ? tr('няма кадър', 'no frame') : '0x${got.toRadixString(16).toUpperCase().padLeft(2, '0')} = $got',
               const Offset(200, 252),
@@ -713,6 +713,7 @@ final meters = <Entry>[
               c: got == d ? C.green : C.red,
               bold: true,
             );
+          }
         },
       ),
     ],

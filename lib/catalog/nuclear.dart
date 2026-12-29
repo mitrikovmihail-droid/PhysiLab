@@ -498,8 +498,9 @@ final nuclear = <Entry>[
             if (x < 110) s.ball(Offset(x, 60), 4.5, C.orange);
             if (x < 170 + 6 * r) s.circle(Offset(x, 105), 3, C.blue, fill: true);
             final stop = k <= 0 ? 1e9 : 240 - log(r + 1e-9) / k;
-            if (x < min(stop, stop < 240 + w ? stop : 1e9))
+            if (x < min(stop, stop < 240 + w ? stop : 1e9)) {
               s.poly([for (var j = 0; j <= 10; j++) Offset(x - 8 + j * 1.6, 150 + 4 * sin(j * 1.4))], C.violet, w: 1.6);
+            }
           }
           final m = s['x_h'] * 7, pl = s.plot(const Rect.fromLTWH(60, 212, 290, 52), 0, max(m, s['x'] * 1.1) * 100, 0, 1.05, x: 'x, cm', y: 'I / I₀');
           pl.fn((x) => exp(-s['μ'] * x / 100), C.violet);

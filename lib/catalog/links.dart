@@ -838,7 +838,7 @@ final coding = <Entry>[
           s.mid(tr('прието', 'received'), const Offset(200, 172), c: C.dim);
           final n = min(k, 9).round(), sum = b.take(n).fold(0, (x, y) => x + y);
           s.mid('Σ = $sum', const Offset(200, 205), size: 20, bold: true, c: C.yellow);
-          if (n == 9)
+          if (n == 9) {
             s.mid(
               sum.isOdd ? tr('ГРЕШКА', 'ERROR') : tr('приема се', 'accepted'),
               const Offset(200, 242),
@@ -846,6 +846,7 @@ final coding = <Entry>[
               bold: true,
               c: sum.isOdd ? C.red : C.green,
             );
+          }
         },
         title: const Tx('Бит за четност', 'Parity bit'),
       ),
@@ -1047,7 +1048,7 @@ final coding = <Entry>[
               );
             }
           }
-          if (k >= l.length - 1)
+          if (k >= l.length - 1) {
             s.mid(
               ok ? tr('остатък 0 – вярно', 'remainder 0 – correct') : tr('остатък ≠ 0 – грешка', 'remainder ≠ 0 – error'),
               const Offset(200, 268),
@@ -1055,6 +1056,7 @@ final coding = <Entry>[
               c: ok ? C.green : C.red,
               bold: true,
             );
+          }
         },
       ),
     ],

@@ -62,6 +62,12 @@ class FPow extends FNode {
   final FNode base, exp;
 }
 
+/// Индекс към израз, който не е обикновен символ: ∑ₖ, F⃗₁₂.
+class FSub extends FNode {
+  const FSub(this.base, this.sub);
+  final FNode base, sub;
+}
+
 /// Скоби; `(`, `[` или `|`.
 class FGroup extends FNode {
   const FGroup(this.open, this.inner);
@@ -138,6 +144,12 @@ class FormulaParser {
         _i++;
         if (items.isEmpty) throw FormulaError('dangling ^ in $src');
         items.add(FPow(items.removeLast(), _arg()));
+        continue;
+      }
+      if (ch == '_') {
+        _i++;
+        if (items.isEmpty) throw FormulaError('dangling _ in $src');
+        items.add(FSub(items.removeLast(), _i < src.length && src[_i] == '{' ? FText(_raw()) : _arg()));
         continue;
       }
       items.add(_atom());

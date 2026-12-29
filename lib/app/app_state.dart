@@ -131,6 +131,36 @@ class AppState extends ChangeNotifier {
 
   void saveParams(String key, Map<String, double>? p) => store.write('params/$key', p);
 
+  // ── Схеми от лабораторията ──
+
+  /// Запазени схеми, най-новата първа: {id, name, at, data}.
+  List<Map<String, dynamic>> get circuits {
+    final v = store.read('circuits');
+    return v is List
+        ? [
+            for (final e in v)
+              if (e is Map && e['id'] is String && e['name'] is String && e['data'] is Map) e.cast<String, dynamic>(),
+          ]
+        : [];
+  }
+
+  /// Записва схема; съществуващ [id] се презаписва. Връща идентификатора.
+  String saveCircuit(String name, Map<String, Object> data, {String? id}) {
+    final now = DateTime.now();
+    final k = id ?? 'c${now.microsecondsSinceEpoch}';
+    store.write('circuits', [
+      {'id': k, 'name': name, 'at': now.toIso8601String(), 'data': data},
+      ...circuits.where((e) => e['id'] != k),
+    ]);
+    notifyListeners();
+    return k;
+  }
+
+  void deleteCircuit(String id) {
+    store.write('circuits', circuits.where((e) => e['id'] != id).toList());
+    notifyListeners();
+  }
+
   // ── Автоматичен графичен профил ──
 
   final List<double> _frames = [];

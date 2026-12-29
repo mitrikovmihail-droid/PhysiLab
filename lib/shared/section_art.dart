@@ -258,7 +258,21 @@ class EntryGlyph extends CustomPainter {
       SectionGlyph(e.cat.name, dark ? c : Color.lerp(c, const Color(0xFF000000), .42)!).paint(canvas, size);
       return;
     }
-    final t = PartLib.of(e.part!);
+    PartGlyph(e.part!, dark).paint(canvas, size);
+  }
+
+  @override
+  bool shouldRepaint(EntryGlyph old) => old.e != e || old.dark != dark;
+}
+
+/// Схемният символ на компонент, нарисуван с фабричните му параметри.
+class PartGlyph extends CustomPainter {
+  const PartGlyph(this.type, this.dark);
+  final String type;
+  final bool dark;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = PartLib.of(type);
     var m = 1.5;
     for (final g in [...t.body, for (final q in t.pins) q.at]) {
       m = math.max(m, math.max(g.x.abs(), g.y.abs()).toDouble());
@@ -278,5 +292,5 @@ class EntryGlyph extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(EntryGlyph old) => old.e != e || old.dark != dark;
+  bool shouldRepaint(PartGlyph old) => old.type != type || old.dark != dark;
 }

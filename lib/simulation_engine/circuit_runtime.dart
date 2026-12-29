@@ -21,6 +21,14 @@ class CircuitRuntime {
     recompute();
   }
 
+  /// Само топологията и графът на тока – за непрекъснатата симулация в
+  /// лабораторията, където времето се придвижва стъпка по стъпка.
+  CircuitRuntime.live(this.sch) : mode = SimMode.transient, tran = null, stepBuilder = null {
+    sim = CircuitSim(sch);
+    graph = FlowGraph(sim);
+    flow = ContinuousFlow(graph);
+  }
+
   final Schematic sch;
   final SimMode mode;
   final TranSetup Function(Schematic s)? tran;

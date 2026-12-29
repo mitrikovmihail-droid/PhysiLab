@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'dart:ui' show Offset, Color;
 
 import '../core/numerics.dart' as num_;
-import '../electronics/parts.dart';
 import '../visualizations/palette.dart';
 import 'entry.dart';
 

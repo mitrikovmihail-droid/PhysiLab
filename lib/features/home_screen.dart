@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_state.dart';
@@ -130,7 +132,7 @@ class _TileGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, c) {
-      final n = (c.maxWidth / 158).floor().clamp(2, 5);
+      final n = (c.maxWidth / (158 * math.pow(MediaQuery.textScalerOf(context).scale(1).clamp(1, 2), .8))).floor().clamp(1, 5);
       const g = 8.0;
       final rows = <Widget>[];
       for (var i = 0; i < tiles.length; i += n) {

@@ -63,7 +63,7 @@ const planets = <(String, String, double, double, double, Color)>[
 ];
 
 /// Разстояние и възраст в плоска ΛCDM Вселена.
-double _E(double z, double om) => sqrt(om * pow(1 + z, 3) + 1 - om);
+double _energy(double z, double om) => sqrt(om * pow(1 + z, 3) + 1 - om);
 
 final relativity = <Entry>[
   Entry(
@@ -1025,24 +1025,24 @@ final relativity = <Entry>[
           p('M', 'маса на лещата', 'lens mass', 'M☉', 1e12, 1e6, 1e14, scale: mS, log: true),
           p('D_l', 'разстояние до лещата (10⁹ св. г.)', 'distance to the lens (10⁹ ly)', '', 3, .5, 8),
           p('D_s', 'разстояние до източника (10⁹ св. г.)', 'distance to the source (10⁹ ly)', '', 10, 8.5, 20),
-          p('y', 'отместване на източника (в θ_E)', 'source offset (in θ_E)', '', .3, 0, 2),
+          p('y', 'отместване на източника (в θ_energy)', 'source offset (in θ_energy)', '', .3, 0, 2),
         ],
         [
           o(
-            'θ_E',
+            'θ_energy',
             'радиус на Айнщайн',
             'Einstein radius',
             'rad',
             (v) => sqrt(4 * K.gG * v['M'] / sq(K.c) * (v['D_s'] - v['D_l']) / (v['D_l'] * v['D_s'] * 1e9 * K.ly)),
           ),
-          o('θ_s', 'в дъгови секунди', 'in arcseconds', '″', (v) => deg(v['θ_E']) * 3600),
-          o('x_1', 'външен образ (в θ_E)', 'outer image (in θ_E)', '', (v) => (v['y'] + sqrt(sq(v['y']) + 4)) / 2),
-          o('x_2', 'вътрешен образ (в θ_E)', 'inner image (in θ_E)', '', (v) => (v['y'] - sqrt(sq(v['y']) + 4)) / 2),
+          o('θ_s', 'в дъгови секунди', 'in arcseconds', '″', (v) => deg(v['θ_energy']) * 3600),
+          o('x_1', 'външен образ (в θ_energy)', 'outer image (in θ_energy)', '', (v) => (v['y'] + sqrt(sq(v['y']) + 4)) / 2),
+          o('x_2', 'вътрешен образ (в θ_energy)', 'inner image (in θ_energy)', '', (v) => (v['y'] - sqrt(sq(v['y']) + 4)) / 2),
         ],
         (v) => [
           CalcStep(
             const Tx('Радиус на Айнщайн', 'Einstein radius'),
-            formula: r'θ_E = \sqrt{\frac{4 G M}{c^2} \frac{D_s - D_l}{10^9 a D_l D_s}}',
+            formula: r'θ_energy = \sqrt{\frac{4 G M}{c^2} \frac{D_s - D_l}{10^9 a D_l D_s}}',
             vars: const {'a': K.ly},
             unit: 'rad',
             note: const Tx('a – една светлинна година в метри', 'a – one light-year in metres'),
@@ -1075,7 +1075,7 @@ final relativity = <Entry>[
           s.ball(c, 8, C.orange);
           s.circle(c + Offset(y * R, 0), 4, C.teal);
           s.text(tr('истинско положение ○', 'true position ○'), const Offset(12, 262), size: 10, c: C.teal);
-          s.text('θ_E = ${fmt(s['θ_s'], 3)}″', const Offset(12, 20), c: C.yellow, bold: true, size: 14);
+          s.text('θ_energy = ${fmt(s['θ_s'], 3)}″', const Offset(12, 20), c: C.yellow, bold: true, size: 14);
           // Страничен изглед.
           const e = Offset(270, 230), l = Offset(320, 150), q = Offset(370, 60);
           s.ball(e, 5, C.green);
@@ -1159,12 +1159,13 @@ final relativity = <Entry>[
           for (var i = 0; i < 7; i++) {
             // Двойна спирала на излъчената вълна.
             for (final d in [0.0, pi]) {
-              if (i == 0)
+              if (i == 0) {
                 s.poly(
                   [for (var r = 14.0; r < 105; r += 3) c + Offset(cos(d + 2 * ph * .5 - r * .09), -sin(d + 2 * ph * .5 - r * .09)) * r],
                   C.blue.withValues(alpha: .4),
                   w: 2,
                 );
+              }
             }
           }
           if (u < T) {
@@ -1301,7 +1302,7 @@ final relativity = <Entry>[
           o('t_0', 'възраст (млрд. год.)', 'age (bn years)', '', (v) => v['t_H'] * _age(1, v['Ω_m'])),
           o('a', 'мащаб при z', 'scale factor at z', '', (v) => 1 / (1 + v['z'])),
           o('t_b', 'време на гледане назад (млрд. год.)', 'look-back time (bn years)', '', (v) => v['t_0'] - v['t_H'] * _age(v['a'], v['Ω_m'])),
-          o('q', 'H(z)/H₀', 'H(z)/H₀', '', (v) => _E(v['z'], v['Ω_m'])),
+          o('q', 'H(z)/H₀', 'H(z)/H₀', '', (v) => _energy(v['z'], v['Ω_m'])),
         ],
         (v) => [
           st('Дял на тъмната енергия', 'Dark-energy fraction', r'Ω_L = 1 - Ω_m'),
