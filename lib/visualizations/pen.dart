@@ -206,6 +206,10 @@ class Pen {
 
   /// [align]: −1 – ляво подравняване, 0 – центрирано, 1 – дясно; o е по
   /// средата на реда. [aux] текстът се скрива с допълнителните означения.
+  /// Надпис, центриран в точката [o].
+  void mid(String s, Offset o, {double size = 11, Color c = C.text, bool bold = false, bool aux = false}) =>
+      text(s, o, size: size, c: c, align: 0, bold: bold, aux: aux);
+
   void text(String s, Offset o, {double size = 11, Color c = C.text, int align = -1, bool bold = false, bool aux = false, double maxW = 390}) {
     if ((aux && !labels) || !_ok(o)) return;
     assert(() {

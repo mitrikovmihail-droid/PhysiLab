@@ -66,9 +66,9 @@ final passive = <Entry>[
             s.rect(Rect.fromCenter(center: Offset(xs[i], cy), width: 16, height: 65), cols[i], fill: true);
             final y = i.isEven ? 200.0 : 226.0;
             s.line(Offset(xs[i], cy + 34), Offset(xs[i], y - 9), on == i ? C.yellow : C.dim, 1);
-            s.text('${lab[i]} (${names[i]})', Offset(xs[i], y), size: 12, c: on == i ? C.yellow : C.text, bold: on == i);
+            s.mid('${lab[i]} (${names[i]})', Offset(xs[i], y), size: 12, c: on == i ? C.yellow : C.text, bold: on == i);
           }
-          s.text('R = ${fq(s['R_n'], 'Ω', 3)}', const Offset(cx, 50), size: 20, c: C.teal, bold: true);
+          s.mid('R = ${fq(s['R_n'], 'Ω', 3)}', const Offset(cx, 50), size: 20, c: C.teal, bold: true);
           s.caption(const Tx('Стойността се закръглява до две значещи цифри', 'The value is rounded to two significant digits').s);
         }, title: const Tx('Цветен код', 'Colour code')),
       ]),
@@ -168,12 +168,12 @@ final passive = <Entry>[
           half(0, C.blue, .35);
           half(pi + a, C.orange, .35);
           s.circle(o, 5, C.text, fill: true);
-          s.text(const Tx('неподвижни', 'fixed').s, const Offset(120, 240), c: C.blue, size: 11);
-          s.text(const Tx('подвижни', 'moving').s, const Offset(120, 40), c: C.orange, size: 11);
+          s.mid(const Tx('неподвижни', 'fixed').s, const Offset(120, 240), c: C.blue, size: 11);
+          s.mid(const Tx('подвижни', 'moving').s, const Offset(120, 40), c: C.orange, size: 11);
           final g = s.plot(const Rect.fromLTWH(235, 70, 145, 130), 0, 180, 0, s['N'] * K.eps0 * pi * sq(s['r']) / 2 / s['d'] * 1.1e12, x: 'φ, °', y: 'C, pF');
           g.fn((q) => s['N'] * K.eps0 * pi * sq(s['r']) * q / 360 / s['d'] * 1e12, C.teal);
           g.dot(s['φ'], s['C'] * 1e12, C.yellow, guides: true, label: fq(s['C'], 'F', 3));
-          s.text('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(308, 245), c: C.yellow, bold: true, size: 15);
+          s.mid('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(308, 245), c: C.yellow, bold: true, size: 15);
           final w = [for (var i = 0; i <= 140; i++) Offset(238.0 + i, 40 + 13 * sin(i * .12 * sqrt(s['f_0'] / 1e6) * 2 - s.t * 5))];
           s.poly(w, C.yellow, w: 1.6);
         }, title: const Tx('Плочи и настройка', 'Plates and tuning')),
@@ -242,12 +242,12 @@ final passive = <Entry>[
           for (final (x, a, c, u, i, n) in [(60.0, 1.0, C.orange, s['U_1'], s['I_1'], s['N_1']), (340.0, -1.0, C.teal, s['U_2'], s['I_2'], s['N_2'])]) {
             s.line(Offset(x, 102), Offset(x + 47 * a, 102), c, 2);
             s.line(Offset(x, 178), Offset(x + 47 * a, 178), c, 2);
-            s.text(fq(u, 'V', 3), Offset(x, 126), c: c, bold: true, size: 14);
-            s.text(fq(i, 'A', 3), Offset(x, 150), c: c, size: 13);
-            s.text('${n.round()} ${tr('нав.', 'turns')}', Offset(x, 200), c: C.dim, size: 11);
+            s.mid(fq(u, 'V', 3), Offset(x, 126), c: c, bold: true, size: 14);
+            s.mid(fq(i, 'A', 3), Offset(x, 150), c: c, size: 13);
+            s.mid('${n.round()} ${tr('нав.', 'turns')}', Offset(x, 200), c: C.dim, size: 11);
           }
-          s.text('B_m = ${fq(s['B_m'], 'T', 3)}', const Offset(200, 140), c: C.violet, size: 13);
-          s.text('P = ${fq(s['P'], 'W', 3)}', const Offset(200, 245), c: C.yellow, bold: true, size: 14);
+          s.mid('B_m = ${fq(s['B_m'], 'T', 3)}', const Offset(200, 140), c: C.violet, size: 13);
+          s.mid('P = ${fq(s['P'], 'W', 3)}', const Offset(200, 245), c: C.yellow, bold: true, size: 14);
           s.caption(const Tx('Идеален трансформатор: общият поток свързва двете намотки', 'Ideal transformer: the shared flux links both windings').s);
         }, title: const Tx('Поток и навивки', 'Flux and turns')),
       ]),
@@ -281,17 +281,17 @@ final passive = <Entry>[
           g.fn((x) => q(x, 2), C.blue, w: 1.6);
           final x0 = log(s['f'] / 1e6) / ln10;
           g.dot(x0, s['Z'], C.yellow, guides: true, label: fq(s['Z'], 'Ω', 3));
-          s.text('Z', const Offset(360, 48), c: C.yellow, size: 12);
-          s.text('R', const Offset(360, 64), c: C.orange, size: 12);
-          s.text('|X|', const Offset(360, 80), c: C.blue, size: 12);
+          s.mid('Z', const Offset(360, 48), c: C.yellow, size: 12);
+          s.mid('R', const Offset(360, 64), c: C.orange, size: 12);
+          s.mid('|X|', const Offset(360, 80), c: C.blue, size: 12);
           // Сигнал с шум преди и след елемента.
           double sig(double x, double a) => 20 * sin(x * .06) + a * 9 * sin(x * .9 + s.t * 12);
           s.poly([for (var x = 20.0; x <= 165; x += 1) Offset(x, 225 - sig(x, 1))], C.red, w: 1.4);
           s.poly([for (var x = 235.0; x <= 380; x += 1) Offset(x, 225 - sig(x - 215, s['A']))], C.teal, w: 1.8);
           s.rect(const Rect.fromLTWH(178, 210, 44, 30), const Color(0xFF4A5568), fill: true, round: 6);
           s.line(const Offset(166, 225), const Offset(234, 225), C.text, 2);
-          s.text(tr('преди', 'before'), const Offset(92, 262), c: C.dim, size: 11);
-          s.text(tr('след', 'after'), const Offset(308, 262), c: C.dim, size: 11);
+          s.mid(tr('преди', 'before'), const Offset(92, 262), c: C.dim, size: 11);
+          s.mid(tr('след', 'after'), const Offset(308, 262), c: C.dim, size: 11);
           s.caption('${tr('Остава', 'Remaining')} ${fmt(s['A'] * 100, 3)} % ${tr('от смущението', 'of the interference')}');
         }),
       ]),

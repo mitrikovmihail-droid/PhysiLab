@@ -73,8 +73,8 @@ class DcExplainer {
   final FlowTimeline flow;
   final Map<String, double> env;
 
-  /// Реалните уреди леко натоварват веригата – затова допускът е по-голям.
-  late final double _tol = sim.sch.parts.any((p) => p.type == 'voltmeter' || p.type == 'ammeter') ? 2e-3 : 1e-4;
+  /// Уредите и контактите на ключовете имат малко собствено съпротивление – затова допускът е по-голям.
+  late final double _tol = sim.sch.parts.any((p) => const {'voltmeter', 'ammeter', 'switch', 'button'}.contains(p.type)) ? 2e-3 : 1e-4;
 
   static const _resistive = {'resistor', 'rheostat', 'ntc', 'ptc', 'ldr'};
   static const _wireLike = {'ammeter', 'switch', 'button', 'voltmeter', 'gnd'};
@@ -144,7 +144,7 @@ class DcExplainer {
     for (var k = 0; k < sim.sch.parts.length; k++) {
       final p = sim.sch.parts[k];
       if (!_resistive.contains(p.type)) continue;
-      if (env['I_${p.id}']! <= math.max(1e-10, flow.maxCurrent * 1e-5)) continue;
+      if (env['I_${p.id}']! <= math.max(1e-8, flow.maxCurrent * 1e-5)) continue;
       net.add(_Eq(keyOf(p.id), symOf(p.id), env[keyOf(p.id)]!, nd(node(k, 0)), nd(node(k, 1)), const [], false, p.id));
     }
     final s = sim.sch.parts[src.first];
@@ -408,7 +408,7 @@ class DcExplainer {
       if (p.type == 'gnd' || p.type == 'voltmeter') continue;
       for (var j = 0; j < p.def.pins.length; j++) {
         final i = snap.pins[k][j];
-        if (i.abs() <= math.max(1e-10, flow.maxCurrent * 1e-5)) continue;
+        if (i.abs() <= math.max(1e-8, flow.maxCurrent * 1e-5)) continue;
         at.putIfAbsent(sim.devs[k].n[j], () => []).add((p.def.pins.length == 2 ? p.id : '${p.id}.${p.def.pins[j].name}', i));
       }
     }

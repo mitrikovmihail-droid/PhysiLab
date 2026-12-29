@@ -371,7 +371,34 @@ bool pwmClosed(Map<String, double> p, double t) {
 /// Затваря се в момента t0 (за демонстрации на преходни процеси).
 bool timedClosed(Map<String, double> p, double t) {
   final before = (p['on'] ?? 0) > 0.5;
-  return t + 1e-12 >= p['t0']! ? !before : before;
+  final w = p['tw'] ?? 0;
+  return t + 1e-12 >= p['t0']! && (w == 0 || t + 1e-12 < p['t0']! + w) ? !before : before;
+}
+
+/// Превключвател с общ извод: изводи COM, A, B; при pos = 0 е свързан A.
+class ChangeoverModel extends DeviceModel {
+  const ChangeoverModel();
+  static const _g = 1e3;
+  static int _to(Dev d) => d['pos'] > 0.5 ? 2 : 1;
+  @override
+  int get pins => 3;
+  @override
+  void stamp(Ctx c, Dev d) => c.g(d.n[0], d.n[_to(d)], _g);
+  @override
+  void currents(Ctx c, Dev d, List<double> out) {
+    final k = _to(d);
+    out[0] = (c.v(d.n[0]) - c.v(d.n[k])) * _g;
+    out[k] = -out[0];
+    out[3 - k] = 0;
+  }
+
+  @override
+  void stampAc(AcCtx c, Dev d) => c.y(d.n[0], d.n[_to(d)], const Complex(_g));
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) {
+    final k = _to(d), i = (_acV(x, d.n[0]) - _acV(x, d.n[k])).scale(_g);
+    return [i, for (var j = 1; j < 3; j++) j == k ? -i : Complex.zero];
+  }
 }
 
 /// Предпазител: натрупва ∫(I² − Iₙ²)dt; изгаря при достигане на I²t.

@@ -165,6 +165,15 @@ class PartPainter {
         _solar();
       case 'switch' || 'button' || 'tswitch' || 'pwm':
         _switch();
+      case 'spdt':
+        final b = s.p['pos']! > .5;
+        _l(-2, 0, -.9, 0);
+        _l(.9, -1, 2, -1);
+        _l(.9, 1, 2, 1);
+        _l(-.9, 0, .85, b ? .9 : -.9);
+        for (final o in const [Offset(-.9, 0), Offset(.9, -1), Offset(.9, 1)]) {
+          c.drawCircle(o, .16, Paint()..color = color);
+        }
       case 'fuse' || 'breaker':
         _fuse();
       case 'relay':

@@ -123,6 +123,6 @@ class FlowGraph {
     for (final c in cur) {
       m = math.max(m, c.abs());
     }
-    return math.max(m * 1e-5, 1e-10);
+    return math.max(m * 1e-5, 1e-8);
   }
 }

@@ -168,7 +168,7 @@ final semi = <Entry>[
           s.dim(Offset(312, yc), Offset(312, yv), 'E_g');
           s.glow(const Offset(360, 60), 30, col, .3 + s['I'] * 22);
           s.circle(const Offset(360, 60), 11, col, fill: true);
-          s.text('${fq(s['U_g'], 'eV', 3)}', const Offset(345, 215), c: C.yellow, bold: true, size: 14);
+          s.mid('${fq(s['U_g'], 'eV', 3)}', const Offset(345, 215), c: C.yellow, bold: true, size: 14);
           s.caption(tr('Всеки фотон отнася енергия, равна на ширината на зоната', 'Each photon carries away the band-gap energy'));
         }, title: const Tx('Рекомбинация и фотони', 'Recombination and photons')),
       ]),
@@ -181,7 +181,7 @@ final semi = <Entry>[
           final a = [(const Offset(110, 95), 'D_R', mix(s['D_R'], 0, 0)), (const Offset(150, 160), 'D_G', mix(0, s['D_G'], 0)), (const Offset(70, 160), 'D_B', mix(0, 0, s['D_B']))];
           for (final (o, k, c) in a) {
             s.glow(o, 62, c, .85);
-            s.text(k, o, bold: true, size: 13);
+            s.mid(k, o, bold: true, size: 13);
           }
           final m = mix(s['D_R'], s['D_G'], s['D_B']);
           s.glow(const Offset(110, 140), 40, m, 1);
@@ -219,7 +219,7 @@ final semi = <Entry>[
           s.rect(const Rect.fromLTWH(60, 74, 150, 12), col.withValues(alpha: on ? .75 : .15 + s['I'] / s['I_th'] * .2), fill: true);
           s.line(const Offset(60, 46), const Offset(60, 114), C.text, 3);
           s.line(const Offset(210, 46), const Offset(210, 114), C.dim, 3);
-          s.text(tr('резонатор', 'cavity'), const Offset(135, 126), size: 11, c: C.dim);
+          s.mid(tr('резонатор', 'cavity'), const Offset(135, 126), size: 11, c: C.dim);
           final n = on ? 3 + ((s['I'] - s['I_th']) * 160).round() : 2;
           for (var i = 0; i < n; i++) {
             final u = (s.t * .5 + i / n) % 1;
@@ -245,19 +245,19 @@ final semi = <Entry>[
           s.rect(Rect.fromCenter(center: const Offset(115, 85), width: w * 2, height: 80), C.bg.withValues(alpha: .85), fill: true);
           for (var i = 0; i < 5; i++) {
             for (var x = 115 - w + 6; x < 111; x += 11) {
-              s.text('−', Offset(x, 53.0 + i * 16), size: 10, c: C.blue);
+              s.mid('−', Offset(x, 53.0 + i * 16), size: 10, c: C.blue);
             }
             for (var x = 121.0; x < 115 + w - 3; x += 11) {
-              s.text('+', Offset(x, 53.0 + i * 16), size: 10, c: C.red);
+              s.mid('+', Offset(x, 53.0 + i * 16), size: 10, c: C.red);
             }
           }
-          s.text('p', const Offset(38, 135), c: C.orange, bold: true);
-          s.text('n', const Offset(192, 135), c: C.blue, bold: true);
-          s.text(tr('обеднена зона', 'depletion layer'), const Offset(115, 33), size: 11, c: C.dim);
+          s.mid('p', const Offset(38, 135), c: C.orange, bold: true);
+          s.mid('n', const Offset(192, 135), c: C.blue, bold: true);
+          s.mid(tr('обеднена зона', 'depletion layer'), const Offset(115, 33), size: 11, c: C.dim);
           final g = s.plot(const Rect.fromLTWH(45, 165, 335, 95), 0, 28, 0, s['C_0'] * 1.05e12, x: 'U_R, V', y: 'C, pF');
           g.fn((x) => s['C_0'] / pow(1 + x / s['φ'], s['m']) * 1e12, C.teal, w: 2.4);
           g.dot(s['U_R'], s['C'] * 1e12, C.yellow, guides: true, label: fq(s['C'], 'F', 3));
-          s.text('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(300, 50), c: C.yellow, bold: true, size: 15);
+          s.mid('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(300, 50), c: C.yellow, bold: true, size: 15);
           s.poly([for (var i = 0; i <= 140; i++) Offset(230.0 + i, 95 + 18 * sin(i * .09 * pow(s['C_0'] / s['C'], .5) - s.t * 4))], C.yellow, w: 1.8);
         }),
       ]),

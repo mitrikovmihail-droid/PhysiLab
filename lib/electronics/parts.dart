@@ -829,6 +829,27 @@ class PartLib {
       params: [
         PSpec('t0', Tx('момент на превключване', 'switching instant'), 'ms', 10, 0, 1e4, scale: 1e-3),
         PSpec('on', Tx('първоначално затворен', 'initially closed'), '', 0, 0, 1, toggle: true),
+        PSpec('tw', Tx('връща се след (0 – никога)', 'returns after (0 – never)'), 'ms', 0, 0, 1e4, scale: 1e-3),
+      ],
+      isLoad: false,
+    ),
+    const PartType(
+      id: 'spdt',
+      prefix: 'S',
+      name: Tx('Превключвател', 'Changeover switch'),
+      group: PartGroup.protection,
+      model: ChangeoverModel(),
+      color: 0xFFDFE6E9,
+      params: [PSpec('pos', Tx('положение B', 'position B'), '', 0, 0, 1, toggle: true)],
+      pins: [
+        PinDef('COM', GP(-2, 0), Tx('общ извод', 'common')),
+        PinDef('A', GP(2, -1), Tx('контакт A', 'contact A')),
+        PinDef('B', GP(2, 1), Tx('контакт B', 'contact B')),
+      ],
+      body: [GP(-2, -2), GP(2, 2)],
+      paths: [
+        InnerPath(1, [(2, -1), (.9, -1), (-.9, 0), (-2, 0)]),
+        InnerPath(2, [(2, 1), (.9, 1), (-.9, 0), (-2, 0)]),
       ],
       isLoad: false,
     ),
