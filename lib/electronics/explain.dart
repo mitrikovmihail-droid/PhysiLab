@@ -412,8 +412,11 @@ class DcExplainer {
         at.putIfAbsent(sim.devs[k].n[j], () => []).add((p.def.pins.length == 2 ? p.id : '${p.id}.${p.def.pins[j].name}', i));
       }
     }
-    for (final MapEntry(key: _, value: l) in at.entries) {
-      if (l.length < 3 || out.length >= 3) continue;
+    // Операционният усилвател затваря тока си през захранването (не е начертано),
+    // затова балансът в масата не се показва.
+    final hidden = sim.sch.parts.any((p) => p.type == 'opamp' || p.type == 'comparator');
+    for (final MapEntry(:key, value: l) in at.entries) {
+      if (l.length < 3 || out.length >= 3 || hidden && key < 0) continue;
       // Токовете, влизащи в елементите, излизат от възела.
       final ins = l.where((e) => e.$2 < 0).toList(), outs = l.where((e) => e.$2 > 0).toList();
       if (ins.isEmpty || outs.isEmpty) continue;

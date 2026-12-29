@@ -203,7 +203,7 @@ final power = <Entry>[
         },
         knobs: const ['U.U', 'U2.U', 'DA1.Un'],
         probes: const [
-          Probe.u('DA1', label: 'u(вх)'),
+          Probe.u('DA1', label: 'u(IN)'),
           Probe.u('R1'),
         ],
       ),

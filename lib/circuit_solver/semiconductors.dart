@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../core/linalg.dart' show Complex;
 import 'devices.dart' show thermalVoltage;
 import 'engine.dart';
 
@@ -389,6 +390,18 @@ class OpAmpModel extends DeviceModel {
       c.rhs(d.br, d.s[0] * sat(d.p) * c.sourceScale);
     }
   }
+
+  /// За синусоидален анализ усилвателят се приема за ненаситен.
+  @override
+  void stampAc(AcCtx c, Dev d) {
+    c.m(d.n[2], d.br, const Complex(1));
+    c.m(d.br, d.n[2], const Complex(1));
+    c.m(d.br, d.n[0], Complex(-d['A']));
+    c.m(d.br, d.n[1], Complex(d['A']));
+  }
+
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [Complex.zero, Complex.zero, x[d.br]];
 
   @override
   bool region(Ctx c, Dev d) {

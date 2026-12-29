@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../circuit_solver/devices.dart';
 import '../circuit_solver/engine.dart';
 import '../circuit_solver/semiconductors.dart';
+import '../core/linalg.dart' show Complex;
 import '../core/tx.dart';
 import 'schematic.dart' show GP;
 
@@ -1198,4 +1199,6 @@ class GroundModel extends DeviceModel {
   void stampAc(AcCtx c, Dev d) {}
   @override
   void currents(Ctx c, Dev d, List<double> out) => out[0] = 0;
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => const [Complex.zero];
 }

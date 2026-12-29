@@ -12,6 +12,7 @@ import '../simulation_engine/circuit_runtime.dart';
 import '../simulation_engine/continuous_flow.dart';
 import '../simulation_engine/flow_graph.dart';
 import '../simulation_engine/flow_timeline.dart';
+import 'label_layout.dart';
 import 'palette.dart';
 import 'part_painter.dart';
 import 'pen.dart' show RenderQuality;
@@ -93,6 +94,7 @@ class CircuitPainter extends CustomPainter {
     _wires(canvas, tr, sch, ok);
     Snapshot? snap;
     if (ok) snap = liveSnap != null ? liveSnap!() : (started ? rt!.snapshotAt(t) : null);
+    final shown = <PartState?>[];
     for (var k = 0; k < sch.parts.length; k++) {
       final p = sch.parts[k];
       final active = snap != null && (liveSnap != null || rt!.activated(k, t));
@@ -106,7 +108,11 @@ class CircuitPainter extends CustomPainter {
       canvas.scale(tr.scale);
       PartPainter(canvas, st, tick(), q, idle: !active, highlight: focus.contains(p.id) || selected == p.id, rot: p.rot).paint();
       canvas.restore();
-      _partLabel(canvas, tr, p, active ? st : null);
+      shown.add(active ? st : null);
+    }
+    final plan = _plan(tr, sch, _fs(tr), size);
+    for (var k = 0; k < sch.parts.length; k++) {
+      _partLabel(canvas, tr, sch.parts[k], shown[k], plan.slots[k]);
     }
     if (snap != null) {
       if (liveSnap == null && rt!.sequential(t)) {
@@ -140,8 +146,8 @@ class CircuitPainter extends CustomPainter {
   }
 
   static final _tp = <String, TextPainter>{};
-  static TextPainter _text(String s, double size, Color c, {bool bold = false}) {
-    final key = '$s|${size.toStringAsFixed(1)}|${c.toARGB32()}|$bold';
+  static TextPainter _text(String s, double size, Color c, {bool bold = false, int align = -1}) {
+    final key = '$s|${size.toStringAsFixed(1)}|${c.toARGB32()}|$bold|$align';
     if (_tp.length > 500) {
       for (final e in _tp.values) {
         e.dispose();
@@ -162,6 +168,7 @@ class CircuitPainter extends CustomPainter {
             color: c,
           ),
         ),
+        textAlign: const [TextAlign.left, TextAlign.center, TextAlign.right][align + 1],
         textDirection: TextDirection.ltr,
       )..layout(),
     );
@@ -184,47 +191,83 @@ class CircuitPainter extends CustomPainter {
     };
   }
 
-  void _partLabel(Canvas c, SchematicTransform tr, Part p, PartState? st) {
-    if (p.type == 'gnd') return;
-    final fs = (tr.scale * .62).clamp(7.5, 15.0);
-    final own = partColor(p);
-    final main = labels ? mainValue(p) : '';
-    final a = _text(main.isEmpty ? p.id : '${p.id}  $main', fs, own, bold: true);
-    final two = p.def.pins.length == 2;
-    final vertical = p.rot.isOdd;
-    var hx = 0.0, hy = 0.0;
-    for (final b in p.def.body) {
-      final g = b.rot(p.rot);
-      hx = math.max(hx, g.x.abs().toDouble());
-      hy = math.max(hy, g.y.abs().toDouble());
-    }
-    final o = tr.of(p.at.x.toDouble(), p.at.y.toDouble());
-    TextPainter? b;
-    if (labels && st != null) {
-      final String s;
-      if (p.type == 'voltmeter') {
-        s = fq(st.u, 'V', 4);
-      } else if (p.type == 'ammeter') {
-        s = fq(_zeroI(st.cur), 'A', 4);
-      } else if (two) {
-        s = '${fq(st.u.abs() < 1e-7 ? 0 : st.u.abs(), 'V', 3)} · ${fq(_zeroI(st.cur.abs()), 'A', 3)}';
-      } else {
-        s = '';
-      }
-      final m = partMode(st);
-      final txt = [if (s.isNotEmpty) s, if (m != null) m.s].join('\n');
-      if (txt.isNotEmpty) b = _text(txt, fs * .92, C.text);
-    }
-    if (vertical) {
-      final x = o.dx + (two ? 1.25 : hx + .3) * tr.scale;
-      final h = a.height + (b?.height ?? 0);
-      a.paint(c, Offset(x, o.dy - h / 2));
-      b?.paint(c, Offset(x, o.dy - h / 2 + a.height));
-    } else {
-      a.paint(c, Offset(o.dx - a.width / 2, o.dy - (two ? 1.25 : hy + .15) * tr.scale - a.height * (two ? 1 : .9)));
-      b?.paint(c, Offset(o.dx - b.width / 2, o.dy + (two ? 1.15 : hy + .1) * tr.scale));
-    }
+  static final _plans = <int, LabelLayout>{};
+
+  /// Разположение на надписите; зависи само от схемата и мащаба и се пази.
+  LabelLayout _plan(SchematicTransform tr, Schematic sch, double fs, Size size) {
+    final key = Object.hash(
+      tr.scale,
+      tr.offset,
+      size,
+      labels,
+      Object.hashAll([
+        for (final p in sch.parts) ...[p.id, p.at.x, p.at.y, p.rot, p.type, labels ? mainValue(p) : ''],
+        for (final w in sch.wires)
+          for (final g in w.pts) g.x * 1000 + g.y,
+      ]),
+    );
+    if (_plans.length > 24) _plans.clear();
+    return _plans.putIfAbsent(
+      key,
+      () => LabelLayout(
+        sch,
+        tr.of,
+        tr.scale,
+        fs,
+        [for (final p in sch.parts) _name(p, fs).size],
+        // Брой редове на показанието: U и I, състояние на компонента.
+        [
+          for (final p in sch.parts)
+            !labels || editable != null && rt == null
+                ? 0
+                : const {'voltmeter', 'ammeter'}.contains(p.type)
+                ? 1
+                : p.def.pins.length == 2
+                ? (_moded.contains(p.type) ? 3 : 2)
+                : (_moded.contains(p.type) ? 1 : 0),
+        ],
+        size,
+      ),
+    );
   }
+
+  static const _moded = {'npn', 'pnp', 'nmos', 'pmos', 'njfet', 'igbt', 'scr', 'triac', 'relay', 'fuse', 'breaker', 'opamp', 'diac'};
+
+  TextPainter _name(Part p, double fs) {
+    final main = labels ? mainValue(p) : '';
+    return _text(main.isEmpty ? p.id : '${p.id}  $main', fs, partColor(p), bold: true);
+  }
+
+  void _partLabel(Canvas c, SchematicTransform tr, Part p, PartState? st, LabelSlot? slot) {
+    if (slot == null) return;
+    final fs = _fs(tr);
+    void put(TextPainter t, Rect r) => t.paint(
+      c,
+      Offset(switch (slot.align) {
+        0 => r.center.dx - t.width / 2,
+        1 => r.right - t.width,
+        _ => r.left,
+      }, r.top),
+    );
+    put(_name(p, fs), slot.name);
+    if (!labels || st == null || slot.value == null) return;
+    final String s;
+    if (p.type == 'voltmeter') {
+      s = fq(st.u, 'V', 4);
+    } else if (p.type == 'ammeter') {
+      s = fq(_zeroI(st.cur), 'A', 4);
+    } else if (p.def.pins.length == 2) {
+      final u = fq(st.u.abs() < 1e-7 ? 0 : st.u.abs(), 'V', 3), i = fq(_zeroI(st.cur.abs()), 'A', 3);
+      s = slot.oneLine ? '$u · $i' : '$u\n$i';
+    } else {
+      s = '';
+    }
+    final m = partMode(st);
+    final txt = [if (s.isNotEmpty) s, if (m != null) m.s].join('\n');
+    if (txt.isNotEmpty) put(_text(txt, fs * .92, C.text, align: slot.align), slot.value!);
+  }
+
+  double _fs(SchematicTransform tr) => (tr.scale * .62).clamp(7.5, 15.0);
 
   /// Остатъчният ток под 10⁻⁷ от най-големия при променлив ток е изчислителен шум.
   double _zeroI(double i) => rt?.acSol != null && i.abs() < rt!.maxCurrent * 1e-7 ? 0 : _zero(i);
