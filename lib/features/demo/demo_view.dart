@@ -7,6 +7,7 @@ import '../../core/tx.dart';
 import '../../electronics/schematic.dart';
 import '../../visualizations/circuit_painter.dart';
 import '../../visualizations/logic_painter.dart';
+import '../../visualizations/logic_strip.dart';
 import '../../visualizations/palette.dart';
 import '../../simulation_engine/circuit_runtime.dart';
 import '../../visualizations/pen.dart';
@@ -287,6 +288,25 @@ class FaultBanner extends StatelessWidget {
           child: Text(text, style: const TextStyle(color: C.text, fontSize: 13, height: 1.35)),
         ),
       ],
+    ),
+  );
+}
+
+/// Таблица на истинност или времедиаграма под логическа схема.
+class LogicStrip extends StatelessWidget {
+  const LogicStrip(this.s, {super.key});
+  final LogicSession s;
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: CustomPaint(
+      size: Size.infinite,
+      painter: LogicStripPainter(
+        circuit: s.circuit,
+        table: s.table,
+        history: s.history,
+        progress: () => s.sinceChange / LogicSession.slot,
+        repaint: Listenable.merge([s, s.controller]),
+      ),
     ),
   );
 }

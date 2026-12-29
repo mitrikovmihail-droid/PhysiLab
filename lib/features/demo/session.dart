@@ -238,6 +238,9 @@ class LogicSession extends DemoSession {
   bool manual = false;
   double _changedAt = 0;
 
+  /// Таблицата на истинност се строи веднъж от отделно копие на схемата.
+  late final List<(List<bool>, List<bool>)>? table = demo.table && !demo.clocked && circuit.inputs.length <= 4 ? demo.build().truthTable() : null;
+
   /// Записани нива за времедиаграмата: по един ред на приложена комбинация.
   final List<Map<String, bool>> history = [];
 
@@ -267,6 +270,7 @@ class LogicSession extends DemoSession {
       history.add(Map.of(circuit.nets));
       if (history.length > 400) history.removeRange(0, 200);
     }
+    steps = demo.steps(circuit);
     _changedAt = index * slot;
   }
 
@@ -283,6 +287,7 @@ class LogicSession extends DemoSession {
     circuit.apply({input: !circuit[input]});
     _changedAt = controller.time;
     history.add(Map.of(circuit.nets));
+    steps = demo.steps(circuit);
     if (!controller.playing) controller.play();
     notifyListeners();
   }

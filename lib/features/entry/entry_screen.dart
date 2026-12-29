@@ -125,9 +125,16 @@ class _EntryScreenState extends State<EntryScreen> {
     );
   }
 
+  /// Има ли графика под сцената: осцилоскоп, таблица на истинност, времедиаграма.
+  static bool _hasStrip(DemoSession s) => switch (s) {
+    CircuitSession() => s.demo.probes.isNotEmpty,
+    LogicSession() => s.table != null || s.demo.clocked,
+    _ => false,
+  };
+
   Widget _stage({required double height}) {
     final s = _s;
-    final hasScope = s is CircuitSession && s.demo.probes.isNotEmpty;
+    final hasScope = _hasStrip(s);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -144,7 +151,7 @@ class _EntryScreenState extends State<EntryScreen> {
             }),
           ),
         ),
-        if (hasScope) SizedBox(height: height * .33, child: ScopeView(s)),
+        if (hasScope) SizedBox(height: height * .33, child: s is LogicSession ? LogicStrip(s) : ScopeView(s as CircuitSession)),
       ],
     );
   }
@@ -153,7 +160,7 @@ class _EntryScreenState extends State<EntryScreen> {
 
   Widget _narrow(BoxConstraints box) {
     final s = _s;
-    final hasScope = s is CircuitSession && s.demo.probes.isNotEmpty;
+    final hasScope = _hasStrip(s);
     final h = (box.maxWidth * (hasScope ? 1.0 : .75)).clamp(180.0, box.maxHeight * (hasScope ? .56 : .46));
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
     return CustomScrollView(

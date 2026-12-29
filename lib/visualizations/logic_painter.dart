@@ -60,36 +60,71 @@ class LogicLayout {
     return null;
   }
 
+  /// Минава ли хоризонтална отсечка през чужд елемент?
+  bool _blocked(double y, double x0, double x1, Set<LGate> skip) =>
+      c.gates.any((g) => !skip.contains(g) && body(g).inflate(3).overlaps(Rect.fromLTRB(math.min(x0, x1), y - .5, math.max(x0, x1), y + .5)));
+
   void _route() {
     // Всеки сигнал получава собствена вертикална писта пред колоната на
-    // приемника, за да не се застъпват проводници на различни сигнали.
+    // приемника, за да не се застъпват проводници на различни сигнали. Ако
+    // пътят е преграден от елемент, сигналът минава по отделна линия отдолу.
     final track = <String, int>{};
     final used = <int, int>{};
+    final lanes = <String, int>{};
+    final bottom = c.gates.fold(0.0, (m, g) => math.max(m, body(g).bottom)) + 12;
+    final low = math.max(bottom, 14 + (c.inputs.length - .5) * rowH + 16);
+    double lane(String net) => low + lanes.putIfAbsent(net, () => lanes.length) * 12;
+    final tall = <String, int>{};
+    double drop(String net, double x) => x + 6 + (tall.putIfAbsent(net, () => tall.length) % 4) * 6;
     for (final g in c.gates) {
       for (var k = 0; k < g.ins.length; k++) {
-        final a = driver(g.ins[k]);
+        final net = g.ins[k], a = driver(net);
         if (a == null) continue;
         final b = inPin(g, k);
         final col = (g.x * 2).round();
-        final key = '${g.ins[k]}@$col';
+        final key = '$net@$col';
         final t = track.putIfAbsent(key, () => used.update(col, (v) => v + 1, ifAbsent: () => 0));
         final vx = b.dx - 8 - (t % 7) * 7.0;
+        final src = c.gates.where((e) => e.outs.contains(net)).toSet();
         if (b.dx > a.dx + 6) {
           final x = math.max(vx, a.dx + 3);
-          wires.add(LogicWire(g.ins[k], [a, Offset(x, a.dy), Offset(x, b.dy), b]));
+          if (_blocked(a.dy, a.dx, x, {...src, g})) {
+            final y = lane(net), ax = drop(net, a.dx);
+            wires.add(LogicWire(net, [a, Offset(ax, a.dy), Offset(ax, y), Offset(x, y), Offset(x, b.dy), b]));
+          } else {
+            wires.add(LogicWire(net, [a, Offset(x, a.dy), Offset(x, b.dy), b]));
+          }
         } else {
           // Обратна връзка: минава под/над елементите.
-          final src = c.gates.firstWhere((e) => e.outs.contains(g.ins[k]));
-          final below = src.y >= g.y;
-          final y = below ? math.max(body(src).bottom, body(g).bottom) + 7 + (t % 4) * 5 : math.min(body(src).top, body(g).top) - 6 - (t % 4) * 5;
+          final e = src.first;
+          final below = e.y >= g.y;
+          final y = below ? math.max(body(e).bottom, body(g).bottom) + 7 + (t % 4) * 5 : math.min(body(e).top, body(g).top) - 6 - (t % 4) * 5;
           final ax = a.dx + 5 + (t % 4) * 5;
-          wires.add(LogicWire(g.ins[k], [a, Offset(ax, a.dy), Offset(ax, y), Offset(vx, y), Offset(vx, b.dy), b]));
+          wires.add(LogicWire(net, [a, Offset(ax, a.dy), Offset(ax, y), Offset(vx, y), Offset(vx, b.dy), b]));
         }
       }
     }
+    final ends = <double>[];
+    var outLow = low + lanes.length * 12 + 6;
     for (final o in c.outputs) {
       final a = driver(o);
-      if (a != null) wires.add(LogicWire(o, [a, Offset(math.max(a.dx + 8, width - 40), a.dy)], output: true));
+      if (a == null) continue;
+      final x = math.max(a.dx + 8, width - 40), src = c.gates.where((e) => e.outs.contains(o)).toSet();
+      if (_blocked(a.dy, a.dx, x, src) || ends.any((y) => (y - a.dy).abs() < 28)) {
+        final ax = drop(o, a.dx);
+        outLow += ends.isEmpty || ends.last < outLow - 30 ? 8 : 0;
+        wires.add(LogicWire(o, [a, Offset(ax, a.dy), Offset(ax, outLow), Offset(x, outLow)], output: true));
+        ends.add(outLow);
+        outLow += 32;
+      } else {
+        wires.add(LogicWire(o, [a, Offset(x, a.dy)], output: true));
+        ends.add(a.dy);
+      }
+    }
+    for (final w in wires) {
+      for (final p in w.pts) {
+        height = math.max(height, p.dy + 16);
+      }
     }
   }
 }

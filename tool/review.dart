@@ -9,6 +9,7 @@ import 'package:physilab/features/demo/demo_view.dart';
 import 'package:physilab/features/demo/session.dart';
 import 'package:physilab/visualizations/circuit_painter.dart';
 import 'package:physilab/visualizations/logic_painter.dart';
+import 'package:physilab/visualizations/logic_strip.dart';
 import 'package:physilab/visualizations/pen.dart';
 import 'package:physilab/visualizations/scope_painter.dart';
 
@@ -54,7 +55,26 @@ void main() {
                     ScopePainter(ScopeView.traces(x), span: ScopeView.spanOf(x.rt), cursor: () => null).paint(c, Size(s.width, 105));
                   }
                 case LogicSession():
-                  LogicPainter(x.circuit, LogicLayout(x.circuit), since: () => 9, q: const RenderQuality()).paint(c, s);
+                  x.controller.seek(t);
+                  x.sync();
+                  final strip = x.table != null || x.demo.clocked ? s.height * .33 : 0.0;
+                  LogicPainter(
+                    x.circuit,
+                    LogicLayout(x.circuit),
+                    since: () => x.sinceChange,
+                    q: const RenderQuality(),
+                  ).paint(c, Size(s.width, s.height - strip));
+                  if (strip > 0) {
+                    c.save();
+                    c.translate(0, s.height - strip);
+                    LogicStripPainter(
+                      circuit: x.circuit,
+                      table: x.table,
+                      history: x.history,
+                      progress: () => x.sinceChange / LogicSession.slot,
+                    ).paint(c, Size(s.width, strip));
+                    c.restore();
+                  }
               }
             },
           ));

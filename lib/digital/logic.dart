@@ -23,6 +23,7 @@ class LGate {
     this.outNames = const [],
     int stateSize = 0,
     this.info,
+    this.init = const [],
   }) : state = List.filled(stateSize, 0);
   final String id;
   final GateKind kind;
@@ -34,6 +35,9 @@ class LGate {
   final String label;
   final List<String> inNames, outNames;
   final List<int> state;
+
+  /// Начално вътрешно състояние; липсващите стойности са 0.
+  final List<int> init;
 
   /// Текст за вътрешното състояние (съдържание на регистър, операция …).
   final String Function(LGate g)? info;
@@ -91,6 +95,7 @@ class LogicCircuit {
       ..addAll(initial);
     for (final g in gates) {
       g.state.fillRange(0, g.state.length, 0);
+      g.state.setAll(0, g.init);
     }
     _run({for (final g in gates) g});
     events = [];

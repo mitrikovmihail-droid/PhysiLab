@@ -1,6 +1,7 @@
 import 'advanced.dart';
 import 'analog.dart';
 import '../electronics/circuit_sim.dart' show SimMode;
+import 'digital.dart';
 import 'electrical.dart';
 import 'electromech.dart';
 import 'em.dart';
@@ -40,6 +41,9 @@ class Registry {
     ...electromech,
     ...machines,
     ...analog,
+    ...gates,
+    ...sequential,
+    ...combinational,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};
