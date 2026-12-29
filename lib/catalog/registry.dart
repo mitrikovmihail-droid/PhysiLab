@@ -8,6 +8,7 @@ import 'em.dart';
 import 'entry.dart';
 import 'fluids.dart';
 import 'mechanics.dart';
+import 'meters.dart';
 import 'nuclear.dart';
 import 'optics.dart';
 import 'passive.dart';
@@ -15,6 +16,7 @@ import 'power.dart';
 import 'quantum.dart';
 import 'relativity.dart';
 import 'semi.dart';
+import 'sensors.dart';
 import 'supply.dart';
 import 'thermo.dart';
 import 'waves.dart';
@@ -41,6 +43,8 @@ class Registry {
     ...electromech,
     ...machines,
     ...analog,
+    ...sensors,
+    ...meters,
     ...gates,
     ...sequential,
     ...combinational,
