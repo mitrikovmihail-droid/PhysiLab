@@ -75,6 +75,8 @@ class _EntryScreenState extends State<EntryScreen> {
     AppState.read(context).saveParams(_key, _s.exportParams());
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        persist: false,
+        duration: const Duration(seconds: 3),
         content: Text(const Tx('Параметрите са запазени за този експеримент.', 'Parameters saved for this experiment.').s),
         action: SnackBarAction(
           label: const Tx('Изчисти', 'Clear').s,

@@ -114,6 +114,9 @@ class LabCanvasState extends State<LabCanvas> with SingleTickerProviderStateMixi
     widget.frame.value++;
   }
 
+  /// Екранна точка (спрямо полето), в която е изчертана точка [g].
+  Offset screen(GP g) => _tr.of(g.x.toDouble(), g.y.toDouble());
+
   GP get center {
     final o = _tr.inverse(_size.center(Offset.zero));
     return GP(o.dx.round(), o.dy.round());
