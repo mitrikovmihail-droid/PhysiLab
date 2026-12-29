@@ -16,9 +16,12 @@ sealed class Net {
 }
 
 class El extends Net {
-  const El(this.id, this.type, [this.p = const {}]);
+  const El(this.id, this.type, [this.p = const {}, this.flip = false]);
   final String id, type;
   final Map<String, double> p;
+
+  /// Обърнат елемент: първият извод е отдясно (или отдолу).
+  final bool flip;
   @override
   int get w => 6;
   @override
@@ -28,7 +31,7 @@ class El extends Net {
   @override
   void draw(Schematic s, int x, int y) {
     s.wires.add(Wire([GP(x, y), GP(x + 1, y)]));
-    s.add(id, type, x + 3, y, p: p);
+    s.add(id, type, x + 3, y, rot: flip ? 2 : 0, p: p);
     s.wires.add(Wire([GP(x + 5, y), GP(x + 6, y)]));
   }
 }

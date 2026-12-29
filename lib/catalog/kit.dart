@@ -8,6 +8,7 @@ export 'dsl.dart';
 
 import '../electronics/circuit_sim.dart';
 import '../electronics/schematic.dart';
+import '../electronics/sp_layout.dart';
 
 typedef StepsOf = List<CalcStep> Function(CircuitCtx c);
 
@@ -75,4 +76,60 @@ extension CtxRun on CircuitCtx {
     }
     return (lo, hi);
   }
+}
+
+/// Транзисторно стъпало: делител (или източник [low]) на базата, товари
+/// [load] в колектора и по избор резистор [re] в емитера.
+Schematic stage({double u = 9, String srcType = 'vdc', El? up, El? low, El? rb, required List<El> load, String q = 'npn', Map<String, double> qp = const {}, El? re, String id = 'Q1'}) {
+  final s = Schematic();
+  final xq = rb == null ? 13 : 17, top = min(up == null ? -5 : -7, -4.0 - 4 * load.length).round(), bot = re == null ? 7 : 8;
+  // Източник отляво.
+  final my = (top + bot) ~/ 2;
+  s
+    ..add('U', srcType, 2, my, rot: 1, p: {'U': u})
+    ..wire('2,${my - 2} 2,$top ${up == null ? xq + 1 : 8},$top')
+    ..wire('2,${my + 2} 2,$bot ${low == null ? xq + 1 : 8},$bot');
+  if (up != null) {
+    s
+      ..wire('8,$top ${xq + 1},$top')
+      ..wire('8,$top 8,-6')
+      ..add(up.id, up.type, 8, -4, rot: up.flip ? 3 : 1, p: up.p)
+      ..wire('8,-2 8,0');
+  }
+  if (low != null) {
+    s
+      ..wire('8,0 8,2')
+      ..add(low.id, low.type, 8, 4, rot: low.flip ? 3 : 1, p: low.p)
+      ..wire('8,6 8,$bot')
+      ..wire('8,$bot ${xq + 1},$bot');
+  }
+  if (rb == null) {
+    s.wire('8,0 ${xq - 2},0');
+  } else {
+    s
+      ..wire('8,0 10,0')
+      ..add(rb.id, rb.type, 12, 0, p: rb.p)
+      ..wire('14,0 ${xq - 2},0');
+  }
+  s.add(id, q, xq, 0, p: qp);
+  var y = -2;
+  for (final e in load.reversed) {
+    if (y == -2) s.wire('${xq + 1},-2 ${xq + 1},-3');
+    y = y == -2 ? -5 : y - 4;
+    s.add(e.id, e.type, xq + 1, y, rot: e.flip ? 3 : 1, p: e.p);
+  }
+  if (y == -2) {
+    s.wire('${xq + 1},-2 ${xq + 1},$top');
+  } else if (y - 2 != top) {
+    s.wire('${xq + 1},$top ${xq + 1},${y - 2}');
+  }
+  if (re == null) {
+    s.wire('${xq + 1},2 ${xq + 1},$bot');
+  } else {
+    s
+      ..wire('${xq + 1},2 ${xq + 1},3')
+      ..add(re.id, re.type, xq + 1, 5, rot: 1, p: re.p)
+      ..wire('${xq + 1},7 ${xq + 1},$bot');
+  }
+  return s;
 }

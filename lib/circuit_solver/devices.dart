@@ -152,9 +152,14 @@ class TransformerModel extends DeviceModel {
   @override
   int get stateSize => 4;
 
+  /// Възлите на двете намотки: P1, P2, S1, S2.
+  List<int> nodes(Dev d) => d.n;
+
+  /// Индуктивност на първата намотка и отношение на навивките.
+  (double, double) ratio(Dev d) => (d['L1'], d['N2'] / d['N1']);
+
   (double, double, double) _l(Dev d) {
-    final l1 = d['L1'];
-    final n = d['N2'] / d['N1'];
+    final (l1, n) = ratio(d);
     final l2 = l1 * n * n;
     return (l1, l2, d['k'] * math.sqrt(l1 * l2));
   }
@@ -162,13 +167,13 @@ class TransformerModel extends DeviceModel {
   @override
   void stamp(Ctx c, Dev d) {
     final (l1, l2, m) = _l(d);
-    final a = d.br, b = d.br + 1;
-    c.branch(d.n[0], d.n[1], a);
-    c.branch(d.n[2], d.n[3], b);
-    c.m(a, d.n[0], 1);
-    c.m(a, d.n[1], -1);
-    c.m(b, d.n[2], 1);
-    c.m(b, d.n[3], -1);
+    final a = d.br, b = d.br + 1, n = nodes(d);
+    c.branch(n[0], n[1], a);
+    c.branch(n[2], n[3], b);
+    c.m(a, n[0], 1);
+    c.m(a, n[1], -1);
+    c.m(b, n[2], 1);
+    c.m(b, n[3], -1);
     c.m(a, a, -d['r1']);
     c.m(b, b, -d['r2']);
     if (!c.dc) {
@@ -202,13 +207,13 @@ class TransformerModel extends DeviceModel {
   @override
   void stampAc(AcCtx c, Dev d) {
     final (l1, l2, m) = _l(d);
-    final a = d.br, b = d.br + 1;
-    c.branch(d.n[0], d.n[1], a);
-    c.branch(d.n[2], d.n[3], b);
-    c.m(a, d.n[0], const Complex(1));
-    c.m(a, d.n[1], const Complex(-1));
-    c.m(b, d.n[2], const Complex(1));
-    c.m(b, d.n[3], const Complex(-1));
+    final a = d.br, b = d.br + 1, n = nodes(d);
+    c.branch(n[0], n[1], a);
+    c.branch(n[2], n[3], b);
+    c.m(a, n[0], const Complex(1));
+    c.m(a, n[1], const Complex(-1));
+    c.m(b, n[2], const Complex(1));
+    c.m(b, n[3], const Complex(-1));
     c.m(a, a, -Complex(d['r1'], c.w * l1));
     c.m(b, b, -Complex(d['r2'], c.w * l2));
     c.m(a, b, -Complex(0, c.w * m));
@@ -217,6 +222,36 @@ class TransformerModel extends DeviceModel {
 
   @override
   List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [x[d.br], -x[d.br], x[d.br + 1], -x[d.br + 1]];
+}
+
+/// Автотрансформатор: обща намотка N1 (изводи A–B) с извод W след N2
+/// навивки от B. Последователната част A–W и общата W–B са магнитно свързани.
+class AutotransformerModel extends TransformerModel {
+  const AutotransformerModel();
+  @override
+  int get pins => 3;
+  static double _n2(Dev d) => math.min(d['N2'], d['N1'] - 1);
+  @override
+  List<int> nodes(Dev d) => [d.n[0], d.n[1], d.n[1], d.n[2]];
+  @override
+  (double, double) ratio(Dev d) {
+    final n1 = d['N1'], n2 = _n2(d), ns = n1 - n2;
+    return (d['L1'] * ns * ns / (n1 * n1), n2 / ns);
+  }
+
+  @override
+  void currents(Ctx c, Dev d, List<double> out) {
+    final a = c.x[d.br], b = c.x[d.br + 1];
+    out[0] = a;
+    out[1] = b - a;
+    out[2] = -b;
+  }
+
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) {
+    final a = x[d.br], b = x[d.br + 1];
+    return [a, b - a, -b];
+  }
 }
 
 // ───────────────────────── Източници ─────────────────────────
@@ -457,8 +492,18 @@ class LampModel extends TwoTerminal {
     } else {
       // Топлинен капацитет, даващ времеконстанта от порядъка на d['τ'].
       final cth = d['τ'] * 4 * d['Pn'] / tn;
-      d.s[0] += c.h * (v * v / resistance(d.p, d.s[0]) - radiated(d.p, d.s[0])) / cth;
-      if (d.s[0] < t0) d.s[0] = t0;
+      // Неявна стъпка: устойчива и когато стъпката е по-голяма от τ.
+      final old = d.s[0];
+      var a = t0, b = 6000.0;
+      for (var i = 0; i < 40; i++) {
+        final m = (a + b) / 2;
+        if (m - old < c.h * (v * v / resistance(d.p, m) - radiated(d.p, m)) / cth) {
+          a = m;
+        } else {
+          b = m;
+        }
+      }
+      d.s[0] = (a + b) / 2;
     }
     return false;
   }

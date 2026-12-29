@@ -21,6 +21,24 @@ class PSpec {
     this.toggle = false,
     this.integer = false,
   });
+  /// Същият параметър с обхват, съобразен с работната стойност [si] на
+  /// готова схема: плъзгачът на 9-волтова схема да не стига до 400 V.
+  PSpec around(double si) {
+    final v = si / scale;
+    if (toggle || integer || v <= 0) return this;
+    var lo = min, hi = max;
+    if (log) {
+      lo = math.max(min, v / 100);
+      hi = math.min(max, v * 100);
+    } else if (const {'V', 'A', 'mA', 'W'}.contains(unit) && min >= 0) {
+      final m = v * 4, e = math.pow(10, (math.log(m) / math.ln10).floor()).toDouble();
+      hi = math.min(max, [1, 2, 5, 10].firstWhere((k) => k * e >= m * .75) * e);
+    } else {
+      return this;
+    }
+    return PSpec(key, name, unit, def, lo, hi, log: log, scale: scale, step: step);
+  }
+
   final String key;
   final Tx name;
   final String unit;
@@ -333,7 +351,7 @@ class PartLib {
       model: const CapacitorModel(),
       color: 0xFF1ABC9C,
       params: const [
-        PSpec('C', Tx('капацитет', 'capacitance'), 'µF', 100, 1e-6, 1e4, scale: 1e-6, log: true),
+        PSpec('C', Tx('капацитет', 'capacitance'), 'µF', 100, 1e-6, 1e8, scale: 1e-6, log: true),
         PSpec('U0', Tx('начално напрежение', 'initial voltage'), 'V', 0, -20, 20),
       ],
       paths: _cap,
@@ -406,6 +424,34 @@ class PartLib {
       islands: const [
         [0, 1],
         [2, 3],
+      ],
+      source: true,
+    ),
+    const PartType(
+      id: 'autotransformer',
+      prefix: 'TR',
+      name: Tx('Автотрансформатор', 'Autotransformer'),
+      group: PartGroup.passive,
+      model: AutotransformerModel(),
+      color: 0xFFBE7BFF,
+      params: [
+        PSpec('N1', Tx('общ брой навивки', 'total turns'), '', 200, 20, 2000, integer: true),
+        PSpec('N2', Tx('навивки между извода и B', 'turns between tap and B'), '', 120, 1, 1999, integer: true),
+        PSpec('L1', Tx('индуктивност на цялата намотка', 'inductance of the whole winding'), 'H', 2, 1e-3, 100, log: true),
+        PSpec('k', Tx('коефициент на връзка', 'coupling coefficient'), '', 0.9999, 0.1, 0.9999),
+        PSpec('r1', Tx('съпротивление – последователна част', 'series part resistance'), 'Ω', 0.1, 0.01, 100, log: true),
+        PSpec('r2', Tx('съпротивление – обща част', 'common part resistance'), 'Ω', 0.1, 0.01, 100, log: true),
+      ],
+      pins: [
+        PinDef('A', GP(-2, 0), Tx('начало на намотката', 'winding start')),
+        PinDef('W', GP(0, -2), Tx('извод (отвод)', 'tap')),
+        PinDef('B', GP(2, 0), Tx('край (общ)', 'end (common)')),
+      ],
+      body: [GP(-2, -2), GP(2, 1)],
+      paths: [
+        InnerPath(0, [(-2, 0), (0, 0)]),
+        InnerPath(1, [(0, -2), (0, 0)]),
+        InnerPath(2, [(2, 0), (0, 0)]),
       ],
       source: true,
     ),

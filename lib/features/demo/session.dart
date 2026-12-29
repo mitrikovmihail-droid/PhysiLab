@@ -116,6 +116,12 @@ class CircuitSession extends DemoSession {
   Schematic sch;
   late CircuitRuntime rt;
 
+  /// Обхватите на изведените плъзгачи според работната точка на схемата.
+  late final Map<String, PSpec> _specs = {
+    for (final p in demo.build().parts)
+      for (final s in p.def.params) '${p.id}.${s.key}': s.around(p.p[s.key]!),
+  };
+
   void _build() {
     rt = CircuitRuntime(
       sch,
@@ -160,7 +166,8 @@ class CircuitSession extends DemoSession {
       () {
         final i = k.indexOf('.');
         final p = sch.part(k.substring(0, i)), key = k.substring(i + 1);
-        return _ref(p, p.def.params.firstWhere((s) => s.key == key));
+        assert(p.def.params.any((s) => s.key == key), k);
+        return _ref(p, _specs[k]!);
       }(),
   ];
 

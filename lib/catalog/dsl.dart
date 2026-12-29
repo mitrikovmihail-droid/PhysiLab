@@ -6,7 +6,7 @@ import '../electronics/parts.dart';
 import '../visualizations/palette.dart';
 import 'entry.dart';
 
-export 'dart:math' show pi, sin, cos, tan, sqrt, pow, exp, log, atan2, atan, asin, acos;
+export 'dart:math' show ln10, pi, sin, cos, tan, sqrt, pow, exp, log, atan2, atan, asin, acos;
 
 export '../core/constants.dart' show K;
 export '../core/format.dart';

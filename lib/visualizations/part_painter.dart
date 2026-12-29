@@ -132,6 +132,15 @@ class PartPainter {
         _l(0, -2, 0, -1.4);
         _l(0, -1.4, x, -1.4);
         _arrow(Offset(x, -1.4), Offset(x, -.5));
+      case 'autotransformer':
+        _leads(1.6);
+        final coil = Path()..moveTo(-1.6, 0);
+        for (var k = 0; k < 4; k++) {
+          coil.arcToPoint(Offset(-1.6 + (k + 1) * .8, 0), radius: const Radius.circular(.4));
+        }
+        c.drawPath(coil, ink);
+        _l(-1.6, .6, 1.6, .6);
+        _l(0, -2, 0, 0);
       case 'capacitor' || 'elcap':
         _capacitor();
       case 'inductor' || 'emagnet' || 'speaker':

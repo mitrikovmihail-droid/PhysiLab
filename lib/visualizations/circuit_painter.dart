@@ -207,7 +207,7 @@ class CircuitPainter extends CustomPainter {
       } else if (p.type == 'ammeter') {
         s = fq(_zeroI(st.cur), 'A', 4);
       } else if (two) {
-        s = '${fq(_zero(st.u.abs()), 'V', 3)} · ${fq(_zeroI(st.cur.abs()), 'A', 3)}';
+        s = '${fq(st.u.abs() < 1e-7 ? 0 : st.u.abs(), 'V', 3)} · ${fq(_zeroI(st.cur.abs()), 'A', 3)}';
       } else {
         s = '';
       }

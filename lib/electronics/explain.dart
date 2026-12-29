@@ -32,7 +32,7 @@ Map<String, double> circuitEnv(CircuitSim sim, Snapshot s) {
     final p = sim.sch.parts[k];
     if (p.type == 'gnd') continue;
     final st = sim.state(k, s);
-    env['U_${p.id}'] = st.u.abs();
+    env['U_${p.id}'] = p.type == 'rheostat' && p.p['k'] == 0 ? 0 : st.u.abs();
     env['I_${p.id}'] = st.cur.abs();
     env['P_${p.id}'] = st.power.abs();
     final main = switch (p.type) {
@@ -545,6 +545,17 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
   const vt = thermalVoltage;
   switch (s.type.id) {
     case 'resistor' || 'rheostat' || 'ntc' || 'ptc' || 'ldr':
+      if (env[keyOf(id)]! < 1e-6) {
+        return [
+          CalcStep(
+            Tx('$id: съпротивлението е нула', '$id: the resistance is zero'),
+            formula: '$u = 0',
+            lawOnly: true,
+            focus: f,
+            note: const Tx('Плъзгачът е в крайно положение и елементът се държи като проводник.', 'The slider is at its end and the element acts as a wire.'),
+          ),
+        ];
+      }
       return [
         CalcStep(Tx('$id: закон на Ом', '$id: Ohm’s law'), formula: '$i = \\frac{$u}{${symOf(id)}}', vars: env, unit: 'A', focus: f, tol: 1e-5),
       ];

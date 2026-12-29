@@ -103,7 +103,6 @@ void main() {
       final all = [...ex.before, ...ex.during.map((e) => e.$2), ...ex.after];
       for (final s in all) {
         // ignore: avoid_print
-        print('${s.title.bg} | ${s.formula} | ${s.result} | ${s.mismatch}');
         if (s.mismatch != null) expect(s.mismatch!, lessThan(s.tol), reason: s.formula);
       }
     });
