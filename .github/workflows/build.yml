@@ -1,0 +1,77 @@
+# Проверки, изпитване на Android и инсталационен файл PhysiLab.apk.
+# Не използва тайни и ключове; APK файлът е с тестов подпис.
+name: PhysiLab
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  check:
+    name: Форматиране, анализ и тестове
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: tool/ci/flutter.sh
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format -l 150 --set-exit-if-changed lib test tool integration_test
+      - run: flutter analyze
+      - run: flutter test -j 4
+
+  device:
+    name: Пълен сценарий на Android (API ${{ matrix.api }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 24, image: default }
+          - { api: 34, image: google_apis }
+    steps:
+      - uses: actions/checkout@v5
+      - run: tool/ci/flutter.sh
+      - run: flutter pub get --enforce-lockfile
+      - run: tool/ci/emulator.sh ${{ matrix.api }} ${{ matrix.image }}
+      - run: flutter test integration_test/app_test.dart -d emulator-5554
+
+  apk:
+    name: PhysiLab.apk
+    needs: [check, device]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: tool/ci/flutter.sh
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build apk --release
+      - run: mkdir -p dist && cp build/app/outputs/flutter-apk/app-release.apk dist/PhysiLab.apk
+      - name: Разрешения, подпис и размер
+        run: tool/ci/inspect_apk.sh dist/PhysiLab.apk
+      - run: tool/ci/emulator.sh 34 google_apis
+      - name: Инсталиране и стартиране без мрежа
+        run: tool/ci/smoke.sh dist/PhysiLab.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/PhysiLab.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ekran-ot-android
+          path: dist/*.png
+          retention-days: 90

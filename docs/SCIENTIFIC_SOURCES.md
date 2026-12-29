@@ -1,0 +1,68 @@
+<!-- Файлът се генерира от регистъра: flutter test tool/docs.dart. Не се редактира ръчно. -->
+
+# Научни източници
+
+## Какво означава цитирането тук
+
+- Записът `up1:5` означава глава 5 от източника `up1`. Посочената книга е мястото, където читателят може да намери закона и извода му.
+- Текстовете, рисунките и обясненията в приложението са написани специално за PhysiLab. От източниците не са копирани текст, задачи или изображения.
+- **Цитатите са подготвени по памет на библиографските данни, без да са отваряни самите книги.** Преди използване в дипломна работа страниците и изданията трябва да се проверят на място. Номерата на главите от OpenStax са проверени автоматично само за допустим диапазон.
+- Верността на изчисленията не се опира на цитатите, а на тестовете: сверка с ngspice, независим еталон на SciPy и аналитични решения (вж. [TESTING.md](TESTING.md)).
+
+## Константи
+
+Физичните константи и неопределеностите им съвпадат с таблицата CODATA 2022, вградена в библиотеката SciPy 1.18 (`scipy.constants`). Производните константи (σ, R, F, Φ₀ …) се изчисляват от дефиниращите константи на SI. Астрономичните стойности следват резолюциите на IAU от 2012 и 2015 г.
+
+## Списък
+
+| Код | Източник | Използван в |
+|---|---|---|
+| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 63 записа |
+| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 83 записа |
+| `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 48 записа |
+| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 6 записа |
+| `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | константи и единици |
+| `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 2 записа |
+| `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 6 записа |
+| `si` | BIPM, The International System of Units (SI Brochure), 9th ed., 2019 | константи и единици |
+| `nistasd` | NIST Atomic Spectra Database | 3 записа |
+| `ame` | AME2020 Atomic Mass Evaluation (Wang et al., Chin. Phys. C 45, 030003, 2021) | 5 записа |
+| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 5 записа |
+| `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 1 записа |
+| `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 7 записа |
+| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 9 записа |
+| `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 23 записа |
+| `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 30 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 84 записа |
+| `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 1 записа |
+| `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 1 записа |
+| `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | константи и единици |
+| `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 11 записа |
+| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 14 записа |
+| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 29 записа |
+| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 18 записа |
+| `haykin` | S. Haykin, Communication Systems, 4th ed. | 16 записа |
+| `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
+| `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
+| `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 5 записа |
+| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 6 записа |
+| `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
+| `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
+| `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
+| `white` | F. M. White, Fluid Mechanics | 7 записа |
+| `hecht` | E. Hecht, Optics, 5th ed. | 14 записа |
+| `krane` | K. S. Krane, Introductory Nuclear Physics | 13 записа |
+| `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 7 записа |
+| `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 1 записа |
+| `chen` | F. F. Chen, Introduction to Plasma Physics and Controlled Fusion | 2 записа |
+| `tinkham` | M. Tinkham, Introduction to Superconductivity | 1 записа |
+| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 2 записа |
+| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 4 записа |
+| `pdg` | Particle Data Group, Review of Particle Physics | 2 записа |
+| `usstd` | U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF) | 2 записа |
+| `fraden` | J. Fraden, Handbook of Modern Sensors | 18 записа |
+| `kundert` | IEC 61672-1, Electroacoustics – Sound level meters | 2 записа |
+| `iec751` | IEC 60751, Industrial platinum resistance thermometers | константи и единици |
+| `hh` | A. L. Hodgkin, A. F. Huxley, J. Physiol. 117, 1952 | 2 записа |
+| `planck18` | Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020 | 2 записа |

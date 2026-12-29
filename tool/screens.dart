@@ -68,7 +68,7 @@ void main() {
   void push(WidgetTester t, Widget w) => t.state<NavigatorState>(find.byType(Navigator).first).push(MaterialPageRoute<void>(builder: (_) => w));
 
   shot('home', (t, snap) async => snap('home'));
-  for (final id in (env['ENTRY'] ?? 'ohm_law').split(',')) {
+  for (final id in (env['ENTRY'] ?? 'em.ohm').split(',')) {
     shot('entry', (t, snap) async {
       push(t, EntryScreen(Registry.byId(id)!));
       await run(t, .6);

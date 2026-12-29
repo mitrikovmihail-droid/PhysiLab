@@ -28,6 +28,13 @@ android {
         versionName = flutter.versionName
     }
 
+    // Компресирани библиотеки: файлът за изтегляне е над два пъти по-малък.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         release {
             // Тестово подписване: APK файлът се инсталира ръчно, но не е за Google Play.
