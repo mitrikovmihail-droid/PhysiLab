@@ -71,7 +71,7 @@ class Registry {
       ].join(' ').toLowerCase(),
   };
 
-  static String _plain(String f) => f.replaceAll(RegExp(r'\\(frac|t|v|vec|sqrt)|[{}_\\ ]'), '');
+  static String _plain(String f) => f.replaceAll(RegExp(r'\\(frac|sqrt|vec|v|t)|[{}_\\ ]'), '');
 
   /// Търсене с подреждане: съвпадение в името → ключови думи → останалото.
   static List<Entry> search(String query) {
@@ -90,8 +90,56 @@ class Registry {
           : (words.every(n.contains) ? 1 : (words.every(e.tags.toLowerCase().contains) ? 2 : 3));
       hits.add((score, e));
     }
+    if (hits.isEmpty) return _loose(words);
     hits.sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2.name.s.compareTo(b.$2.name.s));
     return [for (final h in hits) h.$2];
+  }
+
+  static const _stop = {
+    'закон',
+    'закони',
+    'закона',
+    'уравнение',
+    'уравнения',
+    'на',
+    'за',
+    'от',
+    'по',
+    'със',
+    'при',
+    'the',
+    'law',
+    'laws',
+    'and',
+    'equation',
+  };
+
+  /// Корен на дума: без окончанието за род, число и членуване.
+  static String _stem(String w) =>
+      w.length > 7 ? w.substring(0, w.length - 3) : (w.length > 4 ? w.substring(0, w.length - (w.length > 5 ? 2 : 1)) : w);
+
+  /// Резервно търсене по корени („събирателни лещи“ → „Събирателна леща“),
+  /// подредено по броя на съвпадналите думи.
+  static List<Entry> _loose(List<String> words) {
+    final q = [
+      for (final w in words)
+        for (final x in w.split(RegExp('[–-]')))
+          if (x.length > 2 && !_stop.contains(x)) _stem(x),
+    ];
+    if (q.isEmpty) return const [];
+    final hits = <(double, Entry)>[];
+    for (final e in all) {
+      final name = '${e.name.bg} ${e.name.en} ${e.tags}'.toLowerCase(), ix = _index[e.id]!;
+      var s = 0.0, n = 0;
+      for (final w in q) {
+        if (!ix.contains(w)) continue;
+        n++;
+        s += name.contains(w) ? 1.5 : 1;
+      }
+      if (n * 2 > q.length || (n == 1 && q.length == 2 && s > 1)) hits.add((s, e));
+    }
+    hits.sort((a, b) => a.$1 != b.$1 ? b.$1.compareTo(a.$1) : a.$2.name.s.compareTo(b.$2.name.s));
+    return [for (final h in hits.take(30)) h.$2];
   }
 
   /// Статистика за документацията и отчета.

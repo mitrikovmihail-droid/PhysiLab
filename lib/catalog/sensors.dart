@@ -677,7 +677,7 @@ final sensors = <Entry>[
     ),
     formula: r'q = ε σ (T^4 - T_a^4)',
     tags: 'безконтактен термометър излъчване emissivity thermopile non-contact',
-    src: ['up1:20', 'fraden'],
+    src: ['up2:1', 'fraden'],
     cond: const Tx('Сиво тяло, което изпълва цялото зрително поле.', 'A grey body filling the whole field of view.'),
     limits: const Tx('Поглъщането във въздуха не се отчита.', 'Absorption in air is neglected.'),
     uses: const Tx('Медицина, готварство, поддръжка.', 'Medicine, cooking, maintenance.'),
@@ -737,7 +737,7 @@ final sensors = <Entry>[
     ),
     formula: r'x = \frac{m a}{k}',
     tags: 'MEMS ускорение наклон телефон tilt phone proof mass',
-    src: ['fraden', 'up1:14'],
+    src: ['fraden', 'up1:5'],
     cond: const Tx('Честоти, много под собствената честота на датчика.', 'Frequencies far below the natural frequency.'),
     uses: const Tx('Телефони, въздушни възглавници, дронове.', 'Phones, airbags, drones.'),
     demos: [

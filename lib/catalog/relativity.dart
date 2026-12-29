@@ -325,7 +325,7 @@ final relativity = <Entry>[
       'Mass is a form of energy. Kinetic energy grows without limit as the speed approaches c.',
     ),
     formula: r'E = m c^2',
-    tags: 'енергия на покой импулс rest energy momentum',
+    tags: 'енергия на покой импулс еквивалентност маса и енергия rest energy momentum mass–energy equivalence',
     src: ['up3:5'],
     cond: _sr,
     uses: const Tx('Ядрена енергия, PET, ускорители на частици.', 'Nuclear energy, PET, particle accelerators.'),
