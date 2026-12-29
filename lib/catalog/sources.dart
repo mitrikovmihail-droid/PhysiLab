@@ -21,6 +21,7 @@ const sources = <String, String>{
   'spice': 'L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975',
   'ne555': 'Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022)',
   'hyb': 'Fitzgerald, Kingsley, Umans, Electric Machinery',
+  'chapman': 'S. J. Chapman, Electric Machinery Fundamentals',
   'mohan': 'N. Mohan, T. Undeland, W. Robbins, Power Electronics',
   'mano': 'M. M. Mano, M. D. Ciletti, Digital Design',
   'proakis': 'J. G. Proakis, M. Salehi, Digital Communications, 5th ed.',

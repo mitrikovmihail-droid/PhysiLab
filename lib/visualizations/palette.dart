@@ -75,5 +75,8 @@ Color displayColor(String type, String id, Map<String, double> p) {
   final n = int.tryParse(RegExp(r'\d+$').stringMatch(id) ?? '') ?? 1;
   if (n <= 1 || type == 'ammeter' || type == 'voltmeter' || type == 'gnd' || type.contains('switch')) return base;
   final h = HSVColor.fromColor(base);
-  return h.withHue((h.hue + 67.0 * (n - 1)) % 360).withSaturation(math.max(.45, h.saturation * .9)).toColor();
+  final c = h.withHue((h.hue + 67.0 * (n - 1)) % 360).withSaturation(math.max(.45, h.saturation * .9)).toColor();
+  // Тъмносините нюанси се изсветляват, за да се четат върху тъмния фон.
+  final l = c.computeLuminance();
+  return l < .2 ? Color.lerp(c, const Color(0xFFFFFFFF), (.2 - l) * 2)! : c;
 }
