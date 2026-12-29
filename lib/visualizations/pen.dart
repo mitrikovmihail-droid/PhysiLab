@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
@@ -169,6 +171,30 @@ class Pen {
     );
     rect(r, Color.lerp(c, const Color(0xFFFFFFFF), .4)!, w: 1, round: 4);
     if (label != null) text(label, r.center, align: 0, bold: true);
+  }
+
+  /// Гладко цветово поле: стойностите се смятат във възлите на груба мрежа, а
+  /// видеопроцесорът интерполира цвета между тях.
+  void field(Rect r, Color Function(double x, double y) f, {double step = 9}) {
+    final st = q.level >= 2 ? step : step * 1.5;
+    final nx = math.max(2, (r.width / st).round()), ny = math.max(2, (r.height / st).round());
+    final pos = Float32List((nx + 1) * (ny + 1) * 2), col = Int32List((nx + 1) * (ny + 1)), ix = Uint16List(nx * ny * 6);
+    var k = 0, m = 0;
+    for (var j = 0; j <= ny; j++) {
+      for (var i = 0; i <= nx; i++) {
+        final x = r.left + r.width * i / nx, y = r.top + r.height * j / ny;
+        pos[2 * k] = x;
+        pos[2 * k + 1] = y;
+        col[k++] = f(x, y).toARGB32();
+        if (i < nx && j < ny) {
+          final a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+          for (final v in [a, b, c, b, d, c]) {
+            ix[m++] = v;
+          }
+        }
+      }
+    }
+    canvas.drawVertices(ui.Vertices.raw(ui.VertexMode.triangles, pos, colors: col, indices: ix), BlendMode.dst, Paint());
   }
 
   // ── Текст ──

@@ -2,4 +2,4 @@ import 'package:physilab/catalog/entry.dart';
 
 import 'catalog_checks.dart';
 
-void main() => checkCategories([Cat.thermo]);
+void main() => checkCategories([Cat.thermo, Cat.fluids]);

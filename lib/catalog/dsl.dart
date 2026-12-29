@@ -1,8 +1,9 @@
 import 'dart:math' as math;
-import 'dart:ui' show Offset;
+import 'dart:ui' show Offset, Color;
 
 import '../core/numerics.dart' as num_;
 import '../electronics/parts.dart';
+import '../visualizations/palette.dart';
 import 'entry.dart';
 
 export 'dart:math' show pi, sin, cos, tan, sqrt, pow, exp, log, atan2, atan, asin, acos;
@@ -10,7 +11,7 @@ export 'dart:math' show pi, sin, cos, tan, sqrt, pow, exp, log, atan2, atan, asi
 export '../core/constants.dart' show K;
 export '../core/format.dart';
 
-export 'dart:ui' show Offset, Rect, Color, Path;
+export 'dart:ui' show Offset, Rect, Color, Path, Paint, PaintingStyle;
 
 export '../core/numerics.dart';
 export '../core/step.dart';
@@ -79,11 +80,13 @@ T memo<T>(String id, List<double> key, T Function() f) {
 }
 
 /// Синусоидална крива между две точки – за вълни и сигнали.
-List<Offset> wave(double x0, double x1, double y, double amp, double k, double phase, [int n = 160]) =>
-    [for (var i = 0; i <= n; i++) () {
+List<Offset> wave(double x0, double x1, double y, double amp, double k, double phase, [int n = 160]) => [
+  for (var i = 0; i <= n; i++)
+    () {
       final x = x0 + (x1 - x0) * i / n;
       return Offset(x, y - amp * math.sin(k * (x - x0) - phase));
-    }()];
+    }(),
+];
 
 /// Псевдослучайни, но повторяеми числа за частици.
 double rnd(int i, [int salt = 0]) {
@@ -94,3 +97,5 @@ double rnd(int i, [int salt = 0]) {
 /// Логаритмична нормировка 0…1 за вектори с огромен обхват.
 double clampLog(double x, double lo, double hi) => num_.clamp01(math.log(max(x, lo) / lo) / math.log(hi / lo));
 
+/// Цвят за знакопроменливо поле −1…1.
+Color signed(double v, [Color pos = C.teal, Color neg = C.blue]) => (v > 0 ? pos : neg).withValues(alpha: math.min(.9, v.abs() * .8));

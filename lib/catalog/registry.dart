@@ -1,17 +1,16 @@
 import '../electronics/circuit_sim.dart' show SimMode;
 import 'em.dart';
 import 'entry.dart';
+import 'fluids.dart';
 import 'mechanics.dart';
+import 'optics.dart';
 import 'thermo.dart';
+import 'waves.dart';
 
 /// Единен регистър. Нова област се добавя като списък от записи тук –
 /// екраните, търсачката и тестовете я откриват автоматично.
 class Registry {
-  static final List<Entry> all = [
-    ...mechanics,
-    ...em,
-    ...thermo,
-  ];
+  static final List<Entry> all = [...mechanics, ...em, ...thermo, ...fluids, ...waves, ...optics];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};
   static Entry? byId(String id) => _ids[id];
