@@ -354,7 +354,15 @@ final em = <Entry>[
           _charge(s, a.translate(w * sg * .5, 0), s['q_1'], 10 + s['q_1'].abs() * 1e6);
           _charge(s, b.translate(-w * sg * .5, 0), s['q_2'], 10 + s['q_2'].abs() * 1e6);
           s.dim(Offset(a.dx, 156), Offset(b.dx, 156), 'r = ${fq(s['r'], 'm', 3)}');
-          final pl = s.plot(const Rect.fromLTWH(70, 190, 260, 72), 5, 50, 0, s['F'] * sq(s['r'] / .1) + 1e-9, x: 'r, cm', y: 'F, N');
+          final pl = s.plot(
+            const Rect.fromLTWH(70, 190, 260, 72),
+            5,
+            50,
+            0,
+            max(s['F'] * sq(s['r'] / .1), s['F'] * 1.15) + 1e-9,
+            x: 'r, cm',
+            y: 'F, N',
+          );
           pl.fn((r) => s['F'] * sq(s['r'] * 100 / r), C.teal);
           pl.dot(s['r'] * 100, s['F'], C.yellow, guides: true);
           s.text(s.val('F'), const Offset(200, 30), align: 0, size: 14, bold: true, c: C.yellow);
@@ -1150,21 +1158,22 @@ final em = <Entry>[
             ),
         ],
         (s) {
-          fieldMarks(s, const Rect.fromLTWH(60, 0, 340, 300), false);
-          final neutral = s['q'] == 0, R = neutral ? 1e9 : 14 + 90 * clampLog(s['r'], .002, 2), sg = s['Z'] >= 0 ? 1.0 : -1.0;
+          // Полето е еднородно в целия обем, затова орбитата е затворена окръжност.
+          fieldMarks(s, const Rect.fromLTWH(0, 40, 400, 236), false);
+          final neutral = s['q'] == 0, R = 14 + 80 * clampLog(s['r'], .002, 2), sg = s['Z'] >= 0 ? 1.0 : -1.0;
           // × поле: положителен заряд се отклонява наляво спрямо скоростта.
-          final t = cyc(s.t, 9), v = 60 + 60 * clampLog(s['v'], 5e4, 2e6), px = max(0, v * t - 60);
-          Offset at(double d) {
-            if (d < 60) return Offset(d, 150);
-            final a = (d - 60) / R;
-            return neutral ? Offset(d, 150) : Offset(60 + R * sin(a), 150 - sg * R * (1 - cos(a)));
-          }
+          final v = 60 + 60 * clampLog(s['v'], 5e4, 2e6), d = v * (neutral ? cyc(s.t, 440 / v) : s.t);
+          Offset at(double d) => neutral ? Offset(d - 20, 145) : Offset(200 + R * sin(d / R), 145 + sg * R * cos(d / R));
 
-          final d = v * t;
-          s.poly([for (var i = 0; i <= 120; i++) at(d - min(d, neutral ? d : 2 * pi * R + 60) * (1 - i / 120))], C.orange, w: 2);
+          s.poly([for (var i = 0; i <= 120; i++) at(d - min(d, neutral ? d : 2 * pi * R) * (1 - i / 120))], C.orange, w: 2);
+          if (!neutral) {
+            s.circle(const Offset(200, 145), 2, C.dim, fill: true);
+            s.line(const Offset(200, 145), at(d), C.dim, 1, true);
+            s.text('r', const Offset(200, 145) + (at(d) - const Offset(200, 145)) * .5 + const Offset(8, -8), c: C.orange, aux: true);
+          }
           final p0 = at(d), p1 = at(d + 1), u = (p1 - p0) / (p1 - p0).distance;
           s.arrow(p0, p0 + u * 38, C.blue, label: 'v');
-          if (!neutral && px > 0) s.arrow(p0, p0 + Offset(u.dy, -u.dx) * sg * 30, C.red, label: 'F');
+          if (!neutral) s.arrow(p0, p0 + Offset(u.dy, -u.dx) * sg * 30, C.red, label: 'F');
           s.ball(p0, 9, neutral ? C.dim : (sg > 0 ? C.red : C.blue), neutral ? '0' : (sg > 0 ? '+' : '−'));
           s.text('× B', const Offset(386, 20), align: 1, c: C.teal, bold: true);
           s.text(neutral ? tr('няма отклонение', 'no deflection') : s.val('r'), const Offset(12, 20), c: C.orange, bold: true, size: 13);

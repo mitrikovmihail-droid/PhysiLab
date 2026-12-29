@@ -419,7 +419,7 @@ final fluids = <Entry>[
           p('γ', 'повърхностно напрежение', 'surface tension', 'N/m', .0728, .02, .5),
           ang('θ', 'ъгъл на мокрене', 'contact angle', 20, 0, 140),
           p('r', 'радиус на тръбата', 'tube radius', 'mm', .5, .1, 2, scale: 1e-3),
-          _rho(),
+          p('ρ', 'плътност на течността', 'liquid density', 'kg/m³', 1000, 600, 14000, log: true),
         ],
         [
           o('h', 'капилярна височина', 'capillary height', 'm', (v) => 2 * v['γ'] * cos(v['θ']) / (v['ρ'] * _g * v['r'])),

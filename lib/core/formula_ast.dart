@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'trig.dart' as trig;
+
 import 'constants.dart';
 import 'format.dart';
 
@@ -379,8 +381,8 @@ class FormulaEvaluator {
   }
 
   static double _apply(String f, double x) => switch (f) {
-    'sin' => math.sin(x),
-    'cos' => math.cos(x),
+    'sin' => trig.sin(x),
+    'cos' => trig.cos(x),
     'tan' => math.tan(x),
     'cot' => 1 / math.tan(x),
     'arcsin' => math.asin(x),

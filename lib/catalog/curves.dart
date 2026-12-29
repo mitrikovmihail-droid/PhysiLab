@@ -46,7 +46,9 @@ SceneDemo ivScene(
   List<Out> more = const [],
   Color c = C.teal,
   void Function(Pen s, Plot g)? deco,
+  double Function(Vals v)? grow,
 }) {
+  final lo = i0, hi = i1;
   Map<String, double> par(Vals v) => {...PartLib.of(type).defaults, for (final k in keys) k: v[k]};
   final (unit, k) = i1.abs() >= 2 || i0.abs() >= 2
       ? ('A', 1.0)
@@ -58,6 +60,8 @@ SceneDemo ivScene(
     [o('I', 'ток', 'current', 'A', (v) => deviceCurrent(type, par(v), v['U'])), o('P', 'мощност', 'power', 'W', (v) => v['U'] * v['I']), ...more],
     (v) => [...?steps?.call(v), st('Мощност', 'Power', 'P = U I')],
     (s) {
+      // [grow] разширява обхвата, когато параметрите изместват цялата крива.
+      final gr = grow == null ? 1.0 : max(1.0, grow(s.v)), i0 = lo * gr, i1 = hi * gr;
       final pts = memo('iv$type', [for (final q in keys) s[q]], () {
         final m = par(s.v), n = 260;
         return [
@@ -143,15 +147,21 @@ SceneDemo outScene(
         x: '${uk.replaceFirst('_', '_{')}}, V',
         y: '${ik.replaceFirst('_', '_{')}}, $unit',
       );
+      var ly = double.infinity;
       for (var i = 0; i < fam.length; i++) {
         g.pts(fam[i], C.blue.withValues(alpha: .55), w: 1.4);
         final e = fam[i].last.$2;
-        if (e < imax * k) s.text(fq(family[i], bjt ? 'A' : 'V', 3), g.at(umax * .985, e) - const Offset(0, 8), align: 1, size: 9.5, c: C.dim);
+        final yl = g.at(0, e).dy;
+        // Надписите на сбити криви не се рисуват един върху друг.
+        if (e < imax * k && (ly - yl).abs() > 11) {
+          ly = yl;
+          s.text(fq(family[i], bjt ? 'A' : 'V', 3), g.at(umax * .985, e) - const Offset(0, 8), align: 1, size: 9.5, c: C.dim);
+        }
       }
       g.fn((x) => (s['U_0'] - x) / s['R'] * k, C.orange, w: 1.6, from: 0, to: s['U_0']);
       g.pts(cur, C.teal, w: 2.8);
       g.dot(s[uk], min(s[ik], imax) * k, C.yellow, guides: true, label: '${fq(s[uk], 'V', 3)}, ${fq(s[ik], 'A', 3)}');
-      s.text(tr('товарна права', 'load line'), const Offset(370, 42), align: 1, c: C.orange, size: 11);
+      s.text(tr('товарна права', 'load line'), const Offset(380, 19), align: 1, c: C.orange, size: 11);
       s.caption(tr('Жълтата точка е работната точка на схемата', 'The yellow dot is the operating point'));
     },
     title: const Tx('Изходни характеристики', 'Output characteristics'),

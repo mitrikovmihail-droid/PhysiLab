@@ -143,9 +143,15 @@ final passive = <Entry>[
           ];
           for (var i = 0; i < 4; i++) {
             s.rect(Rect.fromCenter(center: Offset(xs[i], cy), width: 16, height: 65), cols[i], fill: true);
-            final y = i.isEven ? 200.0 : 226.0;
+            final y = const [200.0, 226.0, 200.0, 226.0][i];
             s.line(Offset(xs[i], cy + 34), Offset(xs[i], y - 9), on == i ? C.yellow : C.dim, 1);
-            s.mid('${lab[i]} (${names[i]})', Offset(xs[i], y), size: 12, c: on == i ? C.yellow : C.text, bold: on == i);
+            s.mid(
+              '${lab[i]} (${names[i]})',
+              Offset(xs[i] + const [-18.0, -8.0, 26.0, 14.0][i], y),
+              size: 11.5,
+              c: on == i ? C.yellow : C.text,
+              bold: on == i,
+            );
           }
           s.mid('R = ${fq(s['R_n'], 'Ω', 3)}', const Offset(cx, 50), size: 20, c: C.teal, bold: true);
           s.caption(const Tx('Стойността се закръглява до две значещи цифри', 'The value is rounded to two significant digits').s);
@@ -675,7 +681,7 @@ final passive = <Entry>[
           g.fn((q) => s['N'] * K.eps0 * pi * sq(s['r']) * q / 360 / s['d'] * 1e12, C.teal);
           g.dot(s['φ'], s['C'] * 1e12, C.yellow, guides: true, label: fq(s['C'], 'F', 3));
           s.mid('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(308, 245), c: C.yellow, bold: true, size: 15);
-          final w = [for (var i = 0; i <= 140; i++) Offset(238.0 + i, 40 + 13 * sin(i * .12 * sqrt(s['f_0'] / 1e6) * 2 - s.t * 5))];
+          final w = [for (var i = 0; i <= 140; i++) Offset(238.0 + i, 40 + 13 * sin(i * .12 * min(9.0, sqrt(s['f_0'] / 1e6) * 2) - s.t * 5))];
           s.poly(w, C.yellow, w: 1.6);
         },
         title: const Tx('Плочи и настройка', 'Plates and tuning'),
@@ -1001,7 +1007,8 @@ final passive = <Entry>[
             s.mid(fq(i, 'A', 3), Offset(x, 150), c: c, size: 13);
             s.mid('${n.round()} ${tr('нав.', 'turns')}', Offset(x, 200), c: C.dim, size: 11);
           }
-          s.mid('B_m = ${fq(s['B_m'], 'T', 3)}', const Offset(200, 140), c: C.violet, size: 13);
+          s.mid('B_m = ${fq(s['B_m'], 'T', 3)}', const Offset(200, 134), c: s['B_m'] > 1.6 ? C.red : C.violet, size: 13);
+          if (s['B_m'] > 1.6) s.mid(tr('над насищането', 'above saturation'), const Offset(200, 154), c: C.red, size: 10.5);
           s.mid('P = ${fq(s['P'], 'W', 3)}', const Offset(200, 245), c: C.yellow, bold: true, size: 14);
           s.caption(
             const Tx('Идеален трансформатор: общият поток свързва двете намотки', 'Ideal transformer: the shared flux links both windings').s,

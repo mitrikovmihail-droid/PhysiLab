@@ -244,7 +244,7 @@ final optics = <Entry>[
                 cb = cos(v['β']),
                 a = (v['n_1'] * ca - v['n_2'] * cb) / (v['n_1'] * ca + v['n_2'] * cb),
                 b = (v['n_1'] * cb - v['n_2'] * ca) / (v['n_1'] * cb + v['n_2'] * ca);
-            return (a * a + b * b) / 2;
+            return z0((a * a + b * b) / 2, 1e-20);
           }),
         ],
         (v) => [
@@ -786,7 +786,10 @@ final optics = <Entry>[
               c.withValues(alpha: .15 + .7 * I(sn)),
               1.5 + 2 * I(sn),
             );
-            s.text('m=$m', Offset(200 + 240 * sn, 140), align: 0, size: 9, c: C.dim, aux: true);
+            // При гъсти порядъци се надписва всеки втори или четвърти.
+            if (m % (240 * s['λ'] / s['d'] < 15 ? 4 : (240 * s['λ'] / s['d'] < 28 ? 2 : 1)) == 0) {
+              s.text('m=$m', Offset(200 + 240 * sn, 140), align: 0, size: 9, c: C.dim, aux: true);
+            }
           }
           for (var i = 0; i < 360; i++) {
             s.rect(Rect.fromLTWH(20.0 + i, 100, 1.4, 22), Color.lerp(C.bg, c, sqrt(I((i - 180) / 240)))!, fill: true);

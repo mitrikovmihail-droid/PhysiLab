@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
-import 'package:physilab/core/tx.dart';
 import 'package:physilab/features/demo/demo_view.dart';
 import 'package:physilab/features/demo/session.dart';
 import 'package:physilab/visualizations/circuit_painter.dart';
@@ -28,7 +27,7 @@ void main() {
     for (final e in Registry.all) {
       if (env['CAT'] != null && !env['CAT']!.split(',').contains(e.cat.name)) continue;
       if (env['ID'] != null && !env['ID']!.split(',').contains(e.id)) continue;
-      for (final d in e.demos) {
+      for (final d in e.demos.where((d) => env['SCENES'] == null || d is SceneDemo)) {
         for (final t in times) {
           tiles.add((
             '${e.id} t=$t',
@@ -83,7 +82,7 @@ void main() {
     }
     const per = 24;
     for (var i = 0; i * per < tiles.length; i++) {
-      await sheet('${env['OUT'] ?? '/tmp'}/${env['CAT'] ?? 'sheet'}_$i.png', tiles.skip(i * per).take(per).toList(), cols: cols);
+      await sheet('${env['OUT'] ?? '/tmp'}/${env['NAME'] ?? env['CAT'] ?? 'sheet'}_$i.png', tiles.skip(i * per).take(per).toList(), cols: cols);
     }
     // ignore: avoid_print
     print('tiles: ${tiles.length}');

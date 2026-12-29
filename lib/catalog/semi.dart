@@ -511,6 +511,7 @@ final semi = <Entry>[
         u1: .7,
         i0: -2e-4,
         i1: 1e-4,
+        grow: (v) => v['Ee'] * v['S'] * v['A'] * 1.25 / 2e-4,
         more: [o('I_ph', 'фототок', 'photocurrent', 'A', (v) => v['Ee'] * v['S'] * v['A'])],
         steps: (v) => [
           law(

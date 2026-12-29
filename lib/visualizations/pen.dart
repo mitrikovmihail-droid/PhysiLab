@@ -241,6 +241,8 @@ class Pen {
     return u == '°' ? '${fmt(deg(v[key]), 3)}°' : fq(v[key], u, 3);
   }
 
+  static bool _inside(Offset o, double m) => o.dx >= m && o.dy >= m && o.dx <= Pen.w - m && o.dy <= h - m;
+
   /// Означението с истински долен индекс: „F_max“ се изчертава с индекс max.
   static String pretty(String k) => k;
 
@@ -248,6 +250,16 @@ class Pen {
 
   void arrow(Offset a, Offset b, Color c, {String? label, double w = 2.4, bool aux = false}) {
     if (aux && !labels) return;
+    // Твърде дълга стрелка се скъсява до ръба, за да се вижда върхът ѝ.
+    if (_ok(a) && _ok(b) && _inside(a, 8) && !_inside(b, 5)) {
+      final d = b - a;
+      var k = 1.0;
+      if (d.dx > 0) k = math.min(k, (Pen.w - 5 - a.dx) / d.dx);
+      if (d.dx < 0) k = math.min(k, (5 - a.dx) / d.dx);
+      if (d.dy > 0) k = math.min(k, (h - 5 - a.dy) / d.dy);
+      if (d.dy < 0) k = math.min(k, (5 - a.dy) / d.dy);
+      b = a + d * k;
+    }
     final d = b - a, n = d.distance;
     if (!_ok(a) || !_ok(b) || n < 1.5) return;
     final u = d / n, s = math.min(9.0, n * .5);

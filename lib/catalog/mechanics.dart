@@ -77,7 +77,7 @@ final mechanics = <Entry>[
           _cart(s, px, 200, 58, C.teal, fq(s['m'], 'kg', 2));
           s.vec(Offset(px, 158), v * 16, 0, C.blue, label: 'v = ${fq(v, 'm/s', 2)}');
           if (s['F'] != 0) s.vec(Offset(px, 138), s['F'] * 18, 0, C.red, label: 'F');
-          final pl = s.plot(const Rect.fromLTWH(50, 30, 300, 80), 0, 8, -6, 10, x: 't, s', y: 'v, m/s');
+          final pl = s.plot(const Rect.fromLTWH(50, 30, 300, 80), 0, 8, min(-6, v0 + a * 8), max(10, v0 + a * 8), x: 't, s', y: 'v, m/s');
           pl.fn((t) => v0 + a * t, C.blue);
           pl.dot(cyc(s.t, 8), v0 + a * cyc(s.t, 8), C.yellow);
         },
@@ -1340,7 +1340,7 @@ final mechanics = <Entry>[
         ],
         (s) {
           final a = s['α'], tEnd = sqrt(2 * s['L'] / s['a_3']), t = cyc(s.t, tEnd + 1.2), u = Offset(cos(a), sin(a)), n = Offset(sin(a), -cos(a));
-          const len = 340.0;
+          final len = min(340.0, 112 / sin(a));
           for (final (i, k, c, nm) in [
             (0, 'a_1', C.teal, tr('сфера', 'sphere')),
             (1, 'a_2', C.orange, tr('цилиндър', 'cylinder')),
@@ -1352,7 +1352,7 @@ final mechanics = <Entry>[
             i == 0 ? s.ball(b, 13, c) : s.circle(b, i == 2 ? 11 : 13, c, fill: i == 1, w: 4);
             s.line(b, b + Offset(cos(q), sin(q)) * 12, C.bg, 2);
             if (i == 2) s.line(b + Offset(cos(q), sin(q)) * 8, b + Offset(cos(q), sin(q)) * 13, C.text, 2);
-            s.text('$nm: a = ${fq(s[k], 'm/s²', 3)}', o0 + const Offset(-16, -34) + n * 2, c: c, size: 10);
+            s.text('$nm: a = ${fq(s[k], 'm/s²', 3)}', Offset(12, 254 + i * 16.0), c: c, size: 10.5);
           }
         },
       ),
@@ -1712,7 +1712,7 @@ final mechanics = <Entry>[
         ],
         (s) {
           const c = Offset(140, 40);
-          final L = 70 + s['l'] * 42, a = s.y[0], b = c + Offset(sin(a), cos(a)) * L;
+          final L = 60 + s['l'] * 35, a = s.y[0], b = c + Offset(sin(a), cos(a)) * L;
           s.line(c.translate(-30, 0), c.translate(30, 0), C.steel, 4);
           s.line(c, c.translate(0, L + 20), C.dim, 1, true);
           s.poly([for (var i = -20; i <= 20; i++) c + Offset(sin(s['θ'] * i / 20), cos(s['θ'] * i / 20)) * L], C.grid);
@@ -1721,11 +1721,11 @@ final mechanics = <Entry>[
           final v = s.y[1] * s['l'];
           s.vec(b, cos(a) * v * 14, -sin(a) * v * 14, C.blue, label: 'v');
           s.angle(c, 44, -pi / 2, -pi / 2 + a, 'θ');
-          final pl = s.plot(const Rect.fromLTWH(262, 60, 118, 90), 0, s['T'] * 2, -s['θ'] * 57.3, s['θ'] * 57.3, x: 't, s', y: 'θ, °');
+          final pl = s.plot(const Rect.fromLTWH(272, 208, 110, 65), 0, s['T'] * 2, -s['θ'] * 57.3, s['θ'] * 57.3, x: 't, s', y: 'θ, °');
           pl.fn((x) => deg(s['θ']) * cos(2 * pi * x / s['T']), C.teal);
           pl.dot(s.t % (2 * s['T']), deg(a), C.yellow);
-          s.text(s.val('T'), const Offset(262, 190), c: C.yellow, bold: true);
-          s.text(s.val('T_0'), const Offset(262, 208), c: C.dim);
+          s.text(s.val('T'), const Offset(388, 20), align: 1, c: C.yellow, bold: true, size: 13);
+          s.text(s.val('T_0'), const Offset(12, 20), c: C.dim);
         },
         ode: OdeModel(
           (v) => [v['θ'], 0],

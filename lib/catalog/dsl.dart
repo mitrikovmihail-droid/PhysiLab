@@ -5,7 +5,7 @@ import '../core/numerics.dart' as num_;
 import '../visualizations/palette.dart';
 import 'entry.dart';
 
-export 'dart:math' show ln10, pi, sin, cos, tan, sqrt, pow, exp, log, atan2, atan, asin, acos;
+export 'dart:math' show ln10, pi, tan, sqrt, pow, exp, log, atan2, atan, asin, acos;
 
 export '../core/constants.dart' show K;
 export '../core/format.dart';
@@ -14,6 +14,7 @@ export 'dart:ui' show Offset, Rect, Size, Color, Path, Paint, PaintingStyle;
 
 export '../core/numerics.dart';
 export '../core/step.dart';
+export '../core/trig.dart';
 export '../core/tx.dart';
 export '../visualizations/pen.dart';
 export '../visualizations/palette.dart';

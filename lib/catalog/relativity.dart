@@ -113,7 +113,7 @@ final relativity = <Entry>[
 
           clock(60, 50, t * c / h, C.yellow);
           s.text(tr('в покой', 'at rest'), const Offset(60, 158), align: 0, c: C.dim);
-          s.text(tr('${(t * c / h / 2).floor()} такта', '${(t * c / h / 2).floor()} ticks'), const Offset(60, 30), align: 0, bold: true, c: C.yellow);
+          s.text(tr('${(t * c / h / 2).floor()} такта', 'ticks: ${(t * c / h / 2).floor()}'), const Offset(60, 30), align: 0, bold: true, c: C.yellow);
           final span = 250 / max(b * c, 1), tt = cyc(t, min(span, 12)), x = 130 + b * c * tt, ph = tt * c / h / g;
           final n = (ph).floor(), pts = <Offset>[];
           for (var i = 0; i <= n; i++) {
@@ -1186,7 +1186,37 @@ final relativity = <Entry>[
           final t0 = 5 / 256 * pow(pi * fi, -8 / 3) * pow(gm, -5 / 3), span = 5 / 256 * pow(pi * min(s['f'], fi * .8), -8 / 3) * pow(gm, -5 / 3) - t0;
           final win = min(span, 14 / s['f']) * 1.0;
           final pl = s.plot(const Rect.fromLTWH(40, 215, 335, 50), -win, 0, -1.1, 1.1, x: 't, s', y: 'h(t)');
-          pl.fn((t) => pow(fr(t0 - t) / fi, 2 / 3) * cos(phase(t0 - t)), C.teal, n: 600, w: 1.5);
+          double amp(double t) => pow(fr(t0 - t) / fi, 2 / 3).toDouble();
+          // Точките са равномерни по фаза: честотата расте и равномерните
+          // по време отчети биха дали лъжливо биене (наслагване на спектри).
+          final f0 = phase(t0 + win), cycles = (phase(t0) - f0) / (2 * pi);
+          if (cycles < 160) {
+            final n = (cycles * 16).ceil() + 20;
+            pl.pts(
+              memo('chirp', [s['m_1'], s['m_2'], s['f']], () {
+                return [
+                  for (var i = 0; i <= n; i++)
+                    () {
+                      final q = lerp(f0, phase(t0), i / n), t = t0 - pow(-q / 2 * pow(5 * gm, 5 / 8), 8 / 5).toDouble();
+                      return (t, amp(t) * cos(q));
+                    }(),
+                ];
+              }),
+              C.teal,
+              w: 1.5,
+            );
+          } else {
+            // Периодите са по-тесни от пиксел: рисува се ивицата между обвивките.
+            pl.pts(
+              [
+                for (var i = 0; i <= 80; i++) (-win * (1 - i / 80), amp(-win * (1 - i / 80))),
+                for (var i = 80; i >= 0; i--) (-win * (1 - i / 80), -amp(-win * (1 - i / 80))),
+              ],
+              C.teal.withValues(alpha: .7),
+              fill: true,
+              close: true,
+            );
+          }
           pl.vline(-win * k, C.yellow);
           s.text('h = ${fmt(s['h'], 3)}', const Offset(388, 24), align: 1, c: C.yellow, bold: true, size: 14);
           s.text('ΔL = ${fq(s['ΔL'], 'm', 3)}', const Offset(388, 46), align: 1, c: C.orange, bold: true);

@@ -166,7 +166,7 @@ final sensors = <Entry>[
           s.mid(tr('алумел', 'alumel'), const Offset(170, 205));
           s.mid('${fmt(s['t_1'], 4)} °C', const Offset(60, 85), bold: true, size: 14, c: c);
           s.mid('${fmt(s['t_0'], 3)} °C', const Offset(262, 130), c: C.blue, bold: true);
-          needle(s, const Offset(335, 150), 48, s['E'] * 1e3, 50, 'mV');
+          needle(s, const Offset(335, 150), 48, s['E'] * 1e3, s['E'].abs() > .05 ? 100 : 50, 'mV');
           s.mid(fq(s['E'], 'V', 3), const Offset(335, 188), c: C.yellow, bold: true, size: 14);
           for (var i = 0; i < 9; i++) {
             final u = (s.t * .25 * (s['E'].abs() * 60 + .02) + i / 9) % 1,
@@ -416,11 +416,13 @@ final sensors = <Entry>[
           s.poly(const [Offset(115, 103), Offset(115, 60), Offset(80, 60)], c, w: 2);
           s.circle(const Offset(60, 60), 13, on ? C.yellow : C.dim, fill: on, w: 2);
           if (on) s.glow(const Offset(60, 60), 30, C.yellow);
-          final g = s.plot(const Rect.fromLTWH(60, 175, 310, 70), lo * 1e3, (s['r_0'] + a) * 1e3, 0, s['B_1'] * 3e3, x: 'r, mm', y: 'B, mT');
+          final top = (K.mu0 * s['m'] / (2 * pi * pow(lo, 3))).clamp(s['B_1'] * 3, s['B_1'] * 8) * 1e3;
+          final g = s.plot(const Rect.fromLTWH(60, 175, 310, 70), lo * 1e3, (s['r_0'] + a) * 1e3, 0, top, x: 'r, mm', y: 'B, mT');
           g.fn((q) => K.mu0 * s['m'] / (2 * pi * pow(q / 1e3, 3)) * 1e3, C.blue, w: 2);
           g.hline(s['B_1'] * 1e3, C.green, 'B₁');
-          g.hline(s['B_2'] * 1e3, C.orange, 'B₂');
-          if (r2 > 0) g.dot(r * 1e3, min(b * 1e3, s['B_1'] * 3e3), C.yellow);
+          g.hline(s['B_2'] * 1e3, C.orange);
+          s.text('B₂', g.at((s['r_0'] + a) * 1e3, s['B_2'] * 1e3) + const Offset(-24, -6), size: 9.5, c: C.orange, align: 1, aux: true);
+          if (r2 > 0 && b * 1e3 <= top) g.dot(r * 1e3, b * 1e3, C.yellow);
         },
       ),
     ],

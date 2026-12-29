@@ -891,7 +891,7 @@ final waves = <Entry>[
             );
           }
           s.block(const Rect.fromLTRB(34, 105, 56, 155), C.orange);
-          final x = 90 + 180 * clamp01(log(s['r'] / .5) / log(200));
+          final x = 90 + 145 * clamp01(log(s['r'] / .5) / log(200));
           s.ball(Offset(x, 130), 10, C.blue);
           s.dim(Offset(60, 175), Offset(x, 175), 'r = ${fq(s['r'], 'm', 3)}');
           final l = s['L_p'];

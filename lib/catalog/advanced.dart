@@ -955,10 +955,11 @@ final advanced = <Entry>[
         ],
         (s) {
           final r = _spike(s['I'], s['d']), t = cyc(s.t * 5, 40), k = (t / 40 * (r.length - 1)).round();
-          final pl = s.plot(const Rect.fromLTWH(45, 35, 335, 95), 0, 40, -90, 55, x: 't, ms', y: 'U, mV');
+          final pl = s.plot(const Rect.fromLTWH(45, 47, 335, 86), 0, 40, -90, 55, x: 't, ms', y: 'U, mV');
           pl.pts([for (var i = 0; i <= k; i++) (i * 40 / (r.length - 1), r[i][0])], C.yellow, w: 2.2);
           pl.hline(-55, C.dim, tr('≈ праг', '≈ threshold'));
-          pl.vline(5, C.orange, tr('стимул', 'stimulus'));
+          pl.vline(5, C.orange);
+          s.text(tr('стимул', 'stimulus'), const Offset(92, 40), size: 9.5, c: C.orange, aux: true);
           final y = r[k], gna = pow(y[1], 3) * y[2], gk = pow(y[3], 4);
           // Мембрана с отворени и затворени канали.
           s.rect(const Rect.fromLTRB(20, 195, 380, 217), C.steel.withValues(alpha: .5), fill: true);
@@ -1120,7 +1121,7 @@ final advanced = <Entry>[
             xs.add(r * xs.last * (1 - xs.last));
           }
           final n = (cyc(s.t * 6, 66)).floor().clamp(1, 60);
-          final a = s.plot(const Rect.fromLTWH(35, 35, 150, 105), 0, 1, 0, 1, x: 'xₙ', y: 'xₙ₊₁');
+          final a = s.plot(const Rect.fromLTWH(35, 44, 150, 98), 0, 1, 0, 1, x: 'xₙ', y: 'xₙ₊₁');
           a.fn((x) => r * x * (1 - x), C.teal);
           a.fn((x) => x, C.dim, w: 1);
           final web = <(double, double)>[(xs[0], 0)];
@@ -1129,7 +1130,7 @@ final advanced = <Entry>[
             web.add((xs[i + 1], xs[i + 1]));
           }
           a.pts(web, C.orange, w: 1.1);
-          final b = s.plot(const Rect.fromLTWH(225, 35, 160, 105), 0, 60, 0, 1, x: 'n', y: 'xₙ');
+          final b = s.plot(const Rect.fromLTWH(225, 44, 160, 98), 0, 60, 0, 1, x: 'n', y: 'xₙ');
           b.pts([for (var i = 0; i <= n; i++) (i * 1.0, xs[i])], C.yellow, w: 1.4);
           final bif = memo('bif', [1], () {
             final out = <(double, double)>[];
