@@ -7,6 +7,7 @@ import 'electromech.dart';
 import 'em.dart';
 import 'entry.dart';
 import 'fluids.dart';
+import 'links.dart';
 import 'mechanics.dart';
 import 'meters.dart';
 import 'nuclear.dart';
@@ -18,6 +19,7 @@ import 'relativity.dart';
 import 'semi.dart';
 import 'sensors.dart';
 import 'supply.dart';
+import 'telecom.dart';
 import 'thermo.dart';
 import 'waves.dart';
 
@@ -48,6 +50,9 @@ class Registry {
     ...gates,
     ...sequential,
     ...combinational,
+    ...telecom,
+    ...links,
+    ...coding,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};
