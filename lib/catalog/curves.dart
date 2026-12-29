@@ -34,9 +34,25 @@ List<PSpec> specsOf(String type, List<String> keys) => [for (final k in keys) Pa
 
 /// Волт-амперна характеристика с работна точка, която потребителят движи.
 /// [keys] – параметри на модела; [i0]/[i1] – граници на тока в A.
-SceneDemo ivScene(String type, List<String> keys, {required double u, required double u0, required double u1, double i0 = 0, required double i1, List<CalcStep> Function(Vals v)? steps, List<Out> more = const [], Color c = C.teal, void Function(Pen s, Plot g)? deco}) {
+SceneDemo ivScene(
+  String type,
+  List<String> keys, {
+  required double u,
+  required double u0,
+  required double u1,
+  double i0 = 0,
+  required double i1,
+  List<CalcStep> Function(Vals v)? steps,
+  List<Out> more = const [],
+  Color c = C.teal,
+  void Function(Pen s, Plot g)? deco,
+}) {
   Map<String, double> par(Vals v) => {...PartLib.of(type).defaults, for (final k in keys) k: v[k]};
-  final (unit, k) = i1.abs() >= 2 || i0.abs() >= 2 ? ('A', 1.0) : i1 >= 2e-3 ? ('mA', 1e3) : ('µA', 1e6);
+  final (unit, k) = i1.abs() >= 2 || i0.abs() >= 2
+      ? ('A', 1.0)
+      : i1 >= 2e-3
+      ? ('mA', 1e3)
+      : ('µA', 1e6);
   return SceneDemo(
     [p('U', 'напрежение', 'voltage', 'V', u, u0, u1), ...specsOf(type, keys)],
     [o('I', 'ток', 'current', 'A', (v) => deviceCurrent(type, par(v), v['U'])), o('P', 'мощност', 'power', 'W', (v) => v['U'] * v['I']), ...more],
@@ -63,12 +79,27 @@ SceneDemo ivScene(String type, List<String> keys, {required double u, required d
 }
 
 /// Изходни характеристики на транзистор и товарна права.
-SceneDemo outScene(String type, List<String> keys, {required PSpec ctl, required List<double> family, double uc = 10, double rc = 100, double imax = .1, required List<CalcStep> Function(Vals v) steps, List<Out> more = const []}) {
+SceneDemo outScene(
+  String type,
+  List<String> keys, {
+  required PSpec ctl,
+  required List<double> family,
+  double uc = 10,
+  double rc = 100,
+  double imax = .1,
+  required List<CalcStep> Function(Vals v) steps,
+  List<Out> more = const [],
+}) {
   Map<String, double> par(Vals v) => {...PartLib.of(type).defaults, for (final k in keys) k: v[k]};
   final bjt = type == 'npn' || type == 'pnp', ik = bjt || type == 'igbt' ? 'I_C' : 'I_D', uk = bjt || type == 'igbt' ? 'U_CE' : 'U_DS';
   final (unit, k) = imax >= 2 ? ('A', 1.0) : ('mA', 1e3);
   return SceneDemo(
-    [ctl, p('U_0', 'захранване', 'supply', 'V', uc, uc / 5, uc * 1.5), p('R', 'товар', 'load', 'Ω', rc, rc / 5, rc * 5, log: true), ...specsOf(type, keys)],
+    [
+      ctl,
+      p('U_0', 'захранване', 'supply', 'V', uc, uc / 5, uc * 1.5),
+      p('R', 'товар', 'load', 'Ω', rc, rc / 5, rc * 5, log: true),
+      ...specsOf(type, keys),
+    ],
     [
       // Работна точка: пресечна точка на характеристиката и товарната права.
       o(uk, 'изходно напрежение', 'output voltage', 'V', (v) {
@@ -91,12 +122,27 @@ SceneDemo outScene(String type, List<String> keys, {required PSpec ctl, required
     steps,
     (s) {
       final m = par(s.v), umax = uc * 1.5;
-      final fam = memo('out$type', [for (final q in keys) s[q]], () => [
-        for (final f in family)
-          [for (var i = 0; i <= 90; i++) (umax * sq(i / 90), min(outputCurrent(type, m, f, umax * sq(i / 90)) * k, imax * k * 1.2))],
-      ]);
-      final cur = memo('cur$type', [for (final q in keys) s[q], s[ctl.key]], () => [for (var i = 0; i <= 90; i++) (umax * sq(i / 90), min(outputCurrent(type, m, s[ctl.key], umax * sq(i / 90)) * k, imax * k * 1.2))]);
-      final g = s.plot(const Rect.fromLTWH(48, 30, 332, 215), 0, umax, 0, imax * k, x: '${uk.replaceFirst('_', '_{')}}, V', y: '${ik.replaceFirst('_', '_{')}}, $unit');
+      final fam = memo(
+        'out$type',
+        [for (final q in keys) s[q]],
+        () => [
+          for (final f in family)
+            [for (var i = 0; i <= 90; i++) (umax * sq(i / 90), min(outputCurrent(type, m, f, umax * sq(i / 90)) * k, imax * k * 1.2))],
+        ],
+      );
+      final cur = memo('cur$type', [
+        for (final q in keys) s[q],
+        s[ctl.key],
+      ], () => [for (var i = 0; i <= 90; i++) (umax * sq(i / 90), min(outputCurrent(type, m, s[ctl.key], umax * sq(i / 90)) * k, imax * k * 1.2))]);
+      final g = s.plot(
+        const Rect.fromLTWH(48, 30, 332, 215),
+        0,
+        umax,
+        0,
+        imax * k,
+        x: '${uk.replaceFirst('_', '_{')}}, V',
+        y: '${ik.replaceFirst('_', '_{')}}, $unit',
+      );
       for (var i = 0; i < fam.length; i++) {
         g.pts(fam[i], C.blue.withValues(alpha: .55), w: 1.4);
         final e = fam[i].last.$2;

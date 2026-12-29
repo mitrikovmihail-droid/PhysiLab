@@ -561,7 +561,10 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
             formula: '$u = 0',
             lawOnly: true,
             focus: f,
-            note: const Tx('Плъзгачът е в крайно положение и елементът се държи като проводник.', 'The slider is at its end and the element acts as a wire.'),
+            note: const Tx(
+              'Плъзгачът е в крайно положение и елементът се държи като проводник.',
+              'The slider is at its end and the element acts as a wire.',
+            ),
           ),
         ];
       }

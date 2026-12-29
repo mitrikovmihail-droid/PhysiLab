@@ -80,7 +80,18 @@ extension CtxRun on CircuitCtx {
 
 /// Транзисторно стъпало: делител (или източник [low]) на базата, товари
 /// [load] в колектора и по избор резистор [re] в емитера.
-Schematic stage({double u = 9, String srcType = 'vdc', El? up, El? low, El? rb, required List<El> load, String q = 'npn', Map<String, double> qp = const {}, El? re, String id = 'Q1'}) {
+Schematic stage({
+  double u = 9,
+  String srcType = 'vdc',
+  El? up,
+  El? low,
+  El? rb,
+  required List<El> load,
+  String q = 'npn',
+  Map<String, double> qp = const {},
+  El? re,
+  String id = 'Q1',
+}) {
   final s = Schematic();
   final xq = rb == null ? 13 : 17, top = min(up == null ? -5 : -7, -4.0 - 4 * load.length).round(), bot = re == null ? 7 : 8;
   // Източник отляво.

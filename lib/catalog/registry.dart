@@ -8,6 +8,7 @@ import 'mechanics.dart';
 import 'nuclear.dart';
 import 'optics.dart';
 import 'passive.dart';
+import 'power.dart';
 import 'quantum.dart';
 import 'relativity.dart';
 import 'semi.dart';
@@ -33,6 +34,7 @@ class Registry {
     ...passive,
     ...semi,
     ...supply,
+    ...power,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};

@@ -21,6 +21,7 @@ class PSpec {
     this.toggle = false,
     this.integer = false,
   });
+
   /// Същият параметър с обхват, съобразен с работната стойност [si] на
   /// готова схема: плъзгачът на 9-волтова схема да не стига до 400 V.
   PSpec around(double si) {

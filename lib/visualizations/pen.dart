@@ -479,10 +479,14 @@ class Plot {
   /// Крива, прекъсната там, където излиза извън полето на графиката.
   void _curve(List<(double, double)> l, Color c, double w) {
     bool out(int i) => i < 0 || i >= l.length || !l[i].$2.isFinite || l[i].$2 > math.max(y0, y1) || l[i].$2 < math.min(y0, y1);
-    p.poly([
-      for (var i = 0; i < l.length; i++)
-        if (out(i) && out(i - 1) && out(i + 1)) const Offset(double.nan, 0) else _clip(l[i].$1.clamp(math.min(x0, x1), math.max(x0, x1)), l[i].$2),
-    ], c, w: w);
+    p.poly(
+      [
+        for (var i = 0; i < l.length; i++)
+          if (out(i) && out(i - 1) && out(i + 1)) const Offset(double.nan, 0) else _clip(l[i].$1.clamp(math.min(x0, x1), math.max(x0, x1)), l[i].$2),
+      ],
+      c,
+      w: w,
+    );
   }
 
   Offset _clip(double x, double y) {
@@ -494,13 +498,17 @@ class Plot {
   void fn(double Function(double x) f, Color c, {double w = 1.8, int n = 160, double? from, double? to}) {
     final a = from ?? x0, b = to ?? x1;
     if (b <= a) return;
-    _curve([
-      for (var i = 0; i <= n; i++)
-        () {
-          final x = a + (b - a) * i / n;
-          return (x, f(x));
-        }(),
-    ], c, w);
+    _curve(
+      [
+        for (var i = 0; i <= n; i++)
+          () {
+            final x = a + (b - a) * i / n;
+            return (x, f(x));
+          }(),
+      ],
+      c,
+      w,
+    );
   }
 
   void pts(List<(double, double)> l, Color c, {double w = 1.8, bool fill = false, bool close = false}) =>

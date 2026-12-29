@@ -269,11 +269,31 @@ class CircuitEngine {
     }
   }
 
+  /// Изпълнени ли са уравненията A(x)·x = b(x) при текущото приближение.
+  bool _balanced() {
+    final c = ctx;
+    for (var i = 0; i < c.size; i++) {
+      final row = c.a[i];
+      var sum = -c.b[i], scale = c.b[i].abs();
+      for (var j = 0; j < c.size; j++) {
+        final t = row[j] * c.x[j];
+        sum += t;
+        scale += t.abs();
+      }
+      if (sum.abs() > 1e-13 * scale + 1e-12) return false;
+    }
+    return true;
+  }
+
   bool _newton(int maxIt) {
     final c = ctx;
     final a = List.generate(c.size, (_) => Float64List(0));
     for (var it = 0; it < maxIt; it++) {
       _assemble();
+      // Високоомен възел (само запушени диоди) има шум от закръгляне и
+      // разликата между две итерации не намалява. Тогава решението се приема,
+      // ако удовлетворява всички уравнения до границата на машинната точност.
+      final exact = it > 15 && !c.limited && _balanced();
       for (var i = 0; i < c.size; i++) {
         a[i] = c.a[i];
       }
@@ -294,7 +314,7 @@ class CircuitEngine {
       for (var i = 0; i < c.size; i++) {
         c.x[i] += damp * (sol[i] - c.x[i]);
       }
-      if (!_nonlinear) ok = true;
+      if (exact || !_nonlinear) ok = true;
       if (ok) {
         var changed = false;
         for (final d in devs) {
@@ -352,7 +372,10 @@ class CircuitEngine {
   }
 
   /// Една стъпка от времевия анализ.
-  void step(double h) {
+  void step(double h) => _step(h, 0);
+
+  /// При несходимост стъпката се дели на четири по-малки (до 4 нива).
+  void _step(double h, int depth) {
     ctx.dc = false;
     ctx.h = h;
     ctx.t += h;
@@ -360,7 +383,17 @@ class CircuitEngine {
     if (!_newton(120)) {
       ctx.x.setAll(0, save);
       ctx.first = true;
-      if (!_newton(200)) throw CircuitError(CircuitFault.noConvergence);
+      if (!_newton(200)) {
+        if (depth >= 4) throw CircuitError(CircuitFault.noConvergence);
+        ctx.t -= h;
+        ctx.x.setAll(0, save);
+        for (var i = 0; i < 4; i++) {
+          ctx.first = true;
+          _step(h / 4, depth + 1);
+        }
+        ctx.first = true;
+        return;
+      }
     }
     var jump = false;
     for (final d in devs) {
