@@ -7,17 +7,12 @@ typedef Deriv = List<double> Function(double t, List<double> y);
 /// Една стъпка по класическия метод на Рунге–Кута от 4-ти ред.
 List<double> rk4(Deriv f, double t, List<double> y, double h) {
   final n = y.length;
-  List<double> ax(List<double> k, double c) =>
-      List.generate(n, (i) => y[i] + c * k[i], growable: false);
+  List<double> ax(List<double> k, double c) => List.generate(n, (i) => y[i] + c * k[i], growable: false);
   final k1 = f(t, y);
   final k2 = f(t + h / 2, ax(k1, h / 2));
   final k3 = f(t + h / 2, ax(k2, h / 2));
   final k4 = f(t + h, ax(k3, h));
-  return List.generate(
-    n,
-    (i) => y[i] + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]),
-    growable: false,
-  );
+  return List.generate(n, (i) => y[i] + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]), growable: false);
 }
 
 /// Интегрира ОДУ с фиксирана стъпка и позволява превъртане във времето.
@@ -113,23 +108,13 @@ double erfc(double x) {
                                 (0.09678418 +
                                     t *
                                         (-0.18628806 +
-                                            t *
-                                                (0.27886807 +
-                                                    t *
-                                                        (-1.13520398 +
-                                                            t *
-                                                                (1.48851587 +
-                                                                    t *
-                                                                        (-0.82215223 +
-                                                                            t * 0.17087277)))))))),
+                                            t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))),
       );
   return x >= 0 ? r : 2 - r;
 }
 
 /// Функция на Бесел J₀/J₁/… от цял ред чрез интегралното представяне.
-double besselJ(int n, double x) =>
-    simpson((t) => math.cos(n * t - x * math.sin(t)), 0, math.pi, 120) /
-    math.pi;
+double besselJ(int n, double x) => simpson((t) => math.cos(n * t - x * math.sin(t)), 0, math.pi, 120) / math.pi;
 
 /// Детерминиран псевдослучаен генератор за повторими визуализации.
 class Rng {

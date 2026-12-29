@@ -1,0 +1,392 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/rendering.dart' show CustomPainter;
+
+import '../circuit_solver/engine.dart';
+import '../core/format.dart';
+import '../electronics/parts.dart';
+import '../electronics/schematic.dart';
+import '../simulation_engine/circuit_runtime.dart';
+import '../simulation_engine/continuous_flow.dart';
+import '../simulation_engine/flow_graph.dart';
+import '../simulation_engine/flow_timeline.dart';
+import 'palette.dart';
+import 'part_painter.dart';
+import 'pen.dart' show RenderQuality;
+
+/// Цвят на компонент; при светодиод – действителният цвят на светлината.
+Color partColor(Part p) => displayColor(p.type, p.id, p.p);
+
+/// Преобразува координати от мрежата на схемата към екрана. Използва се
+/// едновременно за проводниците, символите и маркерите, затова те не могат
+/// да се разминат при мащабиране или завъртане на екрана.
+class SchematicTransform {
+  SchematicTransform(this.scale, this.offset);
+  factory SchematicTransform.fit(Schematic s, Size size, {double pad = 1.6, double maxScale = 34}) {
+    final (x0, y0, x1, y1) = s.bounds;
+    final w = x1 - x0 + 2 * pad, h = y1 - y0 + 2 * pad;
+    final k = math.min(math.min(size.width / w, size.height / h), maxScale);
+    return SchematicTransform(k, Offset(size.width / 2 - (x0 + x1) / 2 * k, size.height / 2 - (y0 + y1) / 2 * k));
+  }
+  final double scale;
+  final Offset offset;
+  Offset of(double x, double y) => Offset(x * scale, y * scale) + offset;
+  Offset fp(FP p) => of(p.x, p.y);
+  Offset inverse(Offset o) => (o - offset) / scale;
+}
+
+/// Рисува схемата с динамичното поведение на компонентите и маркерите.
+class CircuitPainter extends CustomPainter {
+  CircuitPainter({
+    required this.rt,
+    required this.time,
+    required this.tick,
+    required this.q,
+    this.labels = true,
+    this.focus = const {},
+    this.selected,
+    this.transform,
+    this.started = true,
+    this.markerScale = 1,
+    this.editable,
+    this.liveSnap,
+    this.livePhase,
+    super.repaint,
+  });
+
+  final CircuitRuntime? rt;
+
+  /// Време на демонстрацията; чете се при изчертаване.
+  final ValueGetter<double> time;
+
+  /// Реално време за визуални пулсации.
+  final ValueGetter<double> tick;
+  final RenderQuality q;
+  final bool labels;
+  final Set<String> focus;
+  final String? selected;
+  final SchematicTransform? transform;
+  final bool started;
+  final double markerScale;
+
+  /// Схема без решение (редактор или грешка).
+  final Schematic? editable;
+
+  /// Моментно състояние от непрекъснатата симулация в лабораторията.
+  final Snapshot? Function()? liveSnap;
+  final double Function(int branch)? livePhase;
+
+  static const wireColor = Color(0xFF7F9BB8);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sch = editable ?? rt!.sch;
+    final tr = transform ?? SchematicTransform.fit(sch, size);
+    final t = time();
+    final ok = rt != null && rt!.error == null;
+    _wires(canvas, tr, sch, ok);
+    Snapshot? snap;
+    if (ok) snap = liveSnap != null ? liveSnap!() : (started ? rt!.snapshotAt(t) : null);
+    for (var k = 0; k < sch.parts.length; k++) {
+      final p = sch.parts[k];
+      final active = snap != null && (liveSnap != null || rt!.activated(k, t));
+      final st = snap != null
+          ? rt!.sim.state(k, snap)
+          : PartState(p.id, p.def, p.p, List.filled(p.def.pins.length, 0), List.filled(p.def.pins.length, 0), _idleState(p), 0);
+      canvas.save();
+      final o = tr.of(p.at.x.toDouble(), p.at.y.toDouble());
+      canvas.translate(o.dx, o.dy);
+      canvas.rotate(p.rot * math.pi / 2);
+      canvas.scale(tr.scale);
+      PartPainter(canvas, st, tick(), q, idle: !active, highlight: focus.contains(p.id) || selected == p.id).paint();
+      canvas.restore();
+      _partLabel(canvas, tr, p, active ? st : null);
+    }
+    if (snap != null) {
+      if (liveSnap == null && rt!.sequential(t)) {
+        _sequential(canvas, tr, t - rt!.flowStart);
+      } else {
+        _continuous(canvas, tr, snap, liveSnap != null ? 0 : (rt!.timeline != null ? t - rt!.flowStart - rt!.timeline!.total : t));
+      }
+    }
+  }
+
+  static List<double> _idleState(Part p) => switch (p.type) {
+    'tswitch' || 'pwm' => [p.p['on'] ?? 0],
+    'lamp' => [293.15],
+    _ => const [],
+  };
+
+  void _wires(Canvas c, SchematicTransform tr, Schematic sch, bool ok) {
+    final p = Paint()
+      ..color = wireColor
+      ..strokeWidth = math.max(1.4, tr.scale * .12)
+      ..strokeCap = StrokeCap.round;
+    for (final w in sch.wires) {
+      for (var i = 0; i + 1 < w.pts.length; i++) {
+        c.drawLine(tr.of(w.pts[i].x.toDouble(), w.pts[i].y.toDouble()), tr.of(w.pts[i + 1].x.toDouble(), w.pts[i + 1].y.toDouble()), p);
+      }
+    }
+    if (!ok) return;
+    for (final g in rt!.sim.topo.junctions) {
+      c.drawCircle(tr.of(g.x.toDouble(), g.y.toDouble()), math.max(2.4, tr.scale * .19), Paint()..color = const Color(0xFFB9D0E6));
+    }
+  }
+
+  static final _tp = <String, TextPainter>{};
+  static TextPainter _text(String s, double size, Color c, {bool bold = false}) {
+    final key = '$s|${size.toStringAsFixed(1)}|${c.toARGB32()}|$bold';
+    if (_tp.length > 500) {
+      for (final e in _tp.values) {
+        e.dispose();
+      }
+      _tp.clear();
+    }
+    return _tp.putIfAbsent(
+      key,
+      () => TextPainter(
+        text: TextSpan(
+          text: s,
+          style: TextStyle(
+            fontFamily: 'Manrope',
+            fontFamilyFallback: const ['STIX'],
+            fontSize: size,
+            height: 1.15,
+            fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
+            color: c,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(),
+    );
+  }
+
+  /// Основният параметър на компонента като надпис.
+  static String mainValue(Part p) {
+    final v = p.p;
+    return switch (p.type) {
+      'resistor' || 'ntc' || 'ptc' || 'ldr' || 'pot' || 'rheostat' => fq(v['R']!, 'Ω', 3),
+      'capacitor' || 'elcap' => fq(v['C']!, 'F', 3),
+      'inductor' => fq(v['L']!, 'H', 3),
+      'vdc' || 'battery' || 'pulse' => fq(v['U']!, 'V', 3),
+      'vac' => '${fq(v['U']!, 'V', 3)}, ${fq(v['f']!, 'Hz', 3)}',
+      'idc' => fq(v['I']!, 'A', 3),
+      'zener' || 'tvs' => fq(v['Uz']!, 'V', 3),
+      'fuse' || 'breaker' => fq(v['In']!, 'A', 3),
+      'npn' || 'pnp' => 'β = ${fmt(v['β']!, 3)}',
+      _ => '',
+    };
+  }
+
+  void _partLabel(Canvas c, SchematicTransform tr, Part p, PartState? st) {
+    if (p.type == 'gnd') return;
+    final fs = (tr.scale * .62).clamp(7.5, 15.0);
+    final own = partColor(p);
+    final main = labels ? mainValue(p) : '';
+    final a = _text(main.isEmpty ? p.id : '${p.id}  $main', fs, own, bold: true);
+    final two = p.def.pins.length == 2;
+    final vertical = p.rot.isOdd;
+    var hx = 0.0, hy = 0.0;
+    for (final b in p.def.body) {
+      final g = b.rot(p.rot);
+      hx = math.max(hx, g.x.abs().toDouble());
+      hy = math.max(hy, g.y.abs().toDouble());
+    }
+    final o = tr.of(p.at.x.toDouble(), p.at.y.toDouble());
+    TextPainter? b;
+    if (labels && st != null) {
+      final String s;
+      if (p.type == 'voltmeter') {
+        s = fq(st.u, 'V', 4);
+      } else if (p.type == 'ammeter') {
+        s = fq(_zero(st.cur), 'A', 4);
+      } else if (two) {
+        s = '${fq(_zero(st.u.abs()), 'V', 3)} · ${fq(_zero(st.cur.abs()), 'A', 3)}';
+      } else {
+        s = '';
+      }
+      final m = partMode(st);
+      final txt = [if (s.isNotEmpty) s, if (m != null) m.s].join('\n');
+      if (txt.isNotEmpty) b = _text(txt, fs * .92, C.text);
+    }
+    if (vertical) {
+      final x = o.dx + (two ? 1.25 : hx + .3) * tr.scale;
+      final h = a.height + (b?.height ?? 0);
+      a.paint(c, Offset(x, o.dy - h / 2));
+      b?.paint(c, Offset(x, o.dy - h / 2 + a.height));
+    } else {
+      a.paint(c, Offset(o.dx - a.width / 2, o.dy - (two ? 1.25 : hy + .15) * tr.scale - a.height * (two ? 1 : .9)));
+      b?.paint(c, Offset(o.dx - b.width / 2, o.dy + (two ? 1.15 : hy + .1) * tr.scale));
+    }
+  }
+
+  static double _zero(double v) => v.abs() < 1e-9 ? 0 : v;
+
+  // ── Маркери ──
+
+  double _radius(double i, double max, double scale) => (.20 + .22 * math.sqrt((i / max).clamp(0, 1))) * scale * markerScale;
+
+  /// Маркер: ореол, цветен пръстен и светло ядро.
+  void _marker(Canvas c, Offset o, double r, Color col, [double a = 1]) {
+    if (q.glow) {
+      final g = r * (q.level >= 2 ? 3.4 : 2.4);
+      c.drawCircle(
+        o,
+        g,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              col.withValues(alpha: .75 * a),
+              col.withValues(alpha: .22 * a),
+              col.withValues(alpha: 0),
+            ],
+            stops: const [0, .45, 1],
+          ).createShader(Rect.fromCircle(center: o, radius: g)),
+      );
+    }
+    c.drawCircle(o, r, Paint()..color = col.withValues(alpha: a));
+    c.drawCircle(o, r * .5, Paint()..color = Color.lerp(col, const Color(0xFFFFFFFF), .88)!.withValues(alpha: a));
+  }
+
+  static Color colorOn(FlowLeg l, double d) => Color.lerp(Color(l.colorIn), Color(l.colorOut), colorProgress(l, d))!;
+
+  void _sequential(Canvas c, SchematicTransform tr, double t) {
+    final tl = rt!.timeline!;
+    if (t < 0) return;
+    // Импулси при действителните възли на разделяне и обединяване.
+    for (final p in tl.pulses) {
+      final f = (t - p.t) / .8;
+      if (f < 0 || f > 1) continue;
+      final o = tr.fp(rt!.graph.vertices[p.vertex]);
+      final col = p.merge ? C.green : C.yellow;
+      c.drawCircle(
+        o,
+        tr.scale * (.3 + 1.3 * f),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = tr.scale * .16 * (1 - f)
+          ..color = col.withValues(alpha: (1 - f) * .9),
+      );
+      if (labels && f < .95) {
+        final tp = _text('Σ ${fq(p.current, 'A', 3)}', (tr.scale * .6).clamp(8, 14), col, bold: true);
+        tp.paint(c, o + Offset(-tp.width / 2, tr.scale * .9));
+      }
+    }
+    for (final l in tl.waitingAt(t)) {
+      _marker(c, tr.fp(l.at(l.edge.length)), _radius(l.current, tl.maxCurrent, tr.scale) * (1 + .15 * math.sin(tick() * 8)), Color(l.colorOut));
+    }
+    for (final l in tl.activeAt(t)) {
+      final d = (t - l.t0) / (l.t1 - l.t0) * l.edge.length;
+      if (l.edge.kind == EdgeKind.gap) continue; // през диелектрика няма пренос
+      final r = _radius(l.current, tl.maxCurrent, tr.scale);
+      _trail(c, tr, l, d, r);
+      final o = tr.fp(l.at(d));
+      final col = colorOn(l, d);
+      _marker(c, o, r, col);
+      if (labels) {
+        final tp = _text(fq(l.current, 'A', 3), (tr.scale * .62).clamp(8, 14), Color.lerp(col, const Color(0xFFFFFFFF), .35)!, bold: true);
+        final horizontal = () {
+          final a = l.at(math.max(0, d - .1)), b = l.at(math.min(l.edge.length, d + .1));
+          return (b.x - a.x).abs() >= (b.y - a.y).abs();
+        }();
+        final at = horizontal ? o + Offset(-tp.width / 2, -r * 2 - tp.height) : o + Offset(r * 2.1, -tp.height / 2);
+        final bg = Rect.fromLTWH(at.dx - 3, at.dy - 1, tp.width + 6, tp.height + 2);
+        c.drawRRect(RRect.fromRectAndRadius(bg, const Radius.circular(4)), Paint()..color = C.bg.withValues(alpha: .78));
+        tp.paint(c, at);
+      }
+    }
+  }
+
+  /// Затихваща следа по вече изминатата траектория, включително през
+  /// предходните участъци, с цвета, който маркерът е имал там.
+  void _trail(Canvas c, SchematicTransform tr, FlowLeg leg, double d, double r) {
+    final n = q.level >= 2 ? 16 : (q.level == 1 ? 10 : 6);
+    const len = 2.6;
+    FlowLeg? l = leg;
+    var pos = d;
+    Offset? last = tr.fp(leg.at(d));
+    for (var k = 1; k <= n && l != null; k++) {
+      pos -= len / n;
+      while (l != null && pos < 0) {
+        l = l.prev;
+        if (l != null) pos += l.edge.length;
+      }
+      if (l == null || l.edge.kind == EdgeKind.gap) return;
+      final o = tr.fp(l.at(pos));
+      final f = 1 - k / n;
+      c.drawLine(
+        last!,
+        o,
+        Paint()
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = r * 1.7 * f + .5
+          ..color = colorOn(l, pos).withValues(alpha: .6 * f * f),
+      );
+      last = o;
+    }
+  }
+
+  void _continuous(Canvas c, SchematicTransform tr, Snapshot s, double t) {
+    final g = rt!.graph, f = rt!.flow;
+    final cur = g.currents(s.pins);
+    final max = liveSnap != null ? cur.fold(1e-12, (double m, e) => math.max(m, e.abs())) : rt!.maxCurrent;
+    final th = math.max(FlowGraph.threshold(cur), max * 1e-4);
+    for (var b = 0; b < f.branches.length; b++) {
+      final br = f.branches[b];
+      final i = f.branchCurrent(br, cur);
+      if (i.abs() < th) continue;
+      final phase = livePhase?.call(b) ?? rt!.phase(b, t, cur);
+      final a = (.25 + .75 * math.sqrt((i.abs() / max).clamp(0, 1))).toDouble();
+      final r = _radius(i.abs(), max, tr.scale) * .72;
+      for (final m in f.markers(br, phase, q.level == 0 ? 3.4 : 2.4)) {
+        if (m.edge.kind == EdgeKind.gap) continue;
+        // Плавно появяване в краищата на клона (действителните възли).
+        final edge = math.min(m.s, br.length - m.s);
+        final fade = (edge / .35).clamp(0.0, 1.0);
+        final col = _branchColor(m.edge, m.d, br, i > 0);
+        _marker(c, tr.fp(m.edge.at(m.d)), r * (.6 + .4 * fade), col, a * (.4 + .6 * fade));
+      }
+    }
+  }
+
+  /// Цвят в непрекъснатия поток: последният преминат компонент по
+  /// посоката на тока; вътре в компонента – плавен преход към неговия.
+  Color _branchColor(FlowEdge e, double d, FlowBranch br, bool forward) {
+    final items = br.items;
+    final k = items.indexWhere((x) => x.edge.id == e.id);
+    int? before;
+    if (forward) {
+      for (var j = k - 1; j >= 0 && before == null; j--) {
+        if (items[j].edge.part >= 0) before = items[j].edge.part;
+      }
+    } else {
+      for (var j = k + 1; j < items.length && before == null; j++) {
+        if (items[j].edge.part >= 0) before = items[j].edge.part;
+      }
+    }
+    Color of(int p) => partColor(rt!.sch.parts[p]);
+
+    // Без предходен компонент клонът носи цвета на първия компонент напред;
+    // източниците не оцветяват потока.
+    int? ahead;
+    final src = before != null && rt!.sch.parts[before].def.source;
+    if (before == null || src) {
+      for (final x in forward ? items.skip(k) : items.take(k + 1).toList().reversed) {
+        if (!src && x.edge.part >= 0 && !rt!.sch.parts[x.edge.part].def.source) {
+          ahead = x.edge.part;
+          break;
+        }
+      }
+    }
+    final base = before != null && !src ? of(before) : (ahead != null ? of(ahead) : C.teal);
+    if (e.part < 0) return base;
+    final along = (items[k].rev ? e.length - d : d);
+    final x = (((forward ? along : e.length - along) / e.length - .12) / .45).clamp(0.0, 1.0);
+    return Color.lerp(base, of(e.part), x * x * (3 - 2 * x))!;
+  }
+
+  @override
+  bool shouldRepaint(CircuitPainter old) => true;
+}

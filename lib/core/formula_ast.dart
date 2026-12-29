@@ -158,8 +158,7 @@ class FormulaParser {
   }
 
   void _expect(String c) {
-    if (_i >= src.length || src[_i] != c)
-      throw FormulaError('expected $c in $src');
+    if (_i >= src.length || src[_i] != c) throw FormulaError('expected $c in $src');
     _i++;
   }
 
@@ -177,17 +176,14 @@ class FormulaParser {
     return s;
   }
 
-  static bool _digit(String c) =>
-      c.compareTo('0') >= 0 && c.compareTo('9') <= 0;
+  static bool _digit(String c) => c.compareTo('0') >= 0 && c.compareTo('9') <= 0;
 
   FNode _atom({bool single = false}) {
     final ch = src[_i];
     if (ch == '\\') return _command();
     if (_digit(ch)) {
       final st = _i++;
-      while (!single &&
-          _i < src.length &&
-          (_digit(src[_i]) || src[_i] == '.')) {
+      while (!single && _i < src.length && (_digit(src[_i]) || src[_i] == '.')) {
         _i++;
       }
       return FNum(src.substring(st, _i));
@@ -212,9 +208,7 @@ class FormulaParser {
     // Символ: буква, евентуално предшествана от Δ и последвана от индекс.
     var base = ch;
     _i++;
-    if (_joiners.contains(ch) &&
-        _i < src.length &&
-        RegExp(r'[\p{L}]', unicode: true).hasMatch(src[_i])) {
+    if (_joiners.contains(ch) && _i < src.length && RegExp(r'[\p{L}]', unicode: true).hasMatch(src[_i])) {
       base += src[_i++];
     }
     while (_i < src.length && (src[_i] == "'" || src[_i] == '′')) {
@@ -249,8 +243,7 @@ class FormulaParser {
     final st = _i;
     while (_i < src.length && RegExp(r'[a-zA-Z0-9]').hasMatch(src[_i])) {
       _i++;
-      if (_funcs.contains(src.substring(st, _i)) &&
-          !_funcs.any((f) => f.length > _i - st && src.startsWith(f, st))) {
+      if (_funcs.contains(src.substring(st, _i)) && !_funcs.any((f) => f.length > _i - st && src.startsWith(f, st))) {
         break;
       }
     }
@@ -279,11 +272,7 @@ class FormulaParser {
       case 'v':
         final raw = _raw();
         final k = raw.indexOf('_');
-        return FSym(
-          k < 0 ? raw : raw.substring(0, k),
-          k < 0 ? null : FText(raw.substring(k + 1)),
-          raw,
-        );
+        return FSym(k < 0 ? raw : raw.substring(0, k), k < 0 ? null : FText(raw.substring(k + 1)), raw);
     }
     throw FormulaError('unknown command \\$name in $src');
   }
@@ -309,18 +298,11 @@ class FormulaEvaluator {
   double eval(FNode n) => switch (n) {
     FRow(:final items) => _sum(items),
     FNum(:final text) => double.parse(text),
-    FSym(:final key) =>
-      lookup(key) ??
-          constantSymbols[key] ??
-          (throw FormulaError('no value for "$key"')),
+    FSym(:final key) => lookup(key) ?? constantSymbols[key] ?? (throw FormulaError('no value for "$key"')),
     FFrac(:final num, :final den) => eval(num) / eval(den),
-    FSqrt(:final arg, :final index) =>
-      index == null
-          ? math.sqrt(eval(arg))
-          : math.pow(eval(arg), 1 / eval(index)).toDouble(),
+    FSqrt(:final arg, :final index) => index == null ? math.sqrt(eval(arg)) : math.pow(eval(arg), 1 / eval(index)).toDouble(),
     FPow(:final base, :final exp) => math.pow(eval(base), eval(exp)).toDouble(),
-    FGroup(:final open, :final inner) =>
-      open == '|' ? eval(inner).abs() : eval(inner),
+    FGroup(:final open, :final inner) => open == '|' ? eval(inner).abs() : eval(inner),
     FExp(:final arg) => math.exp(eval(arg)),
     FColor(:final inner) => eval(inner),
     FAccent(:final inner) => eval(inner),
@@ -421,10 +403,7 @@ class FormulaSubstitution {
     FSym() => _sym(n),
     FFrac(:final num, :final den) => FFrac(apply(num), apply(den)),
     FSqrt(:final arg, :final index) => FSqrt(apply(arg), index),
-    FPow(:final base, :final exp) => FPow(
-      _paren(apply(base), base),
-      apply(exp),
-    ),
+    FPow(:final base, :final exp) => FPow(_paren(apply(base), base), apply(exp)),
     FGroup(:final open, :final inner) => _group(open, inner),
     FExp(:final arg) => FExp(apply(arg)),
     FColor(:final tag, :final inner) => FColor(tag, apply(inner)),
@@ -434,8 +413,7 @@ class FormulaSubstitution {
 
   FNode _group(String open, FNode inner) => FGroup(open, apply(inner));
 
-  FNode _paren(FNode sub, FNode original) =>
-      sub is FRow && original is! FGroup ? FGroup('(', sub) : sub;
+  FNode _paren(FNode sub, FNode original) => sub is FRow && original is! FGroup ? FGroup('(', sub) : sub;
 
   FNode _sym(FSym s) {
     var v = lookup(s.key);
@@ -479,15 +457,10 @@ class FormulaSubstitution {
     for (final it in items) {
       final a = apply(it);
       final changed = !identical(a, it) && _strip(it) is! FGroup;
-      if (out.isNotEmpty &&
-          _endsFactor(out.last) &&
-          _endsFactor(a) &&
-          _strip(a) is! FText) {
+      if (out.isNotEmpty && _endsFactor(out.last) && _endsFactor(a) && _strip(a) is! FText) {
         final numeric = _startsNumeric(a) || (changed || changedPrev);
         if (numeric) out.add(const FOp('·'));
-      } else if (_strip(a) is FFunc &&
-          out.isNotEmpty &&
-          _endsFactor(out.last)) {
+      } else if (_strip(a) is FFunc && out.isNotEmpty && _endsFactor(out.last)) {
         out.add(const FOp('·'));
       }
       out.add(a);

@@ -11,15 +11,7 @@ enum EdgeKind { wire, device, gap }
 /// Ориентирано ребро от графа на тока: участък от проводник или вътрешен
 /// път в компонент. Геометрията съвпада с изчертаната.
 class FlowEdge {
-  FlowEdge(
-    this.id,
-    this.from,
-    this.to,
-    this.pts,
-    this.kind, {
-    this.part = -1,
-    this.sourceLike = false,
-  }) {
+  FlowEdge(this.id, this.from, this.to, this.pts, this.kind, {this.part = -1, this.sourceLike = false}) {
     var s = 0.0;
     cum = [0];
     for (var i = 1; i < pts.length; i++) {
@@ -54,8 +46,7 @@ class FlowEdge {
     return (x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k);
   }
 
-  static double _dist(FP a, FP b) =>
-      math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+  static double _dist(FP a, FP b) => math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 }
 
 /// Граф на тока за произволна схема. Строи се еднократно от топологията;
@@ -73,27 +64,12 @@ class FlowGraph {
         // Вътрешните точки са частни за компонента и не се смесват с
         // проводник, който минава под тялото му.
         int key(int i) {
-          final isPin = p.pinPoints.any(
-            (g) =>
-                (g.x - pts[i].x).abs() < 1e-9 && (g.y - pts[i].y).abs() < 1e-9,
-          );
+          final isPin = p.pinPoints.any((g) => (g.x - pts[i].x).abs() < 1e-9 && (g.y - pts[i].y).abs() < 1e-9);
           return isPin ? _v(pts[i]) : _inner(k, pts[i]);
         }
 
-        _add(
-          key(0),
-          key(pts.length - 1),
-          pts,
-          path.gap ? EdgeKind.gap : EdgeKind.device,
-          part: k,
-          sourceLike: p.def.source,
-        );
-        _pathRef.add((
-          edge: edges.length - 1,
-          part: k,
-          pin: path.pin,
-          sign: path.out ? -1.0 : 1.0,
-        ));
+        _add(key(0), key(pts.length - 1), pts, path.gap ? EdgeKind.gap : EdgeKind.device, part: k, sourceLike: p.def.source);
+        _pathRef.add((edge: edges.length - 1, part: k, pin: path.pin, sign: path.out ? -1.0 : 1.0));
       }
     }
   }
@@ -123,19 +99,10 @@ class FlowGraph {
     return vertices.length - 1;
   });
   int _v(FP p) => _id('${p.x.toStringAsFixed(3)},${p.y.toStringAsFixed(3)}', p);
-  int _inner(int k, FP p) =>
-      _id('$k:${p.x.toStringAsFixed(3)},${p.y.toStringAsFixed(3)}', p);
+  int _inner(int k, FP p) => _id('$k:${p.x.toStringAsFixed(3)},${p.y.toStringAsFixed(3)}', p);
 
-  void _add(
-    int a,
-    int b,
-    List<FP> pts,
-    EdgeKind kind, {
-    int part = -1,
-    bool sourceLike = false,
-  }) => edges.add(
-    FlowEdge(edges.length, a, b, pts, kind, part: part, sourceLike: sourceLike),
-  );
+  void _add(int a, int b, List<FP> pts, EdgeKind kind, {int part = -1, bool sourceLike = false}) =>
+      edges.add(FlowEdge(edges.length, a, b, pts, kind, part: part, sourceLike: sourceLike));
 
   /// Ток по всяко ребро, положителен по посоката from→to.
   List<double> currents(List<List<double>> pins) {

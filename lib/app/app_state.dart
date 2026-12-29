@@ -1,0 +1,162 @@
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+
+import '../core/tx.dart';
+import '../storage/store.dart';
+import '../visualizations/pen.dart' show RenderQuality;
+
+enum GraphicsProfile {
+  low(Tx('Ниско', 'Low')),
+  medium(Tx('Средно', 'Medium')),
+  high(Tx('Високо', 'High')),
+  max(Tx('Максимално', 'Maximum')),
+  auto(Tx('Автоматично', 'Automatic'));
+
+  const GraphicsProfile(this.label);
+  final Tx label;
+}
+
+/// Настройки, любими, последно разглеждани и запазени параметри.
+class AppState extends ChangeNotifier {
+  AppState(this.store) {
+    final m = store.read('settings');
+    if (m is Map) _load(m.cast<String, dynamic>());
+    Lang.current = lang;
+    _fav.addAll(_strings('favorites'));
+    _recent.addAll(_strings('recent'));
+  }
+
+  final Store store;
+
+  String lang = 'bg';
+  bool dark = true;
+  double textScale = 1;
+  double formulaScale = 1;
+  GraphicsProfile profile = GraphicsProfile.auto;
+  double speed = 1;
+  int maxFps = 60;
+  double particles = 1;
+  bool glow = true;
+  bool reducedLoad = false;
+  bool batterySaver = false;
+  bool reducedMotion = false;
+
+  final List<String> _fav = [], _recent = [];
+  List<String> get favorites => List.unmodifiable(_fav);
+  List<String> get recent => List.unmodifiable(_recent);
+
+  /// Ниво, избрано от автоматичния профил според измереното време за кадър.
+  int _autoLevel = 2;
+
+  List<String> _strings(String k) {
+    final v = store.read(k);
+    return v is List ? v.whereType<String>().toList() : [];
+  }
+
+  static double _num(Object? v, double def, double lo, double hi) => v is num ? v.toDouble().clamp(lo, hi) : def;
+
+  void _load(Map<String, dynamic> m) {
+    lang = m['lang'] == 'en' ? 'en' : 'bg';
+    dark = m['dark'] is bool ? m['dark'] as bool : true;
+    textScale = _num(m['textScale'], 1, .8, 1.6);
+    formulaScale = _num(m['formulaScale'], 1, .8, 1.8);
+    profile = GraphicsProfile.values.asNameMap()[m['profile']] ?? GraphicsProfile.auto;
+    speed = _num(m['speed'], 1, .25, 3);
+    maxFps = _num(m['maxFps'], 60, 15, 120).round();
+    particles = _num(m['particles'], 1, .2, 2);
+    glow = m['glow'] != false;
+    reducedLoad = m['reducedLoad'] == true;
+    batterySaver = m['batterySaver'] == true;
+    reducedMotion = m['reducedMotion'] == true;
+  }
+
+  Map<String, Object> toJson() => {
+    'lang': lang, 'dark': dark, 'textScale': textScale, 'formulaScale': formulaScale, //
+    'profile': profile.name, 'speed': speed, 'maxFps': maxFps, 'particles': particles,
+    'glow': glow, 'reducedLoad': reducedLoad, 'batterySaver': batterySaver, 'reducedMotion': reducedMotion,
+  };
+
+  void update(void Function(AppState s) f) {
+    f(this);
+    Lang.current = lang;
+    store.write('settings', toJson());
+    notifyListeners();
+  }
+
+  void resetSettings() => update((s) => s._load(const {}));
+
+  int get _level {
+    final base = profile == GraphicsProfile.auto ? _autoLevel : profile.index;
+    if (reducedLoad) return 0;
+    return batterySaver && base > 1 ? 1 : base;
+  }
+
+  /// Качеството засяга само украсата – никога стойностите или маркерите.
+  RenderQuality get quality => RenderQuality(level: _level, glow: glow && _level > 0, particles: particles * const [.4, .7, 1.0, 1.5][_level]);
+
+  int get effectiveFps => batterySaver ? 30 : (reducedLoad ? maxFps.clamp(15, 30) : maxFps);
+
+  bool isFavorite(String id) => _fav.contains(id);
+  void toggleFavorite(String id) {
+    _fav.contains(id) ? _fav.remove(id) : _fav.insert(0, id);
+    store.write('favorites', _fav);
+    notifyListeners();
+  }
+
+  void visited(String id) {
+    _recent
+      ..remove(id)
+      ..insert(0, id);
+    if (_recent.length > 20) _recent.removeLast();
+    store.write('recent', _recent);
+    notifyListeners();
+  }
+
+  void clearRecent() {
+    _recent.clear();
+    store.write('recent', _recent);
+    notifyListeners();
+  }
+
+  /// Запазени параметри на експеримент (по запис и демонстрация).
+  Map<String, double> savedParams(String key) {
+    final v = store.read('params/$key');
+    return v is Map
+        ? {
+            for (final e in v.entries)
+              if (e.value is num) '${e.key}': (e.value as num).toDouble(),
+          }
+        : {};
+  }
+
+  void saveParams(String key, Map<String, double>? p) => store.write('params/$key', p);
+
+  // ── Автоматичен графичен профил ──
+
+  final List<double> _frames = [];
+  void watchFrames() => SchedulerBinding.instance.addTimingsCallback(_timings);
+
+  void _timings(List<FrameTiming> l) {
+    if (profile != GraphicsProfile.auto) return;
+    for (final f in l) {
+      _frames.add(f.totalSpan.inMicroseconds / 1000 - f.vsyncOverhead.inMicroseconds / 1000);
+    }
+    if (_frames.length < 90) return;
+    _frames.sort();
+    final p80 = _frames[(_frames.length * .8).floor()];
+    _frames.clear();
+    final next = p80 > 22 ? _autoLevel - 1 : (p80 < 9 ? _autoLevel + 1 : _autoLevel);
+    final v = next.clamp(0, 2);
+    if (v != _autoLevel) {
+      _autoLevel = v;
+      notifyListeners();
+    }
+  }
+
+  static AppState of(BuildContext c) => c.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+  static AppState read(BuildContext c) => c.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}
+
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child}) : super(notifier: state);
+}

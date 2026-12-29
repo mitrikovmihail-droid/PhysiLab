@@ -82,10 +82,17 @@ class DcExplainer {
     final during = <(int, CalcStep)>[];
     final after = <CalcStep>[];
     if (flow.legs.isEmpty) {
-      before.add(CalcStep(const Tx('Веригата е отворена', 'The circuit is open'),
-          formula: 'I = 0', lawOnly: true,
-          note: const Tx('Няма затворен път, по който да тече ток. Напрежението на източника се появява върху прекъснатото място.',
-              'There is no closed path for current. The source voltage appears across the break.')));
+      before.add(
+        CalcStep(
+          const Tx('Веригата е отворена', 'The circuit is open'),
+          formula: 'I = 0',
+          lawOnly: true,
+          note: const Tx(
+            'Няма затворен път, по който да тече ток. Напрежението на източника се появява върху прекъснатото място.',
+            'There is no closed path for current. The source voltage appears across the break.',
+          ),
+        ),
+      );
       return (before: before, during: during, after: after);
     }
     final red = _reduce();
@@ -144,22 +151,32 @@ class DcExplainer {
 
     void add(_Eq q, String formula) {
       env[q.key] = q.r;
-      steps.add(CalcStep(
-          q.series
-              ? Tx('Последователно: ${_ids(q.kids)}', 'Series: ${_ids(q.kids)}')
-              : Tx('Паралелно: ${_ids(q.kids)}', 'Parallel: ${_ids(q.kids)}'),
-          formula: '${q.sym} = $formula', vars: env, unit: 'Ω', focus: q.parts,
+      steps.add(
+        CalcStep(
+          q.series ? Tx('Последователно: ${_ids(q.kids)}', 'Series: ${_ids(q.kids)}') : Tx('Паралелно: ${_ids(q.kids)}', 'Parallel: ${_ids(q.kids)}'),
+          formula: '${q.sym} = $formula',
+          vars: env,
+          unit: 'Ω',
+          focus: q.parts,
           note: q.series
-              ? const Tx('През последователно свързаните елементи тече един и същ ток, затова съпротивленията се събират.',
-                  'The same current flows through series elements, so their resistances add.')
-              : const Tx('Паралелните клонове имат общо напрежение; събират се проводимостите 1/R.',
-                  'Parallel branches share the same voltage; the conductances 1/R add.')));
+              ? const Tx(
+                  'През последователно свързаните елементи тече един и същ ток, затова съпротивленията се събират.',
+                  'The same current flows through series elements, so their resistances add.',
+                )
+              : const Tx(
+                  'Паралелните клонове имат общо напрежение; събират се проводимостите 1/R.',
+                  'Parallel branches share the same voltage; the conductances 1/R add.',
+                ),
+        ),
+      );
     }
 
     while (net.length > 1) {
       var changed = false;
       // Последователни вериги: максимална поредица през възли от степен 2.
-      for (final n in {for (final e in net) ...[e.a, e.b]}) {
+      for (final n in {
+        for (final e in net) ...[e.a, e.b],
+      }) {
         if (n == top || n == bot) continue;
         final at = net.where((e) => e.a == n || e.b == n).toList();
         if (at.length != 2 || at[0].a == at[0].b) continue;
@@ -187,7 +204,11 @@ class DcExplainer {
         final key = 'R_s${++ns}', sym = 'R_{s$ns}';
         final q = _Eq(key, sym, chain.fold(0.0, (s, e) => s + e.r), l, r, chain, true);
         add(q, chain.map((e) => e.sym).join(' + '));
-        net = [for (final e in net) if (!chain.contains(e)) e, q];
+        net = [
+          for (final e in net)
+            if (!chain.contains(e)) e,
+          q,
+        ];
         changed = true;
         break;
       }
@@ -203,11 +224,16 @@ class DcExplainer {
         final key = 'R_p${++np}', sym = 'R_{p$np}';
         final q = _Eq(key, sym, rEq, g.first.a, g.first.b, g);
         add(
-            q,
-            g.length == 2
-                ? '\\frac{${g[0].sym} ${g[1].sym}}{${g[0].sym} + ${g[1].sym}}'
-                : '\\frac{1}{${g.map((e) => '\\frac{1}{${e.sym}}').join(' + ')}}');
-        net = [for (final e in net) if (!g.contains(e)) e, q];
+          q,
+          g.length == 2
+              ? '\\frac{${g[0].sym} ${g[1].sym}}{${g[0].sym} + ${g[1].sym}}'
+              : '\\frac{1}{${g.map((e) => '\\frac{1}{${e.sym}}').join(' + ')}}',
+        );
+        net = [
+          for (final e in net)
+            if (!g.contains(e)) e,
+          q,
+        ];
         changed = true;
         break;
       }
@@ -218,13 +244,25 @@ class DcExplainer {
     final u = symOf(s.id), ri = s.p['r'];
     env['I'] = env['I_${s.id}']!;
     if (ri != null) env['r'] = ri;
-    steps.add(CalcStep(const Tx('Общ ток от закона на Ом', 'Total current from Ohm’s law'),
+    steps.add(
+      CalcStep(
+        const Tx('Общ ток от закона на Ом', 'Total current from Ohm’s law'),
         formula: ri == null ? 'I = \\frac{$u}{${root.sym}}' : 'I = \\frac{$u}{${root.sym} + r}',
-        vars: env, unit: 'A', focus: {s.id}, tol: 1e-4,
+        vars: env,
+        unit: 'A',
+        focus: {s.id},
+        tol: 1e-4,
         note: ri == null
-            ? Tx('Цялата верига е еквивалентна на едно съпротивление ${_plain(root)}.', 'The whole circuit is equivalent to a single resistance ${_plain(root)}.')
-            : const Tx('Вътрешното съпротивление r на батерията е последователно с външната верига.',
-                'The battery’s internal resistance r is in series with the external circuit.')));
+            ? Tx(
+                'Цялата верига е еквивалентна на едно съпротивление ${_plain(root)}.',
+                'The whole circuit is equivalent to a single resistance ${_plain(root)}.',
+              )
+            : const Tx(
+                'Вътрешното съпротивление r на батерията е последователно с външната верига.',
+                'The battery’s internal resistance r is in series with the external circuit.',
+              ),
+      ),
+    );
     return (root: root, steps: steps);
   }
 
@@ -240,17 +278,34 @@ class DcExplainer {
         final k = sim.indexOf(e.id!);
         final i = iSym(e.id!), u = uSym(e.id!);
         if (volt != null) {
-          out.add((k, CalcStep(Tx('Ток през ${e.id}', 'Current through ${e.id}'),
-              formula: '$i = \\frac{$volt}{${e.sym}}', vars: env, unit: 'A', focus: {e.id!}, tol: 1e-4)));
+          out.add((
+            k,
+            CalcStep(
+              Tx('Ток през ${e.id}', 'Current through ${e.id}'),
+              formula: '$i = \\frac{$volt}{${e.sym}}',
+              vars: env,
+              unit: 'A',
+              focus: {e.id!},
+              tol: 1e-4,
+            ),
+          ));
         } else {
-          out.add((k, CalcStep(Tx('Напрежение върху ${e.id}', 'Voltage across ${e.id}'),
-              formula: '$u = $cur ${e.sym}', vars: env, unit: 'V', focus: {e.id!}, tol: 1e-4,
-              note: Tx('Токът през ${e.id} е $curKey.', 'The current through ${e.id} is $curKey.'))));
+          out.add((
+            k,
+            CalcStep(
+              Tx('Напрежение върху ${e.id}', 'Voltage across ${e.id}'),
+              formula: '$u = $cur ${e.sym}',
+              vars: env,
+              unit: 'V',
+              focus: {e.id!},
+              tol: 1e-4,
+              note: Tx('Токът през ${e.id} е $curKey.', 'The current through ${e.id} is $curKey.'),
+            ),
+          ));
         }
         return;
       }
-      final first = e.kids.expand((c) => c.parts).map(sim.indexOf).reduce(
-          (a, b) => (flow.arrivals[a] ?? 1e9) <= (flow.arrivals[b] ?? 1e9) ? a : b);
+      final first = e.kids.expand((c) => c.parts).map(sim.indexOf).reduce((a, b) => (flow.arrivals[a] ?? 1e9) <= (flow.arrivals[b] ?? 1e9) ? a : b);
       if (e.series) {
         var c = cur, ck = curKey;
         if (volt != null) {
@@ -260,8 +315,17 @@ class DcExplainer {
           ck = 'I$n';
           env['I_$n'] = env['I_${e.parts.first}']!;
           env['I_$n'] = _currentOf(e);
-          out.add((first, CalcStep(Tx('Ток в клона с ${_ids(e.kids)}', 'Current in the branch with ${_ids(e.kids)}'),
-              formula: '$c = \\frac{$volt}{${e.sym}}', vars: env, unit: 'A', focus: e.parts, tol: 1e-4)));
+          out.add((
+            first,
+            CalcStep(
+              Tx('Ток в клона с ${_ids(e.kids)}', 'Current in the branch with ${_ids(e.kids)}'),
+              formula: '$c = \\frac{$volt}{${e.sym}}',
+              vars: env,
+              unit: 'A',
+              focus: e.parts,
+              tol: 1e-4,
+            ),
+          ));
         }
         for (final kid in e.kids) {
           walk(kid, c, ck, null);
@@ -272,9 +336,18 @@ class DcExplainer {
           final n = _plain(e).substring(1);
           v = 'U_{$n}';
           env['U_$n'] = _currentOf(e) * e.r;
-          out.add((first, CalcStep(Tx('Напрежение върху паралелната група', 'Voltage across the parallel group'),
-              formula: '$v = $cur ${e.sym}', vars: env, unit: 'V', focus: e.parts, tol: 1e-4,
-              note: const Tx('Общо за всички клонове на групата.', 'Common to all branches of the group.'))));
+          out.add((
+            first,
+            CalcStep(
+              Tx('Напрежение върху паралелната група', 'Voltage across the parallel group'),
+              formula: '$v = $cur ${e.sym}',
+              vars: env,
+              unit: 'V',
+              focus: e.parts,
+              tol: 1e-4,
+              note: const Tx('Общо за всички клонове на групата.', 'Common to all branches of the group.'),
+            ),
+          ));
         }
         for (final kid in e.kids) {
           walk(kid, '', '', v);
@@ -287,9 +360,8 @@ class DcExplainer {
     return out;
   }
 
-  double _currentOf(_Eq e) => e.id != null
-      ? env['I_${e.id}']!
-      : (e.series ? _currentOf(e.kids.first) : e.kids.fold(0.0, (s, k) => s + _currentOf(k)));
+  double _currentOf(_Eq e) =>
+      e.id != null ? env['I_${e.id}']! : (e.series ? _currentOf(e.kids.first) : e.kids.fold(0.0, (s, k) => s + _currentOf(k)));
 
   // ── Общ случай ──
 
@@ -300,11 +372,16 @@ class DcExplainer {
       v['φ_$n'] = snap.v[n];
       parts.add('φ_{$n}');
     }
-    return CalcStep(const Tx('Метод на възловите потенциали', 'Nodal analysis'),
-        formula: '∑_k I_k = 0', lawOnly: true, vars: v,
-        note: const Tx(
-            'Схемата не се свежда само до последователни и паралелни съпротивления. За всеки възел се записва първият закон на Кирхоф, а нелинейните елементи се решават итеративно (Нютон–Рафсън).',
-            'The circuit does not reduce to series and parallel resistances alone. Kirchhoff’s current law is written for every node; nonlinear elements are solved iteratively (Newton–Raphson).'));
+    return CalcStep(
+      const Tx('Метод на възловите потенциали', 'Nodal analysis'),
+      formula: '∑_k I_k = 0',
+      lawOnly: true,
+      vars: v,
+      note: const Tx(
+        'Схемата не се свежда само до последователни и паралелни съпротивления. За всеки възел се записва първият закон на Кирхоф, а нелинейните елементи се решават итеративно (Нютон–Рафсън).',
+        'The circuit does not reduce to series and parallel resistances alone. Kirchhoff’s current law is written for every node; nonlinear elements are solved iteratively (Newton–Raphson).',
+      ),
+    );
   }
 
   List<(int, CalcStep)> _deviceSteps({required bool skipResistors}) {
@@ -340,11 +417,20 @@ class DcExplainer {
       final one = ins.length == 1 ? ins : outs, many = ins.length == 1 ? outs : ins;
       if (one.length != 1) continue;
       final v = {for (final e in l) 'I_${e.$1}': e.$2.abs()};
-      out.add(CalcStep(const Tx('Проверка: първи закон на Кирхоф', 'Check: Kirchhoff’s current law'),
-          formula: 'I_{${one.single.$1}} = ${many.map((e) => 'I_{${e.$1}}').join(' + ')}', vars: v, unit: 'A', tol: 1e-4,
+      out.add(
+        CalcStep(
+          const Tx('Проверка: първи закон на Кирхоф', 'Check: Kirchhoff’s current law'),
+          formula: 'I_{${one.single.$1}} = ${many.map((e) => 'I_{${e.$1}}').join(' + ')}',
+          vars: v,
+          unit: 'A',
+          tol: 1e-4,
           focus: {for (final e in l) e.$1.split('.').first},
-          note: const Tx('Сумата на влизащите във възела токове е равна на сумата на излизащите.',
-              'The sum of currents entering the node equals the sum leaving it.')));
+          note: const Tx(
+            'Сумата на влизащите във възела токове е равна на сумата на излизащите.',
+            'The sum of currents entering the node equals the sum leaving it.',
+          ),
+        ),
+      );
     }
     return out;
   }
@@ -377,11 +463,18 @@ class DcExplainer {
       sum += drop;
     }
     if (terms.length < 2 || (sum - u.abs()).abs() > 1e-3 * u.abs()) return null;
-    return CalcStep(const Tx('Проверка: втори закон на Кирхоф', 'Check: Kirchhoff’s voltage law'),
-        formula: 'U = ${terms.join(' ')}', vars: v, unit: 'V', tol: 2e-3,
-        focus: {for (final k in path) sim.sch.parts[k].id},
-        note: const Tx('Падовете на напрежение по затворения контур се уравновесяват с напрежението на източника.',
-            'Voltage drops around the closed loop balance the source voltage.'));
+    return CalcStep(
+      const Tx('Проверка: втори закон на Кирхоф', 'Check: Kirchhoff’s voltage law'),
+      formula: 'U = ${terms.join(' ')}',
+      vars: v,
+      unit: 'V',
+      tol: 2e-3,
+      focus: {for (final k in path) sim.sch.parts[k].id},
+      note: const Tx(
+        'Падовете на напрежение по затворения контур се уравновесяват с напрежението на източника.',
+        'Voltage drops around the closed loop balance the source voltage.',
+      ),
+    );
   }
 
   String? _mainSource() {
@@ -407,19 +500,38 @@ class DcExplainer {
     }
     final hidden = sim.sch.parts.any((p) => p.type == 'opamp' || p.type == 'comparator');
     if (hidden) {
-      return CalcStep(const Tx('Мощност в товарите', 'Power in the loads'), formula: 'P = ∑_k U_k I_k', lawOnly: true,
-          note: const Tx('Операционният усилвател черпи енергия от собственото си захранване, което не е начертано.',
-              'The operational amplifier draws energy from its own supply, which is not drawn.'));
+      return CalcStep(
+        const Tx('Мощност в товарите', 'Power in the loads'),
+        formula: 'P = ∑_k U_k I_k',
+        lawOnly: true,
+        note: const Tx(
+          'Операционният усилвател черпи енергия от собственото си захранване, което не е начертано.',
+          'The operational amplifier draws energy from its own supply, which is not drawn.',
+        ),
+      );
     }
     final src = _mainSource();
     if (src != null && sim.sch.parts.where((p) => p.def.source).length == 1) {
-      return CalcStep(const Tx('Мощност и баланс на енергията', 'Power and energy balance'),
-          formula: 'P = ${uSym(src)} ${iSym(src)}', vars: {...env, 'P': given}, unit: 'W', tol: 1e-4, focus: {src},
-          note: const Tx('Отдадената от източника мощност е равна на сумата от мощностите на всички консуматори.',
-              'The power delivered by the source equals the total power taken by all loads.'));
+      return CalcStep(
+        const Tx('Мощност и баланс на енергията', 'Power and energy balance'),
+        formula: 'P = ${uSym(src)} ${iSym(src)}',
+        vars: {...env, 'P': given},
+        unit: 'W',
+        tol: 1e-4,
+        focus: {src},
+        note: const Tx(
+          'Отдадената от източника мощност е равна на сумата от мощностите на всички консуматори.',
+          'The power delivered by the source equals the total power taken by all loads.',
+        ),
+      );
     }
-    return CalcStep(const Tx('Баланс на мощностите', 'Power balance'),
-        formula: '\\v{P_src} = \\v{P_load}', vars: {'P_src': given, 'P_load': taken}, unit: 'W', tol: 1e-3);
+    return CalcStep(
+      const Tx('Баланс на мощностите', 'Power balance'),
+      formula: '\\v{P_src} = \\v{P_load}',
+      vars: {'P_src': given, 'P_load': taken},
+      unit: 'W',
+      tol: 1e-3,
+    );
   }
 }
 
@@ -437,18 +549,30 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
       final inom = s.p['Inom'];
       if (s.u < 0 && s.p['Uz'] != null && s.cur < -1e-6) {
         return [
-          CalcStep(Tx('$id: работа в област на пробив', '$id: breakdown region'),
-              formula: '$u ≈ U_Z', lawOnly: true, vars: {...env, 'U_Z': s.p['Uz']!}, focus: f,
-              note: Tx('Диодът е включен обратно и поддържа почти постоянно напрежение около U_Z.',
-                  'The diode is reverse-biased and holds an almost constant voltage near U_Z.')),
+          CalcStep(
+            Tx('$id: работа в област на пробив', '$id: breakdown region'),
+            formula: '$u ≈ U_Z',
+            lawOnly: true,
+            vars: {...env, 'U_Z': s.p['Uz']!},
+            focus: f,
+            note: Tx(
+              'Диодът е включен обратно и поддържа почти постоянно напрежение около U_Z.',
+              'The diode is reverse-biased and holds an almost constant voltage near U_Z.',
+            ),
+          ),
         ];
       }
       if (s.cur < 1e-9) {
         return [
-          CalcStep(Tx('$id: диодът е запушен', '$id: the diode is blocking'), formula: '$i ≈ 0', lawOnly: true, focus: f,
-              note: s.u <= 0
-                  ? const Tx('Обратна поляризация: протича само нищожен ток на насищане.', 'Reverse bias: only a negligible saturation current flows.')
-                  : const Tx('Правото напрежение е недостатъчно за забележим ток.', 'The forward voltage is too small for a noticeable current.')),
+          CalcStep(
+            Tx('$id: диодът е запушен', '$id: the diode is blocking'),
+            formula: '$i ≈ 0',
+            lawOnly: true,
+            focus: f,
+            note: s.u <= 0
+                ? const Tx('Обратна поляризация: протича само нищожен ток на насищане.', 'Reverse bias: only a negligible saturation current flows.')
+                : const Tx('Правото напрежение е недостатъчно за забележим ток.', 'The forward voltage is too small for a noticeable current.'),
+          ),
         ];
       }
       final uj = s.u - s.cur * s.p['Rs']!;
@@ -458,28 +582,67 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
         v['I_nom'] = inom;
       }
       return [
-        CalcStep(Tx('$id: уравнение на Шокли', '$id: Shockley equation'), formula: '$i = I_S (\\e{\\frac{U_j}{n U_T}} - 1)', vars: v, unit: 'A', focus: f, tol: 1e-3,
-            note: Tx('U_j = ${_n(uj)} V е напрежението върху самия p–n преход, без пада върху R_s.',
-                'U_j = ${_n(uj)} V is the voltage across the p–n junction itself, excluding the drop on R_s.')),
+        CalcStep(
+          Tx('$id: уравнение на Шокли', '$id: Shockley equation'),
+          formula: '$i = I_S (\\e{\\frac{U_j}{n U_T}} - 1)',
+          vars: v,
+          unit: 'A',
+          focus: f,
+          tol: 1e-3,
+          note: Tx(
+            'U_j = ${_n(uj)} V е напрежението върху самия p–n преход, без пада върху R_s.',
+            'U_j = ${_n(uj)} V is the voltage across the p–n junction itself, excluding the drop on R_s.',
+          ),
+        ),
         if (inom != null)
-          CalcStep(Tx('$id: яркост', '$id: brightness'), formula: 'Φ_{$id} = \\frac{$i}{I_{nom}}', vars: v, focus: f,
-              note: const Tx('В работната област светлинният поток е приблизително пропорционален на тока.',
-                  'In the operating range luminous flux is approximately proportional to current.')),
+          CalcStep(
+            Tx('$id: яркост', '$id: brightness'),
+            formula: 'Φ_{$id} = \\frac{$i}{I_{nom}}',
+            vars: v,
+            focus: f,
+            note: const Tx(
+              'В работната област светлинният поток е приблизително пропорционален на тока.',
+              'In the operating range luminous flux is approximately proportional to current.',
+            ),
+          ),
       ];
     case 'npn' || 'pnp':
       final mode = bjtMode(s);
       final v = {'I_C': s.i[0].abs(), 'I_B': s.i[1].abs(), 'I_E': s.i[2].abs(), 'β': s.p['β']!};
       return [
         if (mode.en == 'active')
-          CalcStep(Tx('$id: активен режим', '$id: active mode'), formula: 'I_C = β I_B', vars: v, unit: 'A', focus: f, tol: 2e-3,
-              note: const Tx('Малък базов ток управлява β пъти по-голям колекторен ток.', 'A small base current controls a collector current β times larger.'))
+          CalcStep(
+            Tx('$id: активен режим', '$id: active mode'),
+            formula: 'I_C = β I_B',
+            vars: v,
+            unit: 'A',
+            focus: f,
+            tol: 2e-3,
+            note: const Tx(
+              'Малък базов ток управлява β пъти по-голям колекторен ток.',
+              'A small base current controls a collector current β times larger.',
+            ),
+          )
         else if (mode.en == 'saturation')
-          CalcStep(Tx('$id: насищане', '$id: saturation'), formula: 'I_C < β I_B', lawOnly: true, vars: v, focus: f,
-              note: Tx('Транзисторът работи като затворен ключ: U_CE = ${_n((s.v[0] - s.v[2]).abs())} V.',
-                  'The transistor acts as a closed switch: U_CE = ${_n((s.v[0] - s.v[2]).abs())} V.'))
+          CalcStep(
+            Tx('$id: насищане', '$id: saturation'),
+            formula: 'I_C < β I_B',
+            lawOnly: true,
+            vars: v,
+            focus: f,
+            note: Tx(
+              'Транзисторът работи като затворен ключ: U_CE = ${_n((s.v[0] - s.v[2]).abs())} V.',
+              'The transistor acts as a closed switch: U_CE = ${_n((s.v[0] - s.v[2]).abs())} V.',
+            ),
+          )
         else
-          CalcStep(Tx('$id: запушен', '$id: cut-off'), formula: 'I_C ≈ 0', lawOnly: true, focus: f,
-              note: const Tx('Няма достатъчен базов ток – ключът е отворен.', 'There is not enough base current – the switch is open.')),
+          CalcStep(
+            Tx('$id: запушен', '$id: cut-off'),
+            formula: 'I_C ≈ 0',
+            lawOnly: true,
+            focus: f,
+            note: const Tx('Няма достатъчен базов ток – ключът е отворен.', 'There is not enough base current – the switch is open.'),
+          ),
         if (mode.en != 'cut-off')
           CalcStep(Tx('$id: ток на емитера', '$id: emitter current'), formula: 'I_E = I_C + I_B', vars: v, unit: 'A', focus: f),
       ];
@@ -491,68 +654,115 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
       };
       final mode = fetMode(s);
       if (mode.en == 'cut-off') {
-        return [
-          CalcStep(Tx('$id: запушен', '$id: cut-off'), formula: 'U_{GS} < U_t ⇒ I_D ≈ 0', lawOnly: true, focus: f),
-        ];
+        return [CalcStep(Tx('$id: запушен', '$id: cut-off'), formula: 'U_{GS} < U_t ⇒ I_D ≈ 0', lawOnly: true, focus: f)];
       }
       return [
-        CalcStep(Tx('$id: ${mode.bg}', '$id: ${mode.en}'),
-            formula: mode.en.startsWith('triode')
-                ? 'I_D = K((U_{GS} - U_t)U_{DS} - \\frac{U_{DS}^2}{2})(1 + λ U_{DS})'
-                : 'I_D = \\frac{K}{2}(U_{GS} - U_t)^2(1 + λ U_{DS})',
-            vars: v, unit: 'A', focus: f, tol: 1e-3,
-            note: const Tx('Токът се управлява от напрежението на гейта; през гейта не тече постоянен ток.',
-                'The current is controlled by the gate voltage; no DC flows into the gate.')),
+        CalcStep(
+          Tx('$id: ${mode.bg}', '$id: ${mode.en}'),
+          formula: mode.en.startsWith('triode')
+              ? 'I_D = K((U_{GS} - U_t)U_{DS} - \\frac{U_{DS}^2}{2})(1 + λ U_{DS})'
+              : 'I_D = \\frac{K}{2}(U_{GS} - U_t)^2(1 + λ U_{DS})',
+          vars: v,
+          unit: 'A',
+          focus: f,
+          tol: 1e-3,
+          note: const Tx(
+            'Токът се управлява от напрежението на гейта; през гейта не тече постоянен ток.',
+            'The current is controlled by the gate voltage; no DC flows into the gate.',
+          ),
+        ),
       ];
     case 'lamp':
       final v = {...env, 'T': s.s[0], 'R_T': LampModel.resistance(s.p, s.s[0]), 'R_n': s.p['Un']! * s.p['Un']! / s.p['Pn']!};
       return [
-        CalcStep(Tx('$id: съпротивление на нагрятата жичка', '$id: hot filament resistance'), formula: 'R_T = R_n (\\frac{T}{2700})^{1.2}', vars: v, unit: 'Ω', focus: f, tol: 1e-4,
-            note: Tx('Жичката е с температура ${_n(s.s[0])} K; студената жичка има много по-малко съпротивление.',
-                'The filament is at ${_n(s.s[0])} K; a cold filament has a far lower resistance.')),
+        CalcStep(
+          Tx('$id: съпротивление на нагрятата жичка', '$id: hot filament resistance'),
+          formula: 'R_T = R_n (\\frac{T}{2700})^{1.2}',
+          vars: v,
+          unit: 'Ω',
+          focus: f,
+          tol: 1e-4,
+          note: Tx(
+            'Жичката е с температура ${_n(s.s[0])} K; студената жичка има много по-малко съпротивление.',
+            'The filament is at ${_n(s.s[0])} K; a cold filament has a far lower resistance.',
+          ),
+        ),
         CalcStep(Tx('$id: мощност', '$id: power'), formula: 'P_{$id} = $u $i', vars: env, unit: 'W', focus: f, tol: 1e-4),
       ];
     case 'motor':
       final v = {...env, 'ω': s.x[1], 'k': s.p['kφ']!, 'R_a': s.p['Ra']!};
       return [
-        CalcStep(Tx('$id: уравнение на котвата', '$id: armature equation'), formula: '$u = $i R_a + k ω', vars: v, unit: 'V', focus: f, tol: 1e-4,
-            note: Tx('Обратното ЕДН kω расте с оборотите и ограничава тока.', 'The back EMF kω grows with speed and limits the current.')),
+        CalcStep(
+          Tx('$id: уравнение на котвата', '$id: armature equation'),
+          formula: '$u = $i R_a + k ω',
+          vars: v,
+          unit: 'V',
+          focus: f,
+          tol: 1e-4,
+          note: Tx('Обратното ЕДН kω расте с оборотите и ограничава тока.', 'The back EMF kω grows with speed and limits the current.'),
+        ),
       ];
     case 'opamp':
       return [
-        CalcStep(Tx('$id: outодно напрежение', '$id: output voltage'),
-            formula: s.s[0] == 0 ? 'U_{out} = A(U_+ - U_-)' : '|U_{out}| = U_s - 1.5', lawOnly: true, focus: f,
-            note: s.s[0] == 0
-                ? Tx('Отрицателната обратна връзка изравнява входовете: разликата е ${_n((s.v[0] - s.v[1]) * 1e6)} µV, а U_out = ${_n(s.v[2])} V.',
-                    'Negative feedback equalises the inputs: they differ by ${_n((s.v[0] - s.v[1]) * 1e6)} µV and U_out = ${_n(s.v[2])} V.')
-                : Tx('Изходът е ограничен от захранването при ${_n(s.v[2])} V.', 'The output is limited by the supply at ${_n(s.v[2])} V.')),
+        CalcStep(
+          Tx('$id: outодно напрежение', '$id: output voltage'),
+          formula: s.s[0] == 0 ? 'U_{out} = A(U_+ - U_-)' : '|U_{out}| = U_s - 1.5',
+          lawOnly: true,
+          focus: f,
+          note: s.s[0] == 0
+              ? Tx(
+                  'Отрицателната обратна връзка изравнява входовете: разликата е ${_n((s.v[0] - s.v[1]) * 1e6)} µV, а U_out = ${_n(s.v[2])} V.',
+                  'Negative feedback equalises the inputs: they differ by ${_n((s.v[0] - s.v[1]) * 1e6)} µV and U_out = ${_n(s.v[2])} V.',
+                )
+              : Tx('Изходът е ограничен от захранването при ${_n(s.v[2])} V.', 'The output is limited by the supply at ${_n(s.v[2])} V.'),
+        ),
       ];
     case 'photodiode':
       final v = {...env, 'I_ph': s.p['Ee']! * s.p['S']! * s.p['A']!, 'S': s.p['S']!, 'E_e': s.p['Ee']!, 'A': s.p['A']!};
       return [
-        CalcStep(Tx('$id: фототок', '$id: photocurrent'), formula: 'I_{ph} = S E_e A', vars: v, unit: 'A', focus: f,
-            note: const Tx('Всеки погълнат фотон с достатъчна енергия може да създаде двойка електрон–дупка.',
-                'Each absorbed photon of sufficient energy can create one electron–hole pair.')),
+        CalcStep(
+          Tx('$id: фототок', '$id: photocurrent'),
+          formula: 'I_{ph} = S E_e A',
+          vars: v,
+          unit: 'A',
+          focus: f,
+          note: const Tx(
+            'Всеки погълнат фотон с достатъчна енергия може да създаде двойка електрон–дупка.',
+            'Each absorbed photon of sufficient energy can create one electron–hole pair.',
+          ),
+        ),
       ];
     case 'regulator':
       final ok = s.s.isEmpty || s.s[0] == 0;
       final v = {'P_DA': (s.v[0] - s.v[2]) * s.i[2].abs(), 'U_in': s.v[0] - s.v[1], 'U_out': s.v[2] - s.v[1], 'I_out': s.i[2].abs()};
       return [
-        CalcStep(Tx(ok ? '$id: стабилизация' : '$id: недостатъчно входно напрежение', ok ? '$id: in regulation' : '$id: dropout'),
-            formula: 'P_{DA} = (U_{in} - U_{out}) I_{out}', vars: v, unit: 'W', focus: f,
-            note: const Tx('Излишното напрежение се превръща в топлина в регулиращия транзистор.', 'The excess voltage is turned into heat in the pass transistor.')),
+        CalcStep(
+          Tx(ok ? '$id: стабилизация' : '$id: недостатъчно входно напрежение', ok ? '$id: in regulation' : '$id: dropout'),
+          formula: 'P_{DA} = (U_{in} - U_{out}) I_{out}',
+          vars: v,
+          unit: 'W',
+          focus: f,
+          note: const Tx(
+            'Излишното напрежение се превръща в топлина в регулиращия транзистор.',
+            'The excess voltage is turned into heat in the pass transistor.',
+          ),
+        ),
       ];
     case 'capacitor' || 'elcap':
       final v = {...env, 'q_$id': s.p['C']! * s.u.abs()};
       return [
-        CalcStep(Tx('$id: установен постояннотоков режим', '$id: DC steady state'), formula: 'q_{$id} = ${symOf(id)} $u', vars: v, unit: 'C', focus: f,
-            note: const Tx('Зареденият кондензатор не пропуска постоянен ток.', 'A charged capacitor passes no direct current.')),
+        CalcStep(
+          Tx('$id: установен постояннотоков режим', '$id: DC steady state'),
+          formula: 'q_{$id} = ${symOf(id)} $u',
+          vars: v,
+          unit: 'C',
+          focus: f,
+          note: const Tx('Зареденият кондензатор не пропуска постоянен ток.', 'A charged capacitor passes no direct current.'),
+        ),
       ];
     default:
       if (s.type.pins.length != 2) return const [];
-      return [
-        CalcStep(Tx('$id: мощност', '$id: power'), formula: 'P_{$id} = $u $i', vars: env, unit: 'W', focus: f, tol: 1e-3),
-      ];
+      return [CalcStep(Tx('$id: мощност', '$id: power'), formula: 'P_{$id} = $u $i', vars: env, unit: 'W', focus: f, tol: 1e-3)];
   }
 }
 

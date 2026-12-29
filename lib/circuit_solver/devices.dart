@@ -30,8 +30,7 @@ class ResistorModel extends TwoTerminal {
 }
 
 /// NTC: β-уравнение R = R₂₅·exp(β(1/T − 1/298,15)).
-double ntcResistance(Map<String, double> p) =>
-    p['R']! * math.exp(p['β']! * (1 / (p['T']! + 273.15) - 1 / 298.15));
+double ntcResistance(Map<String, double> p) => p['R']! * math.exp(p['β']! * (1 / (p['T']! + 273.15) - 1 / 298.15));
 
 /// PTC (силициев, KTY тип): квадратична апроксимация около 25 °C.
 double ptcResistance(Map<String, double> p) {
@@ -40,8 +39,7 @@ double ptcResistance(Map<String, double> p) {
 }
 
 /// Фоторезистор: степенна зависимост R = R₁₀·(E/10 lx)^(−γ).
-double ldrResistance(Map<String, double> p) =>
-    p['R']! * math.pow(math.max(p['E']!, 0.01) / 10, -p['γ']!);
+double ldrResistance(Map<String, double> p) => p['R']! * math.pow(math.max(p['E']!, 0.01) / 10, -p['γ']!);
 
 /// Потенциометър: изводи край A, плъзгач W, край B.
 class PotModel extends DeviceModel {
@@ -140,10 +138,7 @@ class InductorModel extends TwoTerminal {
   }
 
   @override
-  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [
-    x[d.br],
-    -x[d.br],
-  ];
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [x[d.br], -x[d.br]];
 }
 
 /// Две магнитно свързани намотки: L₁, L₂ = L₁(N₂/N₁)², M = k√(L₁L₂).
@@ -221,12 +216,7 @@ class TransformerModel extends DeviceModel {
   }
 
   @override
-  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [
-    x[d.br],
-    -x[d.br],
-    x[d.br + 1],
-    -x[d.br + 1],
-  ];
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [x[d.br], -x[d.br], x[d.br + 1], -x[d.br + 1]];
 }
 
 // ───────────────────────── Източници ─────────────────────────
@@ -275,26 +265,17 @@ class VSourceModel extends TwoTerminal {
   }
 
   @override
-  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [
-    x[d.br],
-    -x[d.br],
-  ];
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [x[d.br], -x[d.br]];
 }
 
 double dcWave(Map<String, double> p, double t) => p['U']!;
 
 /// Синусоида, зададена с ефективна стойност U, честота f и фаза φ (градуси).
 double sineWave(Map<String, double> p, double t) =>
-    (p['off'] ?? 0) +
-    p['U']! *
-        math.sqrt2 *
-        math.sin(2 * math.pi * p['f']! * t + (p['φ'] ?? 0) * math.pi / 180);
+    (p['off'] ?? 0) + p['U']! * math.sqrt2 * math.sin(2 * math.pi * p['f']! * t + (p['φ'] ?? 0) * math.pi / 180);
 
 /// sin(ωt+φ) = Re(−j·e^{j(ωt+φ)}).
-Complex sineAmp(Map<String, double> p) => Complex.polar(
-  p['U']! * math.sqrt2,
-  (p['φ'] ?? 0) * math.pi / 180 - math.pi / 2,
-);
+Complex sineAmp(Map<String, double> p) => Complex.polar(p['U']! * math.sqrt2, (p['φ'] ?? 0) * math.pi / 180 - math.pi / 2);
 
 /// Правоъгълни импулси 0…U с коефициент на запълване D.
 double pulseWave(Map<String, double> p, double t) {
@@ -306,8 +287,7 @@ double pulseWave(Map<String, double> p, double t) {
 class ISourceModel extends TwoTerminal {
   const ISourceModel();
   @override
-  void stamp(Ctx c, Dev d) =>
-      c.current(d.n[0], d.n[1], -d['I'] * c.sourceScale);
+  void stamp(Ctx c, Dev d) => c.current(d.n[0], d.n[1], -d['I'] * c.sourceScale);
   @override
   double current(Ctx c, Dev d) => -d['I'];
 }
@@ -322,8 +302,7 @@ class SwitchModel extends TwoTerminal {
   @override
   int get stateSize => 1;
 
-  double _g(Dev d, double t) =>
-      closed(d.p, t) ? 1 / math.max(d.p['Ron'] ?? 1e-3, 1e-4) : 0;
+  double _g(Dev d, double t) => closed(d.p, t) ? 1 / math.max(d.p['Ron'] ?? 1e-3, 1e-4) : 0;
   @override
   void init(Dev d) => d.s[0] = closed(d.p, 0) ? 1 : 0;
   @override
@@ -381,10 +360,7 @@ class FuseModel extends TwoTerminal {
       d.s[0] = math.max(0, d.s[0] + (i * i - n * n) * c.h);
     }
     // В установен режим всеки ток над номиналния рано или късно изключва.
-    final trip =
-        (c.dc && i > n * 1.0000001) ||
-        d.s[0] >= d['I2t'] ||
-        (magnetic && i >= d['m'] * n);
+    final trip = (c.dc && i > n * 1.0000001) || d.s[0] >= d['I2t'] || (magnetic && i >= d['m'] * n);
     if (trip) d.s[1] = 1;
     return trip;
   }
@@ -441,12 +417,8 @@ class LampModel extends TwoTerminal {
   @override
   void init(Dev d) => d.s[0] = t0;
 
-  static double resistance(Map<String, double> p, double t) =>
-      p['Un']! * p['Un']! / p['Pn']! * math.pow(t / tn, 1.2);
-  static double radiated(Map<String, double> p, double t) =>
-      p['Pn']! *
-      (math.pow(t, 4) - math.pow(t0, 4)) /
-      (math.pow(tn, 4) - math.pow(t0, 4));
+  static double resistance(Map<String, double> p, double t) => p['Un']! * p['Un']! / p['Pn']! * math.pow(t / tn, 1.2);
+  static double radiated(Map<String, double> p, double t) => p['Pn']! * (math.pow(t, 4) - math.pow(t0, 4)) / (math.pow(tn, 4) - math.pow(t0, 4));
 
   /// Равновесна температура при дадено напрежение (монотонно уравнение).
   static double steadyT(Map<String, double> p, double v) {
@@ -462,8 +434,7 @@ class LampModel extends TwoTerminal {
     return (a + b) / 2;
   }
 
-  double _i(Ctx c, Dev d, double v) =>
-      v / resistance(d.p, c.dc ? steadyT(d.p, v) : d.s[0]);
+  double _i(Ctx c, Dev d, double v) => v / resistance(d.p, c.dc ? steadyT(d.p, v) : d.s[0]);
   @override
   void stamp(Ctx c, Dev d) {
     final v = vd(c, d);
@@ -486,8 +457,7 @@ class LampModel extends TwoTerminal {
     } else {
       // Топлинен капацитет, даващ времеконстанта от порядъка на d['τ'].
       final cth = d['τ'] * 4 * d['Pn'] / tn;
-      d.s[0] +=
-          c.h * (v * v / resistance(d.p, d.s[0]) - radiated(d.p, d.s[0])) / cth;
+      d.s[0] += c.h * (v * v / resistance(d.p, d.s[0]) - radiated(d.p, d.s[0])) / cth;
       if (d.s[0] < t0) d.s[0] = t0;
     }
     return false;
@@ -590,8 +560,5 @@ class AmmeterModel extends TwoTerminal {
   }
 
   @override
-  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [
-    x[d.br],
-    -x[d.br],
-  ];
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [x[d.br], -x[d.br]];
 }

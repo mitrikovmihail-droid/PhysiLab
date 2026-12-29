@@ -57,8 +57,7 @@ double shown(double v, [int sig = 4]) {
 }
 
 /// Точно ли е представена стойността след закръгляне (избор между = и ≈).
-bool exactShown(double v, [int sig = 4]) =>
-    v == 0 || !v.isFinite || (shown(v, sig) - v).abs() <= v.abs() * 1e-10;
+bool exactShown(double v, [int sig = 4]) => v == 0 || !v.isFinite || (shown(v, sig) - v).abs() <= v.abs() * 1e-10;
 
 const _prefixable = {
   'A', 'V', 'Ω', 'W', 'F', 'H', 'Hz', 'J', 's', 'Pa', 'N', 'm', 'T', 'C', //

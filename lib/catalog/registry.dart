@@ -1,0 +1,63 @@
+import '../electronics/circuit_sim.dart' show SimMode;
+import 'entry.dart';
+import 'mechanics.dart';
+
+/// Единен регистър. Нова област се добавя като списък от записи тук –
+/// екраните, търсачката и тестовете я откриват автоматично.
+class Registry {
+  static final List<Entry> all = [...mechanics];
+
+  static final Map<String, Entry> _ids = {for (final e in all) e.id: e};
+  static Entry? byId(String id) => _ids[id];
+  static List<Entry> bySection(Section s) => [
+    for (final e in all)
+      if (e.cat.section == s) e,
+  ];
+
+  static final Map<String, String> _index = {
+    for (final e in all)
+      e.id: [
+        e.name.bg, e.name.en, e.tags, e.cat.name_.bg, e.cat.name_.en, _plain(e.formula ?? ''), e.desc.bg, e.desc.en, //
+        for (final d in e.demos)
+          if (d is SceneDemo) ...[for (final p in d.params) '${p.name.bg} ${p.name.en}', for (final o in d.outs) '${o.name.bg} ${o.name.en}'],
+      ].join(' ').toLowerCase(),
+  };
+
+  static String _plain(String f) => f.replaceAll(RegExp(r'\\(frac|t|v|vec|sqrt)|[{}_\\ ]'), '');
+
+  /// Търсене с подреждане: съвпадение в името → ключови думи → останалото.
+  static List<Entry> search(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    final words = q.split(RegExp(r'\s+'));
+    final compact = _plain(q);
+    final hits = <(int, Entry)>[];
+    for (final e in all) {
+      final ix = _index[e.id]!;
+      final formula = compact.contains('=') && _plain(e.formula ?? '').toLowerCase().contains(compact);
+      if (!formula && !words.every(ix.contains)) continue;
+      final n = '${e.name.bg} ${e.name.en}'.toLowerCase();
+      final score = formula || n.startsWith(q) || e.name.en.toLowerCase().startsWith(q)
+          ? 0
+          : (words.every(n.contains) ? 1 : (words.every(e.tags.toLowerCase().contains) ? 2 : 3));
+      hits.add((score, e));
+    }
+    hits.sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2.name.s.compareTo(b.$2.name.s));
+    return [for (final h in hits) h.$2];
+  }
+
+  /// Статистика за документацията и отчета.
+  static Map<String, int> stats() {
+    final d = all.expand((e) => e.demos).toList();
+    return {
+      'entries': all.length,
+      'demos': d.length,
+      'scenes': d.whereType<SceneDemo>().length,
+      'circuits': d.whereType<CircuitDemo>().length,
+      'circuits_dc': d.whereType<CircuitDemo>().where((c) => c.mode == SimMode.dc).length,
+      'logic': d.whereType<LogicDemo>().length,
+      for (final s in Section.values) 'section_${s.name}': bySection(s).length,
+      for (final c in Cat.values) 'cat_${c.name}': all.where((e) => e.cat == c).length,
+    };
+  }
+}

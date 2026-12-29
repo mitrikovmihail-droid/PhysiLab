@@ -9,18 +9,30 @@ import 'package:physilab/simulation_engine/flow_graph.dart';
 import 'package:physilab/simulation_engine/flow_timeline.dart';
 
 Schematic controlA() => loop(
-    Par([
-      Ser([r('R1', 3), Par([r('R2', 3), r('R3', 3), r('R4', 3)]), Par([r('R5', 6), r('R6', 3)])]),
-      r('R7', 6),
+  Par([
+    Ser([
+      r('R1', 3),
+      Par([r('R2', 3), r('R3', 3), r('R4', 3)]),
+      Par([r('R5', 6), r('R6', 3)]),
     ]),
-    p: {'U': 20});
+    r('R7', 6),
+  ]),
+  p: {'U': 20},
+);
 
 Schematic controlB() => loop(
-    Ser([
-      r('R1', 4), r('R2', 6),
-      Par([r('R3', 20), r('R4', 30), r('R5', 40), Ser([r('R6', 20), r('R7', 30)])]),
+  Ser([
+    r('R1', 4),
+    r('R2', 6),
+    Par([
+      r('R3', 20),
+      r('R4', 30),
+      r('R5', 40),
+      Ser([r('R6', 20), r('R7', 30)]),
     ]),
-    p: {'U': 50});
+  ]),
+  p: {'U': 50},
+);
 
 void main() {
   Map<String, double> currents(Schematic s) {
@@ -53,8 +65,7 @@ void main() {
     expect(i['R4']!, closeTo(up / 30, 1e-9));
     expect(i['R5']!, closeTo(up / 40, 1e-9));
     expect(i['R6']!, closeTo(up / 50, 1e-9));
-    expect([i['R3']!, i['R4']!, i['R5']!, i['R6']!].map((e) => e.toStringAsFixed(2)),
-        ['1.09', '0.73', '0.55', '0.44']);
+    expect([i['R3']!, i['R4']!, i['R5']!, i['R6']!].map((e) => e.toStringAsFixed(2)), ['1.09', '0.73', '0.55', '0.44']);
   });
 
   for (final (name, build) in [('A', controlA), ('B', controlB)]) {

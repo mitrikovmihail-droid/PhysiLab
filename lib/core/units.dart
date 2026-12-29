@@ -19,8 +19,7 @@ class UnitGroup {
   final List<Unit> units;
 }
 
-double convertUnit(double x, Unit from, Unit to) =>
-    (x * from.factor + from.offset - to.offset) / to.factor;
+double convertUnit(double x, Unit from, Unit to) => (x * from.factor + from.offset - to.offset) / to.factor;
 
 const unitGroups = <UnitGroup>[
   UnitGroup('length', Tx('Дължина', 'Length'), 'm', [
@@ -45,11 +44,7 @@ const unitGroups = <UnitGroup>[
     Unit('g', Tx('грам', 'gram'), 1e-3),
     Unit('mg', Tx('милиграм', 'milligram'), 1e-6),
     Unit('t', Tx('тон', 'tonne'), 1e3),
-    Unit(
-      'u',
-      Tx('атомна единица за маса', 'atomic mass unit'),
-      1.66053906892e-27,
-    ),
+    Unit('u', Tx('атомна единица за маса', 'atomic mass unit'), 1.66053906892e-27),
     Unit('lb', Tx('фунт', 'pound'), 0.45359237),
     Unit('oz', Tx('унция', 'ounce'), 0.028349523125),
   ]),
@@ -66,12 +61,7 @@ const unitGroups = <UnitGroup>[
   UnitGroup('temp', Tx('Температура', 'Temperature'), 'K', [
     Unit('K', Tx('келвин', 'kelvin'), 1),
     Unit('°C', Tx('градус Целзий', 'degree Celsius'), 1, 273.15),
-    Unit(
-      '°F',
-      Tx('градус Фаренхайт', 'degree Fahrenheit'),
-      5 / 9,
-      273.15 - 32 * 5 / 9,
-    ),
+    Unit('°F', Tx('градус Фаренхайт', 'degree Fahrenheit'), 5 / 9, 273.15 - 32 * 5 / 9),
   ]),
   UnitGroup('speed', Tx('Скорост', 'Speed'), 'm·s⁻¹', [
     Unit('m/s', Tx('метър в секунда', 'metre per second'), 1),
@@ -93,26 +83,14 @@ const unitGroups = <UnitGroup>[
     Unit('MPa', Tx('мегапаскал', 'megapascal'), 1e6),
     Unit('bar', Tx('бар', 'bar'), 1e5),
     Unit('atm', Tx('физична атмосфера', 'standard atmosphere'), 101325),
-    Unit(
-      'mmHg',
-      Tx('милиметър живачен стълб', 'millimetre of mercury'),
-      133.322387415,
-    ),
-    Unit(
-      'psi',
-      Tx('фунт на квадратен инч', 'pound per square inch'),
-      6894.757293168361,
-    ),
+    Unit('mmHg', Tx('милиметър живачен стълб', 'millimetre of mercury'), 133.322387415),
+    Unit('psi', Tx('фунт на квадратен инч', 'pound per square inch'), 6894.757293168361),
   ]),
   UnitGroup('energy', Tx('Енергия', 'Energy'), 'kg·m²·s⁻²', [
     Unit('J', Tx('джаул', 'joule'), 1),
     Unit('kJ', Tx('килоджаул', 'kilojoule'), 1e3),
     Unit('kWh', Tx('киловатчас', 'kilowatt-hour'), 3.6e6),
-    Unit(
-      'cal',
-      Tx('калория (термохимична)', 'calorie (thermochemical)'),
-      4.184,
-    ),
+    Unit('cal', Tx('калория (термохимична)', 'calorie (thermochemical)'), 4.184),
     Unit('kcal', Tx('килокалория', 'kilocalorie'), 4184),
     Unit('eV', Tx('електронволт', 'electronvolt'), 1.602176634e-19),
     Unit('MeV', Tx('мегаелектронволт', 'megaelectronvolt'), 1.602176634e-13),
@@ -157,17 +135,12 @@ const unitGroups = <UnitGroup>[
     Unit('Ah', Tx('амперчас', 'ampere-hour'), 3600),
     Unit('e', Tx('елементарен заряд', 'elementary charge'), 1.602176634e-19),
   ]),
-  UnitGroup(
-    'bfield',
-    Tx('Магнитна индукция', 'Magnetic flux density'),
-    'kg·s⁻²·A⁻¹',
-    [
-      Unit('T', Tx('тесла', 'tesla'), 1),
-      Unit('mT', Tx('милитесла', 'millitesla'), 1e-3),
-      Unit('µT', Tx('микротесла', 'microtesla'), 1e-6),
-      Unit('G', Tx('гаус', 'gauss'), 1e-4),
-    ],
-  ),
+  UnitGroup('bfield', Tx('Магнитна индукция', 'Magnetic flux density'), 'kg·s⁻²·A⁻¹', [
+    Unit('T', Tx('тесла', 'tesla'), 1),
+    Unit('mT', Tx('милитесла', 'millitesla'), 1e-3),
+    Unit('µT', Tx('микротесла', 'microtesla'), 1e-6),
+    Unit('G', Tx('гаус', 'gauss'), 1e-4),
+  ]),
   UnitGroup('data', Tx('Количество информация', 'Information'), 'bit', [
     Unit('bit', Tx('бит', 'bit'), 1),
     Unit('B', Tx('байт', 'byte'), 8),
@@ -191,122 +164,27 @@ const siUnits = <SiUnitInfo>[
   SiUnitInfo(Tx('време', 'time'), 's', Tx('секунда', 'second'), 's'),
   SiUnitInfo(Tx('дължина', 'length'), 'm', Tx('метър', 'metre'), 'm'),
   SiUnitInfo(Tx('маса', 'mass'), 'kg', Tx('килограм', 'kilogram'), 'kg'),
-  SiUnitInfo(
-    Tx('електричен ток', 'electric current'),
-    'A',
-    Tx('ампер', 'ampere'),
-    'A',
-  ),
-  SiUnitInfo(
-    Tx('температура', 'temperature'),
-    'K',
-    Tx('келвин', 'kelvin'),
-    'K',
-  ),
-  SiUnitInfo(
-    Tx('количество вещество', 'amount of substance'),
-    'mol',
-    Tx('мол', 'mole'),
-    'mol',
-  ),
-  SiUnitInfo(
-    Tx('интензитет на светлината', 'luminous intensity'),
-    'cd',
-    Tx('кандела', 'candela'),
-    'cd',
-  ),
+  SiUnitInfo(Tx('електричен ток', 'electric current'), 'A', Tx('ампер', 'ampere'), 'A'),
+  SiUnitInfo(Tx('температура', 'temperature'), 'K', Tx('келвин', 'kelvin'), 'K'),
+  SiUnitInfo(Tx('количество вещество', 'amount of substance'), 'mol', Tx('мол', 'mole'), 'mol'),
+  SiUnitInfo(Tx('интензитет на светлината', 'luminous intensity'), 'cd', Tx('кандела', 'candela'), 'cd'),
   SiUnitInfo(Tx('честота', 'frequency'), 'Hz', Tx('херц', 'hertz'), 's⁻¹'),
   SiUnitInfo(Tx('сила', 'force'), 'N', Tx('нютон', 'newton'), 'kg·m·s⁻²'),
-  SiUnitInfo(
-    Tx('налягане', 'pressure'),
-    'Pa',
-    Tx('паскал', 'pascal'),
-    'N/m² = kg·m⁻¹·s⁻²',
-  ),
-  SiUnitInfo(
-    Tx('енергия', 'energy'),
-    'J',
-    Tx('джаул', 'joule'),
-    'N·m = kg·m²·s⁻²',
-  ),
+  SiUnitInfo(Tx('налягане', 'pressure'), 'Pa', Tx('паскал', 'pascal'), 'N/m² = kg·m⁻¹·s⁻²'),
+  SiUnitInfo(Tx('енергия', 'energy'), 'J', Tx('джаул', 'joule'), 'N·m = kg·m²·s⁻²'),
   SiUnitInfo(Tx('мощност', 'power'), 'W', Tx('ват', 'watt'), 'J/s = kg·m²·s⁻³'),
-  SiUnitInfo(
-    Tx('електричен заряд', 'electric charge'),
-    'C',
-    Tx('кулон', 'coulomb'),
-    'A·s',
-  ),
-  SiUnitInfo(
-    Tx('напрежение', 'voltage'),
-    'V',
-    Tx('волт', 'volt'),
-    'W/A = kg·m²·s⁻³·A⁻¹',
-  ),
-  SiUnitInfo(
-    Tx('капацитет', 'capacitance'),
-    'F',
-    Tx('фарад', 'farad'),
-    'C/V = kg⁻¹·m⁻²·s⁴·A²',
-  ),
-  SiUnitInfo(
-    Tx('съпротивление', 'resistance'),
-    'Ω',
-    Tx('ом', 'ohm'),
-    'V/A = kg·m²·s⁻³·A⁻²',
-  ),
-  SiUnitInfo(
-    Tx('проводимост', 'conductance'),
-    'S',
-    Tx('сименс', 'siemens'),
-    'A/V = kg⁻¹·m⁻²·s³·A²',
-  ),
-  SiUnitInfo(
-    Tx('магнитен поток', 'magnetic flux'),
-    'Wb',
-    Tx('вебер', 'weber'),
-    'V·s = kg·m²·s⁻²·A⁻¹',
-  ),
-  SiUnitInfo(
-    Tx('магнитна индукция', 'magnetic flux density'),
-    'T',
-    Tx('тесла', 'tesla'),
-    'Wb/m² = kg·s⁻²·A⁻¹',
-  ),
-  SiUnitInfo(
-    Tx('индуктивност', 'inductance'),
-    'H',
-    Tx('хенри', 'henry'),
-    'Wb/A = kg·m²·s⁻²·A⁻²',
-  ),
-  SiUnitInfo(
-    Tx('светлинен поток', 'luminous flux'),
-    'lm',
-    Tx('лумен', 'lumen'),
-    'cd·sr',
-  ),
+  SiUnitInfo(Tx('електричен заряд', 'electric charge'), 'C', Tx('кулон', 'coulomb'), 'A·s'),
+  SiUnitInfo(Tx('напрежение', 'voltage'), 'V', Tx('волт', 'volt'), 'W/A = kg·m²·s⁻³·A⁻¹'),
+  SiUnitInfo(Tx('капацитет', 'capacitance'), 'F', Tx('фарад', 'farad'), 'C/V = kg⁻¹·m⁻²·s⁴·A²'),
+  SiUnitInfo(Tx('съпротивление', 'resistance'), 'Ω', Tx('ом', 'ohm'), 'V/A = kg·m²·s⁻³·A⁻²'),
+  SiUnitInfo(Tx('проводимост', 'conductance'), 'S', Tx('сименс', 'siemens'), 'A/V = kg⁻¹·m⁻²·s³·A²'),
+  SiUnitInfo(Tx('магнитен поток', 'magnetic flux'), 'Wb', Tx('вебер', 'weber'), 'V·s = kg·m²·s⁻²·A⁻¹'),
+  SiUnitInfo(Tx('магнитна индукция', 'magnetic flux density'), 'T', Tx('тесла', 'tesla'), 'Wb/m² = kg·s⁻²·A⁻¹'),
+  SiUnitInfo(Tx('индуктивност', 'inductance'), 'H', Tx('хенри', 'henry'), 'Wb/A = kg·m²·s⁻²·A⁻²'),
+  SiUnitInfo(Tx('светлинен поток', 'luminous flux'), 'lm', Tx('лумен', 'lumen'), 'cd·sr'),
   SiUnitInfo(Tx('осветеност', 'illuminance'), 'lx', Tx('лукс', 'lux'), 'lm/m²'),
-  SiUnitInfo(
-    Tx('активност', 'activity'),
-    'Bq',
-    Tx('бекерел', 'becquerel'),
-    's⁻¹',
-  ),
-  SiUnitInfo(
-    Tx('погълната доза', 'absorbed dose'),
-    'Gy',
-    Tx('грей', 'gray'),
-    'J/kg = m²·s⁻²',
-  ),
-  SiUnitInfo(
-    Tx('еквивалентна доза', 'equivalent dose'),
-    'Sv',
-    Tx('сиверт', 'sievert'),
-    'J/kg = m²·s⁻²',
-  ),
-  SiUnitInfo(
-    Tx('каталитична активност', 'catalytic activity'),
-    'kat',
-    Tx('катал', 'katal'),
-    'mol·s⁻¹',
-  ),
+  SiUnitInfo(Tx('активност', 'activity'), 'Bq', Tx('бекерел', 'becquerel'), 's⁻¹'),
+  SiUnitInfo(Tx('погълната доза', 'absorbed dose'), 'Gy', Tx('грей', 'gray'), 'J/kg = m²·s⁻²'),
+  SiUnitInfo(Tx('еквивалентна доза', 'equivalent dose'), 'Sv', Tx('сиверт', 'sievert'), 'J/kg = m²·s⁻²'),
+  SiUnitInfo(Tx('каталитична активност', 'catalytic activity'), 'kat', Tx('катал', 'katal'), 'mol·s⁻¹'),
 ];

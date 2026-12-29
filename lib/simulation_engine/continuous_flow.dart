@@ -34,9 +34,7 @@ class ContinuousFlow {
           final e = next.first;
           used.add(e.id);
           final rev = forward ? e.to == v : e.from == v;
-          forward
-              ? chain.add((edge: e, rev: rev))
-              : chain.insert(0, (edge: e, rev: rev));
+          forward ? chain.add((edge: e, rev: rev)) : chain.insert(0, (edge: e, rev: rev));
         }
       }
 
@@ -60,15 +58,10 @@ class ContinuousFlow {
   final List<FlowBranch> branches = [];
 
   /// Ток по посоката на клона.
-  double branchCurrent(FlowBranch b, List<double> cur) =>
-      cur[b.items.first.edge.id] * (b.items.first.rev ? -1 : 1);
+  double branchCurrent(FlowBranch b, List<double> cur) => cur[b.items.first.edge.id] * (b.items.first.rev ? -1 : 1);
 
   /// Положения на маркерите за клон при изминат път [phase].
-  Iterable<({FlowEdge edge, double d, double s})> markers(
-    FlowBranch b,
-    double phase,
-    double spacing,
-  ) sync* {
+  Iterable<({FlowEdge edge, double d, double s})> markers(FlowBranch b, double phase, double spacing) sync* {
     final n = math.max(1, (b.length / spacing).floor());
     final gap = b.length / n;
     var s = phase % gap;

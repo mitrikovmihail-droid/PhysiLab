@@ -9,8 +9,7 @@ class WireEdge {
   WireEdge(this.a, this.b, this.wire);
   final GP a, b;
   final int wire;
-  double get length =>
-      (math.sqrt(math.pow(a.x - b.x, 2) + math.pow(a.y - b.y, 2)));
+  double get length => (math.sqrt(math.pow(a.x - b.x, 2) + math.pow(a.y - b.y, 2)));
 }
 
 /// Топология, извлечена от геометрията на схемата.
@@ -61,11 +60,7 @@ class Topology {
           for (final c in contacts)
             if (c != a && c != b && _on(c, a, b)) c,
         ];
-        cuts.sort(
-          (p, q) => a.x != b.x
-              ? (p.x - q.x) * (b.x - a.x).sign
-              : (p.y - q.y) * (b.y - a.y).sign,
-        );
+        cuts.sort((p, q) => a.x != b.x ? (p.x - q.x) * (b.x - a.x).sign : (p.y - q.y) * (b.y - a.y).sign);
         for (var k = 0; k + 1 < cuts.length; k++) {
           final p = cuts[k], q = cuts[k + 1];
           if (p == q) continue;
@@ -146,8 +141,7 @@ class Topology {
 
     final used = <int>{};
     for (final p in sch.parts) {
-      final groups =
-          p.def.islands ?? [List.generate(p.def.pins.length, (i) => i)];
+      final groups = p.def.islands ?? [List.generate(p.def.pins.length, (i) => i)];
       for (final g in groups) {
         for (final k in g) {
           final n = nodeAt[p.pin(k)]!;
@@ -186,8 +180,7 @@ class Topology {
 
   /// Ток във всеки участък (положителен от a към b) при зададени токове,
   /// влизащи в изводите. Спазва първия закон на Кирхоф във всяка точка.
-  List<double> wireCurrents(List<List<double>> pinCurrents) =>
-      _solver.solve(pinCurrents);
+  List<double> wireCurrents(List<List<double>> pinCurrents) => _solver.solve(pinCurrents);
 }
 
 /// Разпределя тока по геометрията на проводниците. За дърво решението е
@@ -209,13 +202,9 @@ class _WireSolver {
   }
 
   final Topology t;
-  final List<({List<GP> pts, List<int> edges, List<Float64List> inv})> _groups =
-      [];
+  final List<({List<GP> pts, List<int> edges, List<Float64List> inv})> _groups = [];
 
-  ({List<GP> pts, List<int> edges, List<Float64List> inv}) _group(
-    int node,
-    List<GP> list,
-  ) {
+  ({List<GP> pts, List<int> edges, List<Float64List> inv}) _group(int node, List<GP> list) {
     final idx = {for (var i = 0; i < list.length; i++) list[i]: i};
     final n = list.length;
     final m = List.generate(n, (_) => Float64List(n));

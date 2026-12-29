@@ -16,8 +16,7 @@ class Tx {
 
   String get s => Lang.bg ? bg : en;
 
-  bool matches(String q) =>
-      bg.toLowerCase().contains(q) || en.toLowerCase().contains(q);
+  bool matches(String q) => bg.toLowerCase().contains(q) || en.toLowerCase().contains(q);
 
   @override
   String toString() => s;

@@ -54,8 +54,7 @@ void solveInPlace(List<Float64List> a, Float64List b, [int? size]) {
 
 class Complex {
   const Complex(this.re, [this.im = 0]);
-  factory Complex.polar(double r, double phi) =>
-      Complex(r * math.cos(phi), r * math.sin(phi));
+  factory Complex.polar(double r, double phi) => Complex(r * math.cos(phi), r * math.sin(phi));
   static const zero = Complex(0);
   static const i = Complex(0, 1);
   final double re, im;
@@ -67,8 +66,7 @@ class Complex {
 
   Complex operator +(Complex o) => Complex(re + o.re, im + o.im);
   Complex operator -(Complex o) => Complex(re - o.re, im - o.im);
-  Complex operator *(Complex o) =>
-      Complex(re * o.re - im * o.im, re * o.im + im * o.re);
+  Complex operator *(Complex o) => Complex(re * o.re - im * o.im, re * o.im + im * o.re);
   Complex operator /(Complex o) {
     final d = o.abs2;
     return Complex((re * o.re + im * o.im) / d, (im * o.re - re * o.im) / d);

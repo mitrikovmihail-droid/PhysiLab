@@ -10,12 +10,7 @@ enum SimMode { dc, ac, transient }
 
 /// Настройки на времевия анализ.
 class TranSetup {
-  const TranSetup(
-    this.tStop, {
-    this.steps = 2000,
-    this.fromDc = false,
-    this.show,
-  });
+  const TranSetup(this.tStop, {this.steps = 2000, this.fromDc = false, this.show});
 
   /// Симулиран интервал в секунди.
   final double tStop;
@@ -37,9 +32,7 @@ class CircuitSim {
       throw CircuitError(CircuitFault.empty);
     }
     devs = [
-      for (final p in sch.parts)
-        Dev(p.id, p.def.model, p.p)
-          ..n = [for (final g in p.pinPoints) topo.nodeAt[g]! - 1],
+      for (final p in sch.parts) Dev(p.id, p.def.model, p.p)..n = [for (final g in p.pinPoints) topo.nodeAt[g]! - 1],
     ];
     ties = [for (final n in topo.floatingIslands()) n - 1];
   }
@@ -61,8 +54,7 @@ class CircuitSim {
     return 0;
   }
 
-  AcSolution ac([double? f]) =>
-      solveAc(devs, topo.nodeCount, 2 * math.pi * (f ?? frequency), ties);
+  AcSolution ac([double? f]) => solveAc(devs, topo.nodeCount, 2 * math.pi * (f ?? frequency), ties);
 
   /// Целият преходен процес, изчислен предварително – позволява връщане
   /// назад и повторение без натрупване на грешки.
@@ -96,9 +88,7 @@ class CircuitSim {
       s.pins[k],
       s.states.isEmpty ? const [] : s.states[k],
       s.t,
-      x: ex > 0 && s.x.isNotEmpty
-          ? Float64List.sublistView(s.x, d.br, d.br + ex)
-          : const [],
+      x: ex > 0 && s.x.isNotEmpty ? Float64List.sublistView(s.x, d.br, d.br + ex) : const [],
     );
   }
 

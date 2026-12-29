@@ -20,18 +20,7 @@ class K {
   static const mu0 = 1.25663706127e-6;
   static const r = kB * nA;
   static const g = 9.80665;
-  static const sigma =
-      2 *
-      math.pi *
-      math.pi *
-      math.pi *
-      math.pi *
-      math.pi *
-      kB *
-      kB *
-      kB *
-      kB /
-      (15 * h * h * h * c * c);
+  static const sigma = 2 * math.pi * math.pi * math.pi * math.pi * math.pi * kB * kB * kB * kB / (15 * h * h * h * c * c);
   static const wien = 2.897771955e-3;
   static const alpha = 7.2973525643e-3;
   static const rydberg = 10973731.568157;
@@ -60,15 +49,7 @@ const constantSymbols = <String, double>{
 };
 
 class ConstantInfo {
-  const ConstantInfo(
-    this.symbol,
-    this.name,
-    this.value,
-    this.unit,
-    this.uncertainty,
-    this.note, [
-    this.source = 'NIST CODATA 2022',
-  ]);
+  const ConstantInfo(this.symbol, this.name, this.value, this.unit, this.uncertainty, this.note, [this.source = 'NIST CODATA 2022']);
   final String symbol;
   final Tx name;
   final double value;
@@ -80,129 +61,25 @@ class ConstantInfo {
   final String source;
 }
 
-const _exact = Tx(
-  'Точна по дефиниция в SI (2019).',
-  'Exact by SI definition (2019).',
-);
-const _derivedExact = Tx(
-  'Точно изведена от дефиниращите константи.',
-  'Derived exactly from the defining constants.',
-);
+const _exact = Tx('Точна по дефиниция в SI (2019).', 'Exact by SI definition (2019).');
+const _derivedExact = Tx('Точно изведена от дефиниращите константи.', 'Derived exactly from the defining constants.');
 const _meas = Tx('Експериментално определена.', 'Determined experimentally.');
 
 const physicalConstants = <ConstantInfo>[
-  ConstantInfo(
-    'c',
-    Tx('Скорост на светлината във вакуум', 'Speed of light in vacuum'),
-    K.c,
-    'm/s',
-    0,
-    _exact,
-  ),
-  ConstantInfo(
-    'G',
-    Tx('Гравитационна константа', 'Gravitational constant'),
-    K.gG,
-    'm³/(kg·s²)',
-    1.5e-15,
-    _meas,
-  ),
-  ConstantInfo(
-    'h',
-    Tx('Константа на Планк', 'Planck constant'),
-    K.h,
-    'J·s',
-    0,
-    _exact,
-  ),
-  ConstantInfo(
-    'ħ',
-    Tx('Редуцирана константа на Планк', 'Reduced Planck constant'),
-    K.hbar,
-    'J·s',
-    0,
-    _derivedExact,
-  ),
-  ConstantInfo(
-    'e',
-    Tx('Елементарен заряд', 'Elementary charge'),
-    K.e,
-    'C',
-    0,
-    _exact,
-  ),
-  ConstantInfo(
-    'k_B',
-    Tx('Константа на Болцман', 'Boltzmann constant'),
-    K.kB,
-    'J/K',
-    0,
-    _exact,
-  ),
-  ConstantInfo(
-    'N_A',
-    Tx('Константа на Авогадро', 'Avogadro constant'),
-    K.nA,
-    '1/mol',
-    0,
-    _exact,
-  ),
-  ConstantInfo(
-    'm_e',
-    Tx('Маса на електрона', 'Electron mass'),
-    K.me,
-    'kg',
-    2.8e-40,
-    _meas,
-  ),
-  ConstantInfo(
-    'm_p',
-    Tx('Маса на протона', 'Proton mass'),
-    K.mp,
-    'kg',
-    5.2e-37,
-    _meas,
-  ),
-  ConstantInfo(
-    'm_n',
-    Tx('Маса на неутрона', 'Neutron mass'),
-    K.mn,
-    'kg',
-    8.5e-37,
-    _meas,
-  ),
-  ConstantInfo(
-    'm_u',
-    Tx('Атомна единица за маса', 'Atomic mass constant'),
-    K.u,
-    'kg',
-    5.2e-37,
-    _meas,
-  ),
-  ConstantInfo(
-    'ε_0',
-    Tx('Електрична константа', 'Vacuum electric permittivity'),
-    K.eps0,
-    'F/m',
-    1.4e-21,
-    _meas,
-  ),
-  ConstantInfo(
-    'μ_0',
-    Tx('Магнитна константа', 'Vacuum magnetic permeability'),
-    K.mu0,
-    'N/A²',
-    2.0e-16,
-    _meas,
-  ),
-  ConstantInfo(
-    'R',
-    Tx('Универсална газова константа', 'Molar gas constant'),
-    K.r,
-    'J/(mol·K)',
-    0,
-    _derivedExact,
-  ),
+  ConstantInfo('c', Tx('Скорост на светлината във вакуум', 'Speed of light in vacuum'), K.c, 'm/s', 0, _exact),
+  ConstantInfo('G', Tx('Гравитационна константа', 'Gravitational constant'), K.gG, 'm³/(kg·s²)', 1.5e-15, _meas),
+  ConstantInfo('h', Tx('Константа на Планк', 'Planck constant'), K.h, 'J·s', 0, _exact),
+  ConstantInfo('ħ', Tx('Редуцирана константа на Планк', 'Reduced Planck constant'), K.hbar, 'J·s', 0, _derivedExact),
+  ConstantInfo('e', Tx('Елементарен заряд', 'Elementary charge'), K.e, 'C', 0, _exact),
+  ConstantInfo('k_B', Tx('Константа на Болцман', 'Boltzmann constant'), K.kB, 'J/K', 0, _exact),
+  ConstantInfo('N_A', Tx('Константа на Авогадро', 'Avogadro constant'), K.nA, '1/mol', 0, _exact),
+  ConstantInfo('m_e', Tx('Маса на електрона', 'Electron mass'), K.me, 'kg', 2.8e-40, _meas),
+  ConstantInfo('m_p', Tx('Маса на протона', 'Proton mass'), K.mp, 'kg', 5.2e-37, _meas),
+  ConstantInfo('m_n', Tx('Маса на неутрона', 'Neutron mass'), K.mn, 'kg', 8.5e-37, _meas),
+  ConstantInfo('m_u', Tx('Атомна единица за маса', 'Atomic mass constant'), K.u, 'kg', 5.2e-37, _meas),
+  ConstantInfo('ε_0', Tx('Електрична константа', 'Vacuum electric permittivity'), K.eps0, 'F/m', 1.4e-21, _meas),
+  ConstantInfo('μ_0', Tx('Магнитна константа', 'Vacuum magnetic permeability'), K.mu0, 'N/A²', 2.0e-16, _meas),
+  ConstantInfo('R', Tx('Универсална газова константа', 'Molar gas constant'), K.r, 'J/(mol·K)', 0, _derivedExact),
   ConstantInfo(
     'g_n',
     Tx('Стандартно земно ускорение', 'Standard acceleration of gravity'),
@@ -211,46 +88,11 @@ const physicalConstants = <ConstantInfo>[
     0,
     Tx('Приета конвенционална стойност.', 'Adopted conventional value.'),
   ),
-  ConstantInfo(
-    'σ',
-    Tx('Константа на Стефан–Болцман', 'Stefan–Boltzmann constant'),
-    K.sigma,
-    'W/(m²·K⁴)',
-    0,
-    _derivedExact,
-  ),
-  ConstantInfo(
-    'b',
-    Tx('Константа на Вин', 'Wien displacement constant'),
-    K.wien,
-    'm·K',
-    0,
-    _derivedExact,
-  ),
-  ConstantInfo(
-    'α',
-    Tx('Константа на фината структура', 'Fine-structure constant'),
-    K.alpha,
-    '',
-    1.1e-12,
-    _meas,
-  ),
-  ConstantInfo(
-    'R_∞',
-    Tx('Константа на Ридберг', 'Rydberg constant'),
-    K.rydberg,
-    '1/m',
-    1.2e-5,
-    _meas,
-  ),
-  ConstantInfo(
-    'a_0',
-    Tx('Радиус на Бор', 'Bohr radius'),
-    K.a0,
-    'm',
-    8.2e-21,
-    _meas,
-  ),
+  ConstantInfo('σ', Tx('Константа на Стефан–Болцман', 'Stefan–Boltzmann constant'), K.sigma, 'W/(m²·K⁴)', 0, _derivedExact),
+  ConstantInfo('b', Tx('Константа на Вин', 'Wien displacement constant'), K.wien, 'm·K', 0, _derivedExact),
+  ConstantInfo('α', Tx('Константа на фината структура', 'Fine-structure constant'), K.alpha, '', 1.1e-12, _meas),
+  ConstantInfo('R_∞', Tx('Константа на Ридберг', 'Rydberg constant'), K.rydberg, '1/m', 1.2e-5, _meas),
+  ConstantInfo('a_0', Tx('Радиус на Бор', 'Bohr radius'), K.a0, 'm', 8.2e-21, _meas),
   ConstantInfo(
     'k_e',
     Tx('Константа на Кулон', 'Coulomb constant'),
@@ -259,46 +101,11 @@ const physicalConstants = <ConstantInfo>[
     1.4,
     Tx('Изведена от ε₀: 1/(4πε₀).', 'Derived from ε₀: 1/(4πε₀).'),
   ),
-  ConstantInfo(
-    'μ_B',
-    Tx('Магнетон на Бор', 'Bohr magneton'),
-    K.muB,
-    'J/T',
-    2.9e-33,
-    Tx('Изведена: eħ/(2mₑ).', 'Derived: eħ/(2mₑ).'),
-  ),
-  ConstantInfo(
-    'F',
-    Tx('Константа на Фарадей', 'Faraday constant'),
-    K.e * K.nA,
-    'C/mol',
-    0,
-    _derivedExact,
-  ),
-  ConstantInfo(
-    'Φ_0',
-    Tx('Квант на магнитния поток', 'Magnetic flux quantum'),
-    K.h / (2 * K.e),
-    'Wb',
-    0,
-    _derivedExact,
-  ),
-  ConstantInfo(
-    'G_0',
-    Tx('Квант на проводимостта', 'Conductance quantum'),
-    2 * K.e * K.e / K.h,
-    'S',
-    0,
-    _derivedExact,
-  ),
-  ConstantInfo(
-    'R_K',
-    Tx('Константа на фон Клицинг', 'von Klitzing constant'),
-    K.h / (K.e * K.e),
-    'Ω',
-    0,
-    _derivedExact,
-  ),
+  ConstantInfo('μ_B', Tx('Магнетон на Бор', 'Bohr magneton'), K.muB, 'J/T', 2.9e-33, Tx('Изведена: eħ/(2mₑ).', 'Derived: eħ/(2mₑ).')),
+  ConstantInfo('F', Tx('Константа на Фарадей', 'Faraday constant'), K.e * K.nA, 'C/mol', 0, _derivedExact),
+  ConstantInfo('Φ_0', Tx('Квант на магнитния поток', 'Magnetic flux quantum'), K.h / (2 * K.e), 'Wb', 0, _derivedExact),
+  ConstantInfo('G_0', Tx('Квант на проводимостта', 'Conductance quantum'), 2 * K.e * K.e / K.h, 'S', 0, _derivedExact),
+  ConstantInfo('R_K', Tx('Константа на фон Клицинг', 'von Klitzing constant'), K.h / (K.e * K.e), 'Ω', 0, _derivedExact),
   ConstantInfo(
     'AU',
     Tx('Астрономическа единица', 'Astronomical unit'),
@@ -308,15 +115,7 @@ const physicalConstants = <ConstantInfo>[
     Tx('Точна по дефиниция (IAU 2012).', 'Exact by definition (IAU 2012).'),
     'IAU 2012 Res. B2',
   ),
-  ConstantInfo(
-    'ly',
-    Tx('Светлинна година', 'Light-year'),
-    K.ly,
-    'm',
-    0,
-    Tx('c × юлианска година (365,25 d).', 'c × Julian year (365.25 d).'),
-    'IAU',
-  ),
+  ConstantInfo('ly', Tx('Светлинна година', 'Light-year'), K.ly, 'm', 0, Tx('c × юлианска година (365,25 d).', 'c × Julian year (365.25 d).'), 'IAU'),
   ConstantInfo(
     'M_☉',
     Tx('Маса на Слънцето', 'Solar mass'),

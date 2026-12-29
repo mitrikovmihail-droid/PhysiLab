@@ -20,8 +20,18 @@ class Quantity {
 /// симулацията. Автоматичен тест изчислява дясната страна и я сравнява с
 /// лявата, така че формула и резултат не могат да се разминат.
 class CalcStep {
-  const CalcStep(this.title,
-      {this.formula, this.vars = const {}, this.unit = '', this.note, this.focus = const {}, this.at, this.lawOnly = false, this.angles = const {}, this.tol = 1e-6});
+  const CalcStep(
+    this.title, {
+    this.formula,
+    this.vars = const {},
+    this.unit = '',
+    this.note,
+    this.focus = const {},
+    this.at,
+    this.lawOnly = false,
+    this.angles = const {},
+    this.tol = 1e-6,
+  });
 
   final Tx title;
   final String? formula;
@@ -76,6 +86,6 @@ class CalcStep {
 
   double? valueOf(String key) => vars[key] ?? constantSymbols[key];
 
-  CalcStep withTime(double t) => CalcStep(title,
-      formula: formula, vars: vars, unit: unit, note: note, focus: focus, at: t, lawOnly: lawOnly, angles: angles, tol: tol);
+  CalcStep withTime(double t) =>
+      CalcStep(title, formula: formula, vars: vars, unit: unit, note: note, focus: focus, at: t, lawOnly: lawOnly, angles: angles, tol: tol);
 }

@@ -51,13 +51,7 @@ class FlowPulse {
 /// Позицията е чиста функция на времето, затова пауза, връщане и промяна на
 /// скоростта не могат да разсинхронизират картината.
 class FlowTimeline {
-  FlowTimeline._(
-    this.legs,
-    this.pulses,
-    this.total,
-    this.arrivals,
-    this.maxCurrent,
-  );
+  FlowTimeline._(this.legs, this.pulses, this.total, this.arrivals, this.maxCurrent);
 
   final List<FlowLeg> legs;
   final List<FlowPulse> pulses;
@@ -118,17 +112,9 @@ class FlowTimeline {
     final legAt = <int, FlowLeg>{};
     final arrivals = <int, double>{};
     final pending = {for (final e in into.entries) e.key: e.value.length};
-    final palette = [
-      mainColor,
-      0xFFFF9F43,
-      0xFF54A0FF,
-      0xFFA55EEA,
-      0xFF2ED573,
-      0xFFFF6B81,
-    ];
+    final palette = [mainColor, 0xFFFF9F43, 0xFF54A0FF, 0xFFA55EEA, 0xFF2ED573, 0xFFFF6B81];
 
-    int colour(int part) =>
-        colorOf?.call(part) ?? g.sim.sch.parts[part].def.color;
+    int colour(int part) => colorOf?.call(part) ?? g.sim.sch.parts[part].def.color;
 
     /// Цветът на първия компонент напред по клона.
     int branchColor(int id, int fallback) {
@@ -137,8 +123,7 @@ class FlowTimeline {
       while (seen.add(e)) {
         if (g.edges[e].part >= 0) return colour(g.edges[e].part);
         final n = out[end(e)];
-        if (n == null || n.length != 1 || (into[end(e)]?.length ?? 0) > 1)
-          return fallback;
+        if (n == null || n.length != 1 || (into[end(e)]?.length ?? 0) > 1) return fallback;
         e = n.first;
       }
       return fallback;
@@ -162,18 +147,10 @@ class FlowTimeline {
       for (var k = 0; k < outs.length; k++) {
         final id = outs[k];
         final e = g.edges[id];
-        final leg = FlowLeg(
-          e,
-          live[id]!,
-          cur[id].abs(),
-          t,
-          t + math.max(e.length, 0.01) / speed,
-        );
+        final leg = FlowLeg(e, live[id]!, cur[id].abs(), t, t + math.max(e.length, 0.01) / speed);
         leg.prev = prev;
         final base = ins.length == 1 ? prev!.colorOut : mainColor;
-        leg.colorIn = outs.length > 1
-            ? branchColor(id, palette[k % palette.length])
-            : base;
+        leg.colorIn = outs.length > 1 ? branchColor(id, palette[k % palette.length]) : base;
         leg.colorOut = e.part >= 0 ? colour(e.part) : leg.colorIn;
         legs.add(leg);
         legAt[id] = leg;
@@ -190,12 +167,7 @@ class FlowTimeline {
       for (final v in out.keys)
         if (!into.containsKey(v)) v,
     ];
-    bool primaryRoot(int v) =>
-        primary >= 0 &&
-        live.keys.any(
-          (id) =>
-              cut.contains(id) && g.edges[id].part == primary && end(id) == v,
-        );
+    bool primaryRoot(int v) => primary >= 0 && live.keys.any((id) => cut.contains(id) && g.edges[id].part == primary && end(id) == v);
     roots.sort((a, b) => (primaryRoot(b) ? 1 : 0) - (primaryRoot(a) ? 1 : 0));
     void drain() {
       while (ready.isNotEmpty) {
@@ -236,13 +208,7 @@ class FlowTimeline {
   }
 
   /// Търси ориентиран цикъл с обхождане в дълбочина.
-  static List<int>? _cycle(
-    FlowGraph g,
-    Map<int, bool> live,
-    Set<int> cut,
-    int Function(int) start,
-    int Function(int) end,
-  ) {
+  static List<int>? _cycle(FlowGraph g, Map<int, bool> live, Set<int> cut, int Function(int) start, int Function(int) end) {
     final adj = <int, List<int>>{};
     for (final id in live.keys) {
       if (!cut.contains(id)) adj.putIfAbsent(start(id), () => []).add(id);
@@ -279,8 +245,7 @@ class FlowTimeline {
   }
 
   /// Участъците, по които в момента [t] има движещ се маркер.
-  Iterable<FlowLeg> activeAt(double t) =>
-      legs.where((l) => t >= l.t0 && t < l.t1);
+  Iterable<FlowLeg> activeAt(double t) => legs.where((l) => t >= l.t0 && t < l.t1);
 
   /// Маркери, пристигнали във възел и изчакващи обединяване.
   Iterable<FlowLeg> waitingAt(double t) sync* {

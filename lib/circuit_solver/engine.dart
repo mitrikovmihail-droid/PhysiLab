@@ -11,10 +11,7 @@ import '../core/linalg.dart';
 ///
 /// Конвенция: матрицата описва Σ(ток, изтичащ от възела) = 0.
 class Ctx {
-  Ctx(this.size)
-    : a = List.generate(size, (_) => Float64List(size)),
-      b = Float64List(size),
-      x = Float64List(size);
+  Ctx(this.size) : a = List.generate(size, (_) => Float64List(size)), b = Float64List(size), x = Float64List(size);
 
   final int size;
   final List<Float64List> a;
@@ -40,8 +37,7 @@ class Ctx {
   double get alpha => (first ? 1.0 : 1.5) / h;
 
   /// Приносът на миналите стойности към производната.
-  double history(double prev, double prev2) =>
-      first ? -prev / h : (-2 * prev + 0.5 * prev2) / h;
+  double history(double prev, double prev2) => first ? -prev / h : (-2 * prev + 0.5 * prev2) / h;
 
   double v(int n) => n < 0 ? 0 : x[n];
 
@@ -98,9 +94,7 @@ class Ctx {
 
 /// Контекст за анализ с комплексни амплитуди (фазори).
 class AcCtx {
-  AcCtx(this.size, this.w)
-    : a = List.generate(size, (_) => List.filled(size, Complex.zero)),
-      b = List.filled(size, Complex.zero);
+  AcCtx(this.size, this.w) : a = List.generate(size, (_) => List.filled(size, Complex.zero)), b = List.filled(size, Complex.zero);
   final int size;
   final double w;
   final List<List<Complex>> a;
@@ -140,8 +134,7 @@ class Dev {
 
   /// Състояние (заряд, температура, задействан контакт …).
   late Float64List s = Float64List(model.stateSize);
-  double operator [](String k) =>
-      p[k] ?? (throw ArgumentError('$id: missing parameter $k'));
+  double operator [](String k) => p[k] ?? (throw ArgumentError('$id: missing parameter $k'));
 }
 
 /// Математически модел на компонент. Не зависи от графичния интерфейс.
@@ -158,8 +151,7 @@ abstract class DeviceModel {
   void stamp(Ctx c, Dev d);
 
   /// Линеен модел за синусоидален режим; null – не се поддържа.
-  void stampAc(AcCtx c, Dev d) =>
-      throw CircuitError(CircuitFault.unsupportedAc, [d.id]);
+  void stampAc(AcCtx c, Dev d) => throw CircuitError(CircuitFault.unsupportedAc, [d.id]);
 
   /// Токове, влизащи в елемента през всеки извод.
   void currents(Ctx c, Dev d, List<double> out);
@@ -172,8 +164,7 @@ abstract class DeviceModel {
   /// Връща true, ако областта е сменена и решението трябва да се повтори.
   bool region(Ctx c, Dev d) => false;
 
-  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) =>
-      throw CircuitError(CircuitFault.unsupportedAc, [d.id]);
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => throw CircuitError(CircuitFault.unsupportedAc, [d.id]);
 }
 
 /// Помощен клас за двуполюсници: дефинира се само токът.
@@ -190,16 +181,7 @@ abstract class TwoTerminal extends DeviceModel {
   double vd(Ctx c, Dev d) => c.v(d.n[0]) - c.v(d.n[1]);
 }
 
-enum CircuitFault {
-  empty,
-  noGround,
-  singular,
-  noConvergence,
-  shortCircuit,
-  unsupportedAc,
-  open,
-  badValue,
-}
+enum CircuitFault { empty, noGround, singular, noConvergence, shortCircuit, unsupportedAc, open, badValue }
 
 class CircuitError implements Exception {
   CircuitError(this.fault, [this.parts = const []]);
@@ -314,9 +296,7 @@ class CircuitEngine {
 
   List<String> _partsAt(int unknown) => [
     for (final d in devs)
-      if (d.n.contains(unknown) ||
-          (unknown >= d.br && unknown < d.br + d.model.extra(d)))
-        d.id,
+      if (d.n.contains(unknown) || (unknown >= d.br && unknown < d.br + d.model.extra(d))) d.id,
   ];
 
   /// Постояннотокова работна точка. Състоянията с памет (реле, тиристор) се
@@ -415,12 +395,7 @@ class AcSolution {
   }
 }
 
-AcSolution solveAc(
-  List<Dev> devs,
-  int nodeCount,
-  double w, [
-  List<int> ties = const [],
-]) {
+AcSolution solveAc(List<Dev> devs, int nodeCount, double w, [List<int> ties = const []]) {
   var k = nodeCount - 1;
   for (final d in devs) {
     d.br = k;
@@ -442,9 +417,5 @@ AcSolution solveAc(
   } on SingularMatrix {
     throw CircuitError(CircuitFault.singular);
   }
-  return AcSolution(
-    w,
-    [Complex.zero, ...x.take(nodeCount - 1)],
-    [for (final d in devs) d.model.acCurrents(c, d, x)],
-  );
+  return AcSolution(w, [Complex.zero, ...x.take(nodeCount - 1)], [for (final d in devs) d.model.acCurrents(c, d, x)]);
 }

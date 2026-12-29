@@ -83,8 +83,7 @@ class DiodeModel extends TwoTerminal {
   }
 
   @override
-  double current(Ctx c, Dev d) =>
-      (c.v(d.n[0]) - c.x[d.br]) / math.max(d['Rs'], 1e-4);
+  double current(Ctx c, Dev d) => (c.v(d.n[0]) - c.x[d.br]) / math.max(d['Rs'], 1e-4);
 }
 
 /// Варистор (MOV): i = I₁·(|u|/U₁)^α·sgn u.
@@ -94,8 +93,7 @@ class VaristorModel extends TwoTerminal {
   bool get nonlinear => true;
   @override
   int get stateSize => 1;
-  static double i(Map<String, double> p, double v) =>
-      1e-3 * math.pow(v.abs() / p['U1']!, p['α']!) * v.sign;
+  static double i(Map<String, double> p, double v) => 1e-3 * math.pow(v.abs() / p['U1']!, p['α']!) * v.sign;
   @override
   void stamp(Ctx c, Dev d) {
     // Стъпката се ограничава, защото α е голямо.
@@ -127,27 +125,12 @@ class BjtModel extends DeviceModel {
   @override
   bool get nonlinear => true;
 
-  static ({
-    double ic,
-    double ib,
-    double gmf,
-    double gmr,
-    double gpi,
-    double gmu,
-  })
-  eval(Map<String, double> p, double vbe, double vbc) {
+  static ({double ic, double ib, double gmf, double gmr, double gpi, double gmu}) eval(Map<String, double> p, double vbe, double vbc) {
     final iS = p['Is']!;
     final (f, gf) = junction(vbe, iS, _vt);
     final (r, gr) = junction(vbc, iS, _vt);
     final bf = p['β']!, br = p['βr'] ?? 1;
-    return (
-      ic: f - r - r / br,
-      ib: f / bf + r / br,
-      gmf: gf,
-      gmr: gr,
-      gpi: gf / bf,
-      gmu: gr / br,
-    );
+    return (ic: f - r - r / br, ib: f / bf + r / br, gmf: gf, gmr: gr, gpi: gf / bf, gmu: gr / br);
   }
 
   @override
@@ -175,11 +158,7 @@ class BjtModel extends DeviceModel {
 
   @override
   void currents(Ctx c, Dev d, List<double> out) {
-    final m = eval(
-      d.p,
-      pol * (c.v(d.n[1]) - c.v(d.n[2])),
-      pol * (c.v(d.n[1]) - c.v(d.n[0])),
-    );
+    final m = eval(d.p, pol * (c.v(d.n[1]) - c.v(d.n[2])), pol * (c.v(d.n[1]) - c.v(d.n[0])));
     out[0] = pol * m.ic;
     out[1] = pol * m.ib;
     out[2] = -out[0] - out[1];
@@ -200,19 +179,11 @@ class FetModel extends DeviceModel {
   @override
   int get stateSize => 2;
 
-  static double kOf(Map<String, double> p, bool jfet) =>
-      jfet ? 2 * p['Idss']! / (p['Up']! * p['Up']!) : p['K']!;
-  static double vtOf(Map<String, double> p, bool jfet) =>
-      jfet ? p['Up']! : p['Ut']!;
+  static double kOf(Map<String, double> p, bool jfet) => jfet ? 2 * p['Idss']! / (p['Up']! * p['Up']!) : p['K']!;
+  static double vtOf(Map<String, double> p, bool jfet) => jfet ? p['Up']! : p['Ut']!;
 
   /// Ток и проводимости за uDS ≥ 0.
-  static (double, double, double) eval(
-    double k,
-    double vt,
-    double lam,
-    double vgs,
-    double vds,
-  ) {
+  static (double, double, double) eval(double k, double vt, double lam, double vgs, double vds) {
     final ov = vgs - vt;
     if (ov <= 0) return (0, 0, 0);
     final m = 1 + lam * vds;
@@ -227,13 +198,7 @@ class FetModel extends DeviceModel {
   (double, double, double, bool) _op(Dev d, double vd, double vg, double vs) {
     final rev = pol * (vd - vs) < 0;
     final dd = rev ? vs : vd, ss = rev ? vd : vs;
-    final (i, gm, gds) = eval(
-      kOf(d.p, jfet),
-      vtOf(d.p, jfet),
-      d.p['λ'] ?? 0,
-      pol * (vg - ss),
-      pol * (dd - ss),
-    );
+    final (i, gm, gds) = eval(kOf(d.p, jfet), vtOf(d.p, jfet), d.p['λ'] ?? 0, pol * (vg - ss), pol * (dd - ss));
     return (i, gm, gds, rev);
   }
 
@@ -287,13 +252,7 @@ class IgbtModel extends DeviceModel {
     final (i, g) = junction(vj, _is, _vt);
     c.nonlinear(d.n[0], x, i, g + 1e-12, vj);
     final vgs = c.v(d.n[1]) - c.v(d.n[2]), vds = c.v(x) - c.v(d.n[2]);
-    final (im, gm, gds) = FetModel.eval(
-      d['K'],
-      d['Ut'],
-      0.01,
-      vgs,
-      math.max(0, vds),
-    );
+    final (im, gm, gds) = FetModel.eval(d['K'], d['Ut'], 0.01, vgs, math.max(0, vds));
     c.vccs(x, d.n[2], d.n[1], d.n[2], gm);
     c.g(x, d.n[2], gds + 1e-9);
     c.current(x, d.n[2], im - gm * vgs - gds * math.max(0, vds));
@@ -351,11 +310,8 @@ class ThyristorModel extends DeviceModel {
     final v = c.v(d.n[0]) - c.v(d.n[1]);
     final old = d.s[0];
     if (old == 0) {
-      final trig = gate
-          ? (c.v(d.n[2]) - c.v(d.n[1])).abs() / _rg >= d['Igt']
-          : v.abs() >= d['Ubo'];
-      if (trig && v.abs() > _vf + 0.1 && (bidirectional || v > 0))
-        d.s[0] = v.sign;
+      final trig = gate ? (c.v(d.n[2]) - c.v(d.n[1])).abs() / _rg >= d['Igt'] : v.abs() >= d['Ubo'];
+      if (trig && v.abs() > _vf + 0.1 && (bidirectional || v > 0)) d.s[0] = v.sign;
     } else if (_i(c, d) * old < d['Ih']) {
       d.s[0] = 0;
     }
@@ -376,20 +332,13 @@ class OptoModel extends DeviceModel {
 
   @override
   void stamp(Ctx c, Dev d) {
-    final v = pnjlim(
-      c.v(d.n[0]) - c.v(d.n[1]),
-      d.s[0],
-      _n * _vt,
-      _vcrit(_is, _n * _vt),
-    );
+    final v = pnjlim(c.v(d.n[0]) - c.v(d.n[1]), d.s[0], _n * _vt, _vcrit(_is, _n * _vt));
     d.s[0] = v;
     final (i, g) = junction(v, _is, _n * _vt);
     c.nonlinear(d.n[0], d.n[1], i, g + c.gmin, v);
     final vce = c.v(d.n[2]) - c.v(d.n[3]);
     final th = _tanh(vce / 0.2), ctr = d['CTR'];
-    final ic = ctr * i * th,
-        gce = ctr * i * (1 - th * th) / 0.2,
-        gm = ctr * g * th;
+    final ic = ctr * i * th, gce = ctr * i * (1 - th * th) / 0.2, gm = ctr * g * th;
     c.vccs(d.n[2], d.n[3], d.n[0], d.n[1], gm);
     c.g(d.n[2], d.n[3], gce + 1e-12);
     c.current(d.n[2], d.n[3], ic - gm * v - gce * vce);
@@ -474,8 +423,7 @@ class ComparatorModel extends DeviceModel {
   bool accept(Ctx c, Dev d) {
     final vd = c.v(d.n[0]) - c.v(d.n[1]), h = (d.p['Uh'] ?? 0) / 2;
     final old = d.s[0];
-    if (old > 0.5 ? vd < -h - 1e-12 : vd > h + 1e-12)
-      d.s[0] = old > 0.5 ? 0 : 1;
+    if (old > 0.5 ? vd < -h - 1e-12 : vd > h + 1e-12) d.s[0] = old > 0.5 ? 0 : 1;
     return d.s[0] != old;
   }
 

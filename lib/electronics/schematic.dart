@@ -26,8 +26,7 @@ class GP {
 
 /// Поставен върху схемата компонент.
 class Part {
-  Part(this.id, this.type, this.at, {this.rot = 0, Map<String, double>? p})
-    : p = {...PartLib.of(type).defaults, ...?p};
+  Part(this.id, this.type, this.at, {this.rot = 0, Map<String, double>? p}) : p = {...PartLib.of(type).defaults, ...?p};
 
   final String id;
   final String type;
@@ -37,17 +36,9 @@ class Part {
 
   PartType get def => PartLib.of(type);
   GP pin(int i) => at + def.pins[i].at.rot(rot);
-  Iterable<GP> get pinPoints => [
-    for (var i = 0; i < def.pins.length; i++) pin(i),
-  ];
+  Iterable<GP> get pinPoints => [for (var i = 0; i < def.pins.length; i++) pin(i)];
 
-  Map<String, Object> toJson() => {
-    'id': id,
-    'type': type,
-    'at': at.toJson(),
-    'rot': rot,
-    'p': p,
-  };
+  Map<String, Object> toJson() => {'id': id, 'type': type, 'at': at.toJson(), 'rot': rot, 'p': p};
   static Part fromJson(Map<String, dynamic> j) {
     final at = (j['at'] as List).cast<num>();
     return Part(
@@ -55,9 +46,7 @@ class Part {
       j['type'] as String,
       GP(at[0].toInt(), at[1].toInt()),
       rot: (j['rot'] as num).toInt() & 3,
-      p: (j['p'] as Map).map(
-        (k, v) => MapEntry(k as String, (v as num).toDouble()),
-      ),
+      p: (j['p'] as Map).map((k, v) => MapEntry(k as String, (v as num).toDouble())),
     );
   }
 }
@@ -71,20 +60,11 @@ class Wire {
 /// Електрическа схема: единственият източник за геометрията, от която се
 /// чертаят проводниците, извлича се топологията и се строят траекториите.
 class Schematic {
-  Schematic([List<Part>? parts, List<Wire>? wires])
-    : parts = parts ?? [],
-      wires = wires ?? [];
+  Schematic([List<Part>? parts, List<Wire>? wires]) : parts = parts ?? [], wires = wires ?? [];
   final List<Part> parts;
   final List<Wire> wires;
 
-  Part add(
-    String id,
-    String type,
-    int x,
-    int y, {
-    int rot = 0,
-    Map<String, double>? p,
-  }) {
+  Part add(String id, String type, int x, int y, {int rot = 0, Map<String, double>? p}) {
     final q = Part(id, type, GP(x, y), rot: rot, p: p);
     parts.add(q);
     return q;
@@ -103,10 +83,7 @@ class Schematic {
 
   Part part(String id) => parts.firstWhere((e) => e.id == id);
 
-  Schematic copy() => Schematic(
-    [for (final q in parts) Part(q.id, q.type, q.at, rot: q.rot, p: q.p)],
-    [for (final w in wires) Wire(List.of(w.pts))],
-  );
+  Schematic copy() => Schematic([for (final q in parts) Part(q.id, q.type, q.at, rot: q.rot, p: q.p)], [for (final w in wires) Wire(List.of(w.pts))]);
 
   /// Свободен номер за нов компонент: R1, R2, …
   String nextId(String prefix) {
@@ -118,10 +95,7 @@ class Schematic {
 
   /// Ограждащ правоъгълник (x0, y0, x1, y1) в единици на мрежата.
   (double, double, double, double) get bounds {
-    var x0 = double.infinity,
-        y0 = double.infinity,
-        x1 = -double.infinity,
-        y1 = -double.infinity;
+    var x0 = double.infinity, y0 = double.infinity, x1 = -double.infinity, y1 = -double.infinity;
     void inc(num x, num y) {
       x0 = math.min(x0, x.toDouble());
       y0 = math.min(y0, y.toDouble());
@@ -157,15 +131,10 @@ class Schematic {
   static Schematic fromJson(Map<String, dynamic> j) => Schematic(
     [
       for (final q in j['parts'] as List)
-        if (PartLib.all.containsKey((q as Map)['type']))
-          Part.fromJson(q.cast<String, dynamic>()),
+        if (PartLib.all.containsKey((q as Map)['type'])) Part.fromJson(q.cast<String, dynamic>()),
     ],
     [
-      for (final w in j['wires'] as List)
-        Wire([
-          for (final g in w as List)
-            GP(((g as List)[0] as num).toInt(), (g[1] as num).toInt()),
-        ]),
+      for (final w in j['wires'] as List) Wire([for (final g in w as List) GP(((g as List)[0] as num).toInt(), (g[1] as num).toInt())]),
     ],
   );
 }

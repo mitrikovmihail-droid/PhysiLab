@@ -70,7 +70,7 @@ class Par extends Net {
           final row = top + e.up;
           top += e.h;
           return row;
-        }()
+        }(),
     ];
   }
 
