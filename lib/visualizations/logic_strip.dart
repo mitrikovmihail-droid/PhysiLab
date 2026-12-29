@@ -22,6 +22,7 @@ class LogicStripPainter extends CustomPainter {
 
   @override
   void paint(Canvas c, Size z) {
+    if (z.height < 24) return;
     final names = [...circuit.inputs, ...circuit.outputs], ni = circuit.inputs.length;
     c.drawRect(Offset.zero & z, Paint()..color = C.bg);
     final row = math.min(24.0, (z.height - 8) / names.length), fs = math.min(12.0, row * .62), y0 = (z.height - row * names.length) / 2;

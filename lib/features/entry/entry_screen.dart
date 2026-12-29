@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_state.dart';
@@ -94,6 +96,9 @@ class _EntryScreenState extends State<EntryScreen> {
     final app = AppState.of(context);
     final fav = app.isFavorite(e.id);
     return Scaffold(
+      // Тук няма полета за писане; клавиатурата (от търсачката или диалог)
+      // не бива да свива симулацията.
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(e.name.s, maxLines: 2, overflow: TextOverflow.ellipsis),
         actions: [
@@ -165,7 +170,7 @@ class _EntryScreenState extends State<EntryScreen> {
   Widget _narrow(BoxConstraints box) {
     final s = _s;
     final hasScope = _hasStrip(s);
-    final h = (box.maxWidth * (hasScope ? 1.0 : .75)).clamp(180.0, box.maxHeight * (hasScope ? .56 : .46));
+    final h = (box.maxWidth * (hasScope ? 1.0 : .75)).clamp(180.0, math.max(180.0, box.maxHeight * (hasScope ? .56 : .46))).toDouble();
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
     final controls = 98 + 26 * (scale - 1);
     return CustomScrollView(
@@ -174,7 +179,8 @@ class _EntryScreenState extends State<EntryScreen> {
           child: Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 10), child: _header()),
         ),
         SliverPersistentHeader(
-          pinned: true,
+          // В нисък прозорец (разделен екран) симулацията се превърта с текста.
+          pinned: h + controls + 46 * scale < box.maxHeight * .85,
           delegate: _Pinned(
             height: h + controls + 46 * scale,
             child: Material(

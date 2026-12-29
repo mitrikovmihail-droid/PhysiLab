@@ -220,6 +220,7 @@ class _LabScreenState extends State<LabScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    resizeToAvoidBottomInset: false,
     appBar: AppBar(
       title: Text(_name.isEmpty ? const Tx('Лаборатория', 'Laboratory').s : _name, maxLines: 1, overflow: TextOverflow.ellipsis),
       actions: [
