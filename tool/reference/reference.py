@@ -1,0 +1,692 @@
+#!/usr/bin/env python3
+"""Независим еталон за физичните модели.
+
+Всяка величина е изведена наново от учебната формула, а където е възможно –
+с друг метод: числено интегриране, решаване на диференциално уравнение или
+търсене на корен. Константите идват от SciPy (CODATA), не от приложението.
+
+  python3 reference.py points.json ../../test/fixtures/reference.json
+"""
+import json, math, sys, unicodedata, warnings
+from math import *
+
+import numpy as np
+from scipy import constants as sc, integrate, optimize, special, stats
+
+warnings.filterwarnings("ignore")
+g, h, hb, c, qe, kB, NA, G, me, mp, u = sc.g, sc.h, sc.hbar, sc.c, sc.e, sc.k, sc.N_A, sc.G, sc.m_e, sc.m_p, sc.value("atomic mass constant")
+e0, m0, Rg, sig, ke = sc.epsilon_0, sc.mu_0, sc.R, sc.sigma, 1 / (4 * pi * sc.epsilon_0)
+S = {}
+
+
+def quad(f, a, b, **k):
+    return integrate.quad(f, a, b, limit=400, epsabs=0, epsrel=1e-11, **k)[0]
+
+
+def ode(f, y0, t, events=None):
+    return integrate.solve_ivp(f, (0, t), y0, rtol=1e-11, atol=1e-13, events=events, method="DOP853")
+
+
+def junction(U, Is, n, Rs, brk=None):
+    """Ток на диод със серийно съпротивление – корен по Брент."""
+    vt = kB * 300 / qe
+    def cur(v):
+        i = Is * expm1(min(v / (n * vt), 300))
+        if brk is not None:
+            i -= 5e-3 * exp(min((-v - brk) / (2 * vt), 300))
+        return i
+    f = lambda v: v + Rs * cur(v) - U
+    lo, hi = min(U, 0) - 1e-9, max(U, 0) + 1e-9
+    v = optimize.brentq(f, lo, hi, xtol=1e-16, rtol=1e-15)
+    return (U - v) / Rs, v
+
+
+# ───────────── Механика ─────────────
+S["mech.newton2/0"] = lambda F, m, μ: (lambda fr: dict(F_f=fr, a=(F - fr) / m))(min(μ * m * g, F))
+S["mech.newton3/0"] = lambda m_1, m_2, F, τ: dict(a_1=F / m_1, a_2=F / m_2, v_1=F * τ / m_1, v_2=F * τ / m_2)
+S["mech.gravitation/0"] = lambda m_1, m_2, r: dict(F=G * m_1 * m_2 / r**2, g_r=G * m_1 / r**2)
+S["mech.uniform/0"] = lambda v, t: dict(s=v * t)
+S["mech.accelerated/0"] = lambda v_0, a, t: dict(v=v_0 + a * t, s=quad(lambda x: v_0 + a * x, 0, t))
+S["mech.freefall/0"] = lambda h, **k: dict(t=sqrt(2 * h / k["g"]), v=sqrt(2 * h * k["g"]))
+S["mech.horizontal/0"] = lambda v_0, h: (lambda t: dict(t=t, x=v_0 * t, v_y=g * t, v=hypot(v_0, g * t)))(sqrt(2 * h / g))
+
+
+def projectile(v_0, α):
+    ev = lambda t, y: y[1] if t > 1e-6 else 1
+    ev.terminal, ev.direction = True, -1
+    if v_0 * sin(α) < 1e-6:
+        return dict(T=0, H=0, L=0)
+    s = ode(lambda t, y: [y[2], y[3], 0, -g], [0, 0, v_0 * cos(α), v_0 * sin(α)], 1e3, ev)
+    return dict(T=s.t[-1], L=s.y[0, -1], H=(v_0 * sin(α)) ** 2 / (2 * g))
+
+
+S["mech.projectile/0"] = projectile
+S["mech.circular/0"] = lambda r, v, m: dict(ω=v / r, T=2 * pi * r / v, a_c=v * v / r, F_c=m * v * v / r)
+
+
+def friction(m, F, μ_s, μ_k):
+    N = m * g
+    mv = F > μ_s * N
+    μ_k = min(μ_k, μ_s)  # триенето при плъзгане не може да надвишава това при покой
+    fr = μ_k * N if mv else F
+    return dict(N=N, F_max=μ_s * N, F_f=fr, a=(F - fr) / m)
+
+
+S["mech.friction/0"] = friction
+S["mech.hooke/0"] = lambda m, k: dict(F=m * g, x=m * g / k, W=quad(lambda x: k * x, 0, m * g / k))
+S["mech.work/0"] = lambda F, s, α: dict(F_x=F * cos(α), A=F * s * cos(α))
+S["mech.power/0"] = lambda m, h, t: dict(A=m * g * h, P=m * g * h / t, v=h / t)
+S["mech.kinetic/0"] = lambda m, v, μ: dict(E_k=m * v * v / 2, F_f=μ * m * g, s=v * v / (2 * μ * g))
+S["mech.potential/0"] = lambda m, h: dict(E_p=m * g * h)
+S["mech.energy/0"] = lambda m, h: dict(E=m * g * h, v_max=sqrt(2 * g * h))
+S["mech.impulse/0"] = lambda m, v, Δt: dict(p=m * v, F=m * v / Δt)
+
+
+def elastic(m_1, m_2, v_1, v_2):
+    vc = (m_1 * v_1 + m_2 * v_2) / (m_1 + m_2)
+    return dict(u_1=2 * vc - v_1, u_2=2 * vc - v_2, p=m_1 * v_1 + m_2 * v_2, E_k=(m_1 * v_1**2 + m_2 * v_2**2) / 2)
+
+
+S["mech.elastic/0"] = elastic
+S["mech.inelastic/0"] = lambda m_1, m_2, v_1, v_2: (
+    lambda v: dict(v=v, Q=(m_1 * v_1**2 + m_2 * v_2**2 - (m_1 + m_2) * v * v) / 2)
+)((m_1 * v_1 + m_2 * v_2) / (m_1 + m_2))
+S["mech.rotation/0"] = lambda ω_0, ε, r, t: dict(ω=ω_0 + ε * t, φ=quad(lambda x: ω_0 + ε * x, 0, t), v=(ω_0 + ε * t) * r)
+S["mech.torque/0"] = lambda F, r, α: dict(M=F * r * sin(α))
+
+
+def inertia(m, r, α, L):
+    sph = quad(lambda x: m / (4 / 3 * pi * r**3) * x**2 * 2 / 3 * 4 * pi * x**2, 0, r)
+    cyl = quad(lambda x: m / (pi * r * r) * x * x * 2 * pi * x, 0, r)
+    I = (sph, cyl, m * r * r)
+    a = [m * g * sin(α) / (m + i / r**2) for i in I]
+    return dict(I_1=I[0], I_2=I[1], I_3=I[2], a_1=a[0], a_2=a[1], a_3=a[2])
+
+
+S["mech.inertia/0"] = inertia
+S["mech.angmomentum/0"] = lambda I_0, m, r_1, r_2, ω_1: (
+    lambda A, B: dict(I_1=A, I_2=B, L=A * ω_1, ω_2=A * ω_1 / B)
+)(I_0 + 2 * m * r_1**2, I_0 + 2 * m * r_2**2)
+
+
+def beam(L, M_b, m, k):
+    A = np.array([[1, 1], [0, L]])
+    R = np.linalg.solve(A, [(M_b + m) * g, M_b * g * L / 2 + m * g * k * L])
+    return dict(x=k * L, R_A=R[0], R_B=R[1])
+
+
+S["mech.equilibrium/0"] = beam
+S["mech.lever/0"] = lambda F_1, d_1, d_2: dict(F_2=F_1 * d_1 / d_2, n=d_2 / d_1)
+S["mech.pulley/0"] = lambda m, n, h: dict(F=m * g / n, s=n * h, A=m * g * h)
+
+
+def incline(m, α, μ):
+    N, F1 = m * g * cos(α), m * g * sin(α)
+    fr = min(μ * N, F1)
+    return dict(F_1=F1, N=N, F_f=fr, a=(F1 - fr) / m)
+
+
+S["mech.incline/0"] = incline
+
+
+def pendulum(l, θ, **k):
+    ev = lambda t, y: y[0]
+    ev.terminal, ev.direction = True, -1
+    s = ode(lambda t, y: [y[1], -k["g"] / l * sin(y[0])], [θ, 0], 1e4, ev)
+    return dict(T_0=2 * pi * sqrt(l / k["g"]), T=4 * s.t[-1], v_max=abs(s.y[1, -1]) * l)
+
+
+S["mech.pendulum/0"] = pendulum
+S["mech.gyroscope/0"] = lambda m, r, d, ω: (lambda I: dict(I=I, L=I * ω, M=m * g * d, Ω=m * g * d / (I * ω)))(m * r * r / 2)
+S["mech.young/0"] = lambda F, d, l, E: (lambda A: dict(S=A, σ_n=F / A, ε=F / A / E, Δl=F * l / A / E))(pi * d * d / 4)
+
+# ───────────── Електромагнетизъм ─────────────
+S["em.ohm/2"] = lambda U, R: dict(I=U / R, P=U * U / R)
+S["em.ohm_full/1"] = lambda ℰ, r, R: dict(I=ℰ / (R + r), U=ℰ * R / (R + r), P=ℰ**2 * R / (R + r) ** 2, η=R / (R + r), I_k=ℰ / r)
+S["em.charge/0"] = lambda I, t, S, n: dict(Q=I * t, N=I * t / qe, v_d=I / (n * qe * S))
+
+
+def potential(q, r_A, r_B, q_0):
+    U = quad(lambda r: ke * q / r**2, r_A, r_B)
+    return dict(φ_A=ke * q / r_A, φ_B=ke * q / r_B, U=U, A=q_0 * U)
+
+
+S["em.potential/0"] = potential
+S["em.gauss/0"] = lambda Q, r: dict(Φ=Q / e0, S=4 * pi * r * r, E=Q / e0 / (4 * pi * r * r))
+S["em.capacitance/0"] = lambda S, d, ε_r, U: (lambda C: dict(C=C, Q=C * U, E=U / d, W=C * U * U / 2))(e0 * ε_r * S / d)
+S["em.joule/1"] = lambda I, R, t, m: dict(P=I * I * R, Q=I * I * R * t)
+S["em.bfield/0"] = lambda I, r, l: dict(
+    B=quad(lambda z: m0 * abs(I) * r / (4 * pi * (r * r + z * z) ** 1.5), -l / 2, l / 2, points=[0]), **{"B_∞": m0 * abs(I) / (2 * pi * r)}
+)
+S["em.ampere_law/0"] = lambda N, l, I, μ_r, R: dict(B=m0 * μ_r * N * I / l, S=pi * R * R, L=m0 * μ_r * N * N * pi * R * R / l)
+S["em.ampere_force/0"] = lambda B, I, l, α: dict(F=B * I * l * sin(α))
+S["em.lorentz/0"] = lambda v, B, A, Z: (lambda m, q: dict(F=q * v * B, r=m * v / (q * B), T=2 * pi * m / (q * B)))(A * u, abs(Z) * qe)
+
+
+def flux(B, S, N, f):
+    F = lambda t: B * S * cos(2 * pi * f * t)
+    t, d = 1 / (4 * f), 1e-4 / f
+    return dict(Φ_m=B * S, ω=2 * pi * f, ℰ_m=abs(N * (8 * (F(t + d) - F(t - d)) - F(t + 2 * d) + F(t - 2 * d)) / (12 * d)))
+
+
+S["em.flux/0"] = flux
+S["em.faraday/0"] = lambda N, ΔΦ, Δt: dict(ℰ=N * ΔΦ / Δt)
+S["em.lenz/0"] = lambda N, ΔΦ, Δt, R: (lambda E: dict(ℰ=E, I=E / R, W=E * E / R * Δt))(N * ΔΦ / Δt)
+S["em.mutual/0"] = lambda L_1, L_2, k, I_m, f: dict(M=k * sqrt(L_1 * L_2), U_2=2 * pi * f * k * sqrt(L_1 * L_2) * I_m)
+
+
+def maxwell(R, d, U_m, f):
+    I = 2 * pi * f * e0 * pi * R * R * U_m / d
+    return dict(S=pi * R * R, Φ_E=U_m / d * pi * R * R, I_d=I, B=m0 * I / (2 * pi * R), v_0=1 / sqrt(e0 * m0))
+
+
+S["em.maxwell/0"] = maxwell
+S["em.wave/0"] = lambda f, E_m: dict(λ=c / f, B_m=E_m / c, I_e=quad(lambda x: e0 * c * E_m**2 * sin(x) ** 2, 0, pi) / pi, E_f=h * f)
+
+
+def resonance(R, L, C, U):
+    f0 = 1 / (2 * pi * sqrt(L * C))
+    return dict(f_0=f0, I_0=U / R, Q=sqrt(L / C) / R, Δf=R / (2 * pi * L))
+
+
+S["em.resonance/1"] = resonance
+
+# ───────────── Термодинамика и флуиди ─────────────
+S["th.zeroth/0"] = lambda m_1, m_2, T_1, T_2, c_1, c_2: (lambda T: dict(T=T))(
+    optimize.brentq(lambda T: m_1 * c_1 * (T - T_1) + m_2 * c_2 * (T - T_2), 1, 5e3, xtol=1e-12)
+)
+S["th.first/0"] = lambda n, T_1, ΔT, i: dict(A=n * Rg * ΔT, ΔU=i / 2 * n * Rg * ΔT, Q=(i / 2 + 1) * n * Rg * ΔT)
+S["th.second/0"] = lambda Q, T_h, T_c: dict(S_h=-Q / T_h, S_c=Q / T_c, ΔS=Q / T_c - Q / T_h)
+S["th.second/1"] = lambda N: dict(ΔS=kB * N * log(2), p=0.5**N)
+
+
+def debye(T, θ_D):
+    a = 12 * pi**4 * Rg / (5 * θ_D**3)
+    return dict(a=a, C_m=a * T**3, S=quad(lambda t: a * t * t, 0, T))
+
+
+S["th.third/0"] = debye
+S["th.boyle/0"] = lambda n, T, V_1, V_2: dict(p_1=n * Rg * T / V_1, p_2=n * Rg * T / V_2, A=(1 if V_2 >= V_1 else -1) * quad(lambda v: n * Rg * T / v, min(V_1, V_2), max(V_1, V_2)) if V_1 != V_2 else 0)
+S["th.charles/0"] = lambda n, p, T_1, T_2: dict(V_1=n * Rg * T_1 / p, V_2=n * Rg * T_2 / p, A=n * Rg * (T_2 - T_1))
+S["th.gaylussac/0"] = lambda n, V, T_1, T_2, i: dict(p_1=n * Rg * T_1 / V, p_2=n * Rg * T_2 / V, Q=i / 2 * n * Rg * (T_2 - T_1))
+
+
+def adiabatic(n, T_1, V_1, V_2, i):
+    s = integrate.solve_ivp(lambda v, y: [-2 / i * y[0] / v, n * Rg * y[0] / v], (V_1, V_2), [T_1, 0], rtol=1e-11, atol=1e-13, method="DOP853")
+    T, A = s.y[:, -1]
+    return dict(γ=1 + 2 / i, p_1=n * Rg * T_1 / V_1, p_2=n * Rg * T / V_2, T_2=T, A=A)
+
+
+S["th.adiabatic/0"] = adiabatic
+S["th.avogadro/0"] = lambda T, p, V: dict(V_m=Rg * T / p, n=p * V / (Rg * T), N=p * V / (kB * T))
+S["th.ideal/0"] = lambda n, T, V, M: dict(p=n * Rg * T / V, E_k=1.5 * kB * T, v_s=sqrt(quad(lambda x: x**2 * stats.maxwell.pdf(x, scale=sqrt(Rg * T / (M * 1e-3))), 0, 20 * sqrt(Rg * T / (M * 1e-3)))))
+S["th.conduction/0"] = lambda λ, S, d, T_1, T_2: dict(R_t=d / (λ * S), Φ=λ * S * (T_1 - T_2) / d)
+S["th.radiation/0"] = lambda T, S, ε: dict(
+    P=ε * S * pi * quad(lambda x: 2 * (kB * T) ** 4 / (h**3 * c**2) * x**3 / expm1(x), 1e-9, 200),
+    λ_m=h * c / (kB * T * optimize.brentq(lambda x: x / 5 - 1 + exp(-x), 1, 10, xtol=1e-14)),
+)
+S["th.carnot/0"] = lambda T_h, T_c, n, k: dict(η=1 - T_c / T_h, Q_h=n * Rg * T_h * log(k), A=n * Rg * (T_h - T_c) * log(k), Q_c=n * Rg * T_c * log(k))
+S["th.refrigerator/0"] = lambda T_c, T_h, P, ν: (lambda e: dict(ε_c=e, ε_r=ν * e, Q_c=ν * e * P, Q_h=(ν * e + 1) * P))(T_c / (T_h - T_c))
+S["th.diffusion/0"] = lambda D, t: dict(σ_x=sqrt(2 * D * t))
+S["th.brownian/0"] = lambda T, r, η, t: (lambda D: dict(D=D, s=sqrt(4 * D * t)))(kB * T / (6 * pi * η * r))
+S["th.convection/0"] = lambda h, S, T_0, T_f, m, t: dict(Φ=h * S * (T_0 - T_f))
+S["fl.pascal/0"] = lambda F_1, d_1, d_2, h_1: dict(p=F_1 / (pi * d_1**2 / 4), F_2=F_1 * (d_2 / d_1) ** 2, h_2=h_1 * (d_1 / d_2) ** 2)
+S["fl.archimedes/0"] = lambda ρ, ρ_b, V: dict(G_t=ρ_b * V * g, F_m=ρ * V * g, F_A=min(ρ, ρ_b) * V * g)
+S["fl.hydrostatic/0"] = lambda ρ, h, p_0: dict(p_h=ρ * g * h, p=p_0 + ρ * g * h)
+S["fl.continuity/0"] = lambda d_1, d_2, v_1: dict(Q=pi * d_1**2 / 4 * v_1, v_2=v_1 * (d_1 / d_2) ** 2)
+S["fl.bernoulli/0"] = lambda d_1, d_2, v_1, p_1, ρ: dict(v_2=v_1 * (d_1 / d_2) ** 2, p_2=p_1 + ρ * v_1**2 / 2 * (1 - (d_1 / d_2) ** 4))
+S["fl.torricelli/0"] = lambda H, k, d: (lambda y: dict(h=H - y, v=sqrt(2 * g * (H - y)), x=2 * sqrt((H - y) * y), Q=pi * d * d / 4 * sqrt(2 * g * (H - y))))(k * H)
+S["fl.surface/0"] = lambda γ, θ, r, ρ: dict(h=2 * γ * cos(θ) / (ρ * g * r), Δp=2 * γ / r)
+
+
+def stokes(r, ρ_b, ρ_f, η):
+    v = optimize.brentq(lambda v: 4 / 3 * pi * r**3 * (ρ_b - ρ_f) * g - 6 * pi * η * r * v, -1e6, 1e6, xtol=1e-16, rtol=1e-14)
+    return dict(v_t=v, F=6 * pi * η * r * v, Re=abs(ρ_f * v * 2 * r / η))
+
+
+S["fl.stokes/0"] = stokes
+S["fl.poiseuille/0"] = lambda r, l, Δp, η, ρ: (
+    lambda f: dict(Q=quad(lambda x: f(x) * 2 * pi * x, 0, r), v_max=f(0), Re=ρ * f(0) / 2 * 2 * r / η)
+)(lambda x: Δp * (r * r - x * x) / (4 * η * l))
+S["fl.reynolds/0"] = lambda ρ, v, d, η: dict(Re=ρ * v * d / η)
+S["fl.drag/0"] = lambda m, S, C_x, ρ: dict(v_t=sqrt(2 * m * g / (C_x * ρ * S)), F=m * g)
+
+# ───────────── Трептения, вълни и оптика ─────────────
+S["wv.shm/0"] = lambda A, m, k: (lambda w: dict(ω=w, T=2 * pi / w, f=w / 2 / pi, v_max=A * w, W=k * A * A / 2))(sqrt(k / m))
+
+
+def damped(A, m, k, b):
+    r = np.roots([m, b, k])
+    out = dict(β=b / (2 * m), ω_0=sqrt(k / m), b_k=2 * sqrt(m * k))
+    if abs(r[0].imag) > 0:
+        out["ω"] = abs(r[0].imag)
+    return out
+
+
+S["wv.damped/0"] = damped
+
+
+def forced(F_0, m, k, b, ω):
+    z = F_0 / (k - m * ω**2 + 1j * b * ω)
+    return dict(ω_0=sqrt(k / m), β=b / 2 / m, A=abs(z), φ=-np.angle(z))
+
+
+S["wv.forced/0"] = forced
+S["wv.params/0"] = lambda A, f, v: dict(T=1 / f, λ=v / f, k=2 * pi * f / v, ω=2 * pi * f)
+S["wv.longitudinal/0"] = lambda f, T: (lambda v: dict(v=v, λ=v / f))(sqrt(1.4 * Rg * T / 0.028965))
+S["wv.standing/0"] = lambda n, L, F, μ: dict(v=sqrt(F / μ), λ_n=2 * L / n, f_1=sqrt(F / μ) / (2 * L), f_n=n * sqrt(F / μ) / (2 * L))
+
+
+def rope(μ_1, μ_2, F):
+    z1, z2 = sqrt(μ_1 * F), sqrt(μ_2 * F)
+    r = (z1 - z2) / (z1 + z2)
+    return dict(v_1=sqrt(F / μ_1), v_2=sqrt(F / μ_2), r=r, t=1 + r, R=r * r)
+
+
+S["wv.reflection/0"] = rope
+
+
+def snell_w(θ_1, v_1, v_2, f):
+    s = sin(θ_1) * v_2 / v_1
+    return dict(λ_1=v_1 / f, λ_2=v_2 / f, **(dict(θ_2=asin(s)) if s < 1 else {}))
+
+
+S["wv.refraction/0"] = snell_w
+
+
+def two_src(d, λ, x, y):
+    a, b = hypot(x + d / 2, y), hypot(x - d / 2, y)
+    return dict(r_1=a, r_2=b, Δr=abs(a - b), n=abs(a - b) / λ, k=abs(1 + np.exp(2j * pi * (a - b) / λ)) / 2)
+
+
+S["wv.interference/0"] = two_src
+S["wv.doppler/0"] = lambda f, v_s, v_o, v: dict(f_o=f * (v + v_o) / (v - v_s), λ=(v - v_s) / f)
+S["wv.pipe/0"] = lambda L, n, v: dict(f_o=n * v / (2 * L), f_z=(2 * n - 1) * v / (4 * L))
+S["wv.spl/0"] = lambda P, r: (lambda I: dict(I=I, L_p=10 * log10(I * 413 / (20e-6) ** 2)))(P / (4 * pi * r * r))
+S["op.reflection/0"] = lambda α, a: dict(β=α, b=a)
+
+
+def fresnel(α, n_1, n_2):
+    s = n_1 / n_2 * sin(α)
+    if s >= 1:
+        return dict(R=1)
+    b = asin(s)
+    rs = (n_1 * cos(α) - n_2 * cos(b)) / (n_1 * cos(α) + n_2 * cos(b))
+    rp = (n_1 * cos(b) - n_2 * cos(α)) / (n_1 * cos(b) + n_2 * cos(α))
+    return dict(β=b, R=(rs * rs + rp * rp) / 2)
+
+
+S["op.snell/0"] = fresnel
+S["op.fiber/0"] = lambda n_1, n_2, θ: dict(NA=sqrt(n_1**2 - n_2**2), φ=asin(sin(θ) / n_1)) if n_1 > n_2 else {}
+
+
+def lens(f, a):
+    b = 1 / (1 / f - 1 / a) if abs(a - f) > 1e-9 else inf
+    return dict(b=b, m=-b / a, D=1 / f)
+
+
+for k_ in ("converging", "diverging", "concave", "convex"):
+    S[f"op.{k_}/0"] = lens
+S["op.beer/0"] = lambda I_0, ε, c_m, l: (lambda A: dict(A=A, T_r=10**-A, I=I_0 * 10**-A))(ε * c_m * 1e-3 * l)
+S["op.malus/0"] = lambda I_n, θ, n: dict(I_1=quad(lambda x: I_n * cos(x) ** 2, 0, pi) / pi, I_2=I_n / 2 * cos(θ) ** 2, θ_B=atan(n))
+S["op.young/0"] = lambda λ, d, L, w: dict(Δx=λ * L / d)
+S["op.grating/0"] = lambda λ, d, w, N: dict(θ_1=asin(λ / d), M=floor(d / λ + 1e-12)) if λ < d else {}
+S["op.laser/0"] = lambda λ, P, w_0, L, z: dict(E_f=h * c / λ, N_s=P * λ / (h * c), θ=λ / (pi * w_0), w=w_0 * sqrt(1 + (z * λ / (pi * w_0**2)) ** 2), Δf=c / (2 * L))
+S["op.microscope/0"] = lambda f_1, f_2, L_t, NA, λ: dict(M_1=L_t / f_1, M_2=0.25 / f_2, M=L_t * 0.25 / (f_1 * f_2), d_r=λ / (2 * NA))
+S["op.telescope/0"] = lambda f_1, f_2, D, λ: dict(M=f_1 / f_2, L=f_1 + f_2, θ_r=round(special.jn_zeros(1, 1)[0] / pi, 2) * λ / D, G=(D / 7e-3) ** 2)
+
+
+def prism(φ, α, λ):
+    n = 1.728 + 1.342e-14 / λ**2
+    b1 = asin(sin(α) / n)
+    b2 = φ - b1
+    out = dict(n=n, β_1=b1, β_2=b2)
+    if n * sin(b2) < 1:
+        out["δ"] = α + asin(n * sin(b2)) - φ
+    return out
+
+
+S["op.prism/0"] = prism
+
+# ───────────── Квантова и ядрена физика ─────────────
+S["qu.rutherford/0"] = lambda E, Z, b: (lambda d: dict(d=d, θ=2 * atan(d / (2 * b))))(2 * Z * qe**2 * ke / E)
+
+
+def bohr(n_1, n_2, Z):
+    if n_1 == n_2:
+        return {}
+    E = lambda n: -(Z**2) * me * qe**4 / (8 * e0**2 * h**2 * n * n)
+    d = abs(E(n_1) - E(n_2))
+    return dict(E_1=E(n_1), E_2=E(n_2), E_f=d / qe, λ=h * c / d)
+
+
+S["qu.bohr/0"] = bohr
+S["qu.planck/0"] = lambda λ, P: dict(f=c / λ, E=h * c / λ, E_v=h * c / λ / qe, N=P * λ / (h * c))
+
+
+def photo(λ, A, Φ):
+    E = h * c / λ
+    out = dict(E=E, λ_0=h * c / A)
+    if E > A:
+        out.update(E_k=E - A, U_s=(E - A) / qe, v=sqrt(2 * (E - A) / me))
+    return out
+
+
+S["qu.photo/0"] = photo
+
+
+def compton(λ, θ):
+    # Закони за запазване: импулсът на електрона по двете оси и пълната енергия.
+    p0 = h / λ
+    def bal(p):
+        pe = np.array([p0 - p * cos(θ), -p * sin(θ)])
+        return p0 * c + me * c * c - p * c - sqrt((me * c * c) ** 2 + (pe @ pe) * c * c)
+    p = optimize.brentq(bal, p0 * 1e-6, p0 * (1 + 1e-9), xtol=1e-60, rtol=1e-14)
+    # Допълнителният множител пази точността при малки измествания.
+    return dict(λ_1=h / p)
+
+
+S["qu.compton/0"] = compton
+S["qu.xray/0"] = lambda U, Z: dict(λ_m=h * c / (qe * U))
+S["qu.debroglie/0"] = lambda U: (lambda p: dict(E_k=qe * U, λ=h / p, p=p))(sqrt((qe * U + me * c * c) ** 2 - (me * c * c) ** 2) / c)
+S["qu.heisenberg/0"] = lambda Δx, t: dict(Δp=hb / (2 * Δx), Δv=hb / (2 * me * Δx), σ_t=Δx * sqrt(1 + (hb * t / (2 * me * Δx**2)) ** 2))
+
+
+def well(n, L):
+    # Собствени стойности на уравнението на Шрьодингер по Нумеров (матричен вид).
+    N = 2000
+    d = L / (N + 1)
+    from scipy.linalg import eigh_tridiagonal
+    k = int(n) - 1
+    w = eigh_tridiagonal(np.full(N, 2.0), np.full(N - 1, -1.0), select="i", select_range=(k, k), eigvals_only=True)[0]
+    x = 2 * asin(sqrt(w) / 2)
+    return dict(E_n=hb * hb / (2 * me) * (x / d) ** 2)
+
+
+S["qu.well/0"] = well
+
+
+def tunnel(E, U_0, a):
+    if E >= U_0:
+        return {}
+    # Съшиване на вълновите функции на двете стени – система 4×4.
+    k, q = sqrt(2 * me * E) / hb, sqrt(2 * me * (U_0 - E)) / hb
+    x = exp(-q * a)
+    M = np.array([[1, -1, -x, 0], [-1j * k, q, -q * x, 0], [0, x, 1, -1], [0, -q * x, q, -1j * k]], dtype=complex)
+    r = np.linalg.solve(M, np.array([-1, -1j * k, 0, 0], dtype=complex))
+    return dict(κ=q, T=abs(r[3]) ** 2, R=abs(r[0]) ** 2)
+
+
+S["qu.tunnel/0"] = tunnel
+S["qu.stern/0"] = lambda G, L, v, D: (
+    lambda F: dict(F=F, a=F / (107.8682 * u))
+)(sc.value("Bohr magneton") * G)
+S["nu.decay/0"] = lambda N_0, T, t: (lambda N: dict(N=N, A=N * log(2) / T, τ=T / log(2)))(N_0 * 2 ** (-t / T))
+
+
+def chain(T_1, T_2, t):
+    a, b = log(2) / T_1, log(2) / T_2
+    s = ode(lambda x, y: [-a * y[0], a * y[0] - b * y[1], b * y[1]], [1, 0, 0], t)
+    return dict(n_1=s.y[0, -1], n_2=s.y[1, -1], n_3=s.y[2, -1]) if t > 0 else {}
+
+
+S["nu.chain/0"] = chain
+
+
+def interaction(E):
+    a = E / (me * c * c)
+    kn = lambda x: pi * sc.value("classical electron radius") ** 2 * (lambda P: P * P * (P + 1 / P - 1 + x * x))(1 / (1 + a * (1 - x)))
+    return dict(ε=a, σ_K=quad(kn, -1, 1), E_m=E * 2 * a / (1 + 2 * a))
+
+
+S["nu.interaction/0"] = interaction
+
+# ───────────── Относителност, астрономия, съвременна физика ─────────────
+gm = lambda β: 1 / sqrt(1 - β * β)
+Me, Ms, pc, au, yr = 5.9722e24, 1.98841e30, sc.parsec, sc.au, 31557600.0
+S["re.dilation/0"] = lambda β, t_0: dict(γ=gm(β), t=t_0 * gm(β))
+S["re.contraction/0"] = lambda β, L_0: dict(L=L_0 * sqrt(1 - β * β))
+
+
+def lorentz(β, x, w):
+    r = atanh(β)
+    return dict(x_1=x * cosh(r) - w * sinh(r), w_1=w * cosh(r) - x * sinh(r), S=w * w - x * x)
+
+
+S["re.lorentz/0"] = lorentz
+S["re.velocity/0"] = lambda u, v: dict(w=tanh(atanh(u) + atanh(v))) if abs(u) < 1 and abs(v) < 1 else {}
+S["re.emc2/0"] = lambda m, β: dict(E_0=m * c * c, E_k=m * c * c * (gm(β) - 1), p=gm(β) * m * β * c, E=hypot(m * c * c, gm(β) * m * β * c * c))
+S["re.redshift/0"] = lambda β, λ_0: dict(λ=λ_0 * exp(atanh(β)), z=exp(atanh(β)) - 1)
+
+
+def gps(h):
+    r = 6.371e6 + h
+    gr = 86400 * G * Me / c**2 * (1 / 6.371e6 - 1 / r)
+    return dict(δ_g=gr, δ_v=-86400 * G * Me / r / (2 * c * c))
+
+
+S["re.general/0"] = gps
+
+
+def kepler(a, e, M):
+    # Половин обиколка от перихелия чрез интегриране на уравнението за движение.
+    r = a * (1 - e)
+    v = sqrt(G * M * (1 + e) / (a * (1 - e)))
+    ev = lambda t, y: y[1] if t > 1e-3 else 1
+    ev.terminal = True
+    s = ode(lambda t, y: [y[2], y[3], -y[0] / hypot(y[0], y[1]) ** 3, -y[1] / hypot(y[0], y[1]) ** 3], [1 - e, 0, 0, sqrt((1 + e) / (1 - e))], 10, ev)
+    return dict(r_p=r, v_p=v, r_a=abs(s.y[0, -1]) * a, v_a=abs(s.y[3, -1]) * sqrt(G * M / a))
+
+
+S["re.kepler12/0"] = kepler
+
+
+def orbit(v, h):
+    r = 6.371e6 + h
+    k = G * Me
+    e = abs(v * v * r / k - 1)
+    return dict(v_1=sqrt(k / r), v_2=sqrt(2 * k / r), ε=v * v / 2 - k / r, e=sqrt(max(0, 1 + 2 * (v * v / 2 - k / r) * (r * v) ** 2 / k**2)) if e > 1e-3 else e)
+
+
+S["re.orbits/0"] = orbit
+
+
+def hohmann(h_1, h_2):
+    a, b, k = 6.371e6 + h_1, 6.371e6 + h_2, G * Me
+    # Момент на импулса на преходната елипса: L² = 2k·r₁r₂/(r₁+r₂).
+    L = sqrt(2 * k * a * b / (a + b))
+    return dict(Δv_1=L / a - sqrt(k / a), Δv_2=sqrt(k / b) - L / b, t=pi * sqrt(((a + b) / 2) ** 3 / k))
+
+
+S["re.hohmann/0"] = hohmann
+S["re.binary/0"] = lambda m_1, m_2, a, e: dict(r_1=a * m_2 / (m_1 + m_2), r_2=a * m_1 / (m_1 + m_2), T=2 * pi * a**1.5 / sqrt(G * (m_1 + m_2)), F=G * m_1 * m_2 / a**2)
+S["re.blackhole/0"] = lambda M, q: (lambda r: dict(r_s=r, r_f=1.5 * r, r_i=3 * r, b_k=1.5 * sqrt(3), T_H=hb * c / (4 * pi * r * kB)))(2 * G * M / c**2)
+
+
+def gwaves(m_1, m_2, D, f):
+    M = m_1 + m_2
+    Mc = (m_1 * m_2 / M**2) ** 0.6 * M
+    t = G * Mc / c**3
+    fdot = lambda f: 96 / 5 * pi ** (8 / 3) * t ** (5 / 3) * f ** (11 / 3)
+    tau = quad(lambda y: 1 / fdot(1 / y) / y**2, 0, 1 / f)
+    return dict(M_c=Mc, τ=tau, f_i=c**3 / (6**1.5 * pi * G * M))
+
+
+S["re.gwaves/0"] = gwaves
+S["re.hubble/0"] = lambda H, d: dict(v=H * d, t_H=1e6 * pc / 1e3 / H / yr / 1e9)
+
+
+def cosmo(H, Ω_m, z):
+    tH = 1e6 * pc / 1e3 / H / yr / 1e9
+    E = lambda x: sqrt(Ω_m * (1 + x) ** 3 + 1 - Ω_m)
+    f = lambda x: 1 / ((1 + x) * E(x))
+    return dict(t_H=tH, t_0=tH * quad(f, 0, inf), t_b=tH * quad(f, 0, z) if z > 0 else 0, q=E(z))
+
+
+S["re.cosmology/0"] = cosmo
+S["re.stars/0"] = lambda R, T, d: (lambda L: dict(L=L, E=L / (4 * pi * d * d), L_s=L / 3.828e26))(4 * pi * (R * 6.957e8) ** 2 * sig * T**4)
+S["ad.bragg/0"] = lambda d, λ, θ: dict(θ_1=asin(λ / 2 / d), Δ=2 * d * sin(θ)) if λ < 2 * d else {}
+S["ad.plasma/0"] = lambda n_e, T: dict(f_p=sqrt(n_e * qe**2 / (e0 * me)) / 2 / pi, λ_D=sqrt(kB * T / me) / sqrt(n_e * qe**2 / (e0 * me)))
+S["ad.statistics/0"] = lambda T, E: (lambda x: dict(f_F=special.expit(-x), f_M=exp(-x), f_B=1 / expm1(x)))(E / (kB * T))
+S["ad.materials/0"] = lambda F, d, L, E, σ_y: (lambda s: dict(σ_m=s, ε=s / E, ΔL=s / E * L, n=σ_y / s))(F / (pi * d * d / 4))
+S["ad.geo/0"] = lambda G, B, ρ, d, M: (lambda p, s: dict(v_P=p, v_S=s, Δt=d / s - d / p))(sqrt((B + 4 * G / 3) / ρ), sqrt(G / ρ))
+S["ad.atmosphere/0"] = lambda φ, v, G: (lambda f: dict(f=f, a_K=abs(f) * v, v_g=G / 1.225 / abs(f), R=v / abs(f)))(2 * 2 * pi / 86164.0905 * sin(φ)) if abs(φ) > 0.05 else {}
+
+
+def neuron(I, d, c_o, c_i):
+    a = lambda V: (0.1 * (V + 40) / (1 - exp(-(V + 40) / 10)) if abs(V + 40) > 1e-7 else 1.0, 4 * exp(-(V + 65) / 18), 0.07 * exp(-(V + 65) / 20), 1 / (1 + exp(-(V + 35) / 10)), 0.01 * (V + 55) / (1 - exp(-(V + 55) / 10)) if abs(V + 55) > 1e-7 else 0.1, 0.125 * exp(-(V + 65) / 80))
+    return dict(U_K=kB * 279.45 / qe * log(c_o / c_i))
+
+
+S["ad.bio/0"] = neuron
+S["ad.logistic/0"] = lambda r, x_0: dict(x_1=r * x_0 * (1 - x_0))
+S["ad.superconductivity/0"] = lambda T_c, B_0, T, B: dict(B_c=B_0 * (1 - (T / T_c) ** 2) if T < T_c else 0, Δ=pi / exp(np.euler_gamma) * kB * T_c)
+
+# ───────────── Електротехника и електроника ─────────────
+S["dc.maxpower/1"] = lambda ℰ, r, R: dict(P=(ℰ / (R + r)) ** 2 * R, η=R / (R + r), P_m=-optimize.minimize_scalar(lambda x: -((ℰ / (x + r)) ** 2) * x, bounds=(r / 50, r * 50), method="bounded", options=dict(xatol=1e-9)).fun)
+S["cp.ntc/1"] = lambda t, R_25, β: dict(R_T=R_25 * exp(β / (t + 273.15) - β / 298.15), a=-β / (t + 273.15) ** 2)
+S["cp.ferrite/0"] = lambda f, L, R_p, C_p, R_L: (
+    lambda z: dict(Z=abs(z), R=z.real, X=z.imag, A=abs(R_L / (R_L + z)))
+)(1 / (1 / R_p + 1 / (2j * pi * f * L) + 2j * pi * f * C_p))
+
+
+def dio(U, Is, n, Rs, **k):
+    I, v = junction(U, Is, n, Rs)
+    return dict(I=I, U_j=v, P=U * I) if abs(I) < 1e3 else {}
+
+
+S["sd.diode/1"] = S["sd.schottky/1"] = S["sd.led/1"] = dio
+S["sd.led/2"] = lambda λ, I, η: dict(E_g=h * c / λ, N=η * I / qe, P=η * I / qe * h * c / λ)
+S["sd.laser/0"] = lambda I, I_th, η, λ: dict(S=η * h * c / (λ * qe), P=max(0, I - I_th) * η * h * c / (λ * qe))
+S["sd.varicap/0"] = lambda U_R, C_0, φ, m, L: (lambda C: dict(C=C, f_0=1 / (2 * pi * sqrt(L * C))))(C_0 / (1 + U_R / φ) ** m)
+
+
+def nmos(U_GS, U_0, R, Ut, K, λ):
+    ov = U_GS - Ut
+    if ov <= 0:
+        return dict(I_D=0, U_DS=U_0)
+    i = lambda v: K * ((ov * v - v * v / 2) if v < ov else ov * ov / 2) * (1 + λ * v)
+    v = optimize.brentq(lambda v: U_0 - R * i(v) - v, 0, U_0, xtol=1e-14)
+    return dict(I_D=i(v), U_DS=v, P=v * i(v))
+
+
+S["sd.nmos/1"] = nmos
+S["ps.battery/1"] = lambda Q_0, ℰ, r, R: (lambda I: dict(I=I, U=I * R, t=Q_0 / I))(ℰ / (R + r))
+S["ps.button/1"] = lambda t_b, R, C: dict(τ=R * C)
+S["me.dcmotor/1"] = lambda U, k, R_a, M: (lambda I: dict(I=I, ω=(U - I * R_a) / k, P=M * (U - I * R_a) / k, η=(U - I * R_a) / U))(M / k) if U > M / k * R_a else {}
+S["me.brushed/0"] = lambda N, B, S, I, **k: dict(M_m=N * B * S * I, M_sr=quad(lambda x: N * B * S * I * sin(x), 0, pi) / pi)
+S["me.stepper/0"] = lambda N_r, m, f: dict(α=360 / (2 * m * N_r), N=2 * m * N_r, n=60 * f / (2 * m * N_r))
+S["me.speaker/0"] = lambda Bl, I, f, m, k, b: (lambda w: dict(F=Bl * I, f_0=sqrt(k / m) / 2 / pi, x_m=abs(Bl * I / (k - m * w * w + 1j * w * b))))(2 * pi * f)
+S["me.solenoid/0"] = lambda N, I, l, R: dict(B=quad(lambda z: m0 * N / l * I * R * R / 2 / (R * R + z * z) ** 1.5, -l / 2, l / 2), B_d=m0 * N * I / l)
+S["me.microphone/0"] = lambda Bl, x_m, f: dict(v_m=2 * pi * f * x_m, U_m=Bl * 2 * pi * f * x_m)
+S["me.piezo/0"] = lambda F, d_33, ε_r, S, h: dict(Q=d_33 * F, C=ε_r * e0 * S / h, U=d_33 * F * h / (ε_r * e0 * S))
+
+
+def induction(U, f, p, R_2, X, s):
+    w = 2 * pi * f / p
+    M = lambda s: 3 * U * U * R_2 / s / (w * ((R_2 / s) ** 2 + X * X))
+    best = optimize.minimize_scalar(lambda s: -M(s), bounds=(1e-5, max(1, 2 * R_2 / X)), method="bounded", options=dict(xatol=1e-12))
+    return dict(n_s=60 * f / p, n=60 * f / p * (1 - s), M=M(s), M_k=-best.fun, I_2=U / hypot(R_2 / s, X)) if s > 0 else {}
+
+
+S["mc.induction/0"] = induction
+S["mc.synchronous/0"] = lambda U, E, X_s, δ, f, p: (
+    lambda P: dict(P=P, M=P * p / (2 * pi * f))
+)(3 * (U * np.conj((U - E * np.exp(-1j * δ)) / (1j * X_s))).real)
+S["mc.generator/0"] = lambda N, B, S, n: (lambda w: dict(E_m=N * B * S * w, E=N * B * S * w * sqrt(quad(lambda x: sin(x) ** 2, 0, pi) / pi), f=n / 60))(2 * pi * n / 60)
+S["mc.generator/1"] = lambda N, B, S, n: (lambda w: dict(E_sr=N * B * S * w * quad(sin, 0, pi) / pi))(2 * pi * n / 60)
+S["an.passivefilter/2"] = lambda R, L, C, f: (lambda z: dict(K=abs(R / z), X=z.imag, f_0=1 / (2 * pi * sqrt(L * C)), Q=sqrt(L / C) / R))(R + 2j * pi * f * L + 1 / (2j * pi * f * C))
+S["an.activefilter/1"] = lambda f_0, Q, f: (lambda s: dict(K=abs(1 / (s * s + s / Q + 1)), G=20 * log10(abs(1 / (s * s + s / Q + 1)))))(1j * f / f_0)
+S["an.modulator/0"] = lambda A, f_m, f_c, φ: dict(f_1=f_c - f_m, f_2=f_c + f_m)
+S["sn.hall/0"] = lambda B, I, n, d: dict(U_H=I * B / (n * qe * d), S=I / (n * qe * d))
+S["sn.temperature/0"] = lambda t: dict(R=100 * (1 + 3.9083e-3 * t - 5.775e-7 * t * t - (4.183e-12 * (t - 100) * t**3 if t < 0 else 0)))
+S["sn.gyroscope/0"] = lambda Ω, x_m, f_d: dict(v_m=2 * pi * f_d * x_m, a_C=2 * Ω * 2 * pi * f_d * x_m)
+S["mt.wattmeter/1"] = lambda U, I, φ: dict(S=U * I, P=quad(lambda x: 2 * U * I * sin(x) * sin(x - φ), 0, pi) / pi)
+S["mt.counter/0"] = lambda f_x, T_g: dict(Δf=1 / T_g)
+
+# ───────────── Телекомуникации ─────────────
+Q = lambda x: stats.norm.sf(x)
+dB = lambda x: 10 ** (x / 10)
+S["tc.sinepulse/0"] = lambda f, D, U: dict(U_0=U * D, U_ef=U * sqrt(D), τ=D / f)
+S["tc.am/0"] = lambda U_c, m, F, f_c, R: (
+    lambda P: dict(P_c=U_c**2 / 2 / R, P=P, η=1 - U_c**2 / 2 / R / P, B=2 * F)
+)(quad(lambda x: (U_c * (1 + m * cos(x))) ** 2 / 2 / R, 0, pi) / pi)
+S["tc.fm/0"] = lambda Δf, F: dict(β=Δf / F, B=2 * (Δf + F))
+S["tc.pm/0"] = lambda Δφ, F: dict(Δf=Δφ * F, B=2 * (Δφ + 1) * F)
+S["tc.psk/1"] = lambda L, D: dict(P_b=Q(sqrt(2 * dB(L))))
+
+
+def qam(m, L, R_s):
+    M = 4 ** int(m)
+    L1 = 2 ** int(m)
+    # Вероятност за грешка по една ос, усреднена по нивата; двете оси са независими.
+    d = sqrt(3 * dB(L) / (M - 1))
+    ax = np.mean([(1 if 0 < i < L1 - 1 else 0.5) * 2 * Q(d) for i in range(L1)])
+    return dict(M=M, k=2 * m, R=2 * m * R_s, P_s=1 - (1 - ax) ** 2)
+
+
+S["tc.qam/0"] = qam
+S["tc.noise/0"] = lambda R, T, B: dict(U_n=sqrt(4 * kB * T * R * B), P_n=kB * T * B, L_n=10 * log10(kB * T * B / 1e-3))
+S["tc.nyquist/0"] = lambda f, f_s: dict(f_N=f_s / 2, f_a=abs(f - f_s * round(f / f_s)))
+
+
+def fourier(K, F):
+    n = np.arange(1, 2 * K, 2)
+    x = np.linspace(0, 2 * pi, 20001)[:-1]
+    y = sum(4 / (pi * k) * np.sin(k * x) for k in n)
+    return dict(w=np.mean(y * y)) if F == 0 else {}
+
+
+S["tc.fourier/0"] = fourier
+S["ln.antenna/0"] = lambda f, P, r: dict(λ=c / f, l=c / f / 2, S=P * 1.64 / (4 * pi * r * r), E=sqrt(2 * m0 * c * P * 1.64 / (4 * pi * r * r)))
+S["ln.radio/0"] = lambda P_t, G_t, G_r, f, d: (
+    lambda Pr: dict(P_r=Pr, p_r=10 * log10(Pr / 1e-3), L=20 * log10(4 * pi * d * f / c))
+)(P_t * dB(G_t) * dB(G_r) * (c / f / (4 * pi * d)) ** 2)
+
+
+def two_ray(h_1, h_2, d, f):
+    a, b = hypot(d, h_1 - h_2), hypot(d, h_1 + h_2)
+    k = 2 * pi * f / c
+    return dict(r_1=a, r_2=b, F=abs(1 - np.exp(-1j * k * (b - a))))
+
+
+S["ln.reflection/0"] = two_ray
+S["ln.reflection/1"] = lambda f, N, α: dict(f_c=sqrt(N * qe**2 / (e0 * me)) / 2 / pi, f_m=sqrt(N * qe**2 / (e0 * me)) / 2 / pi / sin(α))
+S["ln.line/0"] = lambda L, C, l, R: dict(Z_0=sqrt(L / C), v=1 / sqrt(L * C), t=l * sqrt(L * C), Γ=(R - sqrt(L / C)) / (R + sqrt(L / C)))
+S["ln.impedance/0"] = lambda Z_0, R, f, k: (
+    lambda Z1, l: dict(Z_1=Z1, l=l, Γ=abs(R - Z_0) / (R + Z_0), η=1 - ((R - Z_0) / (R + Z_0)) ** 2)
+)(sqrt(Z_0 * R), k * c / f / 4)
+S["ln.standing/0"] = lambda R, X, Z_0, n: (lambda G: dict(Γ=G, S=(1 + G) / (1 - G), L=-20 * log10(G)))(abs((R + 1j * X - Z_0) / (R + 1j * X + Z_0))) if abs((R + 1j * X - Z_0) / (R + 1j * X + Z_0)) > 1e-9 and R > 0 else {}
+S["ln.coax/0"] = lambda d, D, ε_r: (
+    lambda k: dict(C=2 * pi * e0 * ε_r / k, L=m0 / (2 * pi) * k, Z_0=sqrt(m0 / (e0 * ε_r)) / (2 * pi) * k, v=c / sqrt(ε_r))
+)(quad(lambda r: 1 / r, d / 2, D / 2)) if D > d else {}
+S["ln.fiber/0"] = lambda P_0, α, L, D_c, Δλ, R: dict(P=P_0 - α * L, Δt=D_c * Δλ * L, T_b=1e3 / R)
+S["ln.mobile/0"] = lambda R, N, n: dict(q=sqrt(3 * N), D=R * sqrt(3 * N), γ=sqrt(3 * N) ** n / 6)
+S["cd.gain/0"] = lambda L: (lambda p: dict(p=p, P_w=stats.binom.sf(1, 7, p), P_0=1 - (1 - Q(sqrt(2 * dB(L)))) ** 4))(Q(sqrt(2 * dB(L) * 4 / 7)))
+S["cd.capacity/0"] = lambda B, L, R: dict(C=B * log2(1 + dB(L)), η=log2(1 + dB(L)))
+S["cd.parity/1"] = lambda p, b: {}
+
+
+def main(src, dst):
+    pts = json.load(open(src))
+    n = lambda s: unicodedata.normalize("NFKC", s)
+    out, cnt = {}, 0
+    for k, f in S.items():
+        rows = []
+        names = {n(o): o for o in pts[k]["outs"]}
+        for p in pts[k]["points"]:
+            try:
+                r = f(**{n(a): b for a, b in p.items()})
+            except (ZeroDivisionError, OverflowError):  # граничен случай без крайна стойност
+                r = {}
+            r = {names[n(a)]: float(b) for a, b in r.items() if math.isfinite(b)}
+            cnt += len(r)
+            rows.append({"in": p, "out": r})
+        out[k] = rows
+    json.dump(out, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(out)} модела, {cnt} стойности; без еталон: {len(pts) - len(out)}")
+    if "-v" in sys.argv:
+        print(*[k for k in pts if k not in out])
+
+
+main(*sys.argv[1:3])

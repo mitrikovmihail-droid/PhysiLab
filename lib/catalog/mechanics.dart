@@ -1682,8 +1682,8 @@ final mechanics = <Entry>[
     src: ['up1:15'],
     cond: const Tx('Лека неразтеглива нишка, без съпротивление.', 'Light inextensible string, no drag.'),
     limits: const Tx(
-      'Формулата за T₀ е точна само за малки ъгли; T е с поправка до θ⁴.',
-      'The formula for T₀ is exact only for small angles; T includes corrections up to θ⁴.',
+      'Формулата за T₀ е точна само за малки ъгли; T е точният период за всяка амплитуда.',
+      'The formula for T₀ is exact only for small angles; T is the exact period for any amplitude.',
     ),
     demos: [
       SceneDemo(
@@ -1694,7 +1694,8 @@ final mechanics = <Entry>[
         ],
         [
           o('T_0', 'период при малки ъгли', 'small-angle period', 's', (v) => 2 * pi * sqrt(v['l'] / v['g'])),
-          o('T', 'период с поправка', 'corrected period', 's', (v) => v['T_0'] * (1 + sq(v['θ']) / 16 + 11 * sq(sq(v['θ'])) / 3072)),
+          o('M', 'средно на 1 и cos(θ/2)', 'mean of 1 and cos(θ/2)', '', (v) => _agm(1, cos(v['θ'] / 2))),
+          o('T', 'действителен период', 'actual period', 's', (v) => v['T_0'] / v['M']),
           o('v_max', 'максимална скорост', 'maximum speed', 'm/s', (v) => sqrt(2 * v['g'] * v['l'] * (1 - cos(v['θ'])))),
         ],
         (v) => [
@@ -1703,9 +1704,9 @@ final mechanics = <Entry>[
           st(
             'Поправка за амплитудата',
             'Amplitude correction',
-            r'T = T_0 (1 + \frac{θ^2}{16} + \frac{11 θ^4}{3072})',
-            'Във формулата ъгълът се замества в радиани.',
-            'In this formula the angle is taken in radians.',
+            r'T = \frac{T_0}{M}',
+            'M е аритметично-геометричното средно на 1 и cos(θ/2) (Гаус). При малки ъгли T ≈ T₀(1 + θ²/16).',
+            'M is the arithmetic–geometric mean of 1 and cos(θ/2) (Gauss). For small angles T ≈ T₀(1 + θ²/16).',
           ),
           st('Скорост в най-ниската точка', 'Speed at the lowest point', r'v_{max} = \sqrt{2 g l (1 - \cos θ)}'),
         ],
@@ -1930,4 +1931,12 @@ void _collisionScene(Pen s, double u1, double u2) {
   s.rect(Rect.fromLTWH(100, 240, 240 * clamp01(e / e0), 12), C.red, fill: true, round: 3);
   s.text('Eₖ = ${fq(e, 'J', 3)}', const Offset(14, 246), c: C.red);
   s.caption(q.after ? tr('след удара', 'after the collision') : tr('преди удара', 'before the collision'));
+}
+
+/// Аритметично-геометрично средно; дава точния период на махалото.
+double _agm(double a, double b) {
+  for (var i = 0; i < 6; i++) {
+    (a, b) = ((a + b) / 2, sqrt(a * b));
+  }
+  return a;
 }
