@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    # Кратки имена на параметри в математическия код.
+    avoid_renaming_method_parameters: false
+    curly_braces_in_flow_control_structures: true

@@ -1,0 +1,450 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import '../core/linalg.dart';
+
+/// Модифициран възлов анализ (MNA).
+///
+/// Неизвестни са потенциалите на възлите (без опорния) и допълнителните
+/// величини на елементите – токове през източници и бобини, ъглова скорост на
+/// двигател, вътрешни възли. Индекс −1 означава опорния възел (0 V).
+///
+/// Конвенция: матрицата описва Σ(ток, изтичащ от възела) = 0.
+class Ctx {
+  Ctx(this.size)
+    : a = List.generate(size, (_) => Float64List(size)),
+      b = Float64List(size),
+      x = Float64List(size);
+
+  final int size;
+  final List<Float64List> a;
+  final Float64List b;
+
+  /// Текущо приближение на Нютон.
+  Float64List x;
+
+  double t = 0;
+  double h = 0;
+
+  /// Постояннотоков режим: кондензаторите са прекъснати, бобините – дадени накъсо.
+  bool dc = true;
+
+  /// Първа стъпка след прекъсване: неявен Ойлер вместо BDF2.
+  bool first = true;
+
+  /// Мащаб на източниците при постепенно включване (source stepping).
+  double sourceScale = 1;
+  double gmin = 1e-12;
+
+  /// Коефициент пред новата стойност в производната.
+  double get alpha => (first ? 1.0 : 1.5) / h;
+
+  /// Приносът на миналите стойности към производната.
+  double history(double prev, double prev2) =>
+      first ? -prev / h : (-2 * prev + 0.5 * prev2) / h;
+
+  double v(int n) => n < 0 ? 0 : x[n];
+
+  void m(int row, int col, double g) {
+    if (row >= 0 && col >= 0) a[row][col] += g;
+  }
+
+  /// Добавя известна стойност в дясната страна на ред [row].
+  void rhs(int row, double val) {
+    if (row >= 0) b[row] += val;
+  }
+
+  /// Проводимост между два възела.
+  void g(int p, int n, double g) {
+    m(p, p, g);
+    m(n, n, g);
+    m(p, n, -g);
+    m(n, p, -g);
+  }
+
+  /// Източник на ток, който извежда [i] от p и го вкарва в n (през елемента p→n).
+  void current(int p, int n, double i) {
+    rhs(p, -i);
+    rhs(n, i);
+  }
+
+  /// Ток от p към n, управляван от напрежението (cp − cn).
+  void vccs(int p, int n, int cp, int cn, double gm) {
+    m(p, cp, gm);
+    m(p, cn, -gm);
+    m(n, cp, -gm);
+    m(n, cn, gm);
+  }
+
+  /// Клон с неизвестен ток [br], течащ от p към n.
+  void branch(int p, int n, int br) {
+    m(p, br, 1);
+    m(n, br, -1);
+  }
+
+  /// Линеаризиран нелинеен двуполюсник: ток i0 и диференциална проводимост g.
+  void nonlinear(int p, int n, double i0, double gd, double v0) {
+    g(p, n, gd);
+    current(p, n, i0 - gd * v0);
+  }
+
+  void clear() {
+    for (final r in a) {
+      r.fillRange(0, size, 0);
+    }
+    b.fillRange(0, size, 0);
+  }
+}
+
+/// Контекст за анализ с комплексни амплитуди (фазори).
+class AcCtx {
+  AcCtx(this.size, this.w)
+    : a = List.generate(size, (_) => List.filled(size, Complex.zero)),
+      b = List.filled(size, Complex.zero);
+  final int size;
+  final double w;
+  final List<List<Complex>> a;
+  final List<Complex> b;
+
+  void m(int r, int c, Complex g) {
+    if (r >= 0 && c >= 0) a[r][c] = a[r][c] + g;
+  }
+
+  void rhs(int r, Complex v) {
+    if (r >= 0) b[r] = b[r] + v;
+  }
+
+  void y(int p, int n, Complex g) {
+    m(p, p, g);
+    m(n, n, g);
+    m(p, n, -g);
+    m(n, p, -g);
+  }
+
+  void branch(int p, int n, int br) {
+    m(p, br, const Complex(1));
+    m(n, br, const Complex(-1));
+  }
+}
+
+/// Екземпляр на елемент в конкретна верига.
+class Dev {
+  Dev(this.id, this.model, this.p);
+  final String id;
+  final DeviceModel model;
+  final Map<String, double> p;
+  late List<int> n;
+
+  /// Първи индекс на допълнителните неизвестни.
+  int br = 0;
+
+  /// Състояние (заряд, температура, задействан контакт …).
+  late Float64List s = Float64List(model.stateSize);
+  double operator [](String k) =>
+      p[k] ?? (throw ArgumentError('$id: missing parameter $k'));
+}
+
+/// Математически модел на компонент. Не зависи от графичния интерфейс.
+abstract class DeviceModel {
+  const DeviceModel();
+  int get pins => 2;
+  int extra(Dev d) => 0;
+  int get stateSize => 0;
+  bool get nonlinear => false;
+
+  /// Начално състояние преди анализ.
+  void init(Dev d) {}
+
+  void stamp(Ctx c, Dev d);
+
+  /// Линеен модел за синусоидален режим; null – не се поддържа.
+  void stampAc(AcCtx c, Dev d) =>
+      throw CircuitError(CircuitFault.unsupportedAc, [d.id]);
+
+  /// Токове, влизащи в елемента през всеки извод.
+  void currents(Ctx c, Dev d, List<double> out);
+
+  /// Приема решението: обновява състоянието. Връща true при скок (комутация),
+  /// след който интеграторът трябва да започне отначало.
+  bool accept(Ctx c, Dev d) => false;
+
+  /// Дискретно преосмисляне на областта на работа вътре в итерациите.
+  /// Връща true, ако областта е сменена и решението трябва да се повтори.
+  bool region(Ctx c, Dev d) => false;
+
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) =>
+      throw CircuitError(CircuitFault.unsupportedAc, [d.id]);
+}
+
+/// Помощен клас за двуполюсници: дефинира се само токът.
+abstract class TwoTerminal extends DeviceModel {
+  const TwoTerminal();
+  double current(Ctx c, Dev d);
+  @override
+  void currents(Ctx c, Dev d, List<double> out) {
+    final i = current(c, d);
+    out[0] = i;
+    out[1] = -i;
+  }
+
+  double vd(Ctx c, Dev d) => c.v(d.n[0]) - c.v(d.n[1]);
+}
+
+enum CircuitFault {
+  empty,
+  noGround,
+  singular,
+  noConvergence,
+  shortCircuit,
+  unsupportedAc,
+  open,
+  badValue,
+}
+
+class CircuitError implements Exception {
+  CircuitError(this.fault, [this.parts = const []]);
+  final CircuitFault fault;
+  final List<String> parts;
+  @override
+  String toString() => 'CircuitError(${fault.name}, $parts)';
+}
+
+/// Моментно решение: потенциали, токове през изводите и състояния.
+class Snapshot {
+  Snapshot(this.t, this.v, this.pins, this.states, this.x);
+  final double t;
+
+  /// Потенциали по номер на възел; v[0] = 0.
+  final List<double> v;
+
+  /// Токове, влизащи в елемента, по изводи.
+  final List<List<double>> pins;
+  final List<Float64List> states;
+
+  /// Пълният вектор неизвестни (вкл. вътрешните величини).
+  final Float64List x;
+}
+
+/// Решавател за един списък елементи (netlist).
+class CircuitEngine {
+  CircuitEngine(this.devs, this.nodeCount, [this.ties = const []]) {
+    if (devs.isEmpty) throw CircuitError(CircuitFault.empty);
+    var k = nodeCount - 1;
+    for (final d in devs) {
+      d.br = k;
+      k += d.model.extra(d);
+    }
+    ctx = Ctx(k);
+    _nonlinear = devs.any((d) => d.model.nonlinear);
+    reset();
+  }
+
+  final List<Dev> devs;
+  final int nodeCount;
+
+  /// Индекси на възли, избрани за местен нулев потенциал в галванично
+  /// отделените части (напр. вторичната страна на трансформатор).
+  final List<int> ties;
+  late final Ctx ctx;
+  late final bool _nonlinear;
+
+  void reset() {
+    ctx.x.fillRange(0, ctx.size, 0);
+    ctx.t = 0;
+    ctx.first = true;
+    for (final d in devs) {
+      d.s.fillRange(0, d.s.length, 0);
+      d.model.init(d);
+    }
+  }
+
+  /// Паразитна проводимост към маса: само срещу числено изродени възли.
+  /// 1 pS е с порядъци под реалната утечка на печатна платка.
+  static const _leak = 1e-12;
+
+  void _assemble() {
+    ctx.clear();
+    for (final d in devs) {
+      d.model.stamp(ctx, d);
+    }
+    for (var i = 0; i < nodeCount - 1; i++) {
+      ctx.a[i][i] += _leak;
+    }
+    for (final t in ties) {
+      ctx.a[t][t] += 1;
+    }
+  }
+
+  bool _newton(int maxIt) {
+    final c = ctx;
+    final a = List.generate(c.size, (_) => Float64List(0));
+    for (var it = 0; it < maxIt; it++) {
+      _assemble();
+      for (var i = 0; i < c.size; i++) {
+        a[i] = c.a[i];
+      }
+      final sol = Float64List.fromList(c.b);
+      try {
+        solveInPlace(a, sol);
+      } on SingularMatrix catch (e) {
+        throw CircuitError(CircuitFault.singular, _partsAt(e.column));
+      }
+      var ok = it > 0 || !_nonlinear;
+      for (var i = 0; i < c.size; i++) {
+        final d = (sol[i] - c.x[i]).abs();
+        if (!sol[i].isFinite) return false;
+        if (d > 1e-9 + 1e-7 * math.max(sol[i].abs(), c.x[i].abs())) ok = false;
+      }
+      // Демпфиране: при бавна сходимост се прави половин стъпка.
+      final damp = it > 60 ? 0.4 : 1.0;
+      for (var i = 0; i < c.size; i++) {
+        c.x[i] += damp * (sol[i] - c.x[i]);
+      }
+      if (!_nonlinear) ok = true;
+      if (ok) {
+        var changed = false;
+        for (final d in devs) {
+          if (d.model.region(c, d)) changed = true;
+        }
+        if (!changed) return true;
+      }
+    }
+    return false;
+  }
+
+  List<String> _partsAt(int unknown) => [
+    for (final d in devs)
+      if (d.n.contains(unknown) ||
+          (unknown >= d.br && unknown < d.br + d.model.extra(d)))
+        d.id,
+  ];
+
+  /// Постояннотокова работна точка. Състоянията с памет (реле, тиристор) се
+  /// повтарят до установяване.
+  Snapshot solveDc() {
+    ctx.dc = true;
+    ctx.h = 0;
+    for (var pass = 0; pass < 25; pass++) {
+      if (!_newton(200)) _continuation();
+      var changed = false;
+      for (final d in devs) {
+        if (d.model.accept(ctx, d)) changed = true;
+      }
+      if (!changed) return snapshot();
+    }
+    throw CircuitError(CircuitFault.noConvergence);
+  }
+
+  /// Хомотопия: източниците се увеличават плавно от 0 до 100 %.
+  void _continuation() {
+    ctx.x.fillRange(0, ctx.size, 0);
+    var s = 0.0, step = 0.05;
+    var good = Float64List.fromList(ctx.x);
+    while (s < 1) {
+      final next = math.min(1.0, s + step);
+      ctx.sourceScale = next;
+      if (_newton(150)) {
+        s = next;
+        good = Float64List.fromList(ctx.x);
+        step *= 1.6;
+      } else {
+        ctx.x.setAll(0, good);
+        step /= 4;
+        if (step < 1e-6) {
+          ctx.sourceScale = 1;
+          throw CircuitError(CircuitFault.noConvergence);
+        }
+      }
+    }
+    ctx.sourceScale = 1;
+  }
+
+  /// Една стъпка от времевия анализ.
+  void step(double h) {
+    ctx.dc = false;
+    ctx.h = h;
+    ctx.t += h;
+    final save = Float64List.fromList(ctx.x);
+    if (!_newton(120)) {
+      ctx.x.setAll(0, save);
+      ctx.first = true;
+      if (!_newton(200)) throw CircuitError(CircuitFault.noConvergence);
+    }
+    var jump = false;
+    for (final d in devs) {
+      if (d.model.accept(ctx, d)) jump = true;
+    }
+    ctx.first = jump;
+  }
+
+  Snapshot snapshot() {
+    final pins = [for (final d in devs) List<double>.filled(d.model.pins, 0)];
+    for (var i = 0; i < devs.length; i++) {
+      devs[i].model.currents(ctx, devs[i], pins[i]);
+    }
+    return Snapshot(
+      ctx.t,
+      [0, for (var i = 0; i < nodeCount - 1; i++) ctx.x[i]],
+      pins,
+      [for (final d in devs) Float64List.fromList(d.s)],
+      Float64List.fromList(ctx.x),
+    );
+  }
+}
+
+/// Решение в комплексни амплитуди (върхови стойности).
+class AcSolution {
+  AcSolution(this.w, this.v, this.pins);
+  final double w;
+  final List<Complex> v;
+  final List<List<Complex>> pins;
+
+  /// Моментни стойности x(t) = Re(X·e^{jωt}).
+  Snapshot at(double t) {
+    final r = Complex.polar(1, w * t);
+    double inst(Complex z) => (z * r).re;
+    return Snapshot(
+      t,
+      [for (final z in v) inst(z)],
+      [
+        for (final p in pins) [for (final z in p) inst(z)],
+      ],
+      const [],
+      Float64List(0),
+    );
+  }
+}
+
+AcSolution solveAc(
+  List<Dev> devs,
+  int nodeCount,
+  double w, [
+  List<int> ties = const [],
+]) {
+  var k = nodeCount - 1;
+  for (final d in devs) {
+    d.br = k;
+    k += d.model.extra(d);
+  }
+  final c = AcCtx(k, w);
+  for (final d in devs) {
+    d.model.stampAc(c, d);
+  }
+  for (var i = 0; i < nodeCount - 1; i++) {
+    c.m(i, i, const Complex(1e-12));
+  }
+  for (final t in ties) {
+    c.m(t, t, const Complex(1));
+  }
+  final List<Complex> x;
+  try {
+    x = solveComplex(c.a, List.of(c.b));
+  } on SingularMatrix {
+    throw CircuitError(CircuitFault.singular);
+  }
+  return AcSolution(
+    w,
+    [Complex.zero, ...x.take(nodeCount - 1)],
+    [for (final d in devs) d.model.acCurrents(c, d, x)],
+  );
+}
