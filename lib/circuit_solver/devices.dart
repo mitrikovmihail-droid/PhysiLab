@@ -314,7 +314,8 @@ Complex sineAmp(Map<String, double> p) => Complex.polar(p['U']! * math.sqrt2, (p
 
 /// Правоъгълни импулси 0…U с коефициент на запълване D.
 double pulseWave(Map<String, double> p, double t) {
-  final x = t * p['f']! + 1e-9;
+  final x = (t - (p['td'] ?? 0)) * p['f']! + 1e-9;
+  if (x < 0) return p['Ulow'] ?? 0;
   return x - x.floorToDouble() < p['D']! ? p['U']! : (p['Ulow'] ?? 0);
 }
 

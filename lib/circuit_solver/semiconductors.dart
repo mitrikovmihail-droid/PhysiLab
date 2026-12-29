@@ -77,6 +77,7 @@ class DiodeModel extends TwoTerminal {
     } else {
       v = pnjlim(v, d.s[0], nvt, _vcrit(d['Is'], nvt));
     }
+    c.limit(c.v(j) - c.v(k), v);
     d.s[0] = v;
     final (i, g) = iv(d, v);
     c.nonlinear(j, k, i - iph(d), g + c.gmin, v);
@@ -103,6 +104,7 @@ class VaristorModel extends TwoTerminal {
       v = d.s[0] + lim * (v - d.s[0]).sign;
       if (v.abs() < d['U1'] * 0.8) v = d['U1'] * 0.8 * vd(c, d).sign;
     }
+    c.limit(vd(c, d), v);
     d.s[0] = v;
     final cur = i(d.p, v);
     final g = v == 0 ? 0.0 : cur / v * d['α'];
@@ -139,6 +141,8 @@ class BjtModel extends DeviceModel {
     final vc = _vcrit(d['Is'], _vt);
     final vbe = pnjlim(pol * (c.v(nb) - c.v(ne)), d.s[0], _vt, vc);
     final vbc = pnjlim(pol * (c.v(nb) - c.v(nc)), d.s[1], _vt, vc);
+    c.limit(pol * (c.v(nb) - c.v(ne)), vbe);
+    c.limit(pol * (c.v(nb) - c.v(nc)), vbc);
     d.s[0] = vbe;
     d.s[1] = vbc;
     final m = eval(d.p, vbe, vbc);
@@ -209,7 +213,7 @@ class FetModel extends DeviceModel {
       final o = d.s[k];
       final x = (v - o).abs() > 2 ? o + 2 * (v - o).sign : v;
       d.s[k] = x;
-      return x;
+      return c.limit(v, x);
     }
 
     final vs = c.v(d.n[2]);
@@ -248,6 +252,7 @@ class IgbtModel extends DeviceModel {
   void stamp(Ctx c, Dev d) {
     final x = d.br;
     final vj = pnjlim(c.v(d.n[0]) - c.v(x), d.s[2], _vt, _vcrit(_is, _vt));
+    c.limit(c.v(d.n[0]) - c.v(x), vj);
     d.s[2] = vj;
     final (i, g) = junction(vj, _is, _vt);
     c.nonlinear(d.n[0], x, i, g + 1e-12, vj);
@@ -325,7 +330,7 @@ class OptoModel extends DeviceModel {
   @override
   int get pins => 4;
   @override
-  int get stateSize => 1;
+  int get stateSize => 2;
   @override
   bool get nonlinear => true;
   static const _is = 1e-18, _n = 1.3;
@@ -333,10 +338,15 @@ class OptoModel extends DeviceModel {
   @override
   void stamp(Ctx c, Dev d) {
     final v = pnjlim(c.v(d.n[0]) - c.v(d.n[1]), d.s[0], _n * _vt, _vcrit(_is, _n * _vt));
+    c.limit(c.v(d.n[0]) - c.v(d.n[1]), v);
     d.s[0] = v;
     final (i, g) = junction(v, _is, _n * _vt);
     c.nonlinear(d.n[0], d.n[1], i, g + c.gmin, v);
-    final vce = c.v(d.n[2]) - c.v(d.n[3]);
+    // Допирателната от областта на насищане прескача нулата; вместо това се
+    // пристъпва към нея геометрично (кривата е вдлъбната и оттам Нютон е монотонен).
+    final want = c.v(d.n[2]) - c.v(d.n[3]), old = d.s[1];
+    final vce = c.limit(want, want * old < 0 && old.abs() > 1e-6 ? old / 4 : want);
+    d.s[1] = vce;
     final th = _tanh(vce / 0.2), ctr = d['CTR'];
     final ic = ctr * i * th, gce = ctr * i * (1 - th * th) / 0.2, gm = ctr * g * th;
     c.vccs(d.n[2], d.n[3], d.n[0], d.n[1], gm);

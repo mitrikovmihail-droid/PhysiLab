@@ -440,6 +440,8 @@ class Plot {
       p.arrow(Offset(r.left, ax), Offset(r.right + 6, ax), C.line, w: 1.1);
       p.arrow(Offset(ay, r.bottom), Offset(ay, r.top - 6), C.line, w: 1.1);
     }
+    if (frame && xl.contains(', ')) _ticks(x0, x1, r.width / 62, true, r.right - 9.0 * xl.length * .62);
+    if (frame && yl.contains(', ')) _ticks(y0, y1, r.height / 40, false, r.top + 7);
     p.text(xl, Offset(r.right + 2, r.bottom + 8), size: 9.5, c: C.dim, align: 1);
     p.text(yl, Offset(r.left + 1, r.top - 9), size: 9.5, c: C.dim);
   }
@@ -448,6 +450,37 @@ class Plot {
   final double x0, x1, y0, y1;
 
   Offset at(double x, double y) => Offset(r.left + (x - x0) / (x1 - x0) * r.width, r.bottom - (y - y0) / (y1 - y0) * r.height);
+
+  /// Деления на оста с „кръгли“ стойности (1, 2 или 5 по степен на 10).
+  void _ticks(double a, double b, double n, bool horizontal, double end) {
+    final raw = (b - a).abs() / math.max(1.5, n);
+    if (!raw.isFinite || raw <= 0) return;
+    final e = math.pow(10.0, (math.log(raw) / math.ln10).floorToDouble()).toDouble();
+    final step = [1.0, 2.0, 5.0, 10.0].firstWhere((k) => k * e >= raw * .999) * e;
+    final lo = math.min(a, b), hi = math.max(a, b);
+    for (var v = (lo / step).ceilToDouble() * step; v <= hi + step * 1e-6; v += step) {
+      final t = v.abs() < step * 1e-6 ? 0.0 : v;
+      if (horizontal) {
+        final o = Offset(at(t, 0).dx, r.bottom);
+        p.line(o, o - const Offset(0, 3), C.line, .8);
+        if (o.dx < end) p.text(fmt(t, 3), o + const Offset(0, 7), size: 8, c: C.dim.withValues(alpha: .8), align: 0);
+      } else {
+        final o = Offset(r.left, at(0, t).dy);
+        p.line(o, o + const Offset(3, 0), C.line, .8);
+        if (o.dy > end) p.text(fmt(t, 3), o - const Offset(3, 0), size: 8, c: C.dim.withValues(alpha: .8), align: 1);
+      }
+    }
+  }
+
+  /// Крива, прекъсната там, където излиза извън полето на графиката.
+  void _curve(List<(double, double)> l, Color c, double w) {
+    bool out(int i) => i < 0 || i >= l.length || !l[i].$2.isFinite || l[i].$2 > math.max(y0, y1) || l[i].$2 < math.min(y0, y1);
+    p.poly([
+      for (var i = 0; i < l.length; i++)
+        if (out(i) && out(i - 1) && out(i + 1)) const Offset(double.nan, 0) else _clip(l[i].$1.clamp(math.min(x0, x1), math.max(x0, x1)), l[i].$2),
+    ], c, w: w);
+  }
+
   Offset _clip(double x, double y) {
     if (!y.isFinite) return const Offset(double.nan, 0);
     final o = at(x, y);
@@ -457,21 +490,17 @@ class Plot {
   void fn(double Function(double x) f, Color c, {double w = 1.8, int n = 160, double? from, double? to}) {
     final a = from ?? x0, b = to ?? x1;
     if (b <= a) return;
-    p.poly(
-      [
-        for (var i = 0; i <= n; i++)
-          () {
-            final x = a + (b - a) * i / n;
-            return _clip(x, f(x));
-          }(),
-      ],
-      c,
-      w: w,
-    );
+    _curve([
+      for (var i = 0; i <= n; i++)
+        () {
+          final x = a + (b - a) * i / n;
+          return (x, f(x));
+        }(),
+    ], c, w);
   }
 
   void pts(List<(double, double)> l, Color c, {double w = 1.8, bool fill = false, bool close = false}) =>
-      p.poly([for (final e in l) _clip(e.$1.clamp(x0, x1), e.$2)], c, w: w, fill: fill, close: close);
+      fill || close ? p.poly([for (final e in l) _clip(e.$1.clamp(x0, x1), e.$2)], c, w: w, fill: fill, close: close) : _curve(l, c, w);
 
   /// Запълнена площ под крива.
   void area(double Function(double x) f, double a, double b, Color c, {double base = 0, int n = 80}) {

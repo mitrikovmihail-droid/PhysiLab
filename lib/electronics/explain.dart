@@ -513,6 +513,15 @@ class DcExplainer {
         ),
       );
     }
+    final umax = snap.v.fold(0.0, (double m, x) => math.max(m, x.abs()));
+    if (given < 1e-8 * umax * umax) {
+      return const CalcStep(
+        Tx('Практически няма консумация', 'Practically no consumption'),
+        formula: 'P ≈ 0',
+        lawOnly: true,
+        note: Tx('През схемата тече само нищожен ток на утечка.', 'Only a negligible leakage current flows through the circuit.'),
+      );
+    }
     final src = _mainSource();
     if (src != null && sim.sch.parts.where((p) => p.def.source).length == 1) {
       return CalcStep(
@@ -719,7 +728,7 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
     case 'opamp':
       return [
         CalcStep(
-          Tx('$id: outодно напрежение', '$id: output voltage'),
+          Tx('$id: изходно напрежение', '$id: output voltage'),
           formula: s.s[0] == 0 ? 'U_{out} = A(U_+ - U_-)' : '|U_{out}| = U_s - 1.5',
           lawOnly: true,
           focus: f,

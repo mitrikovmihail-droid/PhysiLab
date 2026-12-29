@@ -243,7 +243,7 @@ final em = <Entry>[
     ),
     formula: r'∑ I_{in} = ∑ I_{out}',
     tags: 'възел kcl node ток',
-    src: ['up2:10', 'as'],
+    src: ['up2:10', 'sadiku'],
     cond: const Tx(
       'Квазистационарни токове: размерите на веригата са много по-малки от дължината на вълната.',
       'Quasi-steady currents: the circuit is much smaller than the wavelength.',
@@ -281,7 +281,7 @@ final em = <Entry>[
     const Tx('Алгебричната сума на напреженията по всеки затворен контур е нула.', 'The algebraic sum of voltages around any closed loop is zero.'),
     formula: r'∑ U_k = 0',
     tags: 'контур kvl loop напрежение',
-    src: ['up2:10', 'as'],
+    src: ['up2:10', 'sadiku'],
     cond: const Tx('През контура няма изменящ се външен магнитен поток.', 'No changing external magnetic flux through the loop.'),
     demos: [
       CircuitDemo(
@@ -1682,7 +1682,7 @@ final em = <Entry>[
     ),
     formula: r'f_0 = \frac{1}{2π\sqrt{LC}}',
     tags: 'резонанс томсън качествен фактор quality factor bandwidth',
-    src: ['up2:15', 'as'],
+    src: ['up2:15', 'sadiku'],
     cond: const Tx('Последователен RLC кръг, установен режим.', 'Series RLC circuit, steady state.'),
     demos: [
       CircuitDemo(

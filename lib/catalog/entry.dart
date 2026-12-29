@@ -252,6 +252,11 @@ class CircuitCtx {
   final List<Snapshot>? run;
   double p(String part, String key) => sim.sch.part(part).p[key]!;
 
+  late final Snapshot _dc = sim.dc();
+
+  /// Състояние на компонент в установен постояннотоков режим.
+  PartState dcAt(String part) => sim.stateOf(part, _dc);
+
   /// Състояние на компонент в момент [t] от преходния процес (най-близкия изчислен).
   PartState at(String part, double t) {
     final r = run!, dt = r.last.t / (r.length - 1);
@@ -285,7 +290,6 @@ class CircuitDemo extends Demo {
     this.probes = const [],
     this.steps,
     this.knobs = const [],
-    this.xy,
     this.note,
   });
   final Schematic Function() build;
@@ -300,14 +304,7 @@ class CircuitDemo extends Demo {
   final List<String> knobs;
 
   /// Волт-амперна характеристика под схемата: компонент и обхват.
-  final IvCurve? xy;
   final Tx? note;
-}
-
-class IvCurve {
-  const IvCurve(this.part, this.u0, this.u1, this.i1, {this.i0 = 0});
-  final String part;
-  final double u0, u1, i0, i1;
 }
 
 /// Цифрова схема с входове, които потребителят превключва.

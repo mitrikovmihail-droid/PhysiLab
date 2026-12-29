@@ -1,7 +1,7 @@
 import 'dsl.dart';
 
 export '../circuit_solver/devices.dart' show ntcResistance, ptcResistance, ldrResistance;
-export '../electronics/circuit_sim.dart' show SimMode, TranSetup;
+export '../electronics/circuit_sim.dart' show CircuitSim, SimMode, TranSetup;
 export '../electronics/schematic.dart' show Schematic;
 export '../electronics/sp_layout.dart';
 export 'dsl.dart';
@@ -13,8 +13,8 @@ import '../electronics/sp_layout.dart';
 typedef StepsOf = List<CalcStep> Function(CircuitCtx c);
 
 /// Кратки конструктори на готови схеми за трите режима.
-CircuitDemo dc(String bg, String en, Schematic Function() b, {List<String> knobs = const [], StepsOf? steps, IvCurve? xy, Tx? note}) =>
-    CircuitDemo(Tx(bg, en), b, knobs: knobs, steps: steps, xy: xy, note: note);
+CircuitDemo dc(String bg, String en, Schematic Function() b, {List<String> knobs = const [], StepsOf? steps, Tx? note}) =>
+    CircuitDemo(Tx(bg, en), b, knobs: knobs, steps: steps, note: note);
 
 CircuitDemo acs(
   String bg,
@@ -132,4 +132,35 @@ Schematic stage({double u = 9, String srcType = 'vdc', El? up, El? low, El? rb, 
       ..wire('${xq + 1},7 ${xq + 1},$bot');
   }
   return s;
+}
+
+/// Ключ към плюса на захранването (PNP или P-MOSFET): базата/гейтът се
+/// дърпат към маса през R1 и ключа S1; [pull] – резистор към емитера/сорса.
+Schematic highSide(String q, Map<String, double> qp, List<El> load, {double u = 12, required El r1, El? pull}) {
+  final yb = 12 + 4 * load.length, my = (2 + yb) ~/ 2;
+  final s = Schematic()
+    ..add('U', 'vdc', 2, my, rot: 1, p: {'U': u})
+    ..wire('2,${my - 2} 2,2 8,2')
+    ..add('Q1', q, 9, 8, rot: 2, p: qp)
+    ..wire('8,2 8,6')
+    ..add(r1.id, r1.type, 16, 8, p: r1.p)
+    ..wire('11,8 13,8')
+    ..wire('13,8 14,8')
+    ..wire('18,8 20,8 20,9')
+    ..add('S1', 'switch', 20, 11, rot: 1)
+    ..wire('20,13 20,$yb 8,$yb')
+    ..wire('2,${my + 2} 2,$yb 8,$yb')
+    ..wire('8,10 8,11');
+  if (pull != null) {
+    s
+      ..wire('8,2 13,2 13,3')
+      ..add(pull.id, pull.type, 13, 5, rot: 1, p: pull.p)
+      ..wire('13,7 13,8');
+  }
+  var y = 13;
+  for (final e in load) {
+    s.add(e.id, e.type, 8, y, rot: e.flip ? 3 : 1, p: e.p);
+    y += 4;
+  }
+  return s..wire('8,${y - 2} 8,$yb');
 }

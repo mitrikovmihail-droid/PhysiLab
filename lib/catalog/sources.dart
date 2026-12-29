@@ -16,6 +16,7 @@ const sources = <String, String>{
   'kittel': 'C. Kittel, Introduction to Solid State Physics, 8th ed.',
   'sze': 'S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed.',
   'sedra': 'A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed.',
+  'sadiku': 'C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed.',
   'aoe': 'P. Horowitz, W. Hill, The Art of Electronics, 3rd ed.',
   'spice': 'L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975',
   'ne555': 'Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022)',

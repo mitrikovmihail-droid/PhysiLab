@@ -197,7 +197,7 @@ final electrical = <Entry>[
     ),
     formula: r'I = \frac{U}{R_{eq}}',
     tags: 'еквивалентно съпротивление equivalent mixed',
-    src: ['up2:10', 'as'],
+    src: ['up2:10', 'sadiku'],
     cond: _ideal,
     demos: [
       dc(
@@ -312,7 +312,7 @@ final electrical = <Entry>[
     ),
     formula: r'I_1 = I \frac{R_2}{R_1 + R_2}',
     tags: 'шунт current divider shunt',
-    src: ['as', 'aoe:1'],
+    src: ['sadiku', 'aoe:1'],
     cond: _ideal,
     uses: const Tx('Шунтове за амперметри.', 'Ammeter shunts.'),
     demos: [
@@ -339,7 +339,7 @@ final electrical = <Entry>[
     ),
     formula: r'\frac{R_1}{R_2} = \frac{R_3}{R_4}',
     tags: 'мостова схема тензодатчик bridge strain gauge balance',
-    src: ['up2:10', 'as'],
+    src: ['up2:10', 'sadiku'],
     cond: _ideal,
     uses: const Tx('Измерване на съпротивление, везни, тензодатчици.', 'Resistance measurement, scales, strain gauges.'),
     demos: [
@@ -370,7 +370,7 @@ final electrical = <Entry>[
     ),
     formula: r'I = \frac{U_T}{R_T + R_L}',
     tags: 'еквивалентен източник нортон equivalent norton thevenin',
-    src: ['as', 'aoe:1'],
+    src: ['sadiku', 'aoe:1'],
     cond: _ideal,
     demos: [
       dc(
@@ -425,7 +425,7 @@ final electrical = <Entry>[
     ),
     formula: r"I = I' + I''",
     tags: 'суперпозиция източници sources',
-    src: ['as'],
+    src: ['sadiku'],
     cond: _ideal,
     demos: [
       dc(
@@ -464,7 +464,7 @@ final electrical = <Entry>[
     ),
     formula: r'P_{max} = \frac{ℰ^2}{4 r}',
     tags: 'съгласуване matching efficiency кпд',
-    src: ['as', 'up2:10'],
+    src: ['sadiku', 'up2:10'],
     cond: _ideal,
     demos: [
       dc(
@@ -538,7 +538,7 @@ final electrical = <Entry>[
     ),
     formula: r'R_a = \frac{R_1 R_3}{R_1 + R_3 + R_5}',
     tags: 'звезда триъгълник wye delta kennelly',
-    src: ['as'],
+    src: ['sadiku'],
     cond: _ideal,
     demos: [
       dc(
@@ -627,7 +627,7 @@ final electrical = <Entry>[
     ),
     formula: r'X_L = ω L,  X_C = \frac{1}{ω C}',
     tags: 'реактивно съпротивление фаза reactance phase',
-    src: ['up2:15', 'as'],
+    src: ['up2:15', 'sadiku'],
     cond: _acc,
     demos: [
       acs(
@@ -713,7 +713,7 @@ final electrical = <Entry>[
     ),
     formula: r'Z = \sqrt{R^2 + (ω L)^2}',
     tags: 'импеданс фазова разлика impedance phase',
-    src: ['up2:15', 'as'],
+    src: ['up2:15', 'sadiku'],
     cond: _acc,
     demos: [
       acs(
@@ -763,7 +763,7 @@ final electrical = <Entry>[
     ),
     formula: r'Z = \sqrt{R^2 + \frac{1}{(ω C)^2}}',
     tags: 'импеданс impedance capacitor',
-    src: ['up2:15', 'as'],
+    src: ['up2:15', 'sadiku'],
     cond: _acc,
     demos: [
       acs(
@@ -804,7 +804,7 @@ final electrical = <Entry>[
     ),
     formula: r'Z = \sqrt{R^2 + (X_L - X_C)^2}',
     tags: 'резонанс паралелен токов кръг resonance tank',
-    src: ['up2:15', 'as'],
+    src: ['up2:15', 'sadiku'],
     cond: _acc,
     demos: [
       acs(
@@ -896,7 +896,7 @@ final electrical = <Entry>[
     ),
     formula: r'P = U I \cos φ',
     tags: 'активна реактивна пълна компенсация косинус фи power factor correction reactive apparent',
-    src: ['as', 'mohan'],
+    src: ['sadiku', 'mohan'],
     cond: _acc,
     uses: const Tx('Компенсация на двигатели и предприятия.', 'Correction for motors and factories.'),
     demos: [
@@ -977,7 +977,7 @@ final electrical = <Entry>[
     ),
     formula: r'U_L = \sqrt{3} U_{ph}',
     tags: 'звезда триъгълник неутрала фаза star delta neutral',
-    src: ['as'],
+    src: ['sadiku'],
     cond: const Tx('Симетрична система напрежения 230 V / 50 Hz.', 'Symmetrical 230 V / 50 Hz voltage system.'),
     uses: const Tx('Електропреносна мрежа, трифазни двигатели.', 'Power grid, three-phase motors.'),
     demos: [
@@ -1200,7 +1200,7 @@ final electrical = <Entry>[
     ),
     formula: r'i = \frac{U}{R} (1 - \e{-tR/L})',
     tags: 'самоиндукция бобина self-induction',
-    src: ['up2:14', 'as'],
+    src: ['up2:14', 'sadiku'],
     cond: _trc,
     demos: [
       tran(
@@ -1241,7 +1241,7 @@ final electrical = <Entry>[
     ),
     formula: r'α = \frac{R}{2L},  ω_0 = \frac{1}{\sqrt{LC}}',
     tags: 'затихване трептящ кръг критично damped oscillation critical',
-    src: ['up2:14', 'as'],
+    src: ['up2:14', 'sadiku'],
     cond: _trc,
     demos: [
       tran(
@@ -1295,7 +1295,7 @@ final electrical = <Entry>[
     ),
     formula: r'u_C(0^+) = u_C(0^-)',
     tags: 'ключ комутация switch',
-    src: ['as'],
+    src: ['sadiku'],
     cond: _trc,
     demos: [
       tran(

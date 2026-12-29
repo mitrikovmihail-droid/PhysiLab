@@ -760,6 +760,7 @@ class PartLib {
         PSpec('U', Tx('амплитуда', 'amplitude'), 'V', 5, 0, 400),
         PSpec('f', Tx('честота', 'frequency'), 'Hz', 1, 0.01, 1e6, log: true),
         PSpec('D', Tx('коефициент на запълване', 'duty cycle'), '', 0.5, 0, 1),
+        PSpec('td', Tx('закъснение', 'delay'), 'ms', 0, 0, 1e4, scale: 1e-3),
       ],
       pins: _pol,
       source: true,

@@ -41,6 +41,17 @@ class Ctx {
 
   double v(int n) => n < 0 ? 0 : x[n];
 
+  /// Някой елемент е линеаризиран около ограничена, а не около исканата
+  /// стойност. Докато това е така, итерацията не може да е сходяща, дори
+  /// възловите напрежения да не се променят.
+  bool limited = false;
+
+  /// Отбелязва ограничението и връща използваната стойност.
+  double limit(double wanted, double used) {
+    if ((wanted - used).abs() > 1e-9 + 1e-6 * wanted.abs()) limited = true;
+    return used;
+  }
+
   void m(int row, int col, double g) {
     if (row >= 0 && col >= 0) a[row][col] += g;
   }
@@ -85,6 +96,7 @@ class Ctx {
   }
 
   void clear() {
+    limited = false;
     for (final r in a) {
       r.fillRange(0, size, 0);
     }
@@ -271,7 +283,7 @@ class CircuitEngine {
       } on SingularMatrix catch (e) {
         throw CircuitError(CircuitFault.singular, _partsAt(e.column));
       }
-      var ok = it > 0 || !_nonlinear;
+      var ok = (it > 0 && !c.limited) || !_nonlinear;
       for (var i = 0; i < c.size; i++) {
         final d = (sol[i] - c.x[i]).abs();
         if (!sol[i].isFinite) return false;
