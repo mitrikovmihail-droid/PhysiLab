@@ -22,7 +22,7 @@ class El extends Net {
   @override
   int get w => 6;
   @override
-  int get h => 4;
+  int get h => 5;
   @override
   int get up => 2;
   @override
@@ -108,7 +108,7 @@ class Par extends Net {
 Schematic loop(Net net, {String src = 'U', String type = 'vdc', Map<String, double> p = const {'U': 10}, Net? ret}) {
   final s = Schematic();
   final y = net.up, w = math.max(net.w, 10);
-  final bottom = net.h + 2;
+  final bottom = net.h + 1;
   net.draw(s, 0, y);
   if (net.w < w) s.wires.add(Wire([GP(net.w, y), GP(w, y)]));
   final cx = ret == null ? w ~/ 2 : (w - ret.w) ~/ 2;

@@ -105,9 +105,12 @@ class CircuitRuntime {
     final custom = stepBuilder?.call(sim, env, null, null) ?? const [];
     final out = <CalcStep>[];
     var t = 0.0;
-    for (final q in [...custom, ...ex.before]) {
+    // Предварителните изчисления са общо най-много 9 s, за да не чака движението.
+    final lead = [...custom, ...ex.before];
+    final gap = lead.isEmpty ? 0.0 : math.min(stepTime, 9 / lead.length);
+    for (final q in lead) {
       out.add(q.withTime(t));
-      t += stepTime;
+      t += gap;
     }
     flowStart = t;
     for (final (part, q) in ex.during) {

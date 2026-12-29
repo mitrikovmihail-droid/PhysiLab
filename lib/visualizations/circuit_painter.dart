@@ -205,9 +205,9 @@ class CircuitPainter extends CustomPainter {
       if (p.type == 'voltmeter') {
         s = fq(st.u, 'V', 4);
       } else if (p.type == 'ammeter') {
-        s = fq(_zero(st.cur), 'A', 4);
+        s = fq(_zeroI(st.cur), 'A', 4);
       } else if (two) {
-        s = '${fq(_zero(st.u.abs()), 'V', 3)} · ${fq(_zero(st.cur.abs()), 'A', 3)}';
+        s = '${fq(_zero(st.u.abs()), 'V', 3)} · ${fq(_zeroI(st.cur.abs()), 'A', 3)}';
       } else {
         s = '';
       }
@@ -225,6 +225,9 @@ class CircuitPainter extends CustomPainter {
       b?.paint(c, Offset(o.dx - b.width / 2, o.dy + (two ? 1.15 : hy + .1) * tr.scale));
     }
   }
+
+  /// Остатъчният ток под 10⁻⁷ от най-големия при променлив ток е изчислителен шум.
+  double _zeroI(double i) => rt?.acSol != null && i.abs() < rt!.maxCurrent * 1e-7 ? 0 : _zero(i);
 
   static double _zero(double v) => v.abs() < 1e-9 ? 0 : v;
 

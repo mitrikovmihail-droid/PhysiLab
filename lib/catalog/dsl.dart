@@ -11,7 +11,7 @@ export 'dart:math' show pi, sin, cos, tan, sqrt, pow, exp, log, atan2, atan, asi
 export '../core/constants.dart' show K;
 export '../core/format.dart';
 
-export 'dart:ui' show Offset, Rect, Color, Path, Paint, PaintingStyle;
+export 'dart:ui' show Offset, Rect, Size, Color, Path, Paint, PaintingStyle;
 
 export '../core/numerics.dart';
 export '../core/step.dart';
