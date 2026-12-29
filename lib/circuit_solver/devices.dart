@@ -460,7 +460,8 @@ class RelayModel extends DeviceModel {
   bool accept(Ctx c, Dev d) {
     const InductorModel().accept(c, d);
     final i = d.s[0].abs(), was = d.s[2] > 0.5;
-    final now = was ? i > d['Ioff'] : i >= d['Ion'];
+    // Токът на отпускане е физически под тока на задействане.
+    final now = was ? i > math.min(d['Ioff'], d['Ion'] * .999) : i >= d['Ion'];
     d.s[2] = now ? 1 : 0;
     return now != was;
   }

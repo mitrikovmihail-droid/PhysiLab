@@ -301,6 +301,9 @@ class CircuitEngine {
       try {
         solveInPlace(a, sol);
       } on SingularMatrix catch (e) {
+        // При разбягване матрицата се изражда заради огромни проводимости –
+        // това е несходимост, а не липса на единствено решение.
+        if (it > 0 && _nonlinear) return false;
         throw CircuitError(CircuitFault.singular, _partsAt(e.column));
       }
       var ok = (it > 0 && !c.limited) || !_nonlinear;

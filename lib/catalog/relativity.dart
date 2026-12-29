@@ -113,7 +113,13 @@ final relativity = <Entry>[
 
           clock(60, 50, t * c / h, C.yellow);
           s.text(tr('в покой', 'at rest'), const Offset(60, 158), align: 0, c: C.dim);
-          s.text(tr('${(t * c / h / 2).floor()} такта', 'ticks: ${(t * c / h / 2).floor()}'), const Offset(60, 30), align: 0, bold: true, c: C.yellow);
+          s.text(
+            tr('${(t * c / h / 2).floor()} такта', 'ticks: ${(t * c / h / 2).floor()}'),
+            const Offset(60, 30),
+            align: 0,
+            bold: true,
+            c: C.yellow,
+          );
           final span = 250 / max(b * c, 1), tt = cyc(t, min(span, 12)), x = 130 + b * c * tt, ph = tt * c / h / g;
           final n = (ph).floor(), pts = <Offset>[];
           for (var i = 0; i <= n; i++) {
