@@ -69,27 +69,40 @@ class CapacitorModel extends TwoTerminal {
   int get stateSize => 3;
   @override
   void init(Dev d) => d.s[0] = d.s[1] = d.p['U0'] ?? 0;
+  // Решаваме тока като неизвестна. При голямо C/h изваждането
+  // на два почти равни тока в Нортъновия еквивалент губи точност.
+  @override
+  int extra(Dev d) => 1;
   @override
   void stamp(Ctx c, Dev d) {
-    if (c.dc) return;
-    final cap = d['C'];
-    c.g(d.n[0], d.n[1], cap * c.alpha);
-    c.current(d.n[0], d.n[1], cap * c.history(d.s[0], d.s[1]));
+    final b = d.br;
+    if (c.dc || d['C'] == 0) {
+      c.m(b, b, 1);
+      return;
+    }
+    c.branch(d.n[0], d.n[1], b);
+    c.m(b, d.n[0], 1);
+    c.m(b, d.n[1], -1);
+    c.m(b, b, -1 / (d['C'] * c.alpha));
+    c.rhs(b, c.first ? d.s[0] : (4 * d.s[0] - d.s[1]) / 3);
   }
 
   @override
-  double current(Ctx c, Dev d) => c.dc ? 0 : d.s[2];
+  double current(Ctx c, Dev d) => c.x[d.br];
   @override
   bool accept(Ctx c, Dev d) {
-    final v = vd(c, d);
-    if (!c.dc) d.s[2] = d['C'] * (c.alpha * v + c.history(d.s[0], d.s[1]));
+    d.s[2] = c.x[d.br];
     d.s[1] = d.s[0];
-    d.s[0] = v;
+    d.s[0] = vd(c, d);
     return false;
   }
 
   @override
-  void stampAc(AcCtx c, Dev d) => c.y(d.n[0], d.n[1], Complex(0, c.w * d['C']));
+  void stampAc(AcCtx c, Dev d) {
+    c.m(d.br, d.br, const Complex(1));
+    c.y(d.n[0], d.n[1], Complex(0, c.w * d['C']));
+  }
+
   @override
   List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) {
     final i = (_acV(x, d.n[0]) - _acV(x, d.n[1])) * Complex(0, c.w * d['C']);
@@ -416,7 +429,7 @@ class FuseModel extends TwoTerminal {
   @override
   double current(Ctx c, Dev d) => vd(c, d) * _g(d);
   @override
-  bool accept(Ctx c, Dev d) {
+  bool transition(Ctx c, Dev d) {
     if (d.s[1] > 0.5) return false;
     final i = current(c, d).abs(), n = d['In'];
     if (!c.dc) {
@@ -457,14 +470,16 @@ class RelayModel extends DeviceModel {
   }
 
   @override
-  bool accept(Ctx c, Dev d) {
-    const InductorModel().accept(c, d);
-    final i = d.s[0].abs(), was = d.s[2] > 0.5;
+  bool transition(Ctx c, Dev d) {
+    final i = c.x[d.br].abs(), was = d.s[2] > 0.5;
     // Токът на отпускане е физически под тока на задействане.
     final now = was ? i > math.min(d['Ioff'], d['Ion'] * .999) : i >= d['Ion'];
     d.s[2] = now ? 1 : 0;
     return now != was;
   }
+
+  @override
+  bool accept(Ctx c, Dev d) => const InductorModel().accept(c, d);
 }
 
 // ───────────────────────── Товари ─────────────────────────
@@ -498,42 +513,39 @@ class LampModel extends TwoTerminal {
     return (a + b) / 2;
   }
 
-  double _i(Ctx c, Dev d, double v) => v / resistance(d.p, c.dc ? steadyT(d.p, v) : d.s[0]);
-  @override
-  void stamp(Ctx c, Dev d) {
-    final v = vd(c, d);
-    if (c.dc) {
-      final dv = 1e-4 * (v.abs() + 0.01);
-      final g = (_i(c, d, v + dv) - _i(c, d, v - dv)) / (2 * dv);
-      c.nonlinear(d.n[0], d.n[1], _i(c, d, v), g, v);
-    } else {
-      c.g(d.n[0], d.n[1], 1 / resistance(d.p, d.s[0]));
+  // Неявен топлинен баланс при пробното напрежение. През всички
+  // итерации на Нютон d.s[0] остава началната температура на стъпката.
+  double _temperature(Ctx c, Dev d, double v) {
+    if (c.dc) return steadyT(d.p, v);
+    final rate = c.h * tn / (4 * d['τ'] * d['Pn']);
+    var lo = t0, hi = 6000.0;
+    for (var i = 0; i < 42; i++) {
+      final t = (lo + hi) / 2;
+      if (t - d.s[0] < rate * (v * v / resistance(d.p, t) - radiated(d.p, t))) {
+        lo = t;
+      } else {
+        hi = t;
+      }
     }
+    return (lo + hi) / 2;
   }
 
   @override
-  double current(Ctx c, Dev d) => _i(c, d, vd(c, d));
+  void stamp(Ctx c, Dev d) {
+    final v = vd(c, d), t = _temperature(c, d, v);
+    final g = 1 / resistance(d.p, t);
+    // dT/dV от същото монотонно скаларно уравнение.
+    final capacity = c.dc ? 0.0 : 4 * d['τ'] * d['Pn'] / (tn * c.h);
+    final loss = 4 * d['Pn'] * t * t * t / (math.pow(tn, 4) - math.pow(t0, 4));
+    final slope = t >= 6000 - 1e-8 ? 0.0 : 2 * v * g / (capacity + loss + 1.2 * v * v * g / t);
+    c.nonlinear(d.n[0], d.n[1], v * g, g * (1 - 1.2 * v * slope / t), v);
+  }
+
+  @override
+  double current(Ctx c, Dev d) => vd(c, d) / resistance(d.p, d.s[0]);
   @override
   bool accept(Ctx c, Dev d) {
-    final v = vd(c, d);
-    if (c.dc) {
-      d.s[0] = steadyT(d.p, v);
-    } else {
-      // Топлинен капацитет, даващ времеконстанта от порядъка на d['τ'].
-      final cth = d['τ'] * 4 * d['Pn'] / tn;
-      // Неявна стъпка: устойчива и когато стъпката е по-голяма от τ.
-      final old = d.s[0];
-      var a = t0, b = 6000.0;
-      for (var i = 0; i < 40; i++) {
-        final m = (a + b) / 2;
-        if (m - old < c.h * (v * v / resistance(d.p, m) - radiated(d.p, m)) / cth) {
-          a = m;
-        } else {
-          b = m;
-        }
-      }
-      d.s[0] = (a + b) / 2;
-    }
+    d.s[0] = _temperature(c, d, vd(c, d));
     return false;
   }
 }

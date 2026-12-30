@@ -312,7 +312,7 @@ class ThyristorModel extends DeviceModel {
   }
 
   @override
-  bool accept(Ctx c, Dev d) {
+  bool transition(Ctx c, Dev d) {
     final v = c.v(d.n[0]) - c.v(d.n[1]);
     final old = d.s[0];
     if (old == 0) {
@@ -443,7 +443,7 @@ class ComparatorModel extends DeviceModel {
   }
 
   @override
-  bool accept(Ctx c, Dev d) {
+  bool transition(Ctx c, Dev d) {
     final vd = c.v(d.n[0]) - c.v(d.n[1]), h = (d.p['Uh'] ?? 0) / 2;
     final old = d.s[0];
     if (old > 0.5 ? vd < -h - 1e-12 : vd > h + 1e-12) d.s[0] = old > 0.5 ? 0 : 1;
@@ -475,7 +475,7 @@ class Timer555Model extends DeviceModel {
   }
 
   @override
-  bool accept(Ctx c, Dev d) {
+  bool transition(Ctx c, Dev d) {
     final g = c.v(d.n[1]), u = c.v(d.n[0]) - g;
     final old = d.s[0];
     if (c.v(d.n[2]) - g < u / 3) {

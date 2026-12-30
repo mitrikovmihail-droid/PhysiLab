@@ -21,8 +21,13 @@ void main() {
     test(id, () {
       final i = id.lastIndexOf('/');
       final d = Registry.byId(id.substring(0, i))!.demos[int.parse(id.substring(i + 1))] as SceneDemo;
+      expect(rows.expand((r) => (r['out'] as Map).keys), isNotEmpty, reason: id);
       for (final row in rows) {
         final p = (row['in'] as Map).map((k, v) => MapEntry('$k', (v as num).toDouble()));
+        for (final spec in d.params) {
+          final raw = p[spec.key]! / spec.scale;
+          expect(raw, inInclusiveRange(spec.min - 1e-10, spec.max + 1e-10), reason: '$id ${spec.key}');
+        }
         final v = d.compute(p);
         for (final MapEntry(:key, :value) in (row['out'] as Map).entries) {
           final w = (value as num).toDouble(), x = v[key];

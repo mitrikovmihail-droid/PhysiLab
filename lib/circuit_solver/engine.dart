@@ -168,6 +168,10 @@ abstract class DeviceModel {
   /// Токове, влизащи в елемента през всеки извод.
   void currents(Ctx c, Dev d, List<double> out);
 
+  /// Дискретен преход по пробното решение. Извиква се веднъж
+  /// за интервала. Не премества историята на интегратора.
+  bool transition(Ctx c, Dev d) => false;
+
   /// Приема решението: обновява състоянието. Връща true при скок (комутация),
   /// след който интеграторът трябва да започне отначало.
   bool accept(Ctx c, Dev d) => false;
@@ -343,6 +347,7 @@ class CircuitEngine {
       if (!_newton(200)) _continuation();
       var changed = false;
       for (final d in devs) {
+        if (d.model.transition(ctx, d)) changed = true;
         if (d.model.accept(ctx, d)) changed = true;
       }
       if (!changed) return snapshot();
@@ -398,7 +403,18 @@ class CircuitEngine {
         return;
       }
     }
+    // Пробата определя събитията на тази времева мрежа. Фиксираме
+    // контактите до следващата проба (напр. защита не се възстановява
+    // от собствения си нулев ток). Ойлер през скока, със старата история.
     var jump = false;
+    for (final d in devs) {
+      if (d.model.transition(ctx, d)) jump = true;
+    }
+    if (jump) {
+      ctx.first = true;
+      if (!_newton(200)) throw CircuitError(CircuitFault.noConvergence);
+    }
+    // C, L, температура и механика се приемат само от крайното решение.
     for (final d in devs) {
       if (d.model.accept(ctx, d)) jump = true;
     }

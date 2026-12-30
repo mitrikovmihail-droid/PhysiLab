@@ -72,10 +72,26 @@ void sweepCircuits(int part, int of) {
   });
 }
 
-/// Сумата от токовете през изводите на всеки компонент е нула.
+/// Запазваме проверката по елемент и добавяме независима сума по възел.
 /// Операционният усилвател и компараторът са без изводи за захранване:
 /// изходният им ток се затваря през скрит източник, затова не се проверяват.
 void _kcl(CircuitSession x, Snapshot s, String what) {
+  final sim = x.rt.sim;
+  final sums = List<double>.filled(sim.topo.nodeCount, 0);
+  final scales = List<double>.filled(sums.length, 0);
+  for (final (i, p) in x.sch.parts.indexed) {
+    for (final (k, current) in s.pins[i].indexed) {
+      final node = sim.topo.nodeAt[p.pin(k)]!;
+      sums[node] += current;
+      scales[node] += current.abs();
+    }
+  }
+  for (var n = 1; n < sums.length; n++) {
+    // Включени са числените шунтове на MNA. При крайни параметри
+    // разрешаваме и относителната грешка на нелинейните итерации.
+    final r = sums[n] + s.v[n] * (1e-12 + (sim.ties.contains(n - 1) ? 1 : 0));
+    if (!r.isFinite || r.abs() > 1e-6 + scales[n] * 1e-6) fail('$what: node $n, t=${s.t}, residual=$r A, scale=${scales[n]}');
+  }
   for (var k = 0; k < s.pins.length; k++) {
     final p = s.pins[k];
     if (p.length < 2 || const {'opamp', 'comparator'}.contains(x.sch.parts[k].type)) continue;

@@ -1286,10 +1286,10 @@ final combinational = <Entry>[
     Level.university,
     const Tx('Микроконтролер', 'Microcontroller'),
     const Tx(
-      'Процесор, памет и входно-изходни устройства в един чип. Тук чете датчик за температура и управлява вентилатор.',
-      'Processor, memory and peripherals on one chip. Here it reads a temperature sensor and controls a fan.',
+      'Процесор, памет и входно-изходни устройства в един чип. АЦП отчита датчика. ШИМ е изчислена отделно по идеалната температура.',
+      'Processor, memory and peripherals on one chip. The ADC reads the sensor. Fan PWM is calculated separately from ideal temperature.',
     ),
-    formula: r'n = \frac{U}{U_r} 2^{10}',
+    formula: r'n = \t{clamp}(\t{⌊}\frac{U}{U_r} 2^{10}\t{⌋},0,1023)',
     tags: 'Arduino АЦП ШИМ ADC PWM embedded',
     src: ['mano', 'aoe:15'],
     cond: const Tx('10-битов АЦП с опорно напрежение 5 V; датчик 10 mV/°C.', '10-bit ADC with a 5 V reference; 10 mV/°C sensor.'),
@@ -1307,7 +1307,7 @@ final combinational = <Entry>[
         ],
         [
           o('U', 'напрежение на датчика', 'sensor voltage', 'V', (v) => .01 * v['T']),
-          o('n', 'код от АЦП', 'ADC code', '', (v) => (v['U'] / 5 * 1024).floorToDouble()),
+          o('n', 'код от АЦП', 'ADC code', '', (v) => adcCode(v['U'], 5, 10)),
           o('D', 'запълване на ШИМ', 'PWM duty cycle', '', (v) => ((v['T'] - v['T_1']) / (v['T_2'] - v['T_1'])).clamp(0.0, 1.0).toDouble()),
         ],
         (v) => [

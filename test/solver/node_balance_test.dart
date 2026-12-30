@@ -1,3 +1,4 @@
+import 'package:physilab/core/linalg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
@@ -10,6 +11,7 @@ double residual(CircuitSim sim, Snapshot s) {
   final sums = List<double>.filled(sim.topo.nodeCount, 0);
   for (final (i, p) in sim.sch.parts.indexed) {
     for (final (k, current) in s.pins[i].indexed) {
+      if (!current.isFinite) return double.infinity;
       sums[sim.topo.nodeAt[p.pin(k)]!] += current;
     }
   }
@@ -27,6 +29,18 @@ void main() {
         final x = CircuitSession(e, d);
         expect(x.rt.error, isNull, reason: e.id);
         count++;
+        final ac = x.rt.acSol;
+        if (ac != null) {
+          final z = List.filled(x.rt.sim.topo.nodeCount, Complex.zero);
+          for (final (i, p) in x.sch.parts.indexed) {
+            for (final (k, current) in ac.pins[i].indexed) {
+              z[x.rt.sim.topo.nodeAt[p.pin(k)]!] += current;
+            }
+          }
+          for (final i in z.skip(1)) {
+            expect(i.abs, lessThan(1e-6), reason: e.id);
+          }
+        }
         for (final s
             in x.rt.run ??
                 [

@@ -140,3 +140,12 @@ double smooth(double a, double b, double x) {
 
 double deg(double rad) => rad * 180 / math.pi;
 double rad(double deg) => deg * math.pi / 180;
+
+/// Идеален еднополярен преобразувател. Не се добавя отместване на праговете.
+double adcCode(double input, double reference, double bits) {
+  if (!input.isFinite || !reference.isFinite || reference <= 0 || bits < 1 || bits > 32 || bits != bits.truncateToDouble()) {
+    throw ArgumentError('Invalid ADC parameters');
+  }
+  final levels = 1 << bits.toInt();
+  return ((input / reference).clamp(0, 1) * levels).floor().clamp(0, levels - 1).toDouble();
+}

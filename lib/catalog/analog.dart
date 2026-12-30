@@ -1532,10 +1532,13 @@ final analog = <Entry>[
       'Превръща напрежението в двоично число. При последователно приближение се проверява един бит на всяка стъпка.',
       'Turns a voltage into a binary number. Successive approximation tests one bit per step.',
     ),
-    formula: r'n = \t{⌊}\frac{U_i}{U_r} 2^N\t{⌋}',
+    formula: r'n = \t{clamp}(\t{⌊}\frac{U_i}{U_r} 2^N\t{⌋},0,2^N-1)',
     tags: 'квантуване разредност SAR quantisation resolution',
     src: ['aoe:13', 'kundert'],
-    cond: const Tx('Идеален преобразувател, вход между 0 и опорното напрежение.', 'Ideal converter, input between 0 and the reference.'),
+    cond: const Tx(
+      'Еднополярен АЦП при Uᵣ > 0. Отсичане надолу и насищане при двата края.',
+      'Unipolar ADC for positive reference. Round down and saturate at both limits.',
+    ),
     limits: const Tx('Нелинейността и шумът не се моделират.', 'Non-linearity and noise are not modelled.'),
     uses: const Tx('Микроконтролери, звук, измерване.', 'Microcontrollers, audio, measurement.'),
     demos: [
@@ -1547,7 +1550,7 @@ final analog = <Entry>[
         ],
         [
           o('q', 'стъпка', 'step size', 'V', (v) => v['U_r'] / pow(2, v['N'])),
-          o('n', 'код', 'code', '', (v) => min(pow(2, v['N']) - 1, (v['U_i'] / v['q'] + 1e-9).floorToDouble())),
+          o('n', 'код', 'code', '', (v) => adcCode(v['U_i'], v['U_r'], v['N'])),
           o('U_n', 'напрежение за кода', 'voltage of the code', 'V', (v) => v['n'] * v['q']),
           o('ΔU', 'грешка от квантуване', 'quantisation error', 'V', (v) => z0(v['U_i'] - v['U_n'], 1e-9)),
         ],
@@ -1556,7 +1559,7 @@ final analog = <Entry>[
           law(
             'Код',
             'Code',
-            r'n = \t{⌊}\frac{U_i}{q}\t{⌋}',
+            r'n = \t{clamp}(\t{⌊}\frac{U_i}{q}\t{⌋},0,2^N-1)',
             'n = ${v['n'].round()} = ${v['n'].round().toRadixString(2).padLeft(v['N'].round(), '0')}₂',
             'n = ${v['n'].round()} = ${v['n'].round().toRadixString(2).padLeft(v['N'].round(), '0')}₂',
           ),

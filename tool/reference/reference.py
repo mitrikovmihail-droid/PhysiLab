@@ -664,7 +664,7 @@ S["ln.fiber/0"] = lambda P_0, α, L, D_c, Δλ, R: dict(P=P_0 - α * L, Δt=D_c 
 S["ln.mobile/0"] = lambda R, N, n: dict(q=sqrt(3 * N), D=R * sqrt(3 * N), γ=sqrt(3 * N) ** n / 6)
 S["cd.gain/0"] = lambda L: (lambda p: dict(p=p, P_w=stats.binom.sf(1, 7, p), P_0=1 - (1 - Q(sqrt(2 * dB(L)))) ** 4))(Q(sqrt(2 * dB(L) * 4 / 7)))
 S["cd.capacity/0"] = lambda B, L, R: dict(C=B * log2(1 + dB(L)), η=log2(1 + dB(L)))
-S["cd.parity/1"] = lambda p, b: {}
+S["cd.parity/1"] = lambda p, b: dict(P=stats.binom.sf(1, 3, p))
 
 
 def main(src, dst):
@@ -682,6 +682,8 @@ def main(src, dst):
             r = {names[n(a)]: float(b) for a, b in r.items() if math.isfinite(b)}
             cnt += len(r)
             rows.append({"in": p, "out": r})
+        if not any(row["out"] for row in rows):
+            raise ValueError(f"No reference values for {k}")
         out[k] = rows
     json.dump(out, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(out)} модела, {cnt} стойности; без еталон: {len(pts) - len(out)}")

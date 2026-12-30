@@ -1,5 +1,28 @@
 import 'dsl.dart';
 
+/// Точно решение за x(0)=A, v(0)=0. Връща m и m/s.
+/// При силно затихване двата експоненциални множителя са ограничени
+/// от единица. Рационализираният бавен корен избягва β−κ≈0.
+(double, double) dampedMotion(double a, double w0, double beta, double t) {
+  final delta = (w0 - beta) * (w0 + beta);
+  final z = sqrt(delta.abs()) * t;
+  double c, s;
+  if (z < 1e-4) {
+    final u = delta * t * t, e = exp(-beta * t);
+    c = e * (1 - u / 2 + u * u / 24);
+    s = e * t * (1 - u / 6 + u * u / 120);
+  } else if (delta > 0) {
+    final e = exp(-beta * t);
+    c = e * cos(z);
+    s = e * sin(z) / sqrt(delta);
+  } else {
+    final k = sqrt(-delta), slow = exp(-w0 * w0 * t / (beta + k)), fast = exp(-(beta + k) * t);
+    c = (slow + fast) / 2;
+    s = (slow - fast) / (2 * k);
+  }
+  return (a * (c + beta * s), -a * w0 * w0 * s);
+}
+
 const _lin = Tx('Линеен режим – малки амплитуди.', 'Linear regime – small amplitudes.');
 
 PSpec _amp([double d = 1, double m = 2]) => p('A', 'амплитуда', 'amplitude', 'cm', d, .1, m, scale: .01);
@@ -79,7 +102,7 @@ final waves = <Entry>[
       'Съпротивлението отнема енергия и амплитудата намалява експоненциално. При силно затихване трептене няма.',
       'Friction removes energy and the amplitude decays exponentially. With strong damping there is no oscillation.',
     ),
-    formula: r'x = A \e{-β t} \cos(ω t)',
+    formula: r'\t{mẍ + bẋ + kx = 0,  x(0) = A,  v(0) = 0}',
     tags: 'критично затихване амортисьор logarithmic decrement critical',
     src: ['up1:15'],
     cond: const Tx(
@@ -110,6 +133,18 @@ final waves = <Entry>[
           st('Коефициент на затихване', 'Damping rate', r'β = \frac{b}{2m}'),
           st('Собствена честота', 'Natural frequency', r'ω_0 = \sqrt{\frac{k}{m}}'),
           if (v['β'] < v['ω_0'])
+            law('Слабо затихване', 'Underdamped solution', r'x = A \e{-βt} (\cos(ωt)+\frac{β}{ω}\sin(ωt))')
+          else if (v['β'] == v['ω_0'])
+            law('Критично затихване', 'Critical damping', r'x = A (1+βt) \e{-βt}')
+          else
+            law(
+              'Силно затихване',
+              'Overdamped solution',
+              r'x = A \e{-βt} (\cosh(κt)+\frac{β}{κ}\sinh(κt))',
+              'κ = √(β² − ω₀²) в s⁻¹',
+              'κ = √(β² − ω₀²) in s⁻¹',
+            ),
+          if (v['β'] < v['ω_0'])
             st('Честота при затихване', 'Damped frequency', r'ω = \sqrt{ω_0^2 - β^2}')
           else
             law(
@@ -129,19 +164,17 @@ final waves = <Entry>[
         ],
         (s) {
           final T = 2 * pi / s['ω_0'], span = 6 * T;
-          final r = memo('damped', [
-            s['A'],
-            s['β'],
-            s['ω_0'],
-          ], () => OdeRunner((t, y) => [y[1], -2 * s['β'] * y[1] - sq(s['ω_0']) * y[0]], [s['A'], 0], T / 400));
-          final tab = memo('dampedT', [s['A'], s['β'], s['ω_0']], () => [for (var i = 0; i <= 600; i++) r.at(span * i / 600)[0]]);
-          double f(double t) => tab[(t / span * 600).round().clamp(0, 600)];
+          double f(double t) => dampedMotion(s['A'], s['ω_0'], s['β'], t).$1;
           final tt = cyc(s.t, span);
           _springScene(s, f(tt), f, span, s['A'], env: s['β'] < s['ω_0'] ? (t) => s['A'] * exp(-s['β'] * t) * s['ω_0'] / s['ω'] : null);
           s.text(s.val('β'), const Offset(220, 60), c: C.yellow, bold: true, size: 13);
           s.text(s.val('ω_0'), const Offset(220, 82), c: C.teal);
           s.text(
-            s['β'] < s['ω_0'] ? tr('трептене със затихване', 'under-damped') : tr('без трептене', 'over-damped'),
+            s['β'] < s['ω_0']
+                ? tr('трептене със затихване', 'under-damped')
+                : s['β'] == s['ω_0']
+                ? tr('критично затихване', 'critical damping')
+                : tr('силно затихване', 'overdamped'),
             const Offset(220, 104),
             c: C.violet,
             bold: true,
@@ -156,13 +189,16 @@ final waves = <Entry>[
     Level.university,
     const Tx('Принудени трептения и резонанс', 'Forced oscillations and resonance'),
     const Tx(
-      'Периодична външна сила налага своята честота. Когато тя съвпадне със собствената, амплитудата става най-голяма.',
-      'A periodic external force imposes its own frequency. When it matches the natural frequency, the amplitude is greatest.',
+      'При ω₀ фазовото закъснение е 90°. Максимумът на отклонението при затихване се измества към по-ниска честота.',
+      'The phase lag is 90° at ω₀. Damping shifts the displacement peak to a lower frequency.',
     ),
     formula: r'A = \frac{F_0/m}{\sqrt{(ω_0^2-ω^2)^2+4β^2ω^2}}',
     tags: 'резонанс resonance bridge такома',
     src: ['up1:15'],
-    cond: const Tx('Установен режим, линейна система.', 'Steady state, linear system.'),
+    cond: const Tx(
+      'Линеен установен режим при b > 0. При b = 0 и ω = ω₀ няма крайна установена амплитуда.',
+      'Linear steady state for b > 0. At b = 0 and ω = ω₀ there is no finite steady amplitude.',
+    ),
     demos: [
       SceneDemo(
         [
@@ -185,9 +221,16 @@ final waves = <Entry>[
           law(
             'Фазово закъснение',
             'Phase lag',
-            r'φ = \t{arctg} \frac{2 β ω}{ω_0^2 - ω^2}',
-            'При резонанс отклонението изостава от силата с 90°.',
-            'At resonance the displacement lags the force by 90°.',
+            r'φ = \t{atan2}(2 β ω, ω_0^2 - ω^2)',
+            'При ω = ω₀ отклонението изостава от силата с 90°. Над ω₀ фазата е във II квадрант.',
+            'Displacement lags the force by 90° at ω = ω₀. Above ω₀ the lag is in quadrant II.',
+          ),
+          law(
+            'Максимум на отклонението',
+            'Peak displacement',
+            r'ω_r = \sqrt{\t{max}(0, ω_0^2 - 2 β^2)}',
+            'При β ≥ ω₀/√2 максимумът за ω ≥ 0 е при нула.',
+            'For β ≥ ω₀/√2 the maximum over ω ≥ 0 is at zero.',
           ),
         ],
         (s) {

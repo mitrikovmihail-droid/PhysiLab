@@ -270,8 +270,11 @@ final meters = <Entry>[
     ),
     formula: r'P = U I \cos φ',
     tags: 'активна мощност фактор на мощността power factor',
-    src: ['up2:14', 'aoe:1'],
-    cond: const Tx('Синусоидални сигнали.', 'Sinusoidal signals.'),
+    src: ['up2:15', 'aoe:1'],
+    cond: const Tx(
+      'Синусоидални сигнали. U и I са ефективни, φ е фазата на напрежението минус фазата на тока.',
+      'Sinusoids. U and I are RMS values and φ is the voltage phase minus the current phase.',
+    ),
     uses: const Tx('Електромери, измерване на уреди.', 'Energy meters, appliance testing.'),
     demos: [
       acs(

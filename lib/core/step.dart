@@ -79,7 +79,7 @@ class CalcStep {
     final r = result;
     if (r == null) return null;
     final e = evaluate();
-    if (!r.isFinite && !e.isFinite) return 0;
+    if (!r.isFinite || !e.isFinite) return r == e ? 0 : double.infinity;
     final scale = math.max(r.abs(), 1e-300);
     return (e - r).abs() / scale;
   }

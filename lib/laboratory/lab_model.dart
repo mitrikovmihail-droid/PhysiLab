@@ -406,13 +406,21 @@ class LabModel extends ChangeNotifier {
             [p.id],
           ),
         );
+      } else if ((p.type == 'capacitor' || p.type == 'elcap') && (p.p['U0'] ?? 0) != 0) {
+        out.add(
+          LabIssue(
+            IssueLevel.error,
+            Tx('${p.id} е зареден. За разряд добавете последователно съпротивление.', '${p.id} is charged. Add series resistance for discharge.'),
+            [p.id],
+          ),
+        );
       } else {
         out.add(
           LabIssue(
             IssueLevel.info,
             Tx(
-              '${p.id}: двата извода са свързани с проводник, през него не тече ток.',
-              '${p.id}: both terminals are joined by a wire, so no current flows through it.',
+              '${p.id}: изводите са свързани накъсо (U = 0 V). Токът зависи от елемента.',
+              '${p.id}: shorted terminals (U = 0 V). Current depends on the device.',
             ),
             [p.id],
           ),
@@ -464,6 +472,12 @@ class LabModel extends ChangeNotifier {
       if (p.type == 'gnd') continue;
       final st = r.sim.state(k, s);
       if (st.i.any((i) => i.abs() > 2e-9)) any = true;
+      if (p.def.pins.length == 2 && r.sim.topo.nodeAt[p.pin(0)] == r.sim.topo.nodeAt[p.pin(1)]) {
+        final amps = st.cur.abs().toStringAsPrecision(5);
+        out.add(
+          LabIssue(IssueLevel.info, Tx('${p.id} · ток при късо съединение |I| = $amps A', '${p.id} · short-circuit current |I| = $amps A'), [p.id]),
+        );
+      }
       if (p.def.source && st.cur.abs() > 100) {
         out.add(
           LabIssue(
@@ -738,6 +752,7 @@ class LabModel extends ChangeNotifier {
   // ── Запис ──
 
   Map<String, Object> toJson() => {
+    'version': 2,
     'sch': sch.toJson(),
     'probes': [for (final p in probes) p.key],
     'auto': autoScale,
@@ -745,10 +760,11 @@ class LabModel extends ChangeNotifier {
   };
 
   void restore(Map<String, dynamic> j) {
+    if (!const [null, 1, 2].contains(j['version'])) throw const FormatException('Unknown circuit version');
     open(Schematic.fromJson((j['sch'] as Map).cast<String, dynamic>()));
     for (final k in (j['probes'] as List? ?? const []).whereType<String>()) {
       final q = LabProbe.parse(k);
-      if (q != null && sch.parts.any((p) => p.id == q.part && q.pin < p.def.pins.length)) probes.add(q);
+      if (q != null && sch.parts.any((p) => p.id == q.part && q.pin >= 0 && q.pin < p.def.pins.length)) probes.add(q);
     }
     if (j['auto'] == false && j['scale'] is num) setScale((j['scale'] as num).toDouble());
     notifyListeners();

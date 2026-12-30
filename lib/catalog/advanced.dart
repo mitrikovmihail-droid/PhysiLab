@@ -1171,8 +1171,8 @@ final advanced = <Entry>[
     Level.advanced,
     const Tx('Теория на хаоса: атрактор на Лоренц', 'Chaos theory: Lorenz attractor'),
     const Tx(
-      'Две почти еднакви начални състояния скоро се разделят напълно – „ефектът на пеперудата“. Системата е определена, но дългосрочно непредсказуема.',
-      'Two nearly identical initial states soon diverge completely – the “butterfly effect”. The system is deterministic yet unpredictable in the long run.',
+      'Сравнете две близки траектории. Раздалечаването им за краен интервал не доказва хаос. Тук не се изчислява показател на Ляпунов.',
+      'Compare two nearby trajectories. Finite-time separation does not prove chaos. No Lyapunov exponent is computed here.',
     ),
     formula: r"\t{ẋ = σ(y−x),  ẏ = x(ρ−z)−y,  ż = xy−βz}",
     tags: 'пеперуда странен атрактор butterfly strange attractor weather',
@@ -1189,8 +1189,8 @@ final advanced = <Entry>[
         [
           o(
             'ρ_H',
-            'праг на хаоса (Хопф)',
-            'chaos threshold (Hopf)',
+            'праг на загуба на устойчивост',
+            'local stability threshold',
             '',
             (v) => v['σ'] > 8 / 3 + 1 ? v['σ'] * (v['σ'] + 8 / 3 + 3) / (v['σ'] - 8 / 3 - 1) : double.infinity,
           ),
@@ -1204,8 +1204,8 @@ final advanced = <Entry>[
               'Праг, над който равновесията губят устойчивост',
               'Threshold where the equilibria lose stability',
               r'ρ_H = \frac{σ (σ + \frac{8}{3} + 3)}{σ - \frac{8}{3} - 1}',
-              v['ρ'] > v['ρ_H'] ? 'ρ е над прага – хаотично движение.' : 'ρ е под прага – възможно е успокояване в равновесие.',
-              v['ρ'] > v['ρ_H'] ? 'ρ is above the threshold – chaotic motion.' : 'ρ is below the threshold – the motion may settle.',
+              'При ρ > ρ_H ненулевите равновесия са локално неустойчиви. Това не гарантира хаос.',
+              'For ρ > ρ_H the nonzero equilibria are locally unstable. This does not imply chaos.',
             )
           else
             law('При това σ прагът не съществува', 'No such threshold for this σ', r'σ ≤ β + 1'),

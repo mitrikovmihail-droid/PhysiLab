@@ -418,7 +418,7 @@ final passive = <Entry>[
       'It hardly conducts at normal voltage. On a surge its resistance collapses and diverts the pulse.',
     ),
     part: 'varistor',
-    formula: r'I = 1 mA (\frac{U}{U_1})^α',
+    formula: r'I = 1 \t{mA} \t{sgn}(U) |\frac{U}{U_1}|^α',
     tags: 'MOV пренапрежение защита surge protection',
     src: ['sadiku', 'aoe'],
     cond: const Tx('Степенен модел около работната област.', 'Power-law model around the working region.'),
