@@ -229,6 +229,52 @@ class PartPainter {
         _relay();
       case 'lamp':
         _lamp();
+      case 'solenoid':
+        _coil();
+        final shift = (s.s.isEmpty ? 0.0 : s.s[0] / s.p['xmax']!);
+        c.drawRect(Rect.fromLTWH(-1.6 + shift, -.22, 2.1, .44), Paint()..color = C.steel);
+      case 'piezo':
+        _leads(.6);
+        for (final x in [-.6, .6]) {
+          _l(x, -.95, x, .95);
+        }
+        c.drawRect(Rect.fromCenter(center: Offset.zero, width: .65 + .12 * math.sin(2 * math.pi * s.p['f']! * s.t), height: 1.55), ink);
+      case 'generator':
+        _leads(1);
+        c.drawCircle(Offset.zero, 1, ink);
+        _txt('G', Offset.zero, .8);
+        final phi = 2 * math.pi * s.p['f']! * s.t;
+        _l(0, 0, .92 * math.cos(phi), .92 * math.sin(phi));
+      case 'microphone':
+        _leads(.95);
+        c.drawCircle(Offset.zero, .95, ink);
+        final y = -.85 + .22 * math.sin(2 * math.pi * s.p['f']! * s.t) * s.p['Pa']! / 10;
+        _l(-.8, y, .8, y);
+        _txt('MIC', Offset.zero, .5);
+      case 'brushed':
+        _motor();
+        _l(-1.15, -.35, -1.15, .35);
+        _l(1.15, -.35, 1.15, .35);
+      case 'bldc' || 'stepper' || 'servo' || 'induction' || 'synchronous':
+        final mark = switch (s.type.id) {
+          'bldc' => 'BL',
+          'stepper' => 'ST',
+          'servo' => 'θ',
+          'induction' => 'IM',
+          _ => 'SM',
+        };
+        _leads(1);
+        c.drawCircle(Offset.zero, 1, ink);
+        _txt(mark, Offset.zero, .6);
+        final phase = s.type.id == 'induction' || s.type.id == 'synchronous';
+        final theta = idle
+            ? 0.0
+            : phase
+            ? (s.s.length > 2 ? s.s[2] : 2 * math.pi * s.t * s.p['f']! * (1 - (s.p['slip'] ?? 0)) / s.p['pairs']!)
+            : s.s.isEmpty
+            ? 0.0
+            : s.s[0];
+        c.drawCircle(Offset(.79 * math.cos(theta), .79 * math.sin(theta)), .14, Paint()..color = color);
       case 'motor':
         _motor();
       case 'opamp' || 'comparator':

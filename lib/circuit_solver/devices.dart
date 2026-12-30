@@ -556,6 +556,7 @@ class LampModel extends TwoTerminal {
 /// Състояние: s0,s1 – ток; s2 – ъгъл; s3 – спрян ротор; s4,s6 – ω; s5 – посока.
 class MotorModel extends TwoTerminal {
   const MotorModel();
+  double coupling(Dev d) => d['kφ'];
   @override
   int extra(Dev d) => 2;
   @override
@@ -566,7 +567,7 @@ class MotorModel extends TwoTerminal {
   void init(Dev d) => d.s[3] = 1;
   @override
   void stamp(Ctx c, Dev d) {
-    final i = d.br, w = d.br + 1, k = d['kφ'];
+    final i = d.br, w = d.br + 1, k = coupling(d);
     c.branch(d.n[0], d.n[1], i);
     c.m(i, d.n[0], 1);
     c.m(i, d.n[1], -1);
@@ -593,7 +594,7 @@ class MotorModel extends TwoTerminal {
 
   @override
   bool region(Ctx c, Dev d) {
-    final torque = d['kφ'] * c.x[d.br];
+    final torque = coupling(d) * c.x[d.br];
     if (d.s[3] > 0.5) {
       if (torque.abs() > d['M'] * (1 + 1e-9) && torque.abs() > 1e-15) {
         d.s[3] = 0;

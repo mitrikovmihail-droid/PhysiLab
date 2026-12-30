@@ -637,14 +637,18 @@ class LabModel extends ChangeNotifier {
           ls.add(p.p['L']!);
         case 'accumulator':
           slow = p.p['Q']! / 20;
-        case 'motor':
+        case 'solenoid':
+          slow = .03;
+        case 'stepper' || 'servo' || 'bldc':
+          slow = .05;
+        case 'brushed' || 'motor':
           slow = 1;
       }
     }
     final fmax = f.fold(0.0, math.max);
     _maxScale = fmax > 0 ? 30 / fmax : double.infinity;
     if (autoScale) {
-      timeScale = math.max(1.0, slow);
+      timeScale = slow > 0 ? slow : 1;
       if (tranHint != null) {
         timeScale = tranHint! / 14;
       } else if (f.isNotEmpty) {

@@ -180,7 +180,7 @@ final electromech = <Entry>[
       'Колекторът обръща тока в намотката на всеки половин оборот, затова моментът действа винаги в една посока.',
       'The commutator reverses the coil current every half turn, so the torque always acts in one direction.',
     ),
-    part: 'motor',
+    part: 'brushed',
     formula: r'M = N B S I |\sin θ|',
     tags: 'четки колектор commutator brushes loop',
     src: ['up2:11', 'chapman'],
@@ -240,6 +240,28 @@ final electromech = <Entry>[
           s.mid(sg > 0 ? tr('ток →', 'current →') : tr('ток ←', 'current ←'), const Offset(345, 115), c: C.orange);
         },
       ),
+      tran(
+        'Рамка с колектор',
+        'Split-ring commutator',
+        () => loop(const El('M1', 'brushed'), p: const {'U': 6}),
+        (q) => .25,
+        (c) {
+          final d = c.at('M1', c.run!.last.t);
+          return [
+            c.st(
+              'Загуби в намотката',
+              'Copper loss',
+              r'P = I^2 R',
+              'W',
+              {'I': d.cur, 'R': d.p['Ra']!, 'P': d.cur * d.cur * d.p['Ra']!},
+              'Една рамка. При обръщане на тока механичният коефициент е k|cos θ|. Ъгълът е от предишната стъпка.',
+              'One loop with current reversal. The coupling uses k|cos θ| at the previous angle.',
+            ),
+          ];
+        },
+        knobs: const ['M1.M', 'M1.J', 'M1.Ra'],
+        probes: const [Probe.i('M1'), Probe.x('M1', 1, 'rad/s')],
+      ),
     ],
   ),
   Entry(
@@ -253,6 +275,7 @@ final electromech = <Entry>[
     ),
     formula: r'ω = \frac{U - R I}{k}',
     tags: 'дрон контролер Хол комутация drone ESC six-step',
+    part: 'bldc',
     src: ['mohan', 'chapman'],
     cond: const Tx(
       'Шестстъпкова комутация, трапецовидно ЕДН, два активни фазови проводника.',
@@ -338,6 +361,7 @@ final electromech = <Entry>[
           s.caption(tr('Въртенето е показано забавено', 'Rotation is shown slowed down'));
         },
       ),
+      _driver('bldc'),
     ],
   ),
   Entry(
@@ -351,6 +375,7 @@ final electromech = <Entry>[
     ),
     formula: r'α = \frac{360°}{2 m N_r}',
     tags: 'стъпка импулс 3D принтер CNC step pulse',
+    part: 'stepper',
     src: ['chapman'],
     cond: const Tx('Пълна стъпка, без пропускане на стъпки.', 'Full stepping without missed steps.'),
     limits: const Tx(
@@ -421,6 +446,7 @@ final electromech = <Entry>[
           );
         },
       ),
+      _driver('stepper'),
     ],
   ),
   Entry(
@@ -434,6 +460,7 @@ final electromech = <Entry>[
     ),
     formula: r'ω_0 = \sqrt{\frac{K}{J}}',
     tags: 'обратна връзка регулатор PWM робот feedback control robot',
+    part: 'servo',
     src: ['chapman', 'feyn'],
     cond: const Tx('Линейна система от втори ред с пропорционално управление.', 'Linear second-order system with proportional control.'),
     limits: const Tx('Ограничението на момента и луфтът не се моделират.', 'Torque limits and backlash are not modelled.'),
@@ -523,6 +550,7 @@ final electromech = <Entry>[
         },
         title: const Tx('Управление с импулси (период 20 ms)', 'Pulse control (20 ms period)'),
       ),
+      _driver('servo'),
     ],
   ),
   Entry(
@@ -656,7 +684,7 @@ final electromech = <Entry>[
       'Дълга намотка с почти еднородно поле вътре. Желязно бутало се изтегля към средата и върши работа.',
       'A long coil with an almost uniform inner field. An iron plunger is pulled to the middle and does work.',
     ),
-    part: 'emagnet',
+    part: 'solenoid',
     formula: r'B = \frac{μ_0 N I}{\sqrt{l^2 + 4 R^2}}',
     tags: 'електроклапан бутало valve plunger',
     src: ['up2:12'],
@@ -714,6 +742,28 @@ final electromech = <Entry>[
           g.vline(s['l'] * 50, C.orange);
           g.dot(0, s['B'] * 1e3, C.yellow, label: fq(s['B'], 'T', 3));
         },
+      ),
+      tran(
+        'Ход на пружинно бутало',
+        'Spring-return plunger',
+        () => loop(const El('L1', 'solenoid'), p: const {'U': 12}),
+        (q) => .25,
+        (c) {
+          final d = c.at('L1', c.run!.last.t);
+          return [
+            c.st(
+              'Магнитна сила',
+              'Magnetic force',
+              r'F = a I^2 / 2',
+              'N',
+              {'I': d.cur, 'a': d.p['a']!, 'F': .5 * d.p['a']! * d.cur * d.cur},
+              'L = L₀ + ax. При ограничител кинетичната енергия се губи.',
+              'L = L₀ + ax. Stops dissipate kinetic energy.',
+            ),
+          ];
+        },
+        knobs: const ['L1.a', 'L1.k', 'L1.mass'],
+        probes: const [Probe.i('L1')],
       ),
     ],
   ),
@@ -848,6 +898,7 @@ final electromech = <Entry>[
     ),
     formula: r'u = B l v',
     tags: 'динамичен кондензаторен dynamic condenser',
+    part: 'microphone',
     src: ['up2:14', 'fraden'],
     cond: const Tx('Малки трептения на мембраната.', 'Small diaphragm vibrations.'),
     limits: const Tx('Амплитудите са увеличени за нагледност.', 'Amplitudes are magnified for clarity.'),
@@ -896,6 +947,21 @@ final electromech = <Entry>[
         (s) => _mic(s, true),
         title: const Tx('Кондензаторен', 'Condenser'),
       ),
+      tran(
+        'Микрофон с товар',
+        'Loaded microphone',
+        () => loop(r('R1', 10000), src: 'M1', type: 'microphone', p: const {}),
+        (q) => 3 / q('M1', 'f'),
+        (c) => [
+          c.st('Амплитуда на празен ход', 'Open-circuit peak', 'E = S p', 'V', {
+            'S': c.p('M1', 'S'),
+            'p': c.p('M1', 'Pa'),
+            'E': c.p('M1', 'S') * c.p('M1', 'Pa'),
+          }),
+        ],
+        knobs: const ['M1.Pa', 'M1.S', 'M1.f', 'R1.R'],
+        probes: const [Probe.u('R1')],
+      ),
     ],
   ),
   Entry(
@@ -909,6 +975,7 @@ final electromech = <Entry>[
     ),
     formula: r'Q = d_{33} F',
     tags: 'пиезоелектричен ефект запалка кварц зумер igniter buzzer quartz',
+    part: 'piezo',
     src: ['fraden', 'kittel'],
     cond: const Tx('Линеен пиезоефект по поляризационната ос, отворена верига.', 'Linear piezoelectric effect along the poling axis, open circuit.'),
     limits: const Tx('Хистерезисът и утечката на заряд не се моделират.', 'Hysteresis and charge leakage are not modelled.'),
@@ -991,6 +1058,25 @@ final electromech = <Entry>[
           s.caption(tr('Удължението е силно увеличено', 'The elongation is greatly magnified'));
         },
         title: const Tx('Обратен ефект: напрежение → движение', 'Converse effect: voltage → motion'),
+      ),
+      tran(
+        'Генериран заряд и товар',
+        'Generated charge and load',
+        () => loop(r('R1', 1e6), src: 'P1', type: 'piezo', p: const {}),
+        (q) => 4 / q('P1', 'f'),
+        (c) => [
+          c.st(
+            'Амплитуда на генерирания заряд',
+            'Generated charge amplitude',
+            'Q = d F',
+            'C',
+            {'d': c.p('P1', 'd'), 'F': c.p('P1', 'F'), 'Q': c.p('P1', 'd') * c.p('P1', 'F')},
+            'Измереният сигнал зависи от капацитета, утечката и товара.',
+            'The measured signal depends on capacitance, leakage and load.',
+          ),
+        ],
+        knobs: const ['P1.F', 'P1.f', 'P1.C', 'R1.R'],
+        probes: const [Probe.u('R1')],
       ),
     ],
   ),
@@ -1081,6 +1167,7 @@ final machines = <Entry>[
     ),
     formula: r's = \frac{n_s - n}{n_s}',
     tags: 'хлъзгане критичен момент кафезен ротор slip squirrel cage',
+    part: 'induction',
     src: ['chapman'],
     cond: const Tx(
       'Опростена заместителна схема: пренебрегнати съпротивление на статора и ток на намагнитване.',
@@ -1148,6 +1235,7 @@ final machines = <Entry>[
           s.caption(tr('Полето (жълто) изпреварва ротора (бяло)', 'The field (yellow) runs ahead of the rotor (white)'));
         },
       ),
+      _phaseMachine('induction'),
     ],
   ),
   Entry(
@@ -1161,6 +1249,7 @@ final machines = <Entry>[
     ),
     formula: r'P = \frac{3 U E}{X_s} \sin δ',
     tags: 'ъгъл на натоварване електроцентрала load angle power plant',
+    part: 'synchronous',
     src: ['chapman'],
     cond: const Tx('Неявнополюсна машина, пренебрегнато съпротивление на котвата.', 'Round-rotor machine, armature resistance neglected.'),
     limits: const Tx('Люлеенето на ротора не се моделира.', 'Rotor swinging is not modelled.'),
@@ -1213,6 +1302,7 @@ final machines = <Entry>[
           );
         },
       ),
+      _phaseMachine('synchronous'),
     ],
   ),
   Entry(
@@ -1226,8 +1316,12 @@ final machines = <Entry>[
     ),
     formula: r'e = N B S ω \sin(ω t)',
     tags: 'ЕДН индукция колектор пръстени slip rings induction EMF',
+    part: 'generator',
     src: ['up2:13', 'chapman'],
-    cond: const Tx('Еднородно поле, без товар.', 'Uniform field, no load.'),
+    cond: const Tx(
+      'Еднородно поле, без товар в сцените и с резистивен товар в схемата.',
+      'Uniform field, open circuit in the scenes and resistive load in the circuit.',
+    ),
     limits: const Tx('Реакцията на котвата не се моделира.', 'Armature reaction is not modelled.'),
     uses: const Tx('Електроцентрали, динама, вятърни турбини.', 'Power plants, dynamos, wind turbines.'),
     demos: [
@@ -1280,6 +1374,28 @@ final machines = <Entry>[
               ? const Tx('С колектор: пулсиращ прав ток', 'With a commutator: pulsating DC')
               : const Tx('С пръстени: променлив ток', 'With slip rings: AC'),
         ),
+      tran(
+        'Натоварена въртяща се рамка',
+        'Loaded rotating loop',
+        () => loop(r('R1', 100), src: 'G1', type: 'generator', p: const {}),
+        (q) => 3 / q('G1', 'f'),
+        (c) {
+          final a = c.p('G1', 'A'), n = c.p('G1', 'N'), b = c.p('G1', 'B'), f = c.p('G1', 'f');
+          return [
+            c.st(
+              'Амплитуда на ЕДН',
+              'Peak EMF',
+              'E = 2π f N B A',
+              'V',
+              {'E': 2 * pi * f * n * b * a, 'f': f, 'N': n, 'B': b, 'A': a},
+              'Външен двигател поддържа постоянна скорост. Входната мощност покрива товара и медните загуби.',
+              'An external drive holds speed constant and supplies load power and copper losses.',
+            ),
+          ];
+        },
+        knobs: const ['G1.f', 'G1.B', 'R1.R'],
+        probes: const [Probe.u('R1'), Probe.i('R1')],
+      ),
     ],
   ),
   Entry(
@@ -1380,3 +1496,64 @@ void _mic(Pen s, bool cond) {
         : tr('Напрежението следва скоростта на мембраната', 'The voltage follows the diaphragm velocity'),
   );
 }
+
+CircuitDemo _driver(String type) => tran(
+  'Задвижване с вграден мост',
+  'Drive with integrated bridge',
+  () => loop(El('M1', type), p: const {'U': 6}),
+  (q) => .5,
+  (c) {
+    final d = c.at('M1', c.run!.last.t), w = d.s[1], b = d.p['load']!;
+    return [
+      c.st(
+        'Мощност във вискозния товар',
+        'Viscous load power',
+        'P = b ω^2',
+        'W',
+        {'P': b * w * w, 'b': b, 'ω': w},
+        'Двата извода са на DC шината. Идеален мост, резистивни намотки и зададена команда. Скоростта и ъгълът се изчисляват по момента.',
+        'The two pins are the DC bus. Ideal bridge, resistive windings and a command setting. Speed and angle follow from torque.',
+      ),
+    ];
+  },
+  knobs: [
+    if (type == 'bldc') 'M1.duty' else if (type == 'servo') 'M1.target' else ...['M1.rate', 'M1.reverse'],
+    'M1.load',
+    'M1.J',
+  ],
+  n: 3000,
+  probes: const [Probe.i('M1'), Probe.x('M1', 1, 'rad/s')],
+);
+
+CircuitDemo _phaseMachine(String type) => tran(
+  'Фаза на симетрична трифазна машина',
+  'One phase of a balanced three-phase machine',
+  () => loop(El('M1', type), type: 'vac', p: const {'U': 100, 'f': 50}),
+  (q) => 12 / q('U', 'f'),
+  (c) {
+    final p = c.sim.sch.part('M1').p, f = c.p('U', 'f'), pairs = p['pairs']!, n = 60 * f / pairs;
+    final start = c.end - 1 / f;
+    final p1 = c.mean((t) => c.at('M1', t).s[3], start, c.end);
+    final speed = 2 * pi * f / pairs * (1 - (p['slip'] ?? 0));
+    return [
+      c.st(
+        'Синхронна скорост',
+        'Synchronous speed',
+        'n = 60 f / p',
+        'min⁻¹',
+        {'n': n, 'f': f, 'p': pairs},
+        'Задайте еднаква честота на машината и източника с нулева фаза. Скоростта се задава кинематично. Стартът и загубата на синхронизъм са извън модела.',
+        'Match machine frequency to the zero-phase source. Speed is imposed. Startup and loss of synchronism are outside this model.',
+      ),
+      if ((p['f']! - f).abs() < 1e-8 && speed > 0)
+        c.st('Среден момент за последния период', 'Last-cycle mean torque', r'M = 3 P / ω', 'N·m', {'M': 3 * p1 / speed, 'P': p1, 'ω': speed}),
+    ];
+  },
+  knobs: [
+    if (type == 'induction') 'M1.slip' else ...['M1.delta', 'M1.E'],
+    'M1.pairs',
+    'U.U',
+  ],
+  n: 3000,
+  probes: const [Probe.i('M1'), Probe.u('M1')],
+);

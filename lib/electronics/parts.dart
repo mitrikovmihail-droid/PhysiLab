@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import '../circuit_solver/devices.dart';
 import '../circuit_solver/engine.dart';
 import '../circuit_solver/reactive.dart';
+import '../circuit_solver/drives.dart';
+import '../circuit_solver/transducers.dart';
 import '../circuit_solver/sensor_devices.dart';
 import '../circuit_solver/power_devices.dart';
 import '../circuit_solver/junction_devices.dart';
@@ -12,6 +14,8 @@ import '../core/tx.dart';
 import 'schematic.dart' show GP;
 
 part 'passive_parts.dart';
+part 'drive_parts.dart';
+part 'transducer_parts.dart';
 part 'sensor_parts.dart';
 part 'power_parts.dart';
 part 'junction_parts.dart';
@@ -246,6 +250,8 @@ class PartLib {
     ..._junctions,
     ..._powerParts,
     ..._sensorParts,
+    ..._transducers,
+    ..._driveParts,
     const PartType(
       id: 'gnd',
       prefix: 'GND',
@@ -972,14 +978,7 @@ class PartLib {
       group: PartGroup.electromech,
       model: const MotorModel(),
       color: 0xFF7BED9F,
-      params: const [
-        PSpec('kφ', Tx('константа на двигателя', 'motor constant'), 'V·s/rad', 0.05, 0.005, 1, log: true),
-        PSpec('Ra', Tx('съпротивление на котвата', 'armature resistance'), 'Ω', 2, 0.05, 50, log: true),
-        PSpec('La', Tx('индуктивност на котвата', 'armature inductance'), 'mH', 1, 0.01, 50, scale: 1e-3, log: true),
-        PSpec('J', Tx('инерционен момент', 'moment of inertia'), 'g·cm²', 200, 1, 1e4, scale: 1e-7, log: true),
-        PSpec('b', Tx('вискозно триене', 'viscous friction'), 'µN·m·s', 20, 0.1, 1000, scale: 1e-6, log: true),
-        PSpec('M', Tx('товарен момент', 'load torque'), 'mN·m', 20, 0, 500, scale: 1e-3),
-      ],
+      params: _armature,
       pins: _pol,
       extras: (s) => [
         Readout(const Tx('обороти', 'speed'), 'n', s.x.length < 2 ? 0 : s.x[1] * 30 / math.pi, 'min⁻¹'),
@@ -1230,3 +1229,12 @@ class GroundModel extends DeviceModel {
   @override
   List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => const [Complex.zero];
 }
+
+const _armature = [
+  PSpec('kφ', Tx('константа на двигателя', 'motor constant'), 'V·s/rad', 0.05, 0.005, 1, log: true),
+  PSpec('Ra', Tx('съпротивление на котвата', 'armature resistance'), 'Ω', 2, 0.05, 50, log: true),
+  PSpec('La', Tx('индуктивност на котвата', 'armature inductance'), 'mH', 1, 0.01, 50, scale: 1e-3, log: true),
+  PSpec('J', Tx('инерционен момент', 'moment of inertia'), 'g·cm²', 200, 1, 1e4, scale: 1e-7, log: true),
+  PSpec('b', Tx('вискозно триене', 'viscous friction'), 'µN·m·s', 20, 0.1, 1000, scale: 1e-6, log: true),
+  PSpec('M', Tx('товарен момент', 'load torque'), 'mN·m', 20, 0, 500, scale: 1e-3),
+];
