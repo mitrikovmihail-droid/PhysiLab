@@ -14,6 +14,13 @@ import 'pen.dart' show RenderQuality;
 /// Поведението зависи само от [PartState]: ток, напрежение, температура и
 /// вътрешно състояние, получени от изчислителното ядро.
 class PartPainter {
+  /// Условна видима яркост спрямо номиналния ток. Запазваме
+  /// динамичния диапазон до границата, без да симулираме лумени.
+  static double ledBrightness(double current, double nominal, double limit) {
+    if (current <= 0 || nominal <= 0 || limit <= 0) return 0;
+    return math.log(1 + 20 * math.min(current, limit) / nominal) / math.log(1 + 20 * limit / nominal);
+  }
+
   PartPainter(this.c, this.s, this.time, this.q, {this.idle = false, this.highlight = false, this.rot = 0});
   final Canvas c;
   final PartState s;
@@ -431,12 +438,12 @@ class PartPainter {
     final fwd = i > 1e-6;
     _leads(.6);
     if (id == 'led') {
-      final x = math.max(0.0, i) / s.p['Inom']!;
+      final b = ledBrightness(i, s.p['Inom']!, s.p['Imax']!);
       final over = i > s.p['Imax']!;
-      if (x > .001) {
+      if (b > 0) {
         // Поток ∝ ток; видимият ореол – по логаритмичния усет на окото.
-        final b = clamp01(math.log(1 + 20 * x) / math.log(21));
-        _glow(Offset.zero, 1 + 2.4 * b, color, .25 + .75 * b);
+
+        _glow(Offset.zero, 1 + 2.4 * b, color, b);
         for (final k in [0.0, .55]) {
           _arrow(Offset(.1 + k, -.8), Offset(.65 + k, -1.6), color.withValues(alpha: .3 + .7 * b), .09);
         }
@@ -444,7 +451,7 @@ class PartPainter {
       } else {
         _arrow(const Offset(.1, -.8), const Offset(.65, -1.6), color.withValues(alpha: .3), .07);
       }
-      _poly([-.6, -.7, -.6, .7, .6, 0], close: true, fill: x > .001);
+      _poly([-.6, -.7, -.6, .7, .6, 0], close: true, fill: b > 0);
     } else {
       // Потенциална бариера: широчината намалява при право напрежение.
       if (!idle) {
@@ -453,13 +460,13 @@ class PartPainter {
           c.drawRect(Rect.fromLTRB(.45 - bar * .8, -.75, .6, .75), Paint()..color = C.red.withValues(alpha: .25));
         }
       }
-      if (fwd) _glow(Offset.zero, 1.2, color, .25);
+      // Запълването означава проводимост. Ореол има само при излъчване.
       _poly([-.6, -.7, -.6, .7, .6, 0], close: true, fill: fwd);
     }
     switch (id) {
       case 'zener' || 'tvs':
         _poly([.3, -.95, .6, -.7, .6, .7, .9, .95]);
-        if (i < -1e-6) _glow(const Offset(.5, 0), 1.5, C.violet, .6);
+        if (i < -1e-6) _l(.72, -.65, .72, .65);
       case 'schottky':
         _poly([.25, -.45, .25, -.7, .6, -.7, .6, .7, .95, .7, .95, .45]);
       default:

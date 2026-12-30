@@ -46,6 +46,16 @@ extension Ui on WidgetTester {
   NavigatorState get nav => state<NavigatorState>(find.byType(Navigator).first);
   void push(Widget w) => nav.push(MaterialPageRoute<void>(builder: (_) => w));
 
+  Future<void> tapVisible(Finder f) async {
+    if (f.hitTestable().evaluate().isEmpty) {
+      await Scrollable.ensureVisible(element(f), alignment: .5);
+      await run(.15);
+    }
+    expect(f.hitTestable(), findsOneWidget, reason: 'Target outside viewport: $f');
+    await tap(f);
+    await pump();
+  }
+
   Future<void> tapAnd(Finder f, [double s = .4]) async {
     await ensureVisible(f);
     await pump();

@@ -112,6 +112,8 @@ class CircuitPainter extends CustomPainter {
       canvas.restore();
       shown.add(active ? st : null);
     }
+    _bounds = Offset.zero & size;
+    _occupied.clear();
     final plan = _plan(tr, sch, _fs(tr), size);
     for (var k = 0; k < sch.parts.length; k++) {
       _partLabel(canvas, tr, sch.parts[k], shown[k], plan.slots[k]);
@@ -150,12 +152,7 @@ class CircuitPainter extends CustomPainter {
   static final _tp = <String, TextPainter>{};
   static TextPainter _text(String s, double size, Color c, {bool bold = false, int align = -1}) {
     final key = '$s|${size.toStringAsFixed(1)}|${c.toARGB32()}|$bold|$align';
-    if (_tp.length > 500) {
-      for (final e in _tp.values) {
-        e.dispose();
-      }
-      _tp.clear();
-    }
+    if (_tp.length >= 500 && !_tp.containsKey(key)) _tp.remove(_tp.keys.first)!.dispose();
     return _tp.putIfAbsent(
       key,
       () => TextPainter(
@@ -184,7 +181,7 @@ class CircuitPainter extends CustomPainter {
       'capacitor' || 'elcap' => fq(v['C']!, 'F', 3),
       'inductor' => fq(v['L']!, 'H', 3),
       'vdc' || 'battery' || 'pulse' => fq(v['U']!, 'V', 3),
-      'vac' => '${fq(v['U']!, 'V', 3)}, ${fq(v['f']!, 'Hz', 3)}',
+      'vac' => '${fq(v['U']!, 'V', 3)} RMS, ${fq(v['f']!, 'Hz', 3)}',
       'idc' => fq(v['I']!, 'A', 3),
       'zener' || 'tvs' => fq(v['Uz']!, 'V', 3),
       'fuse' || 'breaker' => fq(v['In']!, 'A', 3),
@@ -233,24 +230,66 @@ class CircuitPainter extends CustomPainter {
     );
   }
 
-  static const _moded = {'npn', 'pnp', 'nmos', 'pmos', 'njfet', 'igbt', 'scr', 'triac', 'relay', 'fuse', 'breaker', 'opamp', 'diac'};
+  static const _moded = {
+    'resistor',
+    'led',
+    'lamp',
+    'motor',
+    'elcap',
+    'npn',
+    'pnp',
+    'nmos',
+    'pmos',
+    'njfet',
+    'igbt',
+    'scr',
+    'triac',
+    'relay',
+    'fuse',
+    'breaker',
+    'opamp',
+    'diac',
+  };
 
   TextPainter _name(Part p, double fs) {
     final main = labels ? mainValue(p) : '';
     return _text(main.isEmpty ? p.id : '${p.id}  $main', fs, partColor(p), bold: true);
   }
 
+  late Rect _bounds;
+  final _occupied = <Rect>[];
+
+  // Първо резервираме действителния размер на постоянните надписи.
+  // Движещите се стойности се поставят само при свободно място.
+  bool _badge(Canvas c, Offset pos, TextPainter text, double gap) {
+    final w = text.width, h = text.height;
+    for (final offset in [Offset(-w / 2, -gap - h), Offset(-w / 2, gap), Offset(gap, -h / 2), Offset(-gap - w, -h / 2)]) {
+      final at = pos + offset, box = (at & text.size).inflate(2);
+      if (!_bounds.contains(box.topLeft) || !_bounds.contains(box.bottomRight) || _occupied.any(box.overlaps)) continue;
+      c.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(3)), Paint()..color = C.bg.withValues(alpha: .88));
+      text.paint(c, at);
+      _occupied.add(box);
+      return true;
+    }
+    return false;
+  }
+
   void _partLabel(Canvas c, SchematicTransform tr, Part p, PartState? st, LabelSlot? slot) {
     if (slot == null) return;
     final fs = _fs(tr);
-    void put(TextPainter t, Rect r) => t.paint(
-      c,
-      Offset(switch (slot.align) {
+    void put(TextPainter t, Rect r) {
+      final x = switch (slot.align) {
         0 => r.center.dx - t.width / 2,
         1 => r.right - t.width,
         _ => r.left,
-      }, r.top),
-    );
+      };
+      final at = Offset(x.clamp(1.0, math.max(1.0, _bounds.width - t.width - 1)), r.top.clamp(1.0, math.max(1.0, _bounds.height - t.height - 1)));
+      final box = (at & t.size).inflate(.8);
+      _occupied.add(box);
+      c.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(2)), Paint()..color = C.bg.withValues(alpha: .8));
+      t.paint(c, at);
+    }
+
     put(_name(p, fs), slot.name);
     if (!labels || st == null || slot.value == null) return;
     final String s;
@@ -323,7 +362,7 @@ class CircuitPainter extends CustomPainter {
       );
       if (labels && f < .95) {
         final tp = _text('Σ ${fq(p.current, 'A', 3)}', (tr.scale * .6).clamp(8, 14), col, bold: true);
-        tp.paint(c, o + Offset(-tp.width / 2, tr.scale * .9));
+        _badge(c, o, tp, tr.scale * .9);
       }
     }
     for (final l in tl.waitingAt(t)) {
@@ -339,14 +378,7 @@ class CircuitPainter extends CustomPainter {
       _marker(c, o, r, col);
       if (labels) {
         final tp = _text(fq(l.current, 'A', 3), (tr.scale * .62).clamp(8, 14), Color.lerp(col, const Color(0xFFFFFFFF), .35)!, bold: true);
-        final horizontal = () {
-          final a = l.at(math.max(0, d - .1)), b = l.at(math.min(l.edge.length, d + .1));
-          return (b.x - a.x).abs() >= (b.y - a.y).abs();
-        }();
-        final at = horizontal ? o + Offset(-tp.width / 2, -r * 2 - tp.height) : o + Offset(r * 2.1, -tp.height / 2);
-        final bg = Rect.fromLTWH(at.dx - 3, at.dy - 1, tp.width + 6, tp.height + 2);
-        c.drawRRect(RRect.fromRectAndRadius(bg, const Radius.circular(4)), Paint()..color = C.bg.withValues(alpha: .78));
-        tp.paint(c, at);
+        _badge(c, o, tp, r * 2);
       }
     }
   }
@@ -385,6 +417,24 @@ class CircuitPainter extends CustomPainter {
     final cur = g.currents(s.pins);
     final max = liveMax?.call() ?? rt!.maxCurrent;
     final th = math.max(FlowGraph.threshold(cur), max * 1e-4);
+    if (labels) {
+      final incoming = List<double>.filled(g.vertices.length, 0);
+      final outgoing = List<double>.filled(g.vertices.length, 0);
+      final degree = List<int>.filled(g.vertices.length, 0);
+      for (final e in g.edges) {
+        final i = cur[e.id];
+        if (i.abs() < th) continue;
+        incoming[i > 0 ? e.to : e.from] += i.abs();
+        outgoing[i > 0 ? e.from : e.to] += i.abs();
+        degree[e.from]++;
+        degree[e.to]++;
+      }
+      for (var n = 0; n < degree.length; n++) {
+        if (degree[n] >= 3 && incoming[n] > 0 && (incoming[n] - outgoing[n]).abs() < 1e-6) {
+          _badge(c, tr.fp(g.vertices[n]), _text('Σ ${fq(incoming[n], "A", 3)}', _fs(tr), C.yellow, bold: true), tr.scale * .7);
+        }
+      }
+    }
     for (var b = 0; b < f.branches.length; b++) {
       final br = f.branches[b];
       final i = f.branchCurrent(br, cur);
@@ -392,13 +442,24 @@ class CircuitPainter extends CustomPainter {
       final phase = livePhase?.call(b) ?? rt!.phase(b, t, cur);
       final a = (.25 + .75 * math.sqrt((i.abs() / max).clamp(0, 1))).toDouble();
       final r = _radius(i.abs(), max, tr.scale) * .72;
+      var placed = false;
       for (final m in f.markers(br, phase, q.level == 0 ? 3.4 : 2.4)) {
         if (m.edge.kind == EdgeKind.gap) continue;
         // Плавно появяване в краищата на клона (действителните възли).
         final edge = math.min(m.s, br.length - m.s);
         final fade = (edge / .35).clamp(0.0, 1.0);
         final col = _branchColor(m.edge, m.d, br, i > 0);
-        _marker(c, tr.fp(m.edge.at(m.d)), r * (.6 + .4 * fade), col, a * (.4 + .6 * fade));
+        final pos = tr.fp(m.edge.at(m.d));
+        if (m.edge.kind == EdgeKind.wire) {
+          final rev = br.items.firstWhere((q) => q.edge.id == m.edge.id).rev;
+          for (var j = 1; j <= 4; j++) {
+            final d = m.d - j * .13 * (rev ? -i.sign : i.sign);
+            if (d < 0 || d > m.edge.length) break;
+            c.drawCircle(tr.fp(m.edge.at(d)), r * (1 - j * .16), Paint()..color = col.withValues(alpha: a * (5 - j) / 7));
+          }
+          if (labels && !placed) placed = _badge(c, pos, _text(fq(i.abs(), 'A', 3), _fs(tr), C.text, bold: true), 2 * r);
+        }
+        _marker(c, pos, r * (.6 + .4 * fade), col, a * (.4 + .6 * fade));
       }
     }
   }

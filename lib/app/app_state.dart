@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../core/tx.dart';
 import '../storage/store.dart';
+import '../storage/archive.dart';
 import '../visualizations/pen.dart' show RenderQuality;
 
 enum GraphicsProfile {
@@ -144,22 +145,72 @@ class AppState extends ChangeNotifier {
         : [];
   }
 
-  /// Записва схема; съществуващ [id] се презаписва. Връща идентификатора.
-  String saveCircuit(String name, Map<String, Object> data, {String? id}) {
+  // Последователни операции върху списъка, за да не се загуби
+  // едновременен запис. Отказът на една не блокира повторния опит.
+  Future<void> _pending = Future.value();
+  Future<T> _serialize<T>(Future<T> Function() action) {
+    final result = _pending.then((_) => action());
+    _pending = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
+  bool get temporary => store is MemoryStore;
+  Future<String> saveCircuit(String name, Map<String, Object> data, {String? id}) => _serialize(() async {
     final now = DateTime.now();
     final k = id ?? 'c${now.microsecondsSinceEpoch}';
-    store.write('circuits', [
+    await store.write('circuits', [
       {'id': k, 'name': name, 'at': now.toIso8601String(), 'data': data},
       ...circuits.where((e) => e['id'] != k),
     ]);
     notifyListeners();
     return k;
-  }
+  });
 
-  void deleteCircuit(String id) {
-    store.write('circuits', circuits.where((e) => e['id'] != id).toList());
+  Future<void> deleteCircuit(String id) => _serialize(() async {
+    await store.write('circuits', circuits.where((e) => e['id'] != id).toList());
     notifyListeners();
-  }
+  });
+
+  Future<String> exportArchive() => _serialize(() async {
+    final text = LabArchive(circuits, favorites, toJson()).encode();
+    LabArchive.decode(text);
+    return text;
+  });
+
+  // При съвпадащ ID пазим локалната схема и импортираме отделно копие.
+  Future<void> importArchive(String text) => _serialize(() async {
+    final backup = LabArchive.decode(text);
+    final merged = circuits;
+    final used = merged.map((c) => c['id']).toSet();
+    for (final item in backup.circuits) {
+      var id = item['id'] as String;
+      while (!used.add(id)) {
+        id = '${id}_copy';
+      }
+      merged.add({...item, 'id': id});
+    }
+    final fav = {..._fav, ...backup.favorites}.toList();
+    final changes = <String, Object>{'circuits': merged, 'favorites': fav, 'settings': backup.settings};
+    final previous = {for (final k in changes.keys) k: store.read(k)};
+    final written = <String>[];
+    try {
+      for (final e in changes.entries) {
+        await store.write(e.key, e.value);
+        written.add(e.key);
+      }
+    } catch (_) {
+      for (final key in written.reversed) {
+        await store.write(key, previous[key]);
+      }
+      rethrow;
+    }
+    _fav
+      ..clear()
+      ..addAll(fav);
+    _load(backup.settings);
+    Lang.current = lang;
+    notifyListeners();
+  });
 
   // ── Автоматичен графичен профил ──
 

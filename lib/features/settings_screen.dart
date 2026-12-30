@@ -1,3 +1,7 @@
+import 'package:flutter/services.dart';
+
+import '../storage/archive.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_state.dart';
@@ -10,6 +14,53 @@ import '../visualizations/formula_view.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
+
+  static const _files = MethodChannel('com.mitrikov.physilab/archive');
+  Future<void> _archive(BuildContext context, AppState state, bool save) async {
+    void show(Tx message) {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message.s)));
+    }
+
+    try {
+      if (save) {
+        final data = await state.exportArchive();
+        if (await _files.invokeMethod<String>('export', data) == 'ok') {
+          show(const Tx('Архивът е записан.', 'Archive saved.'));
+        }
+        return;
+      }
+      final data = await _files.invokeMethod<String>('import');
+      if (data == null || !context.mounted) return;
+      final n = LabArchive.decode(data).circuits.length;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(const Tx('Възстановяване от архив', 'Restore backup').s),
+          content: Text(
+            Tx(
+              'Добавяне на $n схеми и любими и замяна на настройките? Съществуващите схеми остават.',
+              'Add $n circuits and favourites and replace settings? Existing circuits will be kept.',
+            ).s,
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(const Tx('Отказ', 'Cancel').s)),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(const Tx('Възстанови', 'Restore').s)),
+          ],
+        ),
+      );
+      if (ok != true) return;
+      await state.importArchive(data);
+      show(
+        state.temporary
+            ? const Tx('Данните са само във временната памет.', 'Restored in temporary memory only.')
+            : const Tx('Архивът е възстановен.', 'Backup restored.'),
+      );
+    } catch (_) {
+      show(
+        const Tx('Неуспешна операция. Проверете файла, версията и свободното място.', 'Operation failed. Check file, version and available storage.'),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -160,18 +211,35 @@ class SettingsScreen extends StatelessWidget {
                       if (ok ?? false) s.resetSettings();
                     },
                   ),
+                  head(const Tx('Локален архив', 'Local backup')),
+                  Text(
+                    const Tx(
+                      'JSON файл със запазени схеми, любими и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
+                      'JSON file with saved circuits, favourites and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
+                    ).s,
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.file_upload_outlined),
+                    label: Text(const Tx('Експортирай архив', 'Export backup').s),
+                    onPressed: () => _archive(context, s, true),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.file_download_outlined),
+                    label: Text(const Tx('Импортирай архив', 'Import backup').s),
+                    onPressed: () => _archive(context, s, false),
+                  ),
                   head(const Tx('За приложението', 'About')),
                   Text(
                     Tx(
-                      'PhysiLab 1.0 · ${Registry.all.length} записа в каталога. Работи изцяло офлайн, без регистрация, реклами и събиране на данни. Симулациите са образователни модели; условията и ограниченията им са описани в раздел „Теория“ на всеки запис.',
-                      'PhysiLab 1.0 · ${Registry.all.length} catalogue entries. Works fully offline, with no registration, ads or data collection. The simulations are educational models; their conditions and limits are described in the “Theory” tab of each entry.',
+                      'PhysiLab 2.0 preview · ${Registry.all.length} записа в каталога. Работи изцяло офлайн, без регистрация, реклами и събиране на данни. Симулациите са образователни модели; условията и ограниченията им са описани в раздел „Теория“ на всеки запис.',
+                      'PhysiLab 2.0 preview · ${Registry.all.length} catalogue entries. Works fully offline, with no registration, ads or data collection. The simulations are educational models; their conditions and limits are described in the “Theory” tab of each entry.',
                     ).s,
                     style: TextStyle(color: l.dim, height: 1.45),
                   ),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton(
-                      onPressed: () => showLicensePage(context: context, applicationName: 'PhysiLab', applicationVersion: '1.0'),
+                      onPressed: () => showLicensePage(context: context, applicationName: 'PhysiLab', applicationVersion: '2.0.0-preview.1'),
                       child: Text(const Tx('Лицензи', 'Licences').s),
                     ),
                   ),

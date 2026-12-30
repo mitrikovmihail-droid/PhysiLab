@@ -66,7 +66,17 @@ class _LabScreenState extends State<LabScreen> {
 
   late final _store = AppState.read(context).store;
   void _draft() {
-    if (widget.initial == null) _store.write('lab/draft', {'id': _id, 'name': _name, 'data': m.toJson()});
+    if (widget.initial == null) {
+      _store.write('lab/draft', {'id': _id, 'name': _name, 'data': m.toJson()}).catchError((Object error) {
+        if (mounted && context.mounted) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && context.mounted && ModalRoute.of(context)?.isCurrent == true) {
+              _say(const Tx('Черновата не се запази.', 'Draft save failed.'));
+            }
+          });
+        }
+      });
+    }
   }
 
   @override
@@ -111,12 +121,26 @@ class _LabScreenState extends State<LabScreen> {
     if (name == null || name.trim().isEmpty || !mounted) return;
     // Ново име означава нов запис; същото име обновява отворения.
     final same = !copy && _id != null && name.trim() == _name && app.circuits.any((e) => e['id'] == _id);
-    setState(() {
-      _name = name.trim();
-      _id = app.saveCircuit(_name, m.toJson(), id: same ? _id : null);
-    });
-    _draft();
-    _say(const Tx('Схемата е запазена на устройството.', 'The circuit is saved on this device.'));
+    if (same && !await _confirm(const Tx('Да се замени ли запазената схема?', 'Replace the saved circuit?'), const Tx('Замени', 'Replace'))) return;
+    if (!mounted) return;
+    try {
+      final id = await app.saveCircuit(name.trim(), m.toJson(), id: same ? _id : null);
+      if (!mounted) return;
+      setState(() {
+        _name = name.trim();
+        _id = id;
+      });
+      _draft();
+      _say(
+        app.temporary
+            ? const Tx('Само във временната памет. Експортирайте схемата преди изход.', 'Temporary memory only. Export before exiting.')
+            : const Tx('Схемата е запазена на устройството.', 'The circuit is saved on this device.'),
+      );
+    } catch (_) {
+      if (mounted) {
+        _say(const Tx('Записът не успя. Схемата остава отворена. Опитайте отново.', 'Save failed. The circuit remains open. Please retry.'));
+      }
+    }
   }
 
   Future<void> _open() => showModalBottomSheet<void>(
@@ -157,7 +181,11 @@ class _LabScreenState extends State<LabScreen> {
                     tooltip: const Tx('Изтрий записа', 'Delete the record').s,
                     onPressed: () async {
                       if (await _confirm(Tx('Да се изтрие ли „${e['name']}“?', 'Delete “${e['name']}”?'), const Tx('Изтрий', 'Delete'))) {
-                        app.deleteCircuit(e['id'] as String);
+                        try {
+                          await app.deleteCircuit(e['id'] as String);
+                        } catch (_) {
+                          if (mounted) _say(const Tx('Изтриването не успя.', 'Could not delete the record.'));
+                        }
                       }
                     },
                   ),

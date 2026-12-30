@@ -29,11 +29,20 @@ void sweep(int k, int n) {
       t.push(EntryScreen(e));
       await t.run(.5);
       expect(s.recent.first, e.id);
-      final play = find.byIcon(Icons.play_arrow_rounded);
-      expect(play, findsWidgets);
-      await t.tap(play.first);
-      await t.run(1);
-      expect(t.takeException(), isNull);
+      for (var j = 0; j < e.demos.length; j++) {
+        if (j > 0) {
+          final chip = find.byKey(ValueKey('demo-$j'), skipOffstage: false);
+          await t.tapVisible(chip);
+          await t.run(.35);
+          expect(t.widget<ChoiceChip>(chip).selected, isTrue);
+        }
+        final play = find.byIcon(Icons.play_arrow_rounded, skipOffstage: false).first;
+        await t.tapVisible(play);
+        await t.run(.1);
+        expect(find.byIcon(Icons.pause_rounded), findsWidgets, reason: '${e.id}/$j');
+        await t.run(.9);
+        expect(t.takeException(), isNull);
+      }
       for (final tab in en ? ['Parameters', 'Values', 'Theory'] : ['Параметри', 'Стойности', 'Теория']) {
         await t.tapAnd(find.text(tab).first, .15);
         expect(t.takeException(), isNull, reason: tab);

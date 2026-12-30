@@ -104,7 +104,9 @@ class LabelLayout {
   late final List<LabelSlot?> slots;
 
   static Iterable<LabelSlot> _candidates(Offset o, Rect b, Size n, double fs, double scale, Part p, int lines) sync* {
-    final g = scale * .22, one = Size(fs * 7.6, fs * 1.1), two = Size(fs * 3.7, fs * 1.1 * math.max(lines, 1));
+    final g = scale * .22,
+        one = Size(fs * 8.3, fs * 1.27 * math.max(1, lines - 1)),
+        two = Size(fs * (lines >= 3 ? 6.2 : 4.5), fs * 1.27 * math.max(lines, 1));
     final has = lines > 0;
     Rect c(double y, Size s) => Rect.fromLTWH(o.dx - s.width / 2, y, s.width, s.height);
     LabelSlot side(bool right, double y) {

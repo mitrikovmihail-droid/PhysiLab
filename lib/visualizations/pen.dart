@@ -220,12 +220,8 @@ class Pen {
     final key = '$s|$size|${c.toARGB32()}|$bold|$maxW|$align';
     var tp = _tp[key];
     if (tp == null) {
-      if (_tp.length > 400) {
-        for (final e in _tp.values) {
-          e.dispose();
-        }
-        _tp.clear();
-      }
+      // Един пропуск не трябва да освобождава стотици надписи в същия кадър.
+      if (_tp.length >= 400) _tp.remove(_tp.keys.first)!.dispose();
       tp = _tp[key] = _Label(s, size, c, bold, align, maxW);
     }
     // Надписът никога не излиза извън платното.

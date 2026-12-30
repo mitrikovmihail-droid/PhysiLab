@@ -31,12 +31,14 @@ void main() {
       testWidgets('$name ${w.round()}×${h.round()}, клавиатура ${kb.round()}', (t) async {
         await t.start(w: w, h: h);
         t.view.viewInsets = FakeViewPadding(bottom: kb * 2);
-        t.push(build());
+        final page = build();
+        t.push(page);
         await t.run(.6);
         expect(t.takeException(), isNull);
         final play = find.byIcon(Icons.play_arrow_rounded);
-        if (play.evaluate().isNotEmpty) {
-          await t.tap(play.first, warnIfMissed: false);
+        if (page is EntryScreen || play.evaluate().isNotEmpty) {
+          await t.tapVisible(find.byIcon(Icons.play_arrow_rounded, skipOffstage: false).first);
+          if (page is EntryScreen) expect(find.byIcon(Icons.pause_rounded), findsWidgets);
           await t.run(1);
         }
         // Клавиатурата се скрива постепенно, както на истински телефон.

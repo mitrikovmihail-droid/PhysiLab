@@ -19,18 +19,17 @@ void main() {
       )
       ..toggleFavorite('em.ohm')
       ..saveParams('em.ohm/0', {'U': 7.5});
-    final id = a.saveCircuit('Схема 1', {'parts': <Object>[], 'wires': <Object>[]});
+    final id = await a.saveCircuit('Схема 1', {'parts': <Object>[], 'wires': <Object>[]});
     final b = AppState(await PrefsStore.open());
     expect((b.lang, b.textScale, b.profile), ('en', 1.3, GraphicsProfile.low));
     expect(b.favorites, ['em.ohm']);
     expect(b.savedParams('em.ohm/0'), {'U': 7.5});
     expect(b.circuits.single['id'], id);
-    b
-      ..saveCircuit('Схема 1а', {'parts': <Object>[]}, id: id)
-      ..saveParams('em.ohm/0', null);
+    await b.saveCircuit('Схема 1а', {'parts': <Object>[]}, id: id);
+    b.saveParams('em.ohm/0', null);
     expect(b.circuits.single['name'], 'Схема 1а');
     expect(b.savedParams('em.ohm/0'), isEmpty);
-    b.deleteCircuit(id);
+    await b.deleteCircuit(id);
     expect(b.circuits, isEmpty);
   });
 

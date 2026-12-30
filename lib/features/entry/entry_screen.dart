@@ -249,6 +249,17 @@ class _EntryScreenState extends State<EntryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (d is CircuitDemo && _labels)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              const Tx(
+                'Точките показват условен ток. Цветът следва клона, Σ е общият ток. Ореолът на LED показва относителна яркост. При AC източникът е в RMS, показанията са моментни по модул, пикът е √2 × RMS за синусоида.',
+                'Dots trace conventional current. Colour identifies the branch, Σ is total current. LED glow indicates relative brightness. AC sources show RMS, readings show instantaneous magnitudes. Sine peak = √2 × RMS.',
+              ).s,
+              style: TextStyle(color: l.dim, fontSize: 12),
+            ),
+          ),
         Text(e.desc.s, style: const TextStyle(height: 1.42)),
         if (qs.isNotEmpty) ...[
           const SizedBox(height: 8),
@@ -280,7 +291,15 @@ class _EntryScreenState extends State<EntryScreen> {
                 for (var i = 0; i < e.demos.length; i++)
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(label: Text(e.demos[i].title.s), selected: i == _demo, onSelected: (_) => _switch(i)),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width.clamp(210.0, 320.0) - 44),
+                      child: ChoiceChip(
+                        key: ValueKey('demo-$i'),
+                        label: Text(e.demos[i].title.s, softWrap: true),
+                        selected: i == _demo,
+                        onSelected: (_) => _switch(i),
+                      ),
+                    ),
                   ),
               ],
             ),

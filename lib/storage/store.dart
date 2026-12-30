@@ -25,7 +25,16 @@ class PrefsStore implements Store {
   }
 
   @override
-  Future<void> write(String key, Object? value) async => value == null ? await _p.remove(key) : await _p.setString(key, jsonEncode(value));
+  Future<void> write(String key, Object? value) async {
+    try {
+      final ok = value == null ? await _p.remove(key) : await _p.setString(key, jsonEncode(value));
+      if (!ok) throw StateError('Storage rejected write');
+    } catch (_) {
+      // SharedPreferences променя кеша преди платформения резултат.
+      await _p.reload();
+      rethrow;
+    }
+  }
 }
 
 /// Хранилище в паметта – за тестове и като резерва при недостъпен диск.
