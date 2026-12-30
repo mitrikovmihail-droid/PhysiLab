@@ -1,3 +1,5 @@
+import 'logic_lab.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_state.dart';
@@ -270,6 +272,11 @@ class _LabScreenState extends State<LabScreen> {
               (Icons.save_outlined, const Tx('Запази', 'Save'), _save),
               (Icons.folder_open_rounded, const Tx('Отвори', 'Open'), _open),
               (Icons.note_add_outlined, const Tx('Нова схема', 'New circuit'), _new),
+              (
+                Icons.timeline_rounded,
+                const Tx('Цифрова схема', 'Logic circuit'),
+                () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LogicLab())),
+              ),
               (Icons.fit_screen_rounded, const Tx('Покажи всичко', 'Show all'), () => _canvas.currentState?.fit()),
               (
                 _labels ? Icons.label_off_outlined : Icons.label_rounded,

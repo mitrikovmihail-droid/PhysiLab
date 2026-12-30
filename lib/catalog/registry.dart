@@ -1,3 +1,9 @@
+import 'transforms.dart';
+import 'nonlinear.dart';
+import 'multiplex.dart';
+import 'field_laws.dart';
+import 'transport.dart';
+import 'network_methods.dart';
 import 'advanced.dart';
 import 'analog.dart';
 import '../electronics/circuit_sim.dart' show SimMode;
@@ -53,6 +59,12 @@ class Registry {
     ...telecom,
     ...links,
     ...coding,
+    ...networkMethods,
+    ...transport,
+    ...fieldLaws,
+    ...multiplex,
+    ...nonlinear,
+    ...transforms,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};
