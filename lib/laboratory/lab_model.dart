@@ -144,15 +144,27 @@ class LabModel extends ChangeNotifier {
       return true;
     }
 
+    // Search square rings. Outside the current ring the weighted
+    // distance is at least radius+1. Never fall back to an occupied point.
     var best = near;
     var cost = double.infinity;
-    for (var dx = -24; dx <= 24; dx++) {
-      for (var dy = -24; dy <= 24; dy++) {
+    for (var radius = 0; radius <= cost; radius++) {
+      void consider(int dx, int dy) {
         final d = math.sqrt(dx * dx + dy * dy * 1.3);
+        if (d >= cost) return;
         final g = GP(near.x + dx, near.y + dy);
-        if (d < cost && free(g)) {
+        if (free(g)) {
           cost = d;
           best = g;
+        }
+      }
+
+      for (var i = -radius; i <= radius; i++) {
+        consider(i, -radius);
+        if (radius > 0) consider(i, radius);
+        if (i.abs() != radius) {
+          consider(-radius, i);
+          consider(radius, i);
         }
       }
     }

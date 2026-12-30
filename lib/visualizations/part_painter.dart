@@ -4,6 +4,7 @@ import 'package:flutter/painting.dart';
 
 import '../circuit_solver/devices.dart' show LampModel;
 import '../core/numerics.dart';
+import '../circuit_solver/sensor_devices.dart';
 import '../circuit_solver/junction_devices.dart';
 import '../electronics/parts.dart';
 import 'palette.dart';
@@ -125,6 +126,11 @@ class PartPainter {
       );
     }
     switch (s.type.id) {
+      case 'reed':
+        _leads(.85);
+        _l(-.85, 0, .85, s.s.isNotEmpty && s.s[0] > 0 ? 0 : -.6);
+        c.drawRect(const Rect.fromLTRB(-1.3, -.8, 1.3, .8), ink);
+        _txt('B', const Offset(-.2, .46), .54);
       case 'gnd':
         _l(0, 0, 0, .4);
         _l(-.7, .4, .7, .4);
@@ -238,6 +244,20 @@ class PartPainter {
         c.drawCircle(Offset.zero, 1, ink);
         _txt(s.type.id == 'ammeter' ? 'A' : 'V', Offset.zero, 1.05);
       default:
+        if (s.type.model is SensorModel) {
+          _l(-2, -2, -1.4, -1.3);
+          _l(-2, 2, -1.4, 1.3);
+          _l(1.4, 0, 2, 0);
+          c.drawRect(const Rect.fromLTRB(-1.4, -1.3, 1.4, 1.3), ink);
+          _txt(sensorSymbol(s.type.id), Offset.zero, .85);
+          _txt('+', const Offset(-1, -.9), .48);
+          _txt('0', const Offset(-1, .9), .48);
+          if (!idle && s.u.abs() > 1e-8) {
+            final ratio = clamp01((s.v[2] - s.v[1]) / s.u);
+            c.drawRect(Rect.fromLTWH(-.8, .65, 1.8 * ratio, .24), Paint()..color = C.green);
+          }
+          return;
+        }
         _leads(1.2);
         c.drawRect(const Rect.fromLTRB(-1.2, -.6, 1.2, .6), ink);
     }

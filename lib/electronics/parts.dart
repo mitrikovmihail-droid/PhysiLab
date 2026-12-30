@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../circuit_solver/devices.dart';
 import '../circuit_solver/engine.dart';
 import '../circuit_solver/reactive.dart';
+import '../circuit_solver/sensor_devices.dart';
 import '../circuit_solver/power_devices.dart';
 import '../circuit_solver/junction_devices.dart';
 import '../circuit_solver/semiconductors.dart';
@@ -11,6 +12,7 @@ import '../core/tx.dart';
 import 'schematic.dart' show GP;
 
 part 'passive_parts.dart';
+part 'sensor_parts.dart';
 part 'power_parts.dart';
 part 'junction_parts.dart';
 
@@ -243,6 +245,7 @@ class PartLib {
     ..._reactive,
     ..._junctions,
     ..._powerParts,
+    ..._sensorParts,
     const PartType(
       id: 'gnd',
       prefix: 'GND',

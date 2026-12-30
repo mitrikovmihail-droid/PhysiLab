@@ -1,3 +1,4 @@
+import '../circuit_solver/sensor_devices.dart';
 import 'kit.dart';
 import 'meters.dart' show needle;
 
@@ -90,6 +91,7 @@ final sensors = <Entry>[
       'Turn temperature into resistance or voltage: platinum sensor, thermocouple, thermistor.',
     ),
     formula: r'R = R_0 (1 + A t + B t^2)',
+    part: 'temperature',
     tags: 'Pt100 термодвойка термистор Зеебек thermocouple RTD NTC Seebeck',
     src: ['fraden', 'aoe:15'],
     cond: const Tx('Pt100 по IEC 60751 за 0…850 °C.', 'Pt100 according to IEC 60751 for 0…850 °C.'),
@@ -190,6 +192,7 @@ final sensors = <Entry>[
         knobs: const ['NTC1.T', 'RP1.k', 'R1.R'],
         steps: (c) => _cmp(c, 'температурата', 'the temperature'),
       ),
+      _sensorDemo(SensorKind.temperature),
     ],
   ),
   Entry(
@@ -202,6 +205,7 @@ final sensors = <Entry>[
       'A polymer between two electrodes absorbs water vapour and the capacitance rises.',
     ),
     formula: r'C = C_0 (1 + k φ)',
+    part: 'humidity',
     tags: 'влага капацитивен хигрометър hygrometer capacitive',
     src: ['fraden'],
     cond: const Tx('Линеен модел с дадената чувствителност.', 'Linear model with the given sensitivity.'),
@@ -252,6 +256,7 @@ final sensors = <Entry>[
           g.dot(s['φ'] * 100, s['k'] * s['φ'], C.yellow);
         },
       ),
+      _sensorDemo(SensorKind.humidity),
     ],
   ),
   Entry(
@@ -264,6 +269,7 @@ final sensors = <Entry>[
       'Pressure bends a thin diaphragm. Resistors on it are strained and the bridge gives a voltage.',
     ),
     formula: r'U_o = U k ε',
+    part: 'pressure',
     tags: 'тензорезистор мембрана мост на Уитстън strain gauge bridge diaphragm',
     src: ['fraden', 'aoe:15'],
     cond: const Tx('Малки деформации; кръгла мембрана със закрепен край.', 'Small strains; circular diaphragm with a clamped edge.'),
@@ -356,6 +362,7 @@ final sensors = <Entry>[
           ];
         },
       ),
+      _sensorDemo(SensorKind.pressure),
     ],
   ),
   Entry(
@@ -368,6 +375,7 @@ final sensors = <Entry>[
       'Two springy blades in a glass tube attract each other when a magnet comes near.',
     ),
     formula: r'B = \frac{μ_0 m}{2π r^3}',
+    part: 'reed',
     tags: 'магнитен датчик хистерезис врата magnetic hysteresis door',
     src: ['fraden', 'up2:12'],
     cond: const Tx('Магнитът се приема за дипол и сочи към датчика.', 'The magnet is treated as a dipole pointing at the sensor.'),
@@ -425,6 +433,23 @@ final sensors = <Entry>[
           if (r2 > 0 && b * 1e3 <= top) g.dot(r * 1e3, b * 1e3, C.yellow);
         },
       ),
+      dc(
+        'Магнитно управляван контакт',
+        'Magnetic switch',
+        () => loop(Ser([const El('S1', 'reed'), r('R1', 1000)]), p: const {'U': 5}),
+        knobs: const ['S1.x', 'S1.Bon'],
+        steps: (c) => [
+          c.st(
+            'Напрежение на товара',
+            'Load voltage',
+            'U_L = I R',
+            'V',
+            {'U_L': c.dcAt('R1').u, 'I': c.dcAt('R1').cur, 'R': c.p('R1', 'R')},
+            'При жива симулация контактът отпуска под 60% от прага.',
+            'In live mode the contact releases below 60% of the threshold.',
+          ),
+        ],
+      ),
     ],
   ),
   Entry(
@@ -437,6 +462,7 @@ final sensors = <Entry>[
       'A magnetic field deflects the carriers and a voltage appears across the plate.',
     ),
     formula: r'U_H = \frac{I B}{n e d}',
+    part: 'hall',
     tags: 'ефект на Хол магнитно поле обороти Hall effect rotation',
     src: ['up2:11', 'fraden'],
     cond: const Tx('Един вид токоносители; полето е перпендикулярно.', 'One type of carriers; perpendicular field.'),
@@ -531,6 +557,7 @@ final sensors = <Entry>[
         },
         title: const Tx('Измерване на обороти', 'Measuring rotation speed'),
       ),
+      _sensorDemo(SensorKind.hall),
     ],
   ),
   Entry(
@@ -543,6 +570,7 @@ final sensors = <Entry>[
       'Sends a short sound pulse and measures how long the echo takes to return.',
     ),
     formula: r'd = \frac{v t}{2}',
+    part: 'ultrasonic',
     tags: 'ехо сонар разстояние паркиране echo sonar distance HC-SR04',
     src: ['up1:17', 'fraden'],
     cond: const Tx('Скорост на звука в сух въздух.', 'Speed of sound in dry air.'),
@@ -590,6 +618,7 @@ final sensors = <Entry>[
           if (q >= 1) s.glow(const Offset(50, 145), 28, C.green);
         },
       ),
+      _sensorDemo(SensorKind.ultrasonic),
     ],
   ),
   Entry(
@@ -602,6 +631,7 @@ final sensors = <Entry>[
       'Light produces a current in the photodiode and an op-amp turns it into a voltage.',
     ),
     formula: r'U_o = I_p R_F',
+    part: 'optical',
     tags: 'трансимпедансен усилвател photodiode transimpedance',
     src: ['sedra', 'aoe:8'],
     cond: const Tx(
@@ -633,6 +663,7 @@ final sensors = <Entry>[
           ];
         },
       ),
+      _sensorDemo(SensorKind.optical),
     ],
   ),
   Entry(
@@ -645,6 +676,7 @@ final sensors = <Entry>[
       'A photoresistor lowers its resistance in light. A comparator switches the lamp on when it gets dark.',
     ),
     formula: r'U_x = U \frac{R_{LDR}}{R_1 + R_{LDR}}',
+    part: 'light',
     tags: 'нощна лампа фоторезистор LDR night light dusk',
     src: ['fraden', 'aoe:4'],
     cond: const Tx('Статичен режим.', 'Static conditions.'),
@@ -664,6 +696,7 @@ final sensors = <Entry>[
         knobs: const ['LDR1.E', 'R1.R'],
         steps: (c) => _divSteps(c, 'LDR1', 'Съпротивление при тази светлина', 'Resistance at this light level'),
       ),
+      _sensorDemo(SensorKind.light),
     ],
   ),
   Entry(
@@ -676,6 +709,7 @@ final sensors = <Entry>[
       'Every body emits thermal radiation. The sensor measures it and calculates the temperature without contact.',
     ),
     formula: r'q = ε σ (T^4 - T_a^4)',
+    part: 'infrared',
     tags: 'безконтактен термометър излъчване emissivity thermopile non-contact',
     src: ['up2:1', 'fraden'],
     cond: const Tx('Сиво тяло, което изпълва цялото зрително поле.', 'A grey body filling the whole field of view.'),
@@ -724,6 +758,7 @@ final sensors = <Entry>[
           s.mid('Δt = ${fmt(d.abs() < .05 ? 0 : d, 3)} °C', const Offset(330, 245), c: d.abs() < 1 ? C.green : C.red, bold: true, size: 14);
         },
       ),
+      _sensorDemo(SensorKind.infrared),
     ],
   ),
   Entry(
@@ -736,6 +771,7 @@ final sensors = <Entry>[
       'A tiny mass on springs lags behind during acceleration. The displacement changes the capacitance between combs.',
     ),
     formula: r'x = \frac{m a}{k}',
+    part: 'accelerometer',
     tags: 'MEMS ускорение наклон телефон tilt phone proof mass',
     src: ['fraden', 'up1:5'],
     cond: const Tx('Честоти, много под собствената честота на датчика.', 'Frequencies far below the natural frequency.'),
@@ -811,6 +847,7 @@ final sensors = <Entry>[
         },
         title: const Tx('Наклон на телефона', 'Phone tilt'),
       ),
+      _sensorDemo(SensorKind.accelerometer),
     ],
   ),
   Entry(
@@ -823,6 +860,7 @@ final sensors = <Entry>[
       'A mass vibrates in one direction. During rotation the Coriolis force deflects it sideways and the deflection shows the rotation rate.',
     ),
     formula: r'a_C = 2 Ω v',
+    part: 'gyroscope',
     tags: 'Кориолис въртене стабилизация Coriolis rotation rate',
     src: ['fraden', 'up1:6'],
     cond: const Tx(
@@ -872,6 +910,7 @@ final sensors = <Entry>[
           s.caption(tr('Трептенето и отклонението са забавени и увеличени', 'The vibration and deflection are slowed down and exaggerated'));
         },
       ),
+      _sensorDemo(SensorKind.gyroscope),
     ],
   ),
   Entry(
@@ -884,6 +923,7 @@ final sensors = <Entry>[
       'A lens divides the space into zones. A warm body moving between zones changes the signal of two oppositely connected elements.',
     ),
     formula: r'f = \frac{v}{2 d θ}',
+    part: 'motion',
     tags: 'пироелектричен Френелова леща аларма pyroelectric Fresnel alarm',
     src: ['fraden'],
     cond: const Tx(
@@ -955,6 +995,7 @@ final sensors = <Entry>[
           if (on) s.glow(const Offset(350, 215), 34, C.yellow);
         },
       ),
+      _sensorDemo(SensorKind.motion),
     ],
   ),
   Entry(
@@ -967,6 +1008,7 @@ final sensors = <Entry>[
       'A finger adds a small capacitance to the electrode. The charging time grows and the microcontroller detects the touch.',
     ),
     formula: r't = R C \ln\frac{U}{U - U_p}',
+    part: 'touch',
     tags: 'капацитивен бутон сензорен екран touchscreen capacitive button',
     src: ['fraden', 'aoe:1'],
     cond: const Tx(
@@ -1063,6 +1105,7 @@ final sensors = <Entry>[
         },
         title: const Tx('Сензорен екран', 'Touchscreen'),
       ),
+      _sensorDemo(SensorKind.touch),
     ],
   ),
 ];
@@ -1093,4 +1136,48 @@ List<CalcStep> _cmp(CircuitCtx c, String bg, String en) {
       on ? 'The threshold is exceeded – the LED is on because of $en.' : 'The threshold is not reached – the LED is off.',
     ),
   ];
+}
+
+CircuitDemo _sensorDemo(SensorKind k) {
+  Schematic build() => Schematic()
+    ..add('U', 'vdc', 0, 4, rot: 1, p: {'U': 5})
+    ..add('S1', k.name, 8, 4)
+    ..add('R1', 'resistor', 14, 7, rot: 1, p: {'R': 10000})
+    ..wire('0,2 0,0 6,0 6,2')
+    ..wire('0,6 0,10 6,10')
+    ..wire('6,6 6,10')
+    ..wire('6,10 14,10 14,9')
+    ..wire('10,4 14,4 14,5');
+  final transfer = switch (k) {
+    SensorKind.temperature => 'k = (T[°C]+50)/500',
+    SensorKind.humidity => 'k = 0.1 + 0.008 RH[%]',
+    SensorKind.pressure => 'k = 0.1 + 0.004 p[kPa]',
+    SensorKind.hall => 'k = 0.5 + 4 B[T]',
+    SensorKind.ultrasonic => 'k = (2d / (331.3+0.606 T[°C])) / 25 ms',
+    SensorKind.optical => 'k = 0.5 P[mW]',
+    SensorKind.light => 'k = ln(1+E[lx])/ln(10001)',
+    SensorKind.infrared => 'k = 0.5 + 0.2 ε ((T/300 K)⁴ − (Ta/300 K)⁴)',
+    SensorKind.accelerometer => 'k = 0.5 + 0.1 a/g',
+    SensorKind.gyroscope => 'k = 0.5 + ω/(720 °/s)',
+    SensorKind.motion => 'k = 0.5 + 0.45 Δ sin(πvt/w)',
+    SensorKind.touch => 'k = 1 (ΔC ≥ Cth), 0 (ΔC < Cth)',
+  };
+  List<CalcStep> steps(CircuitCtx c) {
+    final d = c.run == null ? c.dcAt('S1') : c.at('S1', .25);
+    return [
+      c.st(
+        'Изход с товар',
+        'Loaded output',
+        r'U_L = k U R / (R + R_o)',
+        'V',
+        {'U_L': d.v[2] - d.v[1], 'k': k.fraction(d.p, d.t), 'U': c.p('U', 'U'), 'R': c.p('R1', 'R'), 'R_o': d.p['Ro']!},
+        '$transfer. Учебен преобразувател с нормализиран изход 0…1. При PIR показанието е за t = 0,25 s.',
+        '$transfer. Educational transducer with normalized output limited to 0…1. The PIR reading is at t = 0.25 s.',
+      ),
+    ];
+  }
+
+  const knobs = ['S1.x', 'R1.R', 'U.U'];
+  if (k == SensorKind.motion) return tran('Изход при движение', 'Motion output', build, (q) => 2, steps, knobs: knobs, probes: const [Probe.u('R1')]);
+  return dc('Преобразувател с товар', 'Loaded transducer', build, knobs: knobs, steps: steps);
 }
