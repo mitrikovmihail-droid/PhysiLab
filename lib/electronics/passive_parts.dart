@@ -101,3 +101,33 @@ final _reactive = [
     extras: (s) => [Readout(const Tx('загуби в сърцевината', 'core loss'), 'P_p', math.pow(s.u - s.cur * s.p['r']!, 2) / s.p['Rp']!, 'W')],
   ),
 ];
+
+final _resonators = [
+  for (final (id, prefix, name, c, l, r, cp) in const [
+    ('quartz', 'XT', Tx('Кварцов резонатор', 'Quartz resonator'), .02, 2000.0, 50.0, 3.0),
+    ('ceramicRes', 'CR', Tx('Керамичен резонатор', 'Ceramic resonator'), 20.0, 5.0, 30.0, 100.0),
+    ('saw', 'SAW', Tx('SAW филтър · еквивалент', 'SAW filter equivalent'), 100.0, 1.0, 20.0, 0.0),
+  ])
+    PartType(
+      id: id,
+      prefix: prefix,
+      name: name,
+      group: PartGroup.passive,
+      model: cp == 0 ? const ReactiveModel() : const Resonator(),
+      color: 0xFF92C9FD,
+      params: [
+        PSpec('C', const Tx('динамичен капацитет', 'motional capacitance'), 'pF', c, c / 2, c * 2, scale: 1e-12),
+        PSpec('Ls', const Tx('динамична индуктивност', 'motional inductance'), 'mH', l, l / 2, l * 2, scale: 1e-3),
+        PSpec('r', const Tx('серийни загуби', 'series loss'), 'Ω', r, 5, 100),
+        if (cp > 0) PSpec('Cp', const Tx('паралелен капацитет', 'shunt capacitance'), 'pF', cp, cp / 2, cp * 2, scale: 1e-12),
+      ],
+      extras: (s) {
+        final c = s.p['C']!, l = s.p['Ls']!, f = 1 / (2 * math.pi * math.sqrt(l * c));
+        return [
+          Readout(const Tx('сериен резонанс', 'series resonance'), 'f_s', f, 'Hz'),
+          if (cp > 0) Readout(const Tx('антирезонанс без загуби', 'lossless antiresonance'), 'f_p', f * math.sqrt(1 + c / s.p['Cp']!), 'Hz'),
+          Readout(const Tx('ненатоварена доброта', 'unloaded quality factor'), 'Q', math.sqrt(l / c) / s.p['r']!, ''),
+        ];
+      },
+    ),
+];

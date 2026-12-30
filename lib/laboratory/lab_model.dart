@@ -11,6 +11,7 @@ import '../electronics/schematic.dart';
 import '../electronics/topology.dart';
 import '../simulation_engine/circuit_runtime.dart';
 import 'router.dart';
+import 'acquisition.dart';
 
 enum IssueLevel { error, warning, info }
 
@@ -330,6 +331,8 @@ class LabModel extends ChangeNotifier {
   void setParam(String id, String key, double v) {
     _push('$id.$key');
     sch.part(id).p[key] = v;
+    _meters.clear();
+    if (key == 'mode' && powered && sch.part(id).type == 'multimeter') power(false);
     // Моделите четат същата карта, затова не е нужно ново изграждане.
     _e?.ctx.first = true;
     _timing();
@@ -385,7 +388,21 @@ class LabModel extends ChangeNotifier {
     }
     final t = Topology(sch);
     int node(Part p, int k) => t.nodeAt[p.pin(k)]!;
-    if (parts.every((p) => !p.def.source && (p.p['U0'] ?? 0) == 0)) {
+    for (final meter in parts.where(_ohms)) {
+      if (parts.any((p) => p != meter && !const {'resistor', 'rheostat', 'pot', 'switch', 'button'}.contains(p.type))) {
+        out.add(
+          LabIssue(
+            IssueLevel.error,
+            const Tx(
+              'Измервайте Ω само в изолирана резистивна схема без захранване и други уреди.',
+              'Use Ω only on an isolated resistor network with no power or other meters.',
+            ),
+            [meter.id],
+          ),
+        );
+      }
+    }
+    if (parts.every((p) => !_ohms(p) && !p.def.source && (p.p['U0'] ?? 0) == 0)) {
       out.add(
         const LabIssue(
           IssueLevel.warning,
@@ -539,7 +556,7 @@ class LabModel extends ChangeNotifier {
       snap = null;
       fault = null;
       _live = null;
-      _scope.clear();
+      _resetBuffers();
     }
     notifyListeners();
   }
@@ -584,7 +601,7 @@ class LabModel extends ChangeNotifier {
       _e = e;
       _imax = math.max(1e-12, rt.graph.currents(snap!.pins).fold(0.0, (m, c) => math.max(m, c.abs())));
       _acc = 0;
-      if (!keep) _scope.clear();
+      _resetBuffers();
     } on CircuitError catch (err) {
       _stop(err);
     }
@@ -616,7 +633,7 @@ class LabModel extends ChangeNotifier {
     autoScale = s == null;
     if (s != null) timeScale = s;
     _timing();
-    _scope.clear();
+    _resetBuffers();
     _e?.ctx.first = true;
     notifyListeners();
   }
@@ -670,7 +687,7 @@ class LabModel extends ChangeNotifier {
     _every = math.max(1, (scopeSeconds * 60 * _sub / 3000).ceil());
     if ((_h - h0).abs() > 1e-9 * h0) {
       _e?.ctx.first = true;
-      _scope.clear();
+      _resetBuffers();
     }
   }
 
@@ -749,7 +766,24 @@ class LabModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  final _meters = <String, Acquisition>{};
+  bool _ohms(Part p) => p.type == 'ohmmeter' || p.type == 'multimeter' && p.p['mode'] == 2;
+  void _resetBuffers() {
+    _scope.clear();
+    _meters.clear();
+  }
+
+  String? instrument(PartState s) {
+    if (_ohms(sch.part(s.id))) return Acquisition.resistance(s);
+    return _meters[s.id]?.read(s, _h);
+  }
+
   void _sample(CircuitRuntime rt, Snapshot s) {
+    for (final (i, p) in sch.parts.indexed) {
+      if (Acquisition.kinds.contains(p.type) && !_ohms(p)) {
+        _meters.putIfAbsent(p.id, Acquisition.new).capture(rt.sim.state(i, s));
+      }
+    }
     if (++_tickN % _every != 0) return;
     for (final q in probes) {
       final k = rt.sim.indexOf(q.part);

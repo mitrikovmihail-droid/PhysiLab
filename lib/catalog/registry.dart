@@ -1,3 +1,6 @@
+import 'panels.dart';
+import 'resonance.dart';
+import 'protection.dart';
 import 'transforms.dart';
 import 'nonlinear.dart';
 import 'multiplex.dart';
@@ -65,6 +68,9 @@ class Registry {
     ...multiplex,
     ...nonlinear,
     ...transforms,
+    ...protection,
+    ...resonances,
+    ...displayLessons,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};

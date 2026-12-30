@@ -1,3 +1,5 @@
+import '../digital/display.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -129,6 +131,19 @@ class _LogicLabState extends State<LogicLab> {
       : circuit![n]
       ? '1'
       : '0';
+  Widget display(Block b) {
+    final panel = Panel.values.byName(b.type.split('.').last);
+    final state = circuit!.gates.singleWhere((g) => g.id == b.out('screen')).state;
+    final bits = panel.visible(state);
+    return Column(
+      children: [
+        CustomPaint(size: const Size(160, 100), painter: _ScreenPainter(panel, bits)),
+        if (!panel.memory) Text('I = ${panel.milliamps(bits).toStringAsFixed(2)} mA · 5 V / 330 Ω'),
+        if (state[3] == 1) Text(t('Невалидна команда или адрес', 'Invalid command or address')),
+      ],
+    );
+  }
+
   Widget probe(String n) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 4),
     child: Wrap(
@@ -275,6 +290,7 @@ class _LogicLabState extends State<LogicLab> {
                                   TextButton(onPressed: () => wire(b, pin), child: Text('$pin ← ${b.links[pin] ?? '…'}')),
                               ],
                             ),
+                            if (ready && b.type.startsWith('display.')) display(b),
                             for (final n in b.outputs) probe(n),
                           ],
                         ),
@@ -288,4 +304,14 @@ class _LogicLabState extends State<LogicLab> {
       ),
     );
   }
+}
+
+class _ScreenPainter extends CustomPainter {
+  _ScreenPainter(this.panel, this.bits);
+  final Panel panel;
+  final int bits;
+  @override
+  void paint(Canvas canvas, Size size) => panel.paint(canvas, Offset.zero & size, bits);
+  @override
+  bool shouldRepaint(_ScreenPainter old) => old.bits != bits || old.panel != panel;
 }

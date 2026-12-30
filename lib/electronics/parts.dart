@@ -1,3 +1,5 @@
+import '../circuit_solver/protections.dart';
+
 import 'dart:math' as math;
 
 import '../circuit_solver/devices.dart';
@@ -14,6 +16,8 @@ import '../core/tx.dart';
 import 'schematic.dart' show GP;
 
 part 'passive_parts.dart';
+part 'instruments.dart';
+part 'protection_parts.dart';
 part 'drive_parts.dart';
 part 'transducer_parts.dart';
 part 'sensor_parts.dart';
@@ -243,10 +247,21 @@ double _led(PartState s) => math.max(0, s.cur) / (s.p['Imax'] ?? 0.02);
 class PartLib {
   static PartType of(String id) => all[id] ?? (throw ArgumentError('unknown part $id'));
 
-  static final Map<String, PartType> all = {for (final t in _list) t.id: t};
+  static final Map<String, PartType> all = _index();
+  static Map<String, PartType> _index() {
+    final result = <String, PartType>{};
+    for (final type in _list) {
+      if (result.containsKey(type.id)) throw StateError('Duplicate component: ${type.id}');
+      result[type.id] = type;
+    }
+    return Map.unmodifiable(result);
+  }
 
   static final _list = <PartType>[
     ..._reactive,
+    ..._resonators,
+    ..._instruments, ..._receivers,
+    ..._safety,
     ..._junctions,
     ..._powerParts,
     ..._sensorParts,
@@ -1170,6 +1185,8 @@ Tx fetMode(PartState s) {
 
 /// Текстово състояние на компонента за надписа под символа.
 Tx? partMode(PartState s) => switch (s.type.id) {
+  'thermalCutoff' || 'rcd' => s.s.isNotEmpty && s.s[0] == 1 ? const Tx('изключил', 'tripped') : const Tx('затворен', 'closed'),
+  'gdt' => s.s.isNotEmpty && s.s[0] == 1 ? const Tx('разряд', 'discharge') : const Tx('блокира', 'blocking'),
   'resistor' => 25 + s.power * s.p['Rθ']! > 300 ? const Tx('прегряване!', 'overheating!') : null,
   'npn' || 'pnp' => bjtMode(s),
   'nmos' || 'pmos' || 'njfet' => fetMode(s),

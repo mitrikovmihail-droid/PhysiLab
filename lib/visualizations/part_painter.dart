@@ -284,6 +284,29 @@ class PartPainter {
       case 'regulator':
         _heatP(const Offset(0, -.2), 1.8);
         _chip(const Rect.fromLTRB(-2, -1.3, 2, 1.1), '${_n(s.p['Un']!)} V');
+      case 'rcd':
+        final tripped = s.s.isNotEmpty && s.s[0] == 1;
+        for (final y in [-2.0, 2.0]) {
+          _l(-2, y, -1, y);
+          _l(1, y, 2, y);
+          _l(-1, y, 1, tripped ? y * .55 : y);
+        }
+        _txt('RCD', Offset.zero, .8);
+      case 'quartz' || 'ceramicRes' || 'saw' || 'gdt' || 'thermalCutoff':
+        _leads(1.2);
+        c.drawRect(const Rect.fromLTRB(-1.2, -.8, 1.2, .8), ink);
+        if (s.s.isNotEmpty && s.s[0] == 1) _glow(Offset.zero, 1, color, .7);
+        _txt(s.type.prefix, Offset.zero, .72);
+      case 'wattmeter':
+        _l(-2, -2, 2, -2);
+        _l(-2, 2, 2, 2);
+        _txt('I+  →  I−', const Offset(0, -1.3), .62);
+        _txt('W', Offset.zero, 1.3);
+        _txt('U+    U−', const Offset(0, 1.3), .62);
+      case 'ohmmeter' || 'multimeter' || 'signalGen' || 'counter' || 'scope' || 'probe' || 'logic' || 'spectrum':
+        _leads(1.25);
+        c.drawRect(const Rect.fromLTRB(-1.25, -.85, 1.25, .85), ink);
+        _txt(s.type.id == 'probe' ? '10:1' : s.type.prefix, Offset.zero, .68);
       case 'ammeter' || 'voltmeter':
         _leads(1);
         c.drawCircle(Offset.zero, 1, Paint()..color = C.bg2);

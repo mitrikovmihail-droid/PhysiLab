@@ -77,3 +77,52 @@ class ReactiveModel extends TwoTerminal {
   @override
   List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => [x[d.br], -x[d.br]];
 }
+
+/// Butterworth–Van Dyke one-mode circuit. The shunt electrode charge
+/// has its own branch current, retained in the accepted snapshot.
+class Resonator extends ReactiveModel {
+  const Resonator();
+  @override
+  int get stateSize => 8;
+  @override
+  int extra(Dev d) => 3;
+  @override
+  void stamp(Ctx c, Dev d) {
+    super.stamp(c, d);
+    final b = d.br + 2;
+    c.branch(d.n[0], d.n[1], b);
+    c.m(b, b, 1);
+    if (!c.dc) {
+      final g = d['Cp'] * c.alpha;
+      c.m(b, d.n[0], -g);
+      c.m(b, d.n[1], g);
+      c.rhs(b, c.history(d.s[6], d.s[7]));
+    }
+  }
+
+  @override
+  double current(Ctx c, Dev d) => c.x[d.br] + c.x[d.br + 2];
+  @override
+  bool accept(Ctx c, Dev d) {
+    super.accept(c, d);
+    d.s[7] = d.s[6];
+    d.s[6] = d['Cp'] * vd(c, d);
+    return false;
+  }
+
+  @override
+  void stampAc(AcCtx c, Dev d) {
+    super.stampAc(c, d);
+    final b = d.br + 2, y = Complex(0, c.w * d['Cp']);
+    c.branch(d.n[0], d.n[1], b);
+    c.m(b, b, const Complex(1));
+    c.m(b, d.n[0], -y);
+    c.m(b, d.n[1], y);
+  }
+
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) {
+    final i = x[d.br] + x[d.br + 2];
+    return [i, -i];
+  }
+}

@@ -660,6 +660,7 @@ class _Inspector extends StatelessWidget {
               spacing: 16,
               runSpacing: 4,
               children: [
+                if (m.instrument(st) case final reading?) Text(reading, style: TextStyle(color: scheme.primary)),
                 for (final q in quantitiesOf(st))
                   Row(
                     mainAxisSize: MainAxisSize.min,
