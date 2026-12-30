@@ -154,21 +154,26 @@ final meters = <Entry>[
             'U_0': c.p('U', 'U') * b / (a + b),
             'R_e': b * rv / (b + rv),
             'U_V': u,
-            'δ': u / (c.p('U', 'U') * b / (a + b)) - 1,
+            if (c.p('U', 'U') != 0) 'δ': u / (c.p('U', 'U') * b / (a + b)) - 1,
           };
           return [
             c.st('Без волтметър', 'Without the voltmeter', r'U_0 = U \frac{R_2}{R_1 + R_2}', 'V', v),
             c.st('R₂ паралелно на прибора', 'R₂ in parallel with the meter', r'R_e = \frac{R_2 R_V}{R_2 + R_V}', 'Ω', v),
             c.st('Показание', 'Reading', r'U_V = U \frac{R_e}{R_1 + R_e}', 'V', v),
-            c.st(
-              'Относителна грешка',
-              'Relative error',
-              r'δ = \frac{U_V}{U_0} - 1',
-              '',
-              v,
-              'По-голямо R_V дава по-малка грешка.',
-              'A larger R_V gives a smaller error.',
-            ),
+            if (c.p('U', 'U') == 0)
+              const CalcStep(
+                Tx('При нулево опорно напрежение относителната грешка не е определена.', 'Relative error is undefined at zero reference voltage.'),
+              )
+            else
+              c.st(
+                'Относителна грешка',
+                'Relative error',
+                r'δ = \frac{U_V}{U_0} - 1',
+                '',
+                v,
+                'По-голямо R_V дава по-малка грешка.',
+                'A larger R_V gives a smaller error.',
+              ),
           ];
         },
       ),

@@ -166,15 +166,18 @@ final power = <Entry>[
           ..wire('9,11 16,11 16,9'),
         knobs: const ['U.U', 'R1.R', 'DA1.Un', 'DA1.Udo'],
         steps: (c) => [
-          c.st(
-            'КПД (без собствената консумация)',
-            'Efficiency (without own consumption)',
-            r'η = \frac{U_{R1}}{U}',
-            '',
-            {'η': c.env['U_R1']! / c.p('U', 'U')},
-            'Колкото по-голяма е разликата, толкова повече се губи.',
-            'The bigger the difference, the greater the loss.',
-          ),
+          if (c.p('U', 'U') == 0)
+            const CalcStep(Tx('Без входна мощност КПД не е определен.', 'Efficiency is undefined without input power.'))
+          else
+            c.st(
+              'КПД (без собствената консумация)',
+              'Efficiency (without own consumption)',
+              r'η = \frac{U_{R1}}{U}',
+              '',
+              {'η': c.env['U_R1']! / c.p('U', 'U')},
+              'Колкото по-голяма е разликата, толкова повече се губи.',
+              'The bigger the difference, the greater the loss.',
+            ),
         ],
       ),
       tran(

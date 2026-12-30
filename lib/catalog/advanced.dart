@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+import 'dart:ui' show PointMode;
 import 'dart:math' as math;
 
 import 'dsl.dart';
@@ -1149,9 +1151,24 @@ final advanced = <Entry>[
           });
           final c = s.plot(const Rect.fromLTWH(35, 175, 350, 90), 2.5, 4, 0, 1, x: 'r', y: 'x');
           final st_ = s.q.level >= 2 ? 1 : 3;
-          for (var i = 0; i < bif.length; i += st_) {
-            s.canvas.drawRect(c.at(bif[i].$1, bif[i].$2) & const Size(1.1, 1.1), Paint()..color = C.blue.withValues(alpha: .7));
-          }
+          // Fixed plot coordinates. Batch the 6600 squares into one display-list operation.
+          final points = memo('bifPoints', [st_.toDouble()], () {
+            final data = Float32List(2 * ((bif.length + st_ - 1) ~/ st_));
+            var j = 0;
+            for (var i = 0; i < bif.length; i += st_) {
+              final p = c.at(bif[i].$1, bif[i].$2);
+              data[j++] = p.dx + .55;
+              data[j++] = p.dy + .55;
+            }
+            return data;
+          });
+          s.canvas.drawRawPoints(
+            PointMode.points,
+            points,
+            Paint()
+              ..strokeWidth = 1.1
+              ..color = C.blue.withValues(alpha: .7),
+          );
           if (r >= 2.5) c.vline(r, C.yellow, 'r');
           s.text('λ = ${fmt(s['λ'], 3)}', const Offset(388, 16), align: 1, c: s['λ'] > .005 ? C.red : C.green, bold: true, size: 13);
           s.text(
