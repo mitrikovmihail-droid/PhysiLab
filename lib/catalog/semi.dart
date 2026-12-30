@@ -1,3 +1,4 @@
+import '../circuit_solver/junction_devices.dart';
 import 'curves.dart';
 import 'kit.dart';
 
@@ -410,7 +411,7 @@ final semi = <Entry>[
       'Три кристала в един корпус. Чрез токовете им се смесват цветовете.',
       'Three chips in one package. Their currents set the mixed colour.',
     ),
-    part: 'led',
+    part: 'rgb',
     formula: r'R_i = \frac{U - U_{Fi}}{I_i}',
     tags: 'цвят смесване color mixing additive',
     src: ['aoe:12'],
@@ -478,6 +479,32 @@ final semi = <Entry>[
         },
         title: const Tx('Смесване с ШИМ', 'Mixing with PWM'),
       ),
+      dc(
+        'Един корпус с общ анод',
+        'Single common-anode package',
+        () => Schematic()
+          ..add('U', 'vdc', 0, 4, rot: 1, p: {'U': 5})
+          ..add('D1', 'rgb', 6, 0)
+          ..add('R1', 'resistor', 13, -2, p: {'R': 150})
+          ..add('R2', 'resistor', 13, 0, p: {'R': 220})
+          ..add('R3', 'resistor', 13, 2, p: {'R': 330})
+          ..wire('0,2 0,0 4,0')
+          ..wire('8,-2 11,-2')
+          ..wire('8,0 11,0')
+          ..wire('8,2 11,2')
+          ..wire('15,-2 18,-2 18,0')
+          ..wire('15,0 18,0')
+          ..wire('18,0 18,2')
+          ..wire('15,2 18,2')
+          ..wire('18,2 18,8 0,8 0,6'),
+        knobs: const ['R1.R', 'R2.R', 'R3.R'],
+        steps: (c) {
+          final d = c.dcAt('D1');
+          return [
+            c.st('Ток на анода', 'Anode current', 'I_a = I_r + I_g + I_b', 'A', {'I_a': d.i[0], 'I_r': -d.i[1], 'I_g': -d.i[2], 'I_b': -d.i[3]}),
+          ];
+        },
+      ),
     ],
   ),
   Entry(
@@ -534,6 +561,7 @@ final semi = <Entry>[
       'Над праговия ток стимулираното излъчване надделява и мощността расте линейно.',
       'Above the threshold current stimulated emission dominates and the power rises linearly.',
     ),
+    part: 'laser',
     formula: r'P = η_d \frac{h c}{λ e}(I - I_{th})',
     tags: 'лазер стимулирано излъчване threshold stimulated emission',
     src: ['agrawal', 'sze'],
@@ -599,6 +627,26 @@ final semi = <Entry>[
           );
         },
       ),
+      dc(
+        'Виртуален излъчвател с ограничител',
+        'Virtual emitter with limiter',
+        () => loop(Ser([r('R1', 82), const El('D1', 'laser')]), p: const {'U': 5}),
+        knobs: const ['R1.R', 'D1.Ith', 'D1.η', 'D1.λ'],
+        steps: (c) {
+          final d = c.dcAt('D1'), delta = max(0.0, d.cur - d.p['Ith']!);
+          return [
+            c.st(
+              'Стимулирана мощност',
+              'Stimulated power',
+              r'P_o = η h c I_d / (λ e)',
+              'W',
+              {'P_o': laserPower(d.p, d.cur), 'η': d.p['η']!, 'h': K.h, 'c': K.c, 'e': K.e, 'λ': d.p['λ']!, 'I_d': delta},
+              'I_d е токът над прага или нула. Използвайте само виртуално. Реален лъч може да увреди очите.',
+              'I_d is current above threshold or zero. Virtual use only. A real beam may injure eyes.',
+            ),
+          ];
+        },
+      ),
     ],
   ),
   Entry(
@@ -610,11 +658,15 @@ final semi = <Entry>[
       'Обратното напрежение разширява обеднената зона и намалява капацитета. Така честотата се управлява с напрежение.',
       'Reverse voltage widens the depletion layer and reduces the capacitance, so a frequency can be controlled by voltage.',
     ),
+    part: 'varicap',
     formula: r'C = \frac{C_0}{(1 + U_R/φ)^m}',
     tags: 'варактор настройка VCO tuning depletion',
     src: ['sze', 'aoe'],
     cond: const Tx('Обратна поляризация.', 'Reverse bias.'),
-    limits: const Tx('Последователното съпротивление не се отчита.', 'Series resistance is ignored.'),
+    limits: const Tx(
+      'Сцената пренебрегва серийното съпротивление. Схемата го включва.',
+      'The scene ignores series resistance. The circuit includes it.',
+    ),
     uses: const Tx('Радионастройка, генератори, FM модулатори.', 'Radio tuning, oscillators, FM modulators.'),
     demos: [
       SceneDemo(
@@ -655,6 +707,27 @@ final semi = <Entry>[
           s.mid('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(300, 50), c: C.yellow, bold: true, size: 15);
           s.poly([for (var i = 0; i <= 140; i++) Offset(230.0 + i, 95 + 18 * sin(i * .09 * pow(s['C_0'] / s['C'], .5) - s.t * 4))], C.yellow, w: 1.8);
         },
+      ),
+      acs(
+        'Малък сигнал при обратно напрежение',
+        'Reverse-biased small signal',
+        () => loop(Ser([r('R1', 1000), const El('D1', 'varicap')]), type: 'vac', p: const {'U': .01, 'f': 100000}),
+        (c) {
+          final p = c.sim.sch.part('D1').p;
+          return [
+            c.st(
+              'Капацитет при избраната работна точка',
+              'Capacitance at selected bias',
+              r'C = C_0 / (1 + U_r / φ)^m',
+              'F',
+              {'C': VaractorModel.capacitance(p, -p['Ur']!), 'C_0': p['C0']!, 'φ': p['φ']!, 'U_r': p['Ur']!, 'm': p['m']!},
+              'В AC задаваме поляризацията отделно. В преходен режим се интегрира зарядът от действителното напрежение.',
+              'AC bias is specified separately. Transients track junction charge at the solved voltage.',
+            ),
+          ];
+        },
+        knobs: const ['D1.Ur', 'D1.C0', 'U.f'],
+        probes: const [Probe.u('D1'), Probe.i('D1')],
       ),
     ],
   ),
@@ -934,7 +1007,7 @@ final semi = <Entry>[
       'Емитерният ток на първия транзистор е базов за втория, затова усилванията се умножават.',
       'The emitter current of the first transistor feeds the base of the second, so the gains multiply.',
     ),
-    part: 'npn',
+    part: 'darlington',
     formula: r'β = β_1 β_2 + β_1 + β_2',
     tags: 'съставен транзистор composite gain',
     src: ['aoe:2', 'sedra'],
@@ -966,6 +1039,22 @@ final semi = <Entry>[
               'Нужни са само ${fq(v['I_B']!, 'A', 3)}, за да текат ${fq(v['I_o']!, 'A', 3)}.',
               'Only ${fq(v['I_B']!, 'A', 3)} are needed for ${fq(v['I_o']!, 'A', 3)}.',
             ),
+          ];
+        },
+      ),
+      dc(
+        'Съставен транзистор с резистивен товар',
+        'Composite transistor with resistive load',
+        () => stage(q: 'darlington', up: r('R1', 470000), load: [r('R2', 220)]),
+        knobs: const ['R1.R', 'R2.R', 'Q1.β', 'Q1.β2'],
+        steps: (c) {
+          final d = c.dcAt('Q1');
+          return [
+            c.st('Два прехода база–емитер', 'Two base-emitter junctions', r'U_b = U_a + U_d', 'V', {
+              'U_b': d.v[1] - d.v[2],
+              'U_a': d.v[1] - d.x[0],
+              'U_d': d.x[0] - d.v[2],
+            }),
           ];
         },
       ),

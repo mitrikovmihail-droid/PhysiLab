@@ -131,7 +131,7 @@ final supply = <Entry>[
       'Химичната реакция е обратима: външен източник вкарва заряд обратно. Литиево-йонните клетки се зареждат първо с постоянен ток, после с постоянно напрежение.',
       'The chemical reaction is reversible: an external source pushes charge back. Lithium-ion cells are charged first at constant current, then at constant voltage.',
     ),
-    part: 'battery',
+    part: 'accumulator',
     formula: r'I = \frac{U - ℰ}{R + r}',
     tags: 'зареждане литиев оловен charging CC CV lithium',
     src: ['ch:17', 'aoe:9'],
@@ -218,6 +218,28 @@ final supply = <Entry>[
           );
         },
         title: const Tx('Зареждане CC–CV', 'CC–CV charging'),
+      ),
+      tran(
+        'Разряд през товар',
+        'Discharge into a load',
+        () => loop(r('R1', 10), src: 'E', type: 'accumulator'),
+        (q) => q('E', 'Q') * 3,
+        (c) {
+          final d = c.at('E', c.run!.last.t), z = d.s[0];
+          return [
+            c.st(
+              'Крайна ЕДН',
+              'Final EMF',
+              r'E_f = E_0 + a z',
+              'V',
+              {'E_f': d.p['E0']! + z * d.p['span']!, 'E_0': d.p['E0']!, 'a': d.p['span']!, 'z': z},
+              'Линеен учебен модел с идеална защита при 0 и 100%. Капацитетът в Ah се умножава по 3600 за C.',
+              'Linear model with ideal protection at 0 and 100%. Multiply capacity in Ah by 3600 for C.',
+            ),
+          ];
+        },
+        knobs: const ['E.z', 'E.Q', 'E.r', 'R1.R'],
+        probes: const [Probe.u('E'), Probe.i('E')],
       ),
     ],
   ),
@@ -773,11 +795,11 @@ final supply = <Entry>[
       'Мощно реле за двигатели и големи товари. Собственият му контакт го задържа включен след отпускане на бутона „Пуск“.',
       'A power relay for motors and heavy loads. Its own contact keeps it on after the Start button is released.',
     ),
-    part: 'relay',
+    part: 'contactor',
     formula: null,
     tags: 'самозадържане пуск стоп latching start stop',
     src: ['sadiku'],
-    cond: const Tx('Моделиран като реле с един контакт.', 'Modelled as a relay with one contact.'),
+    cond: const Tx('Самозадържане с реле или отделен контактор с два свързани контакта.', 'A self-holding relay or a separate two-pole contactor.'),
     limits: const Tx('Трифазните контакти и дъгогасенето не се моделират.', 'Three-phase contacts and arc quenching are not modelled.'),
     uses: const Tx('Пускане на електродвигатели.', 'Motor starters.'),
     demos: [
@@ -814,6 +836,43 @@ final supply = <Entry>[
           Probe.i('K1', scale: -100, label: 'i(K1)·100'),
           Probe.u('HL1'),
         ],
+      ),
+      tran(
+        'Закъснение на два контакта',
+        'Two delayed contacts',
+        () => Schematic()
+          ..add('U', 'pulse', 0, 5, rot: 1, p: {'U': 12, 'f': 5, 'D': .5})
+          ..add('K1', 'contactor', 10, 5)
+          ..add('E', 'vdc', 20, 5, rot: 1, p: {'U': 5})
+          ..add('R1', 'resistor', 10, -1, rot: 1, p: {'R': 100})
+          ..add('R2', 'resistor', 14, -1, rot: 1, p: {'R': 200})
+          ..wire('0,3 0,1 6,1 6,3')
+          ..wire('0,7 0,10 6,10')
+          ..wire('6,7 6,10')
+          ..wire('6,10 10,10')
+          ..wire('10,7 10,10')
+          ..wire('10,10 14,10')
+          ..wire('14,7 14,10')
+          ..wire('14,10 20,10 20,7')
+          ..wire('10,1 10,3')
+          ..wire('14,1 14,3')
+          ..wire('10,-3 10,-5 14,-5')
+          ..wire('14,-3 14,-5')
+          ..wire('14,-5 20,-5 20,3'),
+        (q) => 2 / q('U', 'f'),
+        (c) => [
+          c.st(
+            'Времеконстанта на бобината',
+            'Coil time constant',
+            r'τ = L / r',
+            's',
+            {'τ': c.p('K1', 'L') / c.p('K1', 'r'), 'L': c.p('K1', 'L'), 'r': c.p('K1', 'r')},
+            'Необходимо е непрекъснато пресичане на прага за зададеното закъснение.',
+            'The threshold must remain crossed for the full delay.',
+          ),
+        ],
+        knobs: const ['K1.Ion', 'K1.td', 'U.f'],
+        probes: const [Probe.i('R1'), Probe.i('R2')],
       ),
     ],
   ),

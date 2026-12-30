@@ -234,6 +234,8 @@ class CircuitPainter extends CustomPainter {
   static const _moded = {
     'resistor',
     'led',
+    'laser',
+    'rgb',
     'lamp',
     'motor',
     'elcap',
@@ -248,6 +250,8 @@ class CircuitPainter extends CustomPainter {
     'scr',
     'triac',
     'relay',
+    'contactor',
+    'accumulator',
     'fuse',
     'breaker',
     'opamp',

@@ -621,8 +621,10 @@ class LabModel extends ChangeNotifier {
           rs.add(p.p['Un']! * p.p['Un']! / p.p['Pn']!);
         case 'capacitor' || 'elcap' || 'supercap' || 'ceramic' || 'varcap':
           cs.add(effectiveC(p.p));
-        case 'inductor' || 'ferrite' || 'choke' || 'relay' || 'emagnet' || 'speaker':
+        case 'inductor' || 'ferrite' || 'choke' || 'relay' || 'contactor' || 'emagnet' || 'speaker':
           ls.add(p.p['L']!);
+        case 'accumulator':
+          slow = p.p['Q']! / 20;
         case 'motor':
           slow = 1;
       }
@@ -630,7 +632,7 @@ class LabModel extends ChangeNotifier {
     final fmax = f.fold(0.0, math.max);
     _maxScale = fmax > 0 ? 30 / fmax : double.infinity;
     if (autoScale) {
-      timeScale = 1;
+      timeScale = math.max(1.0, slow);
       if (tranHint != null) {
         timeScale = tranHint! / 14;
       } else if (f.isNotEmpty) {

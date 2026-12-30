@@ -4,6 +4,7 @@ import 'package:flutter/painting.dart';
 
 import '../circuit_solver/devices.dart' show LampModel;
 import '../core/numerics.dart';
+import '../circuit_solver/junction_devices.dart';
 import '../electronics/parts.dart';
 import 'palette.dart';
 import 'pen.dart' show RenderQuality;
@@ -161,6 +162,20 @@ class PartPainter {
         _transformer();
       case 'diode' || 'schottky' || 'zener' || 'tvs' || 'led' || 'photodiode':
         _diode();
+      case 'rgb':
+        _rgb();
+      case 'varicap':
+        _diode();
+        _l(.82, -.7, .82, .7);
+      case 'laser':
+        _diode();
+        final b = idle ? 0.0 : clamp01(laserPower(s.p, s.cur) / .08);
+        _arrow(const Offset(-.2, -.8), const Offset(1, -1.2), color.withValues(alpha: .3 + .7 * b), .07 + .15 * b);
+        if (b > 0) _glow(const Offset(.9, -1.1), 1.2, color, b);
+      case 'darlington':
+        _bjt();
+        _l(-.7, -.55, -.7, .55);
+        _arrow(const Offset(-.7, .2), const Offset(-.35, .55));
       case 'npn' || 'pnp':
         _bjt();
       case 'nmos' || 'pmos' || 'njfet' || 'igbt':
@@ -188,6 +203,22 @@ class PartPainter {
         }
       case 'fuse' || 'breaker':
         _fuse();
+      case 'contactor':
+        final closed = s.s.length >= 3 && s.s[2] > .5;
+        _l(-4, -2, -4, -1);
+        _l(-4, 1, -4, 2);
+        c.drawRect(const Rect.fromLTRB(-4.65, -1, -3.35, 1), ink);
+        if (closed) _glow(const Offset(-4, 0), 1.2, color, .7);
+        for (final x in [0.0, 4.0]) {
+          _l(x, -2, x, -1);
+          _l(x, 1, x, 2);
+          _l(x, 1, closed == (x == 0) ? x : x - 1, -1);
+          _txt(x == 0 ? 'NO' : 'NC', Offset(x + .9, 0), .55);
+        }
+      case 'accumulator':
+        _battery();
+        final z = s.s.isEmpty ? s.p['z']! : s.s.first;
+        c.drawRect(Rect.fromLTWH(-.85, .72, 1.7 * z, .26), Paint()..color = C.green);
       case 'relay':
         _relay();
       case 'lamp':
@@ -439,6 +470,22 @@ class PartPainter {
     coil(1, 1);
     _txt('${n1.round()}', const Offset(-1.75, 0), .55, C.dim);
     _txt('${n2.round()}', const Offset(1.75, 0), .55, C.dim);
+  }
+
+  void _rgb() {
+    int value(int j) => idle ? 0 : (255 * ledBrightness(-s.i[j], .02, s.p['Imax']!)).round();
+    final mix = Color.fromARGB(255, value(1), value(2), value(3));
+    _l(-2, 0, -1, 0);
+    _l(-1, -2, -1, 2);
+    for (final y in [-2.0, 0.0, 2.0]) {
+      _l(-1, y, -.4, y);
+      _poly([-.4, y - .4, -.4, y + .4, .4, y], close: true);
+      _l(.4, y - .4, .4, y + .4);
+      _l(.4, y, 2, y);
+    }
+    final bright = math.max(value(1), math.max(value(2), value(3))) / 255;
+    if (bright > 0) _glow(Offset.zero, 2.4, mix, bright);
+    c.drawCircle(const Offset(1, -1), .45, Paint()..color = mix);
   }
 
   void _diode() {

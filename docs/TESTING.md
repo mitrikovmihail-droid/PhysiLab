@@ -1,5 +1,7 @@
 # Тестване и научна проверка
 
+> Резултатите по-долу са за старата реализация. За 2.0 вижте [дневника](PHYSILAB_2.md). Преди тестовете обновете каталозите с flutter test tool/docs.dart. Новите проверки са в test/solver/node_balance_test.dart, physical_limits_test.dart, reactive_test.dart, junction_devices_test.dart и power_devices_test.dart, както и test/archive_test.dart. За самостоятелно измерване на настолен JIT използвайте flutter test -j 1 test/performance_test.dart без конкуриращи се компилации.
+
 ## Как се пуска
 
 ```bash

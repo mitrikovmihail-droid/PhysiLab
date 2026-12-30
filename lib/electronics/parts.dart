@@ -3,12 +3,16 @@ import 'dart:math' as math;
 import '../circuit_solver/devices.dart';
 import '../circuit_solver/engine.dart';
 import '../circuit_solver/reactive.dart';
+import '../circuit_solver/power_devices.dart';
+import '../circuit_solver/junction_devices.dart';
 import '../circuit_solver/semiconductors.dart';
 import '../core/linalg.dart' show Complex;
 import '../core/tx.dart';
 import 'schematic.dart' show GP;
 
 part 'passive_parts.dart';
+part 'power_parts.dart';
+part 'junction_parts.dart';
 
 /// Описание на променлив параметър.
 class PSpec {
@@ -237,6 +241,8 @@ class PartLib {
 
   static final _list = <PartType>[
     ..._reactive,
+    ..._junctions,
+    ..._powerParts,
     const PartType(
       id: 'gnd',
       prefix: 'GND',
@@ -1168,7 +1174,15 @@ Tx? partMode(PartState s) => switch (s.type.id) {
   'scr' || 'triac' || 'diac' => s.s.isNotEmpty && s.s[0] != 0 ? const Tx('отпушен', 'conducting') : const Tx('запушен', 'blocking'),
   'fuse' => s.s.length > 1 && s.s[1] > 0.5 ? const Tx('изгорял', 'blown') : null,
   'breaker' => s.s.length > 1 && s.s[1] > 0.5 ? const Tx('изключил', 'tripped') : null,
-  'relay' => s.s.length > 2 && s.s[2] > 0.5 ? const Tx('задействано', 'energised') : const Tx('отпуснато', 'released'),
+  'accumulator' =>
+    s.cur.abs() < 1e-8
+        ? const Tx('покой', 'idle')
+        : s.cur > 0
+        ? const Tx('заряд', 'charging')
+        : const Tx('разряд', 'discharging'),
+  'relay' || 'contactor' => s.s.length > 2 && s.s[2] > 0.5 ? const Tx('задействано', 'energised') : const Tx('отпуснато', 'released'),
+  'rgb' => s.i.skip(1).any((i) => -i > s.p['Imax']!) ? const Tx('претоварен канал!', 'channel overload!') : null,
+  'laser' => s.cur > s.p['Ith']! ? const Tx('над прага', 'above threshold') : const Tx('под прага', 'below threshold'),
   'led' => _led(s) > 1 ? const Tx('претоварване!', 'overload!') : null,
   'choke' => s.cur.abs() > s.p['In']! ? const Tx('над номинала!', 'overload!') : null,
   'supercap' =>
