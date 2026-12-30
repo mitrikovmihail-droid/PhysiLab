@@ -482,7 +482,7 @@ final passive = <Entry>[
       'Малък неполярен кондензатор за високи честоти. Пропуска бързите промени и спира постоянното напрежение.',
       'A small non-polar capacitor for high frequencies. It passes fast changes and blocks DC.',
     ),
-    part: 'capacitor',
+    part: 'ceramic',
     formula: r'i = C \frac{du}{dt}',
     tags: 'капацитет диференцираща верига coupling decoupling differentiator',
     src: ['aoe:1', 'up2'],
@@ -542,6 +542,7 @@ final passive = <Entry>[
         knobs: const ['U.f', 'C1.C', 'R1.R'],
         probes: const [Probe.u('U'), Probe.u('R1')],
       ),
+      _impedance('ceramic'),
     ],
   ),
   Entry(
@@ -627,7 +628,7 @@ final passive = <Entry>[
       'Завъртането на плочите променя припокритата площ и капацитета. Така се настройва трептящ кръг.',
       'Rotating the plates changes the overlap area and the capacitance. This tunes a resonant circuit.',
     ),
-    part: 'capacitor',
+    part: 'varcap',
     formula: r'C = ε_0 \frac{S}{d}',
     tags: 'настройка радио trimmer tuning',
     src: ['up2', 'aoe:1'],
@@ -724,6 +725,7 @@ final passive = <Entry>[
         knobs: const ['C1.C', 'R1.R', 'L1.L'],
         probes: const [Probe.u('C1'), Probe.u('L1')],
       ),
+      _impedance('varcap'),
     ],
   ),
   Entry(
@@ -735,12 +737,18 @@ final passive = <Entry>[
       'Капацитет от фаради, но ниско допустимо напрежение. Отдава енергия бързо и издържа много цикли.',
       'Capacitance of farads but a low rated voltage. It delivers energy quickly and survives many cycles.',
     ),
-    part: 'capacitor',
+    part: 'supercap',
     formula: r'W = \frac{C U^2}{2}',
     tags: 'йонистор EDLC енергия backup',
     src: ['aoe', 'up2'],
-    cond: const Tx('Идеален капацитет; напрежение до около 2,7 V на клетка.', 'Ideal capacitance; up to about 2.7 V per cell.'),
-    limits: const Tx('Вътрешното съпротивление е представено с отделен резистор.', 'Internal resistance is shown as a separate resistor.'),
+    cond: const Tx(
+      'Първа схема с идеален капацитет, втора с утечка и ESR, напрежение до около 2,7 V на клетка.',
+      'Ideal first example, leakage and ESR in the second, up to about 2.7 V per cell.',
+    ),
+    limits: const Tx(
+      'В първата схема вътрешното съпротивление е представено с отделен резистор.',
+      'In the first circuit internal resistance is shown as a separate resistor.',
+    ),
     uses: const Tx('Резервно захранване, рекуперация.', 'Backup supply, energy recovery.'),
     demos: [
       tran(
@@ -771,6 +779,31 @@ final passive = <Entry>[
         },
         knobs: const ['C1.C', 'C1.U0', 'HL1.Pn'],
         probes: const [Probe.u('C1'), Probe.i('HL1')],
+      ),
+      tran(
+        'Зареждане с ESR и утечка',
+        'Charging with ESR and leakage',
+        () => loop(Ser([r('R1', 10), const El('C1', 'supercap')]), p: const {'U': 2.5}),
+        (q) => 5 * q('C1', 'C') / (1 / q('C1', 'Rp') + 1 / (q('R1', 'R') + q('C1', 'r'))),
+        (c) {
+          final a = c.p('R1', 'R') + c.p('C1', 'r'), b = c.p('C1', 'Rp'), cap = c.p('C1', 'C');
+          final u = c.at('C1', c.run!.last.t).x[1];
+          final v = {'R': a, 'R_p': b, 'C': cap, 'U_c': u, 'τ': cap * a * b / (a + b), 'W': cap * u * u / 2};
+          return [
+            c.st(
+              'Времеконстанта с утечка',
+              'Time constant including leakage',
+              r'τ = C \frac{R R_p}{R+R_p}',
+              's',
+              v,
+              'R включва ESR.',
+              'R includes ESR.',
+            ),
+            c.st('Крайна запасена енергия', 'Final stored energy', r'W = \frac{C U_c^2}{2}', 'J', v),
+          ];
+        },
+        knobs: const ['C1.C', 'C1.Rp', 'C1.r', 'C1.U0'],
+        probes: const [Probe.u('C1'), Probe.i('C1')],
       ),
     ],
   ),
@@ -862,7 +895,7 @@ final passive = <Entry>[
       'Бобина за изглаждане: пропуска постоянния ток, но потиска пулсациите и смущенията.',
       'A smoothing inductor: it passes DC but suppresses ripple and interference.',
     ),
-    part: 'inductor',
+    part: 'choke',
     formula: r'ΔI = \frac{U D (1 - D)}{L f}',
     tags: 'филтър пулсации ripple filter',
     src: ['mohan', 'aoe'],
@@ -901,6 +934,7 @@ final passive = <Entry>[
         probes: const [Probe.u('U'), Probe.u('R1')],
         n: 6000,
       ),
+      _impedance('choke'),
     ],
   ),
   Entry(
@@ -1085,6 +1119,7 @@ final passive = <Entry>[
       'При ниски честоти е почти проводник, а при високи се държи като резистор и превръща смущенията в топлина.',
       'At low frequencies it is almost a wire; at high frequencies it acts as a resistor and turns interference into heat.',
     ),
+    part: 'ferrite',
     formula: r'Z = R_s + \frac{1}{\frac{1}{R_p} + \frac{1}{j ω L} + j ω C_p}',
     tags: 'феритна перла смущения EMI bead noise',
     src: ['aoe', 'pozar'],
@@ -1145,6 +1180,7 @@ final passive = <Entry>[
           s.caption('${tr('Остава', 'Remaining')} ${fmt(s['A'] * 100, 3)} % ${tr('от смущението', 'of the interference')}');
         },
       ),
+      _impedance('ferrite'),
     ],
   ),
 ];
@@ -1187,3 +1223,32 @@ List<CalcStep> _xf(CircuitCtx c) {
     ),
   ];
 }
+
+CircuitDemo _impedance(String type) => acs(
+  'Измерване на импеданс с ESR',
+  'Impedance with series resistance',
+  () => loop(Ser([El('X1', type), r('R1', 50)]), type: 'vac', p: const {'U': 1, 'f': 10000}),
+  (c) {
+    final a = c.ac!, i = a.irms('X1'), u = a.urms('X1');
+    return [
+      if (i > 0)
+        c.st(
+          'Модул на импеданса',
+          'Impedance magnitude',
+          r'Z = \frac{U_x}{I_x}',
+          'Ω',
+          {'Z': u / i, 'U_x': u, 'I_x': i},
+          'Синусоидален сигнал, ефективни стойности. Линейна заместваща схема без насищане.',
+          'Sinusoidal RMS values. Linear equivalent without saturation.',
+        ),
+      if (i > 0) c.st('Дефазиране', 'Phase shift', r'φ = 180 θ / π', '°', {'φ': a.phase('X1') * 180 / pi, 'θ': a.phase('X1')}),
+    ];
+  },
+  knobs: [
+    'U.f',
+    'X1.r',
+    if (type == 'varcap') 'X1.k' else if (type == 'ceramic') ...['X1.C', 'X1.Ls'] else 'X1.L',
+    if (type == 'ferrite') ...['X1.Rp', 'X1.C'],
+  ],
+  probes: const [Probe.u('X1'), Probe.i('X1')],
+);

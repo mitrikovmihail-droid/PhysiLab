@@ -510,6 +510,12 @@ class RegulatorModel extends DeviceModel {
   int extra(Dev d) => 1;
   @override
   int get stateSize => 1;
+  // At a cold start the input has not been solved yet. Imposing Un on
+  // a discharged output capacitor would inject C*Un/h on the first Newton
+  // iteration. Start open and select dropout or regulation from solved Vin.
+  @override
+  void init(Dev d) => d.s[0] = 2;
+
   @override
   void stamp(Ctx c, Dev d) {
     final i = d.br; // ток IN→OUT

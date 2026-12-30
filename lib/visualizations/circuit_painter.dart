@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart' show CustomPainter;
 
 import '../circuit_solver/engine.dart';
+import '../circuit_solver/reactive.dart';
 import '../core/format.dart';
 import '../electronics/parts.dart';
 import '../electronics/schematic.dart';
@@ -178,8 +179,8 @@ class CircuitPainter extends CustomPainter {
     final v = p.p;
     return switch (p.type) {
       'resistor' || 'ntc' || 'ptc' || 'ldr' || 'pot' || 'rheostat' => fq(v['R']!, 'Ω', 3),
-      'capacitor' || 'elcap' => fq(v['C']!, 'F', 3),
-      'inductor' => fq(v['L']!, 'H', 3),
+      'capacitor' || 'elcap' || 'supercap' || 'ceramic' || 'varcap' => fq(effectiveC(v), 'F', 3),
+      'inductor' || 'choke' || 'ferrite' => fq(v['L']!, 'H', 3),
       'vdc' || 'battery' || 'pulse' => fq(v['U']!, 'V', 3),
       'vac' => '${fq(v['U']!, 'V', 3)} RMS, ${fq(v['f']!, 'Hz', 3)}',
       'idc' => fq(v['I']!, 'A', 3),
@@ -236,6 +237,8 @@ class CircuitPainter extends CustomPainter {
     'lamp',
     'motor',
     'elcap',
+    'supercap',
+    'choke',
     'npn',
     'pnp',
     'nmos',

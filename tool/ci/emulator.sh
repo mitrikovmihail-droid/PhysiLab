@@ -23,3 +23,7 @@ for k in window_animation_scale transition_animation_scale animator_duration_sca
 done
 "$adb" -s emulator-5554 shell input keyevent 82
 echo "Android $("$adb" -s emulator-5554 shell getprop ro.build.version.release) е готов"
+if [[ "$api" == 34 ]]; then
+  source "$(dirname "$0")/offline.sh"
+  ADB_BIN="$adb" go_offline
+fi

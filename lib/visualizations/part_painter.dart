@@ -148,10 +148,15 @@ class PartPainter {
         c.drawPath(coil, ink);
         _l(-1.6, .6, 1.6, .6);
         _l(0, -2, 0, 0);
-      case 'capacitor' || 'elcap':
+      case 'capacitor' || 'elcap' || 'supercap' || 'ceramic' || 'varcap':
         _capacitor();
-      case 'inductor' || 'emagnet' || 'speaker':
+        if (s.type.id == 'varcap') _arrow(const Offset(-1, .9), const Offset(1, -.9));
+        if (s.type.id == 'ceramic') _txt('ML', const Offset(-1, -.7), .56);
+        if (s.type.id == 'supercap') _l(-.44, -1, -.44, 1);
+      case 'inductor' || 'ferrite' || 'choke' || 'emagnet' || 'speaker':
         _coil();
+        if (s.type.id == 'choke') _l(-1.5, .7, 1.5, .7);
+        if (s.type.id == 'ferrite') c.drawRect(const Rect.fromLTRB(-1.6, -.7, 1.6, .7), ink);
       case 'transformer':
         _transformer();
       case 'diode' || 'schottky' || 'zener' || 'tvs' || 'led' || 'photodiode':
@@ -278,9 +283,13 @@ class PartPainter {
   }
 
   void _capacitor() {
-    final el = s.type.id == 'elcap';
+    final el = s.type.id == 'elcap' || s.type.id == 'supercap';
     _leads(.25);
-    final u = idle ? 0.0 : s.u;
+    final u = idle
+        ? 0.0
+        : s.x.length > 1
+        ? s.x[1]
+        : s.u;
     final ref = math.max(1.0, el ? s.p['Umax']! * .5 : 12.0);
     final x = clamp01(u.abs() / ref);
     // Поле между плочите ∝ u; посоката е от + към −.

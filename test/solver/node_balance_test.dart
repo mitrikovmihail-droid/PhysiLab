@@ -20,6 +20,17 @@ double residual(CircuitSim sim, Snapshot s) {
 }
 
 void main() {
+  test('pw.acdc: cold start at 1 MHz with an uncharged output capacitor', () {
+    final e = Registry.byId('pw.acdc')!, demo = e.demos.first as CircuitDemo;
+    final x = CircuitSession(e, demo);
+    addTearDown(x.dispose);
+    x.partParams('U').firstWhere((p) => p.id == 'U.f').set(1e6);
+    expect(x.rt.error, isNull);
+    expect(x.rt.run!.last.t, closeTo(4e-6, 1e-14));
+    for (final s in x.rt.run!) {
+      expect(residual(x.rt.sim, s), lessThan(1e-6));
+    }
+  });
   test('F1: баланс по възли, всички съхранени моменти', () {
     final violations = <String, int>{};
     var count = 0;

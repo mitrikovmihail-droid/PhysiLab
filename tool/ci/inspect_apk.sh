@@ -17,3 +17,9 @@ echo "Няма искани разрешения към устройството
   echo "- Размер: $(stat -c %s "$apk" | awk '{printf "%.1f MB", $1/1048576}')"
   echo "- SHA-256: \`$(sha256sum "$apk" | cut -d' ' -f1)\`"
 } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+# The job summary and annotations stay readable even without access to the runner logs.
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+  echo "::notice title=PhysiLab.apk::commit=$GITHUB_SHA size=$(stat -c %s "$apk") sha256=$(sha256sum "$apk" | cut -d' ' -f1)"
+  "$tools/apksigner" verify --print-certs "$apk" | sed -n '/certificate SHA-256 digest:/s/^/::notice title=Signing certificate::/p'
+  printf '%s\n' "$info" | sed -n -E "/^(package:|native-code:|[a-zA-Z]*[sS]dkVersion:)/s/^/::notice title=Android manifest::/p"
+fi

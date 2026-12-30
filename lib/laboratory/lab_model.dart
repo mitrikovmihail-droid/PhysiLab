@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../circuit_solver/engine.dart';
+import '../circuit_solver/reactive.dart';
 import '../core/tx.dart';
 import '../electronics/parts.dart';
 import '../electronics/schematic.dart';
@@ -618,9 +619,9 @@ class LabModel extends ChangeNotifier {
           rs.add(p.p['R']!);
         case 'lamp':
           rs.add(p.p['Un']! * p.p['Un']! / p.p['Pn']!);
-        case 'capacitor' || 'elcap':
-          cs.add(p.p['C']!);
-        case 'inductor' || 'relay' || 'emagnet' || 'speaker':
+        case 'capacitor' || 'elcap' || 'supercap' || 'ceramic' || 'varcap':
+          cs.add(effectiveC(p.p));
+        case 'inductor' || 'ferrite' || 'choke' || 'relay' || 'emagnet' || 'speaker':
           ls.add(p.p['L']!);
         case 'motor':
           slow = 1;

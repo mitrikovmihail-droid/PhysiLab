@@ -2,10 +2,13 @@ import 'dart:math' as math;
 
 import '../circuit_solver/devices.dart';
 import '../circuit_solver/engine.dart';
+import '../circuit_solver/reactive.dart';
 import '../circuit_solver/semiconductors.dart';
 import '../core/linalg.dart' show Complex;
 import '../core/tx.dart';
 import 'schematic.dart' show GP;
+
+part 'passive_parts.dart';
 
 /// Описание на променлив параметър.
 class PSpec {
@@ -233,6 +236,7 @@ class PartLib {
   static final Map<String, PartType> all = {for (final t in _list) t.id: t};
 
   static final _list = <PartType>[
+    ..._reactive,
     const PartType(
       id: 'gnd',
       prefix: 'GND',
@@ -1166,6 +1170,13 @@ Tx? partMode(PartState s) => switch (s.type.id) {
   'breaker' => s.s.length > 1 && s.s[1] > 0.5 ? const Tx('изключил', 'tripped') : null,
   'relay' => s.s.length > 2 && s.s[2] > 0.5 ? const Tx('задействано', 'energised') : const Tx('отпуснато', 'released'),
   'led' => _led(s) > 1 ? const Tx('претоварване!', 'overload!') : null,
+  'choke' => s.cur.abs() > s.p['In']! ? const Tx('над номинала!', 'overload!') : null,
+  'supercap' =>
+    (s.x.length > 1 ? s.x[1] : s.u) < 0
+        ? const Tx('обратен поляритет!', 'reverse polarity!')
+        : (s.x.length > 1 ? s.x[1] : s.u) > s.p['Umax']!
+        ? const Tx('превишено напрежение!', 'overvoltage!')
+        : null,
   'elcap' =>
     s.u < -0.5
         ? const Tx('обратен поляритет!', 'reverse polarity!')
