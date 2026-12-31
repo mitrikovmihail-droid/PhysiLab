@@ -26,12 +26,12 @@
 | `pic16` | Microchip, PIC16F84A Data Sheet (DS35007B) | 1 записа |
 | `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
 | `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
-| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 88 записа |
-| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 131 записа |
+| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 91 записа |
+| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 132 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 63 записа |
-| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 37 записа |
+| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 39 записа |
 | `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 4 записа |
-| `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 3 записа |
+| `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 4 записа |
 | `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 7 записа |
 | `si` | BIPM, The International System of Units (SI Brochure), 9th ed., 2019 | 1 записа |
 | `nistasd` | NIST Atomic Spectra Database | 3 записа |
@@ -39,11 +39,11 @@
 | `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 32 записа |
 | `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 23 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 36 записа |
-| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 35 записа |
+| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 36 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 31 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 55 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 56 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 57 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 154 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 170 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 3 записа |
 | `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 7 записа |
 | `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 2 записа |
@@ -51,20 +51,20 @@
 | `lm386` | Texas Instruments, LM386 Low Voltage Audio Power Amplifier datasheet (SNAS545D, 2023) | 1 записа |
 | `ne556` | Texas Instruments, xx556 Dual Precision Timers datasheet (SLFS023I, 2025) | 2 записа |
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | 3 записа |
-| `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 32 записа |
-| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 28 записа |
-| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 38 записа |
+| `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
+| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 30 записа |
+| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 40 записа |
 | `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 19 записа |
 | `haykin` | S. Haykin, Communication Systems, 4th ed. | 22 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
 | `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
 | `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 5 записа |
-| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 21 записа |
+| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 24 записа |
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 5 записа |
-| `white` | F. M. White, Fluid Mechanics | 27 записа |
-| `hecht` | E. Hecht, Optics, 5th ed. | 20 записа |
+| `white` | F. M. White, Fluid Mechanics | 28 записа |
+| `hecht` | E. Hecht, Optics, 5th ed. | 21 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 31 записа |
 | `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 18 записа |
 | `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 4 записа |
@@ -74,20 +74,20 @@
 | `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 10 записа |
 | `pdg` | Particle Data Group, Review of Particle Physics | 13 записа |
 | `usstd` | U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF) | 2 записа |
-| `fraden` | J. Fraden, Handbook of Modern Sensors | 22 записа |
+| `fraden` | J. Fraden, Handbook of Modern Sensors | 43 записа |
 | `kundert` | IEC 61672-1, Electroacoustics – Sound level meters | 2 записа |
 | `iec751` | IEC 60751, Industrial platinum resistance thermometers | константи и единици |
-| `iec60228` | IEC 60228, Conductors of insulated cables | 1 записа |
-| `iec60255` | IEC 60255-151, Measuring relays: over/under current protection | 4 записа |
+| `iec60228` | IEC 60228, Conductors of insulated cables | 2 записа |
+| `iec60255` | IEC 60255-151, Measuring relays: over/under current protection | 5 записа |
 | `iec60479` | IEC 60479-1, Effects of current on human beings and livestock | 2 записа |
 | `spangenberg` | K. R. Spangenberg, Vacuum Tubes, McGraw-Hill, 1948 | 11 записа |
 | `larminie` | J. Larminie, A. Dicks, Fuel Cell Systems Explained, 2nd ed. | 1 записа |
-| `incropera` | T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer (Incropera), 7th ed. | константи и единици |
+| `incropera` | T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer (Incropera), 7th ed. | 5 записа |
 | `ul1699` | UL 1699, Arc-Fault Circuit-Interrupters | 1 записа |
-| `usbc` | USB-IF, USB Type-C Cable and Connector Specification | константи и единици |
-| `tia568` | ANSI/TIA-568, Balanced Twisted-Pair Telecommunications Cabling | константи и единици |
-| `tda2050` | STMicroelectronics, TDA2050 32 W Hi-Fi Audio Power Amplifier datasheet | константи и единици |
-| `iec61131` | IEC 61131-3, Programmable controllers: programming languages | 3 записа |
-| `iso13849` | ISO 13849-1, Safety-related parts of control systems | 1 записа |
+| `usbc` | USB-IF, USB Type-C Cable and Connector Specification | 1 записа |
+| `tia568` | ANSI/TIA-568, Balanced Twisted-Pair Telecommunications Cabling | 1 записа |
+| `tda2050` | STMicroelectronics, TDA2050 32 W Hi-Fi Audio Power Amplifier datasheet | 1 записа |
+| `iec61131` | IEC 61131-3, Programmable controllers: programming languages | 6 записа |
+| `iso13849` | ISO 13849-1, Safety-related parts of control systems | 3 записа |
 | `hh` | A. L. Hodgkin, A. F. Huxley, J. Physiol. 117, 1952 | 2 записа |
 | `planck18` | Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020 | 3 записа |

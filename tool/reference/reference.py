@@ -1808,6 +1808,57 @@ def _rec(t_f, t_1, d_1, d_2):
 S["ps.recloser/0"] = _rec
 S["ps.netprotector/0"] = lambda U_1, U_2, δ, X, P_s: (lambda s_: dict(P=s_.real, Q=s_.imag, k=-s_.real / P_s))(U_1 * np.exp(1j * δ) * np.conj((U_1 * np.exp(1j * δ) - U_2) / (1j * X)))
 S["ps.rotary/0"] = lambda n, U, R: dict(U_o=U * 10.0**-n, R_n=R * 10.0**-n, I=U / R)
+S["ps.dip/0"] = lambda N, U, R: (lambda n: dict(n=n, I=U / R, P=n * U * U / R))(sum(1 - (int(N) >> i & 1) for i in range(8)))
+S["ps.keypad/0"] = lambda k, t, n: dict(T=4 * t, t_d=4 * t * n, w=8)
+S["ps.limit/0"] = lambda x_o, h, v, t: dict(x_r=x_o - h, s=v * t)
+S["ps.mercury/0"] = lambda θ, θ_0, l: dict(a=9.80665 * sin(θ), c=1 if θ > θ_0 else 0)
+S["ps.centrifugal/0"] = lambda m, r_1, r_2, F, n: dict(n_1=optimize.brentq(lambda x: m * (2 * pi * x) ** 2 * r_1 - F, 0, 1e6), n_2=optimize.brentq(lambda x: m * (2 * pi * x) ** 2 * r_2 - F, 0, 1e6), F_c=m * r_1 * (2 * pi * n) ** 2)
+S["ps.pedal/0"] = lambda T, t, P: dict(W_1=P * t, W_2=P * T / 2)
+
+
+def _stat(X_1, h, X_a, X_m, τ):
+    a = integrate.quad(lambda x: τ / (X_m - x), X_1, X_1 + h)[0]
+    b = integrate.quad(lambda x: τ / (x - X_a), X_1, X_1 + h)[0]
+    return dict(X_2=X_1 + h, t_1=a, t_2=b, D=a / (a + b))
+
+
+S["ps.thermostat/0"] = S["ps.humidistat/0"] = _stat
+S["ps.timerelay/0"] = lambda t, T: dict(t_1=max(0, t - T), t_2=t + T)
+S["ps.ats/0"] = lambda t_f, t_1, t_2, t_3: dict(t_0=min(t_f, t_1 + t_2 + 0.2))
+S["ps.starter/0"] = lambda I_n, k, τ: dict(I=k * I_n, t=optimize.brentq(lambda x: k * k * (1 - exp(-x / τ)) - 1.05**2, 0, 40 * τ, xtol=1e-10))
+S["ps.camtimer/0"] = lambda T, α, β: dict(t_1=T * α / 2 / pi, t_2=T * β / 2 / pi, t_p=T * max(0, α - β) / 2 / pi)
+S["me.buzzer/0"] = lambda f, f_0, Q: (lambda A: dict(A=A, L=20 * log10(A), B=f_0 / Q))(abs(1 / (1 + 1j * Q * (f / f_0 - f_0 / f))))
+S["me.ultrasonicmotor/0"] = lambda f, A, h, n, r, F, μ: (lambda l: dict(λ=l, v=2 * pi * f * A * 2 * pi * h / l, N=f * A * 2 * pi * h / l / r, M=μ * F * r))(2 * pi * r / n)
+S["me.fan/0"] = lambda n, p_0, Q_0, Q_s, P: (lambda Q: dict(Q=Q, p=p_0 * (Q / Q_s) ** 2, ΔT=P / 1206 / Q))(optimize.brentq(lambda q: n * n - (q / Q_0) ** 2 - (q / Q_s) ** 2, 0, 10, xtol=1e-15))
+S["cp.heatsink/0"] = lambda P, T_a, θ_j, θ_c, θ_s, C: dict(T_j=T_a + P * θ_j + P * θ_c + P * θ_s, T_c=T_a + P * θ_c + P * θ_s, T_s=T_a + P * θ_s, τ=C * θ_s)
+S["cp.heatpipe/0"] = lambda L, r, A, K, φ: (lambda p, h: (lambda Q: dict(p=p, h=h, Q=Q, k=Q * L / 2000 / A))(max(0, p - h) * 960 * K * A / 2.8e-4 / L * 2.26e6))(2 * 0.06 / r, 960 * sc.g * L * sin(φ))
+S["me.peltier/0"] = lambda I, α, R, K, T_c, T_h: (lambda q: dict(Q_c=q(I), P=I * (I * R + α * (T_h - T_c)), Q_h=α * I * T_h + I * I * R / 2 - K * (T_h - T_c), I_m=optimize.brentq(lambda x: (q(x + 1e-3) - q(x - 1e-3)), 0, 1e4)))(lambda x: α * x * T_c - x * x * R / 2 - K * (T_h - T_c))
+S["sn.lvdt/0"] = lambda x, U, S, f: dict(U_o=S * U * x, U_1=U * 0.6 + S * U * x / 2, U_2=U * 0.6 - S * U * x / 2)
+S["sn.encoder/0"] = lambda N, n, T: dict(q=4 * N, Δθ=pi / 2 / N, f=abs(n) * N, Δn=1 / 4 / N / T)
+S["sn.inclinometer/0"] = lambda θ, a: (lambda m: dict(a_x=sc.g * sin(θ) + a, a_z=sc.g * cos(θ), θ_m=m, ε=m - θ))(np.angle(sc.g * cos(θ) + 1j * (sc.g * sin(θ) + a)))
+S["sn.vibration/0"] = lambda f, x, S: (lambda w: dict(v=w * x, v_e=w * x / sqrt(2), a=w * w * x, U=S * w * w * x))(2 * pi * f)
+S["sn.flow/0"] = lambda q, K, t, d: dict(f=K * q, N=K * q * t, V=q * t, v=q / (pi * (d / 2) ** 2))
+S["sn.strain/1"] = lambda F, A, E, k, U: (lambda e: dict(ε=e, δ=k * e, U_m=U * ((1 + k * e) / (2 + k * e) - 0.5)))(F / A / E)
+S["sn.loadcell/0"] = lambda m, M, S, U, n, G: dict(F=m * sc.g, U_o=S * U * m / M, Δm=M / S / G / 2**n)
+S["sn.bolometer/0"] = lambda P, η, G, C, f, α, U: (lambda d: dict(τ=C / G, ΔT=d, ΔU=U * α * d / 2))(abs(η * P / (G + 2j * pi * f * C)))
+S["sn.magnetometer/0"] = lambda ψ, B, I, b_x, b_y: (lambda z: dict(B_h=B * cos(I), B_x=z.real, B_y=z.imag, ψ_m=float(np.angle(np.conj(z)) % (2 * pi))))(B * cos(I) * np.exp(-1j * ψ) + b_x + 1j * b_y)
+S["sn.image/0"] = lambda E, λ, a, t, q, W, σ: (lambda n0: (lambda n: dict(n_0=n0, n=n, S=n / sqrt(n + σ * σ), D=20 * log10(W / σ)))(min(n0, W)))(q * E * a * a * t / (sc.h * sc.c / λ))
+S["sn.proximity/0"] = lambda s_n, k, x, h: dict(s_1=k * s_n, s_2=k * s_n * (1 + h))
+S["sn.level/0"] = lambda h, H, ρ, C_0, ε: dict(p=ρ * sc.g * h, t=2 * (H - h) / 343, C=C_0 * (H - h) + C_0 * ε * h)
+S["sn.current/0"] = lambda I, R_s, S, U_0, u: dict(U_s=I * R_s, P_s=I * I * R_s, U_H=U_0 + S * I, δ=u / S)
+S["sn.ph/0"] = lambda p, T, k: (lambda s_: dict(s=s_, U=s_ * (7 - p), c=10.0**-p))(k * sc.k * T / sc.e * log(10))
+S["sn.pulse/0"] = lambda n, P_0, m, f_s: dict(T=60 / n, i=m * P_0, k=f_s * 60 / n)
+S["cn.dsub/0"] = lambda n, U: dict(m=abs(U) - 3)
+S["cn.trs/0"] = lambda s, n, C: dict(k_1=s / n if n else float("inf"), U_o=2 * s, r=n * 10 ** (-C / 20))
+S["cn.rfcoax/0"] = lambda D, d, ε_r, Z_L: (lambda Z: dict(Z_0=Z, Γ=(Z_L / Z - 1) / (Z_L / Z + 1), p=((Z_L / Z - 1) / (Z_L / Z + 1)) ** 2))(sqrt((sc.mu_0 / 2 / pi * log(D / d)) / (2 * pi * sc.epsilon_0 * ε_r / log(D / d))))
+S["cn.pinheader/0"] = lambda I, n, R_c, U: dict(i=I / n, ΔU=2 * I * R_c / n, P=2 * I * I * R_c / n, l=2 * n * 2.54e-3)
+S["cn.modular/0"] = lambda n, b: dict(m={1: 2, 2: 1, 3: 6, 6: 3, 4: 5, 5: 4, 7: 8, 8: 7}[int(n)])
+S["cn.socket/0"] = lambda R_c, L, I, ΔI, Δt: dict(U_R=I * R_c, U_L=L * ΔI / Δt)
+S["cn.ribbon/0"] = lambda L, c, R, ΔU, Δt, g: (lambda u: dict(C_m=L * c, U_n=u, U_g=g * u, t_d=1.5 * L / sc.c))(integrate.quad(lambda x: ΔU / Δt * exp(-x / (R * L * c)), 0, min(Δt, 60 * R * L * c))[0])
+S["cp.digipot/0"] = lambda D, R, R_w, U: dict(R_b=R * D / 256 + R_w, U_w=U * D / 256, ΔU=U / 256)
+S["an.tda2050/0"] = lambda U_s, R_L, ΔU, G: (lambda a: dict(P=a * a / 2 / R_L, P_c=1.28 * a * a / 2 / R_L, P_d=-optimize.minimize_scalar(lambda x: -(2 * U_s * x / pi / R_L - x * x / 2 / R_L), bounds=(0, U_s), method="bounded", options=dict(xatol=1e-10)).fun, U_i=a / G))(U_s - ΔU)
+S["an.switchedcap/0"] = lambda f_k, C_1, C_2, N: dict(R_e=1 / f_k / C_1, f_1=1 / (2 * pi * (1 / f_k / C_1) * C_2), f_c=f_k / N, f_a=f_k / 2)
+S["cp.isolator/0"] = lambda f_b, t_p, t_w, C, U: dict(T=1e-6 / f_b, q=t_w * f_b * 1e6, I=2 * pi * 50 * C * U)
 
 
 def main(src, dst):

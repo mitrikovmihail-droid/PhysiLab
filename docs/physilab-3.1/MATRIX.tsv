@@ -273,57 +273,57 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 272	U	Компоненти	Двуполюсен превключвател (DPDT)	IMPLEMENTED_VERIFIED	ps.dpdt	lib/catalog/v31_parts2.dart	no	yes	no		
 273	P	Компоненти	Въртящ превключвател	IMPLEMENTED_VERIFIED	ps.rotary	lib/catalog/v31_parts2.dart	yes	no	no		
 274	U	Компоненти	Плъзгащ ключ	IMPLEMENTED_VERIFIED	ps.slide	lib/catalog/v31_parts2.dart	no	yes	no		
-275	U	Компоненти	DIP ключ	NOT_STARTED			todo	todo	todo		
-276	U	Компоненти	Клавиатура 4×4	NOT_STARTED			todo	todo	todo		
-277	U	Компоненти	Краен изключвател	NOT_STARTED			todo	todo	todo		
-278	P	Компоненти	Живачен ключ	NOT_STARTED			todo	todo	todo		
-279	U	Компоненти	Центробежен ключ	NOT_STARTED			todo	todo	todo		
-280	U	Компоненти	Крачен ключ	NOT_STARTED			todo	todo	todo		
-281	U	Компоненти	Ножов ключ	NOT_STARTED			todo	todo	todo		
-282	U	Компоненти	Термостат	NOT_STARTED			todo	todo	todo		
-283	U	Компоненти	Хумидостат	NOT_STARTED			todo	todo	todo		
-284	U	Компоненти	Реле за време	NOT_STARTED			todo	todo	todo		
-285	C	Компоненти	Полупроводниково реле (SSR)	NOT_STARTED			todo	todo	todo		
-286	P	Компоненти	Превключвател на захранването (ATS)	NOT_STARTED			todo	todo	todo		
-287	U	Компоненти	Магнитен пускател	NOT_STARTED			todo	todo	todo		
-288	U	Компоненти	Програматор с гърбици	NOT_STARTED			todo	todo	todo		
-289	U	Компоненти	Активен зумер	NOT_STARTED			todo	todo	todo		
-290	P	Компоненти	Ултразвуков двигател	NOT_STARTED			todo	todo	todo		
-291	P	Компоненти	Вентилатор	NOT_STARTED			todo	todo	todo		
-292	U	Компоненти	Радиатор	NOT_STARTED			todo	todo	todo		
-293	P	Компоненти	Топлинна тръба	NOT_STARTED			todo	todo	todo		
-294	U	Компоненти	Модул на Пелтие	NOT_STARTED			todo	todo	todo		
-295	U	Компоненти	Линеен диференциален трансформатор (LVDT)	NOT_STARTED			todo	todo	todo		
-296	U	Компоненти	Въртящ енкодер	NOT_STARTED			todo	todo	todo		
-297	U	Компоненти	Инклинометър	NOT_STARTED			todo	todo	todo		
-298	P	Компоненти	Датчик за вибрации	NOT_STARTED			todo	todo	todo		
-299	P	Компоненти	Дебитомер	NOT_STARTED			todo	todo	todo		
-300	U	Компоненти	Тензорезистор	NOT_STARTED			todo	todo	todo		
-301	U	Компоненти	Датчик за сила (тензоклетка)	NOT_STARTED			todo	todo	todo		
-302	U	Компоненти	Болометър	NOT_STARTED			todo	todo	todo		
-303	U	Компоненти	Магнитометър	NOT_STARTED			todo	todo	todo		
-304	P	Компоненти	Датчик за изображение	NOT_STARTED			todo	todo	todo		
-305	P	Компоненти	Датчик за близост	NOT_STARTED			todo	todo	todo		
-306	P	Компоненти	Датчик за ниво	NOT_STARTED			todo	todo	todo		
-307	P	Компоненти	Датчик за ток	NOT_STARTED			todo	todo	todo		
-308	U	Компоненти	Датчик за pH	NOT_STARTED			todo	todo	todo		
-309	P	Компоненти	Биометричен датчик	NOT_STARTED			todo	todo	todo		
-310	U	Компоненти	Клеморед	NOT_STARTED			todo	todo	todo		
-311	P	Компоненти	USB съединител	NOT_STARTED			todo	todo	todo		
-312	C	Компоненти	D-Sub съединител	NOT_STARTED			todo	todo	todo		
-313	U	Компоненти	Аудио жак TS/TRS	NOT_STARTED			todo	todo	todo		
-314	U	Компоненти	Коаксиален ВЧ съединител	NOT_STARTED			todo	todo	todo		
-315	U	Компоненти	Щифтова рейка	NOT_STARTED			todo	todo	todo		
-316	U	Компоненти	Захранващ жак	NOT_STARTED			todo	todo	todo		
-317	C	Компоненти	Модулен съединител (RJ45)	NOT_STARTED			todo	todo	todo		
-318	U	Компоненти	Цокъл за интегрална схема	NOT_STARTED			todo	todo	todo		
-319	U	Компоненти	Екраниран кабел	NOT_STARTED			todo	todo	todo		
-320	U	Компоненти	Плосък лентов кабел	NOT_STARTED			todo	todo	todo		
-321	P	Компоненти	Цифров потенциометър	NOT_STARTED			todo	todo	todo		
-322	C	Компоненти	TDA2050	NOT_STARTED			todo	todo	todo		
-323	P	Компоненти	Драйвер за двигател	NOT_STARTED			todo	todo	todo		
-324	P	Компоненти	Активен филтър в корпус	NOT_STARTED			todo	todo	todo		
-325	P	Компоненти	Цифров изолатор	NOT_STARTED			todo	todo	todo		
+275	U	Компоненти	DIP ключ	IMPLEMENTED_VERIFIED	ps.dip	lib/catalog/v31_parts3.dart	yes	no	no		
+276	U	Компоненти	Клавиатура 4×4	IMPLEMENTED_VERIFIED	ps.keypad	lib/catalog/v31_parts3.dart	yes	no	no		
+277	U	Компоненти	Краен изключвател	IMPLEMENTED_VERIFIED	ps.limit	lib/catalog/v31_parts3.dart	yes	no	no		
+278	P	Компоненти	Живачен ключ	IMPLEMENTED_VERIFIED	ps.mercury	lib/catalog/v31_parts3.dart	yes	no	no	Само виртуална сцена	
+279	U	Компоненти	Центробежен ключ	IMPLEMENTED_VERIFIED	ps.centrifugal	lib/catalog/v31_parts3.dart	yes	no	no		
+280	U	Компоненти	Крачен ключ	IMPLEMENTED_VERIFIED	ps.pedal	lib/catalog/v31_parts3.dart	yes	no	no		
+281	U	Компоненти	Ножов ключ	IMPLEMENTED_VERIFIED	ps.knife	lib/catalog/v31_parts3.dart	no	yes	no		
+282	U	Компоненти	Термостат	IMPLEMENTED_VERIFIED	ps.thermostat	lib/catalog/v31_parts3.dart	yes	no	no		
+283	U	Компоненти	Хумидостат	IMPLEMENTED_VERIFIED	ps.humidistat	lib/catalog/v31_parts3.dart	yes	no	no		
+284	U	Компоненти	Реле за време	IMPLEMENTED_VERIFIED	ps.timerelay	lib/catalog/v31_parts3.dart	yes	no	no		
+285	C	Компоненти	Полупроводниково реле (SSR)	IMPLEMENTED_VERIFIED	ps.ssr	lib/catalog/v31_parts3.dart	no	yes	no	Отделни схеми за AC (триак) и DC (MOSFET); оптичната изолация не се симулира	
+286	P	Компоненти	Превключвател на захранването (ATS)	IMPLEMENTED_VERIFIED	ps.ats	lib/catalog/v31_parts3.dart	yes	no	no	Примерни времена	
+287	U	Компоненти	Магнитен пускател	IMPLEMENTED_VERIFIED	ps.starter	lib/catalog/v31_parts3.dart	yes	no	no	Обобщена крива на нагряване	
+288	U	Компоненти	Програматор с гърбици	IMPLEMENTED_VERIFIED	ps.camtimer	lib/catalog/v31_parts3.dart	yes	no	no		
+289	U	Компоненти	Активен зумер	IMPLEMENTED_VERIFIED	me.buzzer	lib/catalog/v31_parts3.dart	yes	no	no		
+290	P	Компоненти	Ултразвуков двигател	IMPLEMENTED_VERIFIED	me.ultrasonicmotor	lib/catalog/v31_parts3.dart	yes	no	no	Без приплъзване	
+291	P	Компоненти	Вентилатор	IMPLEMENTED_VERIFIED	me.fan	lib/catalog/v31_parts3.dart	yes	no	no	Приближени криви	
+292	U	Компоненти	Радиатор	IMPLEMENTED_VERIFIED	cp.heatsink	lib/catalog/v31_parts3.dart	yes	no	no		
+293	P	Компоненти	Топлинна тръба	IMPLEMENTED_VERIFIED	cp.heatpipe	lib/catalog/v31_parts3.dart	yes	no	no	Само капилярна граница за вода	
+294	U	Компоненти	Модул на Пелтие	IMPLEMENTED_VERIFIED	me.peltier	lib/catalog/v31_parts3.dart	yes	no	no		
+295	U	Компоненти	Линеен диференциален трансформатор (LVDT)	IMPLEMENTED_VERIFIED	sn.lvdt	lib/catalog/v31_parts3.dart	yes	no	no		
+296	U	Компоненти	Въртящ енкодер	IMPLEMENTED_VERIFIED	sn.encoder	lib/catalog/v31_parts3.dart	yes	no	no		
+297	U	Компоненти	Инклинометър	IMPLEMENTED_VERIFIED	sn.inclinometer	lib/catalog/v31_parts3.dart	yes	no	no		
+298	P	Компоненти	Датчик за вибрации	IMPLEMENTED_VERIFIED	sn.vibration	lib/catalog/v31_parts3.dart	yes	no	no		
+299	P	Компоненти	Дебитомер	IMPLEMENTED_VERIFIED	sn.flow	lib/catalog/v31_parts3.dart	yes	no	no		
+300	U	Компоненти	Тензорезистор	IMPLEMENTED_VERIFIED	sn.strain	lib/catalog/v31_parts3.dart	yes	yes	no		
+301	U	Компоненти	Датчик за сила (тензоклетка)	IMPLEMENTED_VERIFIED	sn.loadcell	lib/catalog/v31_parts3.dart	yes	no	no		
+302	U	Компоненти	Болометър	IMPLEMENTED_VERIFIED	sn.bolometer	lib/catalog/v31_parts3.dart	yes	no	no		
+303	U	Компоненти	Магнитометър	IMPLEMENTED_VERIFIED	sn.magnetometer	lib/catalog/v31_parts3.dart	yes	no	no		
+304	P	Компоненти	Датчик за изображение	IMPLEMENTED_VERIFIED	sn.image	lib/catalog/v31_parts3.dart	yes	no	no		
+305	P	Компоненти	Датчик за близост	IMPLEMENTED_VERIFIED	sn.proximity	lib/catalog/v31_parts3.dart	yes	no	no	Качествени множители на материала	
+306	P	Компоненти	Датчик за ниво	IMPLEMENTED_VERIFIED	sn.level	lib/catalog/v31_parts3.dart	yes	no	no		
+307	P	Компоненти	Датчик за ток	IMPLEMENTED_VERIFIED	sn.current	lib/catalog/v31_parts3.dart	yes	no	no		
+308	U	Компоненти	Датчик за pH	IMPLEMENTED_VERIFIED	sn.ph	lib/catalog/v31_parts3.dart	yes	no	no		
+309	P	Компоненти	Биометричен датчик	IMPLEMENTED_VERIFIED	sn.pulse	lib/catalog/v31_parts3.dart	yes	no	no	Само принцип на PPG, без медицинска точност	
+310	U	Компоненти	Клеморед	IMPLEMENTED_VERIFIED	cn.terminal	lib/catalog/v31_parts3.dart	no	yes	no		
+311	P	Компоненти	USB съединител	IMPLEMENTED_VERIFIED	cn.usb	lib/catalog/v31_parts3.dart	no	yes	no		
+312	C	Компоненти	D-Sub съединител	IMPLEMENTED_VERIFIED	cn.dsub	lib/catalog/v31_parts3.dart	yes	no	no	DE-9 е отделен от общото име D-Sub	
+313	U	Компоненти	Аудио жак TS/TRS	IMPLEMENTED_VERIFIED	cn.trs	lib/catalog/v31_parts3.dart	yes	no	no		
+314	U	Компоненти	Коаксиален ВЧ съединител	IMPLEMENTED_VERIFIED	cn.rfcoax	lib/catalog/v31_parts3.dart	yes	no	no		
+315	U	Компоненти	Щифтова рейка	IMPLEMENTED_VERIFIED	cn.pinheader	lib/catalog/v31_parts3.dart	yes	no	no		
+316	U	Компоненти	Захранващ жак	IMPLEMENTED_VERIFIED	cn.barrel	lib/catalog/v31_parts3.dart	no	yes	no		
+317	C	Компоненти	Модулен съединител (RJ45)	IMPLEMENTED_VERIFIED	cn.modular	lib/catalog/v31_parts3.dart	yes	no	no	Обяснено 8P8C и разговорното RJ45	
+318	U	Компоненти	Цокъл за интегрална схема	IMPLEMENTED_VERIFIED	cn.socket	lib/catalog/v31_parts3.dart	yes	no	no		
+319	U	Компоненти	Екраниран кабел	IMPLEMENTED_VERIFIED	cn.shield	lib/catalog/v31_parts3.dart	no	yes	no		
+320	U	Компоненти	Плосък лентов кабел	IMPLEMENTED_VERIFIED	cn.ribbon	lib/catalog/v31_parts3.dart	yes	no	no		
+321	P	Компоненти	Цифров потенциометър	IMPLEMENTED_VERIFIED	cp.digipot	lib/catalog/v31_parts3.dart	yes	no	no		
+322	C	Компоненти	TDA2050	IMPLEMENTED_VERIFIED	an.tda2050	lib/catalog/v31_parts3.dart	yes	no	no	32 W само при 8 ома, ±22 V и THD 10 %	
+323	P	Компоненти	Драйвер за двигател	IMPLEMENTED_VERIFIED	pw.motordriver	lib/catalog/v31_parts3.dart	no	yes	no		
+324	P	Компоненти	Активен филтър в корпус	IMPLEMENTED_VERIFIED	an.switchedcap	lib/catalog/v31_parts3.dart	yes	no	no		
+325	P	Компоненти	Цифров изолатор	IMPLEMENTED_VERIFIED	cp.isolator	lib/catalog/v31_parts3.dart	yes	no	no		
 326	D	Цифрова електроника	74HC03	NOT_STARTED			todo	todo	todo		
 327	D	Цифрова електроника	74HC05	NOT_STARTED			todo	todo	todo		
 328	D	Цифрова електроника	74HC11	NOT_STARTED			todo	todo	todo		

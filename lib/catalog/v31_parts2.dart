@@ -6,7 +6,7 @@ const _tube = 'Идеализиран модел; реалните криви с
 const _hv = 'Само виртуална демонстрация: високото напрежение е смъртоносно.|Virtual demonstration only: high voltage is lethal.';
 const _data = 'Точните стойности са от документацията на конкретния тип.|Exact values come from the data sheet of the specific type.';
 
-double _child(double a, double d, double u) => u <= 0 ? 0 : 2.33403e-6 * a * pow(u, 1.5) / (d * d);
+double _child(double a, double d, double u) => u <= 0 ? 0 : 2.3339519385e-6 * a * pow(u, 1.5) / (d * d);
 double _p15(double x) => x <= 0 ? 0 : pow(x, 1.5) * 1.0;
 
 /// PhysiLab 3.1 · предложения 237–274: електронни лампи, дисплеи, източници и защити.
