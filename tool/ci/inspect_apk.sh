@@ -11,9 +11,13 @@ echo "$info" | grep -q "^application-label:'PhysiLab'"
 extra=$(echo "$info" | grep "^uses-permission" | grep -v "com.mitrikov.physilab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" || true)
 if [ -n "$extra" ]; then echo "Ненужно разрешение: $extra"; exit 1; fi
 echo "Няма искани разрешения към устройството."
-"$tools/apksigner" verify --print-certs "$apk" | head -3
+certs=$("$tools/apksigner" verify --verbose --print-certs "$apk")
+grep -E "^Verified using v[23] scheme|^Number of signers|certificate (DN|SHA-256 digest)" <<< "$certs"
+# Само постоянният сертификат: с друг подпис Android отказва обновяването.
+pin=$(tr -d '[:space:]' < "$(dirname "$0")/../../android/release-certificate.sha256")
+[[ ${#pin} == 64 && "$(sed -n 's/.*certificate SHA-256 digest: //p' <<< "$certs" | sort -u)" == "$pin" ]] || { echo "APK не е подписан с постоянния ключ"; exit 1; }
 {
-  echo "### PhysiLab.apk"
+  echo "### $(basename "$apk")"
   echo "- Размер: $(stat -c %s "$apk" | awk '{printf "%.1f MB", $1/1048576}')"
   echo "- SHA-256: \`$(sha256sum "$apk" | cut -d' ' -f1)\`"
 } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"

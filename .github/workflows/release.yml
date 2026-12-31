@@ -1,0 +1,90 @@
+# Подписан PhysiLab.apk за инсталиране и обновяване.
+# Тръгва при качване в release клона или ръчно за него. Няма pull_request: чужд код не достига до ключа.
+name: PhysiLab release
+
+on:
+  push:
+    branches: [release/physilab-android]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Изданията са едно след друго, за да расте versionCode по реда на публикуване.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  key:
+    name: Постоянен ключ
+    if: github.ref == 'refs/heads/release/physilab-android'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: tool/ci/check_key.sh
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+  # Извиква се без secrets: проверките не виждат ключа.
+  checks:
+    name: Проверки
+    needs: key
+    uses: ./.github/workflows/build.yml
+
+  apk:
+    name: PhysiLab.apk
+    needs: checks
+    if: github.ref == 'refs/heads/release/physilab-android'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: tool/ci/flutter.sh
+      - run: flutter pub get --enforce-lockfile
+      - name: Предишно издание
+        run: tool/ci/previous_apk.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Изграждане и подписване
+        run: tool/ci/build_release.sh dist/previous.apk
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Разрешения, подпис и размер
+        run: |
+          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY=/dev/null tool/ci/inspect_apk.sh dist/previous.apk
+          tool/ci/inspect_apk.sh dist/PhysiLab.apk
+      - run: tool/ci/emulator.sh 34 google_apis
+      - name: Инсталиране и стартиране без мрежа
+        run: tool/ci/smoke.sh dist/PhysiLab.apk
+      - name: Обновяване със запазени данни
+        run: tool/ci/upgrade.py dist/previous.apk dist/PhysiLab.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/PhysiLab.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ekran-ot-android
+          path: dist/*.png
+          retention-days: 90

@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Постоянен подпис на release. Стойностите идват само от средата и не се пишат в проекта.
+// Липсва ли някоя, изграждането спира: преминаване към тестовия Debug ключ няма.
+val signingEnv =
+    listOf("ANDROID_KEYSTORE_PATH", "ANDROID_STORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD")
+        .associateWith { providers.environmentVariable(it).orNull.orEmpty() }
+
 android {
     namespace = "com.mitrikov.physilab"
     compileSdk = flutter.compileSdkVersion
@@ -35,12 +41,30 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = signingEnv.getValue("ANDROID_KEYSTORE_PATH").takeIf { it.isNotBlank() }?.let { file(it) }
+            storePassword = signingEnv.getValue("ANDROID_STORE_PASSWORD")
+            keyAlias = signingEnv.getValue("ANDROID_KEY_ALIAS")
+            keyPassword = signingEnv.getValue("ANDROID_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
-            // Тестово подписване: APK файлът се инсталира ръчно, но не е за Google Play.
-            // За публикуване се създава собствен ключ (вж. BUILD_GUIDE.md).
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    if (allTasks.none { it.project == project && it.name == "preReleaseBuild" }) return@whenReady
+    val missing = signingEnv.filterValues { it.isBlank() }.keys
+    if (missing.isNotEmpty()) {
+        throw GradleException("PhysiLab: няма постоянен ключ за подпис. Липсват: ${missing.joinToString()}. Вижте docs/RELEASE_ANDROID.md.")
+    }
+    if (!file(signingEnv.getValue("ANDROID_KEYSTORE_PATH")).isFile) {
+        throw GradleException("PhysiLab: ANDROID_KEYSTORE_PATH не сочи към съществуващ файл. Вижте docs/RELEASE_ANDROID.md.")
     }
 }
 
