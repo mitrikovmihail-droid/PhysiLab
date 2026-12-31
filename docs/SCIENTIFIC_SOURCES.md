@@ -41,10 +41,10 @@
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 36 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 36 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 34 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 65 записа |
-| `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 57 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 285 записа |
-| `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 3 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 66 записа |
+| `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 58 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 288 записа |
+| `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 4 записа |
 | `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 7 записа |
 | `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 2 записа |
 | `lm358` | Texas Instruments, Industry-Standard Dual Operational Amplifiers datasheet (SLOS068AB, 2024) | 1 записа |
@@ -53,13 +53,13 @@
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | 3 записа |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 31 записа |
-| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 132 записа |
+| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 133 записа |
 | `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 39 записа |
-| `haykin` | S. Haykin, Communication Systems, 4th ed. | 55 записа |
+| `haykin` | S. Haykin, Communication Systems, 4th ed. | 56 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
 | `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
 | `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 25 записа |
-| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 29 записа |
+| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 30 записа |
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 6 записа |
@@ -82,7 +82,7 @@
 | `iec60479` | IEC 60479-1, Effects of current on human beings and livestock | 2 записа |
 | `spangenberg` | K. R. Spangenberg, Vacuum Tubes, McGraw-Hill, 1948 | 11 записа |
 | `larminie` | J. Larminie, A. Dicks, Fuel Cell Systems Explained, 2nd ed. | 1 записа |
-| `incropera` | T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer (Incropera), 7th ed. | 7 записа |
+| `incropera` | T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer (Incropera), 7th ed. | 8 записа |
 | `ul1699` | UL 1699, Arc-Fault Circuit-Interrupters | 1 записа |
 | `usbc` | USB-IF, USB Type-C Cable and Connector Specification | 1 записа |
 | `tia568` | ANSI/TIA-568, Balanced Twisted-Pair Telecommunications Cabling | 1 записа |
@@ -102,5 +102,6 @@
 | `mackay` | D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms | 1 записа |
 | `tanenbaum` | A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed. | 4 записа |
 | `kleinrock` | L. Kleinrock, Queueing Systems, Vol. 1: Theory | 8 записа |
-| `saleh` | B. E. A. Saleh, M. C. Teich, Fundamentals of Photonics, 3rd ed. | 1 записа |
+| `saleh` | B. E. A. Saleh, M. C. Teich, Fundamentals of Photonics, 3rd ed. | 2 записа |
+| `ipc2221` | IPC-2221, Generic Standard on Printed Board Design | 1 записа |
 | `planck18` | Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020 | 3 записа |

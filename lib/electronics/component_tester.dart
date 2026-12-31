@@ -7,6 +7,7 @@ import '../core/constants.dart';
 import '../core/format.dart';
 import '../core/linalg.dart';
 import '../core/tx.dart';
+import 'parts.dart';
 import 'schematic.dart';
 
 enum TestKind { resistor, capacitor, inductor, diode, npn, pnp, nmos, pmos, njfet, open, shorted, unknown }
@@ -33,6 +34,11 @@ class TestReport {
 class ComponentTester {
   ComponentTester(this.part);
   final Part part;
+  static const unknown = TestReport(TestKind.unknown, Tx('Компонентът не може да бъде разпознат.', 'The part could not be identified.'));
+  static bool supports(PartType t) =>
+      const {PartGroup.passive, PartGroup.semiconductor, PartGroup.protection}.contains(t.group) &&
+      !t.source &&
+      (t.pins.length == 2 || t.pins.length == 3);
   static const testCurrent = 1e-3, compliance = 6.0;
 
   static TestReport run(Part p) {
@@ -46,7 +52,7 @@ class ComponentTester {
         ),
       };
     } on CircuitError {
-      return const TestReport(TestKind.unknown, Tx('Компонентът не може да бъде разпознат.', 'The part could not be identified.'));
+      return unknown;
     }
   }
 
@@ -93,22 +99,38 @@ class ComponentTester {
   TestReport _two() {
     final f = _drop(0, 1, testCurrent), r = _drop(1, 0, testCurrent), open = compliance * .99;
     if ((f - r).abs() < 1e-6 * compliance) {
-      final z = _z(1000), hi = _z(1e5);
+      Complex? z, hi;
+      var w = 2e3 * math.pi;
+      try {
+        z = _z(1000);
+        hi = _z(1e5);
+        // Голям кондензатор се мери при по-ниска честота, под влиянието на ESR.
+        while (f > open && w > .001 && z!.im < 0 && -z.im < z.re) {
+          w /= 10;
+          z = _z(w / (2 * math.pi));
+        }
+      } on CircuitError {
+        z = null; // нелинеен модел: остава измерването с постоянен ток
+      }
       if (f > open) {
         // Постоянният ток не минава: кондензатор или прекъсване.
-        if (z.abs > 1e11) return const TestReport(TestKind.open, Tx('Прекъсване', 'Open circuit'));
-        final w = 2e3 * math.pi, y = const Complex(1) / z;
+        if (z == null) return unknown;
+        if (!z.abs.isFinite || z.abs > 1e11) return const TestReport(TestKind.open, Tx('Прекъсване', 'Open circuit'));
+        final y = const Complex(1) / z;
         if (y.im > y.re.abs()) {
           return TestReport(TestKind.capacitor, const Tx('Кондензатор', 'Capacitor'), [
-            ('C', y.im / w, 'F'), ('ESR', math.max(0, hi.re), 'Ω'), if (y.re > 1e-12) ('R_p', 1 / y.re, 'Ω'), //
+            ('C', y.im / w, 'F'), ('ESR', math.max(0, hi!.re), 'Ω'), if (y.re > 1e-12) ('R_p', 1 / y.re, 'Ω'), //
           ]);
         }
+        // Под 5 kΩ токът 1 mA щеше да мине: това е активен компонент.
+        if (z.re < 5000) return unknown;
         return TestReport(TestKind.resistor, const Tx('Резистор с голямо съпротивление', 'High-value resistor'), [('R', z.re, 'Ω')]);
       }
       final rdc = f / testCurrent;
-      if (z.im > .02 * z.re.abs() && z.im > 1e-4) {
+      if (z != null && z.im > .02 * z.re.abs() && z.im > 1e-4) {
         return TestReport(TestKind.inductor, const Tx('Бобина', 'Inductor'), [('L', z.im / (2e3 * math.pi), 'H'), ('r', rdc, 'Ω')]);
       }
+      if (rdc < 0 || z == null && rdc < .02) return unknown;
       if (rdc < .02) return TestReport(TestKind.shorted, const Tx('Късо съединение', 'Short circuit'), [('R', rdc, 'Ω')]);
       return TestReport(TestKind.resistor, const Tx('Резистор', 'Resistor'), [('R', rdc, 'Ω')]);
     }
@@ -195,7 +217,7 @@ class ComponentTester {
         );
       }
     }
-    return const TestReport(TestKind.unknown, Tx('Компонентът не може да бъде разпознат.', 'The part could not be identified.'));
+    return unknown;
   }
 
   /// Ток, влизащ в извод [pin], при зададени потенциали.

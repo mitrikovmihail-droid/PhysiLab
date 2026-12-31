@@ -36,6 +36,8 @@ class NetList {
   }
 }
 
+String _bg(double v, int n) => v.toStringAsFixed(n).replaceAll('.', ',');
+
 class BoardError implements Exception {
   BoardError(this.text);
   final Tx text;
@@ -451,9 +453,7 @@ class Pcb {
       }
     }
     if (worst < clearance - 1e-9) {
-      out.add(
-        DrcIssue(Tx('Разстоянието между възлите е ${worst.toStringAsFixed(2)} mm.', 'The spacing between nets is ${worst.toStringAsFixed(2)} mm.')),
-      );
+      out.add(DrcIssue(Tx('Разстоянието между възлите е ${_bg(worst, 2)} mm.', 'The spacing between nets is ${worst.toStringAsFixed(2)} mm.')));
     }
     for (final e in current.entries) {
       final need = widthFor(e.value);
@@ -461,7 +461,7 @@ class Pcb {
         out.add(
           DrcIssue(
             Tx(
-              'Възел ${e.key}: при ${e.value.toStringAsFixed(2)} A пистата трябва да е поне ${need.toStringAsFixed(1)} mm.', //
+              'Възел ${e.key}: при ${_bg(e.value, 2)} A пистата трябва да е поне ${_bg(need, 1)} mm.', //
               'Net ${e.key}: at ${e.value.toStringAsFixed(2)} A the track should be at least ${need.toStringAsFixed(1)} mm.',
             ),
             error: false,

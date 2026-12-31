@@ -84,6 +84,7 @@ const sources = <String, String>{
   'tanenbaum': 'A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed.',
   'kleinrock': 'L. Kleinrock, Queueing Systems, Vol. 1: Theory',
   'saleh': 'B. E. A. Saleh, M. C. Teich, Fundamentals of Photonics, 3rd ed.',
+  'ipc2221': 'IPC-2221, Generic Standard on Printed Board Design',
   'planck18': 'Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020',
 };
 

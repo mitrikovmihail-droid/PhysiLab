@@ -545,15 +545,15 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 544	U	Телекомуникации	Закон на Литъл	IMPLEMENTED_VERIFIED	tc.little	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
 545	U	Виртуална лаборатория	Лабораторно захранване	IMPLEMENTED_VERIFIED	mt.labsupply	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 546	U	Виртуална лаборатория	Електронен товар	IMPLEMENTED_VERIFIED	mt.eload	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
-547	P	Виртуална лаборатория	Тестер за компоненти	NOT_STARTED			todo	todo	todo		
+547	P	Виртуална лаборатория	Тестер за компоненти	IMPLEMENTED_VERIFIED	mt.tester	lib/catalog/v31_lab2.dart	yes	yes	no	тиристори, варистори и прагове над 6 V не се разпознават	
 548	U	Виртуална лаборатория	Декадна кутия	IMPLEMENTED_VERIFIED	mt.decade	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 549	P	Виртуална лаборатория	Мегаомметър	IMPLEMENTED_VERIFIED	mt.megohm	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	няма абсорбционен ток	
 550	P	Виртуална лаборатория	Тестер за батерии	IMPLEMENTED_VERIFIED	mt.battery	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
-551	U	Виртуална лаборатория	Регистратор на данни	NOT_STARTED			todo	todo	todo		
+551	U	Виртуална лаборатория	Регистратор на данни	IMPLEMENTED_VERIFIED	mt.logger	lib/catalog/v31_lab2.dart	yes	yes	no	времето е симулирано; до 2000 реда	
 552	U	Виртуална лаборатория	Източник–измервател (SMU)	IMPLEMENTED_VERIFIED	mt.smu	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
-553	P	Виртуална лаборатория	Термокамера	NOT_STARTED			todo	todo	todo		
-554	U	Виртуална лаборатория	Векторен анализатор за ВЧ вериги	NOT_STARTED			todo	todo	todo		
-555	U	Виртуална лаборатория	Измервател на оптична мощност	NOT_STARTED			todo	todo	todo		
+553	P	Виртуална лаборатория	Термокамера	IMPLEMENTED_VERIFIED	mt.thermocam	lib/catalog/v31_lab2.dart	yes	yes	no	лабораторният изглед ползва приети Rθ и не е образ от камера	
+554	U	Виртуална лаборатория	Векторен анализатор за ВЧ вериги	IMPLEMENTED_VERIFIED	mt.vna	lib/catalog/v31_lab2.dart	yes	yes	no	идеални портове, без кабели и калибриране	
+555	U	Виртуална лаборатория	Измервател на оптична мощност	IMPLEMENTED_VERIFIED	mt.optpower	lib/catalog/v31_lab2.dart	yes	no	no	еднаква квантова ефективност за всички дължини на вълната	
 556	P	Виртуална лаборатория	Капацитет и време за възстановяване на p-n преход	IMPLEMENTED_VERIFIED	sm.recovery	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 557	P	Виртуална лаборатория	Ефект на Ърли и модел на Гумел–Пун	IMPLEMENTED_VERIFIED	sm.gummelpoon	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без съпротивления на изводите и пробив	
 558	P	Виртуална лаборатория	MOSFET от по-високо ниво	IMPLEMENTED_VERIFIED	sm.mosfetx	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	CGD е постоянен	
@@ -563,15 +563,15 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 562	P	Виртуална лаборатория	Токова и топлинна защита на стабилизатора	IMPLEMENTED_VERIFIED	pr.efuse	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 563	P	Виртуална лаборатория	Механично закъснение и дъга в контакти	IMPLEMENTED_VERIFIED	em.relaybounce	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без повторно запалване на дъгата	
 564	P	Виртуална лаборатория	Разрушаване на претоварен компонент	IMPLEMENTED_VERIFIED	ps.failure	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	учебни прагове	
-565	U	Виртуална лаборатория	AC анализ с няколко честоти	NOT_STARTED			todo	todo	todo		
-566	U	Виртуална лаборатория	Точен момент на превключване	NOT_STARTED			todo	todo	todo		
-567	U	Виртуална лаборатория	Чертане на цифрови проводници	NOT_STARTED			todo	todo	todo		
-568	U	Виртуална лаборатория	Разпространение на състояние X	NOT_STARTED			todo	todo	todo		
-569	P	Виртуална лаборатория	Символи по IEC 60617	NOT_STARTED			todo	todo	todo		
-570	U	Виртуална лаборатория	Изглед на макетна платка	NOT_STARTED			todo	todo	todo		
-571	P	Виртуална лаборатория	SPICE файл	NOT_STARTED			todo	todo	todo		
-572	P	Виртуална лаборатория	Четене на сензорите на телефона	NOT_STARTED			todo	todo	todo		
-573	U	Виртуална лаборатория	Изнасяне на измервания в CSV	NOT_STARTED			todo	todo	todo		
+565	U	Виртуална лаборатория	AC анализ с няколко честоти	IMPLEMENTED_VERIFIED	ac.multitone	lib/catalog/v31_lab2.dart	yes	yes	no	само линейни вериги	
+566	U	Виртуална лаборатория	Точен момент на превключване	IMPLEMENTED_VERIFIED	mt.event	lib/catalog/v31_lab2.dart	yes	yes	no	двойно пресичане в една стъпка може да се пропусне	
+567	U	Виртуална лаборатория	Чертане на цифрови проводници	IMPLEMENTED_VERIFIED	dg.xstate	lib/laboratory/logic_canvas.dart	yes	yes	no	мястото на проводниците е автоматично; местят се блоковете	
+568	U	Виртуална лаборатория	Разпространение на състояние X	IMPLEMENTED_VERIFIED	dg.xstate	lib/catalog/v31_lab2.dart	yes	yes	no	песимистично разпространение елемент по елемент	
+569	P	Виртуална лаборатория	Символи по IEC 60617	PARTIAL	wr.boards	lib/laboratory/lab_tools.dart	no	no	no	собствени символи в стила на IEC; текстът на стандарта е лицензиран	сверка на символите с лицензирано копие на IEC 60617
+570	U	Виртуална лаборатория	Изглед на макетна платка	IMPLEMENTED_VERIFIED	wr.boards	lib/catalog/v31_lab2.dart	yes	yes	no	условни корпуси; една платка с 63 реда	
+571	P	Виртуална лаборатория	SPICE файл	IMPLEMENTED_VERIFIED	wr.boards	lib/electronics/spice.dart	yes	yes	no	подмножество: R C L V I D Q M J E G .model; без подсхеми и библиотеки	
+572	P	Виртуална лаборатория	Четене на сензорите на телефона	PARTIAL	wr.boards	lib/laboratory/phone_sensors.dart	no	no	no	проверено само със симулирани събития	проверка на истински телефон и калибриране
+573	U	Виртуална лаборатория	Изнасяне на измервания в CSV	IMPLEMENTED_VERIFIED	mt.logger	lib/catalog/v31_lab2.dart	yes	yes	no	износ на каналите на осцилоскопа чрез системния диалог	
 574	U	Закони	Определение на π	IMPLEMENTED_VERIFIED	ma.pi	lib/catalog/v31_mechanics2.dart	yes	no	no		
 575	U	Закони	Оценка на π по Монте Карло	IMPLEMENTED_VERIFIED	ma.montecarlo	lib/catalog/v31_mechanics2.dart	yes	no	yes		
 576	OK	Закони	Точно π срещу 3,14	IMPLEMENTED_VERIFIED	ma.piapprox	lib/catalog/v31_mechanics2.dart	yes	no	no		
@@ -676,4 +676,4 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 675	U	Закони	Грешки от закръгляване	IMPLEMENTED_VERIFIED	ma.roundoff	lib/catalog/v31_numeric.dart	yes	no	no		
 676	U	Телекомуникации	Конволюция и импулсна характеристика	IMPLEMENTED_VERIFIED	tc.convolution	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
 677	U	Телекомуникации	Z-преобразуване	IMPLEMENTED_VERIFIED	tc.ztransform	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
-678	P	Виртуална лаборатория	Печатна платка	NOT_STARTED			todo	todo	todo		
+678	P	Виртуална лаборатория	Печатна платка	IMPLEMENTED_VERIFIED	wr.boards	lib/electronics/boards.dart	yes	yes	no	условни корпуси, без гаранция за производство	

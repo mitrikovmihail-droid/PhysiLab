@@ -2455,6 +2455,54 @@ def _nfc(f, I, N_1, N_2, a, b, d):
 S["ln.rfidnfc/0"] = _nfc
 
 
+# ── измервания и платки (3.1) ──
+def _tcam(T, T_r, ε, ε_s):
+    import numpy as _np
+    h_, c_, k_ = 6.62607015e-34, 299792458.0, 1.380649e-23
+    l = _np.linspace(7.5e-6, 13e-6, 4001)
+    def L(t):
+        y = 2 * h_ * c_**2 / l**5 / _np.expm1(h_ * c_ / (l * k_ * t))
+        return float(_np.sum((y[1:] + y[:-1]) / 2) * (l[1] - l[0]))
+    s = ε * L(T) + (1 - ε) * L(T_r)
+    own = (s - (1 - ε_s) * L(T_r)) / ε_s
+    r = {"L": L(T), "S": s}
+    if own <= L(100):
+        return r
+    a, b = 100.0, 2000.0
+    for _ in range(60):
+        m = (a + b) / 2
+        a, b = (m, b) if L(m) < own else (a, m)
+    return {**r, "T_k": a, "D": a - T}
+
+
+S["mt.thermocam/0"] = _tcam
+
+
+def _smith(R, X, Z_0):
+    g = (complex(R, X) - Z_0) / (complex(R, X) + Z_0)
+    return {"Γ_r": g.real, "Γ_i": g.imag, "Γ": abs(g), "P_r": abs(g) ** 2}
+
+
+S["mt.vna/1"] = _smith
+
+
+def _optp(P, λ, λ_s, η):
+    r = η * λ / 1.2398419843320026e-6
+    return {"R": r, "I": r * P, "L": 10 * math.log10(P / 1e-3), "P_m": r * P / (η * λ_s / 1.2398419843320026e-6), "D": 10 * math.log10(λ / λ_s)}
+
+
+S["mt.optpower/0"] = _optp
+
+
+def _track(I, w, d, L, ρ):
+    r = ρ * L / (w * d)
+    mil2 = (w / 25.4e-6) * (d / 25.4e-6)
+    return {"R": r, "U": I * r, "P": I * I * r, "D": (I / (0.048 * mil2**0.725)) ** (1 / 0.44)}
+
+
+S["wr.boards/0"] = _track
+
+
 def main(src, dst):
     pts = json.load(open(src))
     n = lambda s: unicodedata.normalize("NFKC", s)

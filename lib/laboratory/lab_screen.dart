@@ -7,6 +7,7 @@ import '../app/app_state.dart';
 import '../app/theme.dart';
 import '../core/format.dart';
 import '../core/tx.dart';
+import '../electronics/component_tester.dart';
 import '../electronics/parts.dart';
 import '../electronics/schematic.dart';
 import '../features/demo/panels.dart';
@@ -17,6 +18,7 @@ import '../visualizations/palette.dart';
 import '../visualizations/scope_painter.dart';
 import 'lab_canvas.dart';
 import 'lab_model.dart';
+import 'lab_tools.dart';
 
 const _groupNames = {
   PartGroup.supply: Tx('Захранване', 'Supply'),
@@ -273,6 +275,11 @@ class _LabScreenState extends State<LabScreen> {
               (Icons.save_outlined, const Tx('Запази', 'Save'), _save),
               (Icons.folder_open_rounded, const Tx('Отвори', 'Open'), _open),
               (Icons.note_add_outlined, const Tx('Нова схема', 'New circuit'), _new),
+              (
+                Icons.handyman_outlined,
+                const Tx('Инструменти', 'Tools'),
+                () => showLabTools(context, m, onReplaced: () => _canvas.currentState?.fit()),
+              ),
               (
                 Icons.timeline_rounded,
                 const Tx('Цифрова схема', 'Logic circuit'),
@@ -700,6 +707,18 @@ class _Inspector extends StatelessWidget {
           ],
         ),
       ],
+      if (p.type == 'vna')
+        TextButton.icon(
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SParamPage(m.sch.copy(), p.id))),
+          icon: const Icon(Icons.show_chart_rounded, size: 20),
+          label: Text(const Tx('S-параметри', 'S-parameters').s),
+        ),
+      if (ComponentTester.supports(p.def))
+        TextButton.icon(
+          onPressed: () => showTester(context, p),
+          icon: const Icon(Icons.biotech_outlined, size: 20),
+          label: Text(const Tx('Измери с тестер', 'Measure with the tester').s),
+        ),
       const SizedBox(height: 4),
       for (final s in p.def.params) ParamSlider(ParamRef('${p.id}.${s.key}', '', s, () => p.p[s.key]!, (v) => m.setParam(p.id, s.key, v), null)),
     ]);
