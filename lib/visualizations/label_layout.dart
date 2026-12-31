@@ -15,6 +15,8 @@ class LabelSlot {
 
   /// Подравняване на текста: −1 ляво, 0 център, 1 дясно.
   final int align;
+
+  LabelSlot moved(double dy) => LabelSlot(name.translate(0, dy), value, oneLine: oneLine, align: align);
 }
 
 /// Подрежда надписите така, че да не закриват компоненти, проводници и други
@@ -42,6 +44,8 @@ class LabelLayout {
           hx = math.max(hx, g.x.abs().toDouble());
           hy = math.max(hy, g.y.abs().toDouble());
         }
+        // Крайните кристали на RGB корпуса са върху изводите и излизат извън тях.
+        if (p.type == 'rgb') p.rot.isOdd ? hx = 2.9 : hy = 2.9;
         r = Rect.fromCenter(center: o, width: 2 * hx * scale * .86, height: 2 * hy * scale * .86);
       }
       bodies.add(r);
@@ -56,6 +60,10 @@ class LabelLayout {
       if (p.def.pins.length == 2) seg(p.pin(0), p.pin(1));
     }
     slots = List.filled(s.parts.length, null);
+    packages = [
+      for (final (k, p) in s.parts.indexed)
+        if (p.def.pins.length > 2) bodies[k],
+    ];
 
     double cost(int k, LabelSlot c) {
       var sum = 0.0;
@@ -99,9 +107,25 @@ class LabelLayout {
         slots[k] = best;
       }
     }
+    // Остатъчно докосване на две имена се разделя по равно; тялото на
+    // компонента е взето с поле, затова отместване до 2 px не го закрива.
+    for (var i = 0; i < slots.length; i++) {
+      for (var j = i + 1; j < slots.length; j++) {
+        final a = slots[i], b = slots[j];
+        if (a == null || b == null) continue;
+        final o = a.name.intersect(b.name);
+        if (o.width <= 0 || o.height <= 0 || o.height > 4) continue;
+        final d = a.name.center.dy < b.name.center.dy ? o.height / 2 : -o.height / 2;
+        slots[i] = a.moved(-d);
+        slots[j] = b.moved(d);
+      }
+    }
   }
 
   late final List<LabelSlot?> slots;
+
+  /// Тела на компонентите с три и повече извода.
+  late final List<Rect> packages;
 
   static Iterable<LabelSlot> _candidates(Offset o, Rect b, Size n, double fs, double scale, Part p, int lines) sync* {
     final g = scale * .22,

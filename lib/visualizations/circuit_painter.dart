@@ -119,12 +119,19 @@ class CircuitPainter extends CustomPainter {
     for (var k = 0; k < sch.parts.length; k++) {
       _partLabel(canvas, tr, sch.parts[k], shown[k], plan.slots[k]);
     }
+    // Надписите върху корпусите (317, 5 V, 555…) остават открити.
+    _occupied.addAll(plan.packages);
+    _badges.clear();
     if (snap != null) {
       if (liveSnap == null && rt!.sequential(t)) {
         _sequential(canvas, tr, t - rt!.flowStart);
       } else {
         _continuous(canvas, tr, snap, liveSnap != null ? 0 : (rt!.timeline != null ? t - rt!.flowStart - rt!.timeline!.total : t));
       }
+    }
+    for (final (box, at, text) in _badges) {
+      canvas.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(3)), Paint()..color = C.bg.withValues(alpha: .88));
+      text.paint(canvas, at);
     }
   }
 
@@ -270,15 +277,17 @@ class CircuitPainter extends CustomPainter {
   late Rect _bounds;
   final _occupied = <Rect>[];
 
+  /// Стойностите се рисуват накрая, за да не ги закриват маркерите.
+  final _badges = <(Rect, Offset, TextPainter)>[];
+
   // Първо резервираме действителния размер на постоянните надписи.
   // Движещите се стойности се поставят само при свободно място.
-  bool _badge(Canvas c, Offset pos, TextPainter text, double gap) {
+  bool _badge(Offset pos, TextPainter text, double gap) {
     final w = text.width, h = text.height;
     for (final offset in [Offset(-w / 2, -gap - h), Offset(-w / 2, gap), Offset(gap, -h / 2), Offset(-gap - w, -h / 2)]) {
       final at = pos + offset, box = (at & text.size).inflate(2);
       if (!_bounds.contains(box.topLeft) || !_bounds.contains(box.bottomRight) || _occupied.any(box.overlaps)) continue;
-      c.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(3)), Paint()..color = C.bg.withValues(alpha: .88));
-      text.paint(c, at);
+      _badges.add((box, at, text));
       _occupied.add(box);
       return true;
     }
@@ -317,6 +326,16 @@ class CircuitPainter extends CustomPainter {
     final m = partMode(st);
     final txt = [if (s.isNotEmpty) s, if (m != null) m.s].join('\n');
     if (txt.isNotEmpty) put(_text(txt, fs * .92, C.text, align: slot.align), slot.value!);
+  }
+
+  /// Действителните правоъгълници на имената – за проверка на застъпването.
+  @visibleForTesting
+  Map<String, Rect> nameRects(Size size) {
+    final sch = editable ?? rt!.sch, tr = transform ?? SchematicTransform.fit(sch, size), slots = _plan(tr, sch, _fs(tr), size).slots;
+    return {
+      for (var k = 0; k < sch.parts.length; k++)
+        if (slots[k] != null) sch.parts[k].id: slots[k]!.name,
+    };
   }
 
   double _fs(SchematicTransform tr) => (tr.scale * .62).clamp(7.5, 15.0);
@@ -373,7 +392,7 @@ class CircuitPainter extends CustomPainter {
       );
       if (labels && f < .95) {
         final tp = _text('Σ ${fq(p.current, 'A', 3)}', (tr.scale * .6).clamp(8, 14), col, bold: true);
-        _badge(c, o, tp, tr.scale * .9);
+        _badge(o, tp, tr.scale * .9);
       }
     }
     for (final l in tl.waitingAt(t)) {
@@ -389,7 +408,7 @@ class CircuitPainter extends CustomPainter {
       _marker(c, o, r, col);
       if (labels) {
         final tp = _text(fq(l.current, 'A', 3), (tr.scale * .62).clamp(8, 14), Color.lerp(col, const Color(0xFFFFFFFF), .35)!, bold: true);
-        _badge(c, o, tp, r * 2);
+        _badge(o, tp, r * 2);
       }
     }
   }
@@ -442,7 +461,7 @@ class CircuitPainter extends CustomPainter {
       }
       for (var n = 0; n < degree.length; n++) {
         if (degree[n] >= 3 && incoming[n] > 0 && (incoming[n] - outgoing[n]).abs() < 1e-6) {
-          _badge(c, tr.fp(g.vertices[n]), _text('Σ ${fq(incoming[n], "A", 3)}', _fs(tr), C.yellow, bold: true), tr.scale * .7);
+          _badge(tr.fp(g.vertices[n]), _text('Σ ${fq(incoming[n], "A", 3)}', _fs(tr), C.yellow, bold: true), tr.scale * .7);
         }
       }
     }
@@ -468,7 +487,7 @@ class CircuitPainter extends CustomPainter {
             if (d < 0 || d > m.edge.length) break;
             c.drawCircle(tr.fp(m.edge.at(d)), r * (1 - j * .16), Paint()..color = col.withValues(alpha: a * (5 - j) / 7));
           }
-          if (labels && !placed) placed = _badge(c, pos, _text(fq(i.abs(), 'A', 3), _fs(tr), C.text, bold: true), 2 * r);
+          if (labels && !placed) placed = _badge(pos, _text(fq(i.abs(), 'A', 3), _fs(tr), C.text, bold: true), 2 * r);
         }
         _marker(c, pos, r * (.6 + .4 * fade), col, a * (.4 + .6 * fade));
       }

@@ -135,6 +135,8 @@ flutter test test/solver     # само една група
 | `test/solver/device_limits_test.dart` | машини, контактор, защити, уреди, акумулатор |
 | `test/solver/sensor_chain_test.dart` | датчик → АЦП → логика → товар |
 | `test/simulation/motion_in_time_test.dart` | път на маркера = интеграл на тока |
+| `test/simulation/wire_current_test.dart` | ток по всеки проводник = ток през изводите, всички схеми |
+| `test/visual/labels_test.dart` | имената не се застъпват, всички схеми |
 | `test/visual/light_test.dart` | измерена светлина в пикселите |
 | `test/laboratory/every_part_test.dart` | всеки тип: баланс, завъртане, архив, отмяна |
 | `test/catalog/completion_test.dart` | §34, §36, §42, §43, §45, §46 |

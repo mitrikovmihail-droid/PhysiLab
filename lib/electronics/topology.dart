@@ -122,6 +122,17 @@ class Topology {
     });
   }
 
+  /// Точките, през които схемата е свързана със „земята“: символите за маса, а
+  /// без тях – опорната точка.
+  late final List<GP> earth = () {
+    final g = [
+      for (final p in sch.parts)
+        if (p.type == 'gnd') p.pin(0),
+    ];
+    if (g.isEmpty && _defaultGround() != null) g.add(_defaultGround()!);
+    return g;
+  }();
+
   /// Без символ за маса опорен е отрицателният полюс на първия източник.
   GP? _defaultGround() {
     for (final p in sch.parts) {
@@ -224,17 +235,19 @@ class _WireSolver {
       es.add(k);
       link(i, idx[e.b]!, 1 / e.length);
     }
-    // Символите за маса са свързани помежду си през „земята“.
-    final gnds = [
-      for (final p in t.sch.parts)
-        if (p.type == 'gnd' && t.nodeAt[p.pin(0)] == node) idx[p.pin(0)]!,
-    ];
-    for (var i = 1; i < gnds.length; i++) {
-      link(gnds[0], gnds[i], 0.05);
+    // Всеки символ за маса е отделна връзка към „земята“. Токът на непоказаното
+    // захранване (операционен усилвател, компаратор) се затваря само през нея и
+    // не създава мним ток в останалите проводници.
+    final earth = node == 0 ? [for (final g in t.earth) idx[g]!] : const <int>[];
+    for (final i in earth) {
+      m[i][i] += 0.1;
     }
-    // Малка проводимост прави матрицата обратима, без да влияе осезаемо.
-    for (var i = 0; i < n; i++) {
-      m[i][i] += 1e-9;
+    // Без връзка със „земята“ сумата на токовете е нула и малка проводимост
+    // прави матрицата обратима, без да влияе осезаемо.
+    if (earth.isEmpty) {
+      for (var i = 0; i < n; i++) {
+        m[i][i] += 1e-9;
+      }
     }
     final inv = List.generate(n, (_) => Float64List(n));
     for (var c = 0; c < n; c++) {

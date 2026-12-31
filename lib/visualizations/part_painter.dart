@@ -594,8 +594,10 @@ class PartPainter {
       _l(.4, y, 2, y);
     }
     final bright = math.max(value(1), math.max(value(2), value(3))) / 255;
-    if (bright > 0) _glow(Offset.zero, 2.4, mix, bright);
-    c.drawCircle(const Offset(1, -1), .45, Paint()..color = mix);
+    if (bright > 0) {
+      _glow(Offset.zero, 2.4, mix, bright);
+      c.drawCircle(const Offset(1, -1), .45, Paint()..color = mix);
+    }
   }
 
   void _diode() {
