@@ -36,6 +36,8 @@ import 'thermo.dart';
 import 'v31_fields.dart';
 import 'v31_heat.dart';
 import 'v31_mechanics.dart';
+import 'v31_quantum.dart';
+import 'v31_waves.dart';
 import 'waves.dart';
 
 /// Единен регистър. Нова област се добавя като списък от записи тук –
@@ -81,6 +83,8 @@ class Registry {
     ...controllers,
     mixed,
     ...v31Mechanics,
+    ...v31Quantum,
+    ...v31Waves,
     ...v31Heat,
     ...v31Fields,
   ];

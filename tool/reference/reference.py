@@ -832,6 +832,109 @@ def _wall(T_1, T_2, d_1, k_1, d_2, k_2, A):
 S["th.wall/0"] = _wall
 S["fl.laplace/0"] = lambda σ, R_1, R_2: dict(Δp=σ * (R_1 + R_2) / (R_1 * R_2), p_1=σ * 8 * pi * R_1 / (4 * pi * R_1**2), p_2=2 * σ * 8 * pi * R_1 / (4 * pi * R_1**2))
 
+# ───────────── PhysiLab 3.1 · вълни и оптика ─────────────
+S["wv.group/0"] = lambda k_1, k_2, ω_1, ω_2: dict(v_f=((ω_1 + ω_2) / 2) / ((k_1 + k_2) / 2), v_g=float(np.gradient([ω_1, ω_2], [k_1, k_2])[0])) if k_1 != k_2 else dict(v_f=(ω_1 + ω_2) / (k_1 + k_2))
+S["wv.impedance/0"] = lambda ρ_1, c_1, ρ_2, c_2: (lambda x: dict(R=x[0] ** 2, T=x[1] ** 2 * ρ_1 * c_1 / (ρ_2 * c_2)))(np.linalg.solve([[-1, 1], [1 / (ρ_1 * c_1), 1 / (ρ_2 * c_2)]], [1, 1 / (ρ_1 * c_1)]))
+S["wv.helmholtz/0"] = lambda V, r, L, c: dict(f=sqrt((1.2 * c * c * (pi * r * r) ** 2 / V) / (1.2 * pi * r * r * (L + 1.7 * r))) / (2 * pi))
+S["wv.mach/0"] = lambda M, c, h: dict(α=atan(1 / sqrt(M * M - 1)), x=h * sqrt(M * M - 1), v=M * c)
+S["wv.soliton/0"] = lambda c, x, t: dict(u=c / 2 / np.cosh(sqrt(c) / 2 * (x - c * t)) ** 2, A=c / 2)
+S["wv.energy/0"] = lambda μ, F, A, f: dict(P=f * quad(lambda t: μ * sqrt(F / μ) * (A * 2 * pi * f * cos(2 * pi * f * t)) ** 2, 0, 1 / f) if A else 0, v=sqrt(F / μ))
+S["wv.sabine/0"] = lambda V, S, α: {"T_60": .161 * V / (S * α)}
+def _film(n_0, n_f, n_s, d, λ):
+    k = 2 * pi * n_f * d / λ
+    M = np.array([[cos(k), 1j * sin(k) / n_f], [1j * n_f * sin(k), cos(k)]])
+    B, C = M @ np.array([1, n_s])
+    return dict(R=abs((n_0 * B - C) / (n_0 * B + C)) ** 2, R_0=((n_0 - n_s) / (n_0 + n_s)) ** 2, d_4=λ / n_f / 4)
+
+
+S["op.thinfilm/0"] = _film
+def _lens(n_l, n_m, R_1, R_2):
+    r = lambda n1, n2, R: np.array([[1, 0], [-(n2 - n1) / R, 1]])
+    return dict(D=-(r(n_l, n_m, R_2) @ r(n_m, n_l, R_1))[1, 0] / n_m)
+
+
+S["op.lensmaker/0"] = _lens
+S["op.fresnel/0"] = lambda a, λ, z: dict(F=a * a / λ / z, I=abs(1 - np.exp(1j * pi * a * a / (λ * z))) ** 2) if a * a / λ / z < 1e4 else dict(F=a * a / λ / z)
+S["op.airy/0"] = lambda λ, D, f: dict(θ=1.22 * λ / D, N=f / D)
+S["op.planckball/0"] = lambda T, λ: dict(B=2 * h * c * c / λ**5 / expm1(h * c / (λ * kB * T)) if h * c / (λ * kB * T) < 700 else 0, M=sig * T**4, L=quad(lambda x: x**3 / expm1(x), 0, 60) * 2 * (kB * T) ** 4 / (h**3 * c * c))
+S["op.lambert/0"] = lambda I_0, θ, r: dict(I=I_0 * cos(θ), E=I_0 * cos(θ) / r**2, Φ=quad(lambda a: 2 * pi * I_0 * cos(a) * sin(a), 0, pi / 2))
+S["op.pressure/0"] = lambda I, ρ, A, m: dict(p=I / c * (2 * ρ + (1 - ρ)), F=A * I / c * (1 + ρ))
+S["op.cherenkov/0"] = lambda β, n: dict(θ=acos(1 / (n * β)), γ_t=n / sqrt(n * n - 1))
+S["op.raman/0"] = lambda λ_0, k_v, T: dict(λ_s=c / (c / λ_0 - c * k_v), λ_a=c / (c / λ_0 + c * k_v), k=((c / λ_0 + c * k_v) / (c / λ_0 - c * k_v)) ** 4 * exp(-h * c * k_v / (kB * T)))
+S["op.michelson/0"] = lambda λ, Δd: dict(m=Δd / (λ / 2), I=abs((1 + np.exp(1j * 2 * pi * 2 * Δd / λ)) / 2) ** 2)
+def _fp(L, n, R, λ, θ):
+    q = R * np.exp(1j * 4 * pi * n * L * cos(θ) / λ)
+    return {"T": abs((1 - R) / (1 - q)) ** 2, "Δν": c / (2 * n * L)} if L < 1e-3 else {"Δν": c / (2 * n * L)}
+
+
+S["op.fabryperot/0"] = _fp
+S["op.fresnellens/0"] = lambda f, n, r, N, R: dict(α=optimize.brentq(lambda a: n * sin(a) - sin(a + atan(r / f)), 1e-9, 1.4) if r < .4 * f else tan(0) + atan2(sin(atan(r / f)), n - cos(atan(r / f))), β=atan2(r, f), w=R / N)
+
+# ───────────── PhysiLab 3.1 · квантова и ядрена физика ─────────────
+_al = sc.fine_structure
+S["qu.oscillator/0"] = lambda ω, m, n: (lambda N, dx: dict(E=hb * ω * (n + .5), E_0=hb * ω * .5, x_0=sqrt(hb / m / ω)))(0, 0)
+S["qu.zeeman/0"] = lambda B, g, λ: dict(μ_B=sc.value("Bohr magneton"), ΔE=g * sc.value("Bohr magneton") * B, Δν=g * sc.value("Bohr magneton") * B / h)
+S["qu.dirac/0"] = lambda p, m: (lambda e: dict(E=e[-1] * m * me * c * c, E_n=e[0] * m * me * c * c))(np.linalg.eigvalsh(np.block([[np.eye(2), p * np.array([[1, 0], [0, -1]])], [p * np.array([[1, 0], [0, -1]]), -np.eye(2)]])))
+def _bell(**k):
+    a, a1, b, b1 = k["a"], k["a′"], k["b"], k["b′"]
+    X, Zm = np.array([[0, 1], [1, 0]]), np.diag([1, -1])
+    psi = np.array([0, 1, -1, 0]) / sqrt(2)
+    E = lambda u, v: psi @ np.kron(cos(u) * Zm + sin(u) * X, cos(v) * Zm + sin(v) * X) @ psi
+    return dict(S=abs(E(a, b) - E(a, b1) + E(a1, b) + E(a1, b1)), E_1=E(a, b))
+
+
+S["qu.bell/0"] = _bell
+S["qu.goldenrule/0"] = lambda V, ρ: dict(Γ=4 * pi**2 * V * V * ρ / h)
+S["qu.ehrenfest/0"] = lambda x_0, ω, m, t: (lambda y: dict(x=y[0] * x_0, v=y[1] * x_0 * ω))(ode(lambda t, y: [y[1], -y[0]], [1, 0], ω * t).y[:, -1]) if 0 < ω * t < 60 and x_0 and abs(cos(ω * t)) > .02 and abs(sin(ω * t)) > .02 else dict(σ=sqrt(hb / (2 * m * me * ω)))
+S["qu.dos/0"] = lambda E, m: (lambda kf: dict(n=kf**3 / (3 * pi**2), g_3=kf * m * me / (pi**2 * hb**2), g_1=2 / pi * m * me / (hb**2 * kf)))(sqrt(2 * m * me * E) / hb)
+S["qu.current/0"] = lambda λ, A, B: (lambda k: dict(j=(hb / me * np.imag(np.conj(A + B) * 1j * k * (A - B))), P_m=abs(A + B) ** 2, P_n=abs(A - B) ** 2))(2 * pi / λ)
+S["qu.angular/0"] = lambda l, q: dict(L=hb * sqrt(l * l + l), α=atan2(sqrt(l), l), N=len(range(-int(l), int(l) + 1)))
+S["qu.franckhertz/0"] = lambda U, E_1, U_c: dict(ΔU=E_1 / qe, λ=h * c / E_1)
+S["qu.auger/0"] = lambda E_K, E_1, E_3: dict(E_X=E_K - E_1, E_k=E_K - (E_1 + E_3))
+S["qu.davisson/0"] = lambda U, D: dict(λ=h / (me * sqrt(2 * qe * U / me)), φ=asin(h / (me * sqrt(2 * qe * U / me)) / D))
+S["qu.lamb/0"] = lambda ν: dict(ΔE=h * ν, k=h * ν / (sc.value("Rydberg constant times hc in J") / 4))
+S["qu.josephson/0"] = lambda I_c, U, φ: dict(I_0=I_c * sin(φ), f=sc.value("Josephson constant") * U, K_J=sc.value("Josephson constant"))
+def _rabi(δ, τ):
+    from scipy.linalg import expm
+    H = .5 * np.array([[0, pi / τ], [pi / τ, 2 * 2 * pi * δ]])
+    return dict(P=abs(expm(-1j * H * τ)[1, 0]) ** 2, d=86400 * δ / 9192631770) if abs(δ) * τ < 8 else dict(d=86400 * δ / 9192631770)
+
+
+S["qu.clock/0"] = _rabi
+S["nu.dose/0"] = lambda W, m, w_R, w_T: dict(D=W / m, H=W / m * w_R, E=W / m * w_R * w_T)
+S["nu.dose/1"] = lambda P, r, t, n: dict(E=P / r**2 * t * exp(-n * log(2)))
+S["nu.breitwigner/0"] = lambda E, E_r, Γ_a, Γ_b: dict(σ=pi * hb**2 / (2 * sc.m_n * E) * Γ_a * Γ_b / abs(E - E_r + 1j * (Γ_a + Γ_b) / 2) ** 2, τ=hb / (Γ_a + Γ_b))
+def _mott(Z, E, θ):
+    T = E + me * c * c
+    p = sqrt(T * T - (me * c * c) ** 2) / c
+    b = p * c / T
+    r = (Z * _al * hb / (2 * p * b * sin(θ / 2) ** 2)) ** 2
+    return dict(β=b, σ_R=r, σ_M=r * (1 - b * b * sin(θ / 2) ** 2))
+
+
+S["nu.mott/0"] = _mott
+def _born(V_0, a, E, θ):
+    k = sqrt(2 * me * E) / hb
+    q = 2 * k * sin(θ / 2) * a
+    I = quad(lambda x: exp(-x) * (x if q < 1e-6 else sin(q * x) / q), 0, 45) if q < 6 else 1 / (1 + q * q)
+    return dict(f=-2 * me / hb**2 * V_0 * a**3 * I)
+
+
+S["qu.born/0"] = _born
+S["nu.forces/0"] = lambda m, d: dict(r=hb * c / m, F_e=ke * qe**2 / d**2, k=ke * qe**2 / (G * mp**2))
+S["qu.feynman/0"] = lambda E, θ, n: dict(α=_al, q=E * sqrt((1 - cos(θ)) ** 2 + sin(θ) ** 2), M=sqrt(_al) ** n)
+def _msw(D, θ, E, ρ, L):
+    GF = sc.value("Fermi coupling constant") / (1e9 * qe) ** 2 * (hb * c) ** 3
+    V = sqrt(2) * GF * ρ * 1e3 * .5 * NA
+    H = D / (4 * E) * np.array([[-cos(2 * θ), sin(2 * θ)], [sin(2 * θ), cos(2 * θ)]]) + np.diag([V, 0])
+    w, U = np.linalg.eigh(H)
+    P = abs((U @ np.diag(np.exp(-1j * w * L / (hb * c))) @ U.T)[1, 0]) ** 2
+    s2 = 4 * (U[0, 0] * U[1, 0]) ** 2
+    return dict(S=s2, P=P) if (w[1] - w[0]) * L / (hb * c) < 3 else dict(S=s2)
+
+
+S["qu.neutrino/0"] = _msw
+
 
 def main(src, dst):
     pts = json.load(open(src))

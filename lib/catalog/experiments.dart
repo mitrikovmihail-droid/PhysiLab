@@ -24,12 +24,18 @@ const experiments = <(Tx, List<Experiment>)>[
     ],
   ),
   (Tx('Топлина', 'Heat'), [Experiment('th.zeroth'), Experiment('th.convection'), Experiment('th.leidenfrost')]),
-  (Tx('Вълни и оптика', 'Waves and optics'), [Experiment('wv.interference'), Experiment('wv.doppler'), Experiment('op.converging')]),
+  (
+    Tx('Вълни и оптика', 'Waves and optics'),
+    [Experiment('wv.interference'), Experiment('wv.doppler'), Experiment('op.converging'), Experiment('op.michelson'), Experiment('op.fabryperot')],
+  ),
   (
     Tx('Електричество и магнетизъм', 'Electricity and magnetism'),
     [Experiment('em.ohm', 2), Experiment('em.resistivity'), Experiment('em.electrolysis')],
   ),
-  (Tx('Съвременна физика', 'Modern physics'), [Experiment('qu.photo'), Experiment('nu.decay')]),
+  (
+    Tx('Съвременна физика', 'Modern physics'),
+    [Experiment('qu.photo'), Experiment('qu.franckhertz'), Experiment('qu.davisson'), Experiment('nu.decay')],
+  ),
 ];
 
 bool isExperiment(String id, int demo) => experiments.any((g) => g.$2.any((e) => e.id == id && e.demo == demo));

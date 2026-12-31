@@ -23,7 +23,7 @@ const _extra = <String, Map<String, double>>{
   'kg/m³': {'g/cm³': 1e3},
   'm³/s': {'L/s': 1e-3, 'L/min': 1e-3 / 60, 'm³/h': 1 / 3600},
   'Pa': {'hPa': 1e2, 'GPa': 1e9},
-  'J': {'Wh': 3600, 'MeV': 1.602176634e-13},
+  'J': {'Wh': 3600, 'MeV': 1.602176634e-13, 'meV': 1.602176634e-22, 'keV': 1.602176634e-16, 'GeV': 1.602176634e-10},
   'C': {'nC': 1e-9, 'pC': 1e-12},
   'J/(kg·K)': {'kJ/(kg·K)': 1e3},
   'mol/m³': {'mol/L': 1e3, 'mmol/L': 1},

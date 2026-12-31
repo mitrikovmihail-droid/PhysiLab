@@ -47,7 +47,13 @@ SceneDemo sc(
       if (x != null) {
         chart(s, demo, x, y!, draw == null ? const Rect.fromLTWH(62, 34, 306, 222) : const Rect.fromLTWH(62, 176, 306, 92));
       }
-      draw?.call(s);
+      if (draw == null) return;
+      if (x == null) return draw(s);
+      // Рисунката не навлиза в графиката под нея.
+      s.canvas.save();
+      s.canvas.clipRect(const Rect.fromLTWH(-200, -200, 800, 363));
+      draw(s);
+      s.canvas.restore();
     },
     title: t == null ? const Tx('Интерактивна симулация', 'Interactive simulation') : Tx(t[0], t[1]),
     rate: rate,
@@ -67,9 +73,9 @@ String _key(String sym) => (FormulaParser.parse(sym) as FSym).key;
 String _coherent(String unit) {
   const ok = {
     'm', 'kg', 's', 'A', 'K', 'mol', 'cd', 'N', 'Pa', 'J', 'W', 'C', 'V', 'F', 'Ω', 'S', 'Wb', 'T', 'H', 'Hz', 'Bq', 'Gy', 'Sv', 'rad', 'sr', //
-    'bit', 'lm', 'lx', '1', 'VA', 'var', 'Bd', 'Er',
+    'J²', 'bit', 'lm', 'lx', '1', 'VA', 'var', 'Bd', 'Er',
   };
-  const whole = {'', '°', '°C', '%', 'dB', 'dBm', 'dBi', 'dBV', 'eV', 'mag', '″', 'dpt', 'bit/s/Hz', 'Np', 'min⁻¹', 'dBW', 'dBi/K', 'phon', 'sone'};
+  const whole = {'', '°', '°C', '%', 'dB', 'dBm', 'dBi', 'dBV', 'mag', '″', 'dpt', 'bit/s/Hz', 'Np', 'dBW', 'dBi/K', 'phon', 'sone'};
   final parts = unit.replaceAll(RegExp('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻½()]'), '').split(RegExp('[·/ ]'));
   if (!whole.contains(unit) && !parts.every(ok.contains)) throw ArgumentError('non-SI unit $unit');
   return unit;
@@ -88,6 +94,7 @@ const _special = {
   '%': .01,
   '10⁻⁶': 1e-6,
   '10⁻³': 1e-3,
+  '10⁻⁵ eV²': 2.566969967e-43,
 };
 
 const _prefix = {'f': 1e-15, 'p': 1e-12, 'n': 1e-9, 'µ': 1e-6, 'm': 1e-3, 'c': 1e-2, 'k': 1e3, 'M': 1e6, 'G': 1e9, 'T': 1e12};
@@ -115,7 +122,7 @@ const _super = '⁰¹²³⁴⁵⁶⁷⁸⁹';
       out.write(a);
       continue;
     }
-    final e = RegExp('^([^⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)\$').firstMatch(a)!;
+    final e = RegExp(r'^([^⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)$').firstMatch(a)!;
     a = e[1]!;
     final n = (e[3]!.isEmpty ? 1 : int.parse(e[3]!.split('').map((c) => _super.indexOf(c)).join())) * (e[2]!.isEmpty ? 1 : -1) * (below ? -1 : 1);
     double f;
@@ -163,7 +170,7 @@ PSpec _param(String l) {
 }
 
 /// Графика на величина от модела спрямо негов параметър: самият модел се
-/// смята в 160 точки, затова кривата и работната точка не могат да се разминат.
+/// смята в 320 точки, затова кривата и работната точка не могат да се разминат.
 void chart(Pen s, SceneDemo d, String xk, String yk, Rect r, {Color c = C.teal, List<(String, Color)> more = const []}) {
   final px = d.params.firstWhere((p) => p.key == xk);
   final unit = d.units[yk]!;
@@ -171,8 +178,8 @@ void chart(Pen s, SceneDemo d, String xk, String yk, Rect r, {Color c = C.teal, 
   final x0 = px.min, x1 = px.max;
   final data = memo('${identityHashCode(d)}/$xk/$yk/${more.length}', [for (final p in d.params) p.key == xk ? 0 : base[p.key]!], () {
     final l = <(double, List<double>)>[];
-    for (var i = 0; i <= 160; i++) {
-      final x = px.integer ? null : x0 + (x1 - x0) * i / 160;
+    for (var i = 0; i <= 320; i++) {
+      final x = px.integer ? null : x0 + (x1 - x0) * i / 320;
       if (px.integer && x0 + i > x1) break;
       final v = d.compute({...base, xk: (x ?? x0 + i) * px.scale});
       l.add((x ?? x0 + i, [v[yk], for (final m in more) v[m.$1]]));
@@ -235,10 +242,16 @@ void chart(Pen s, SceneDemo d, String xk, String yk, Rect r, {Color c = C.teal, 
   if (cur.isFinite) pl.dot(at, cur / f, C.yellow, guides: true, label: s.q_(yk));
 }
 
+/// Стойност за надпис; енергиите от атомен мащаб се показват в eV.
+String qv(Pen s, String k) {
+  final v = s[k];
+  return s.units[k] == 'J' && v != 0 && v.abs() < 1e-9 ? '$k = ${fq(v / 1.602176634e-19, 'eV', 3)}' : s.val(k);
+}
+
 /// Надпис със стойностите на величини от модела.
 void vals(Pen s, List<String> keys, {Offset at = const Offset(12, 16), double step = 16}) {
   for (final (i, k) in keys.indexed) {
-    s.text(s.val(k), at + Offset(0, step * i), c: i == 0 ? C.yellow : C.dim, size: 11);
+    s.text(qv(s, k), at + Offset(0, step * i), c: i == 0 ? C.yellow : C.dim, size: 11);
   }
 }
 

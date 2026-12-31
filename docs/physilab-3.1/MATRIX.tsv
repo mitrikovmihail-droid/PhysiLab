@@ -56,47 +56,47 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 055	C	Закони	Закон на Факсен	IMPLEMENTED_VERIFIED	fl.faxen	lib/catalog/v31_mechanics.dart	yes	no	no	първи закон; стена a/h<0,5	
 056	U	Закони	Закон на Грийн	IMPLEMENTED_VERIFIED	fl.green	lib/catalog/v31_mechanics.dart	yes	no	no		
 057	U	Закони	Импулсен поток	IMPLEMENTED_VERIFIED	fl.jet	lib/catalog/v31_mechanics.dart	yes	no	no		
-058	OK	Закони	Фазова и групова скорост	NOT_STARTED			todo	todo	todo		
-059	U	Закони	Акустичен импеданс	NOT_STARTED			todo	todo	todo		
-060	U	Закони	Резонатор на Хелмхолц	NOT_STARTED			todo	todo	todo		
-061	U	Закони	Конус на Мах	NOT_STARTED			todo	todo	todo		
-062	U	Закони	Солитон (уравнение на Кортевег–де Фрис)	NOT_STARTED			todo	todo	todo		
-063	U	Закони	Мощност, пренасяна от вълна по струна	NOT_STARTED			todo	todo	todo		
-064	U	Закони	Реверберация (формула на Сабин)	NOT_STARTED			todo	todo	todo		
-065	C	Закони	Интерференция в тънък слой	NOT_STARTED			todo	todo	todo		
-066	U	Закони	Формула на оптика за леща и оптична сила	NOT_STARTED			todo	todo	todo		
-067	U	Закони	Дифракция на Френел	NOT_STARTED			todo	todo	todo		
-068	U	Закони	Дифракция от кръгъл отвор	NOT_STARTED			todo	todo	todo		
-069	C	Закони	Радиометрични величини	NOT_STARTED			todo	todo	todo		
-070	U	Закони	Закон на Ламберт за косинуса	NOT_STARTED			todo	todo	todo		
-071	U	Закони	Налягане на светлината	NOT_STARTED			todo	todo	todo		
-072	U	Закони	Лъчение на Черенков	NOT_STARTED			todo	todo	todo		
-073	U	Закони	Раманово разсейване	NOT_STARTED			todo	todo	todo		
-074	U	Закони	Интерферометър на Майкелсън	NOT_STARTED			todo	todo	todo		
-075	U	Закони	Интерферометър на Фабри–Перо	NOT_STARTED			todo	todo	todo		
-076	U	Закони	Френелова леща	NOT_STARTED			todo	todo	todo		
-077	OK	Закони	Квантов хармоничен осцилатор	NOT_STARTED			todo	todo	todo		
-078	U	Закони	Ефект на Зееман	NOT_STARTED			todo	todo	todo		
-079	U	Закони	Уравнение на Дирак	NOT_STARTED			todo	todo	todo		
-080	U	Закони	Теорема на Бел	NOT_STARTED			todo	todo	todo		
-081	U	Закони	Златно правило на Ферми	NOT_STARTED			todo	todo	todo		
-082	U	Закони	Теорема на Еренфест	NOT_STARTED			todo	todo	todo		
-083	U	Закони	Плътност на състоянията	NOT_STARTED			todo	todo	todo		
-084	U	Закони	Плътност на вероятностния поток	NOT_STARTED			todo	todo	todo		
-085	OK	Закони	Момент на импулса: квантови числа	NOT_STARTED			todo	todo	todo		
-086	P	Закони	Опит на Франк–Херц	NOT_STARTED			todo	todo	todo		
-087	U	Закони	Ефект на Оже	NOT_STARTED			todo	todo	todo		
-088	U	Закони	Опит на Дейвисън– Джермър	NOT_STARTED			todo	todo	todo		
-089	U	Закони	Ламбово отместване	NOT_STARTED			todo	todo	todo		
-090	U	Закони	Преход на Джоузефсън	NOT_STARTED			todo	todo	todo		
-091	U	Закони	Атомен часовник	NOT_STARTED			todo	todo	todo		
-092	U	Закони	Дозиметрия	NOT_STARTED			todo	todo	todo		
-093	U	Закони	Формула на Брайт– Вигнер	NOT_STARTED			todo	todo	todo		
-094	U	Закони	Разсейване на Мот	NOT_STARTED			todo	todo	todo		
-095	U	Закони	Борново приближение	NOT_STARTED			todo	todo	todo		
-096	U	Закони	Фундаментални взаимодействия	NOT_STARTED			todo	todo	todo		
-097	U	Закони	Диаграми на Файнман	NOT_STARTED			todo	todo	todo		
-098	U	Закони	Неутринни осцилации в материя	NOT_STARTED			todo	todo	todo		
+058	OK	Закони	Фазова и групова скорост	IMPLEMENTED_VERIFIED	wv.group	lib/catalog/v31_waves.dart	yes	no	no		
+059	U	Закони	Акустичен импеданс	IMPLEMENTED_VERIFIED	wv.impedance	lib/catalog/v31_waves.dart	yes	no	no		
+060	U	Закони	Резонатор на Хелмхолц	IMPLEMENTED_VERIFIED	wv.helmholtz	lib/catalog/v31_waves.dart	yes	no	no		
+061	U	Закони	Конус на Мах	IMPLEMENTED_VERIFIED	wv.mach	lib/catalog/v31_waves.dart	yes	no	no	v > c	
+062	U	Закони	Солитон (уравнение на Кортевег–де Фрис)	IMPLEMENTED_VERIFIED	wv.soliton	lib/catalog/v31_waves.dart	yes	no	no		
+063	U	Закони	Мощност, пренасяна от вълна по струна	IMPLEMENTED_VERIFIED	wv.energy	lib/catalog/v31_waves.dart	yes	no	no		
+064	U	Закони	Реверберация (формула на Сабин)	IMPLEMENTED_VERIFIED	wv.sabine	lib/catalog/v31_waves.dart	yes	no	no	малко поглъщане	
+065	C	Закони	Интерференция в тънък слой	IMPLEMENTED_VERIFIED	op.thinfilm	lib/catalog/v31_waves.dart	yes	no	no		
+066	U	Закони	Формула на оптика за леща и оптична сила	IMPLEMENTED_VERIFIED	op.lensmaker	lib/catalog/v31_waves.dart	yes	no	no	тънка леща	
+067	U	Закони	Дифракция на Френел	IMPLEMENTED_VERIFIED	op.fresnel	lib/catalog/v31_waves.dart	yes	no	no		
+068	U	Закони	Дифракция от кръгъл отвор	IMPLEMENTED_VERIFIED	op.airy	lib/catalog/v31_waves.dart	yes	no	no		
+069	C	Закони	Радиометрични величини	IMPLEMENTED_VERIFIED	op.planckball	lib/catalog/v31_waves.dart	yes	no	no		
+070	U	Закони	Закон на Ламберт за косинуса	IMPLEMENTED_VERIFIED	op.lambert	lib/catalog/v31_waves.dart	yes	no	no		
+071	U	Закони	Налягане на светлината	IMPLEMENTED_VERIFIED	op.pressure	lib/catalog/v31_waves.dart	yes	no	no		
+072	U	Закони	Лъчение на Черенков	IMPLEMENTED_VERIFIED	op.cherenkov	lib/catalog/v31_waves.dart	yes	no	no	βn > 1	
+073	U	Закони	Раманово разсейване	IMPLEMENTED_VERIFIED	op.raman	lib/catalog/v31_waves.dart	yes	no	no		
+074	U	Закони	Интерферометър на Майкелсън	IMPLEMENTED_VERIFIED	op.michelson	lib/catalog/v31_waves.dart	yes	no	yes		
+075	U	Закони	Интерферометър на Фабри–Перо	IMPLEMENTED_VERIFIED	op.fabryperot	lib/catalog/v31_waves.dart	yes	no	no		
+076	U	Закони	Френелова леща	IMPLEMENTED_VERIFIED	op.fresnellens	lib/catalog/v31_waves.dart	yes	no	no		
+077	OK	Закони	Квантов хармоничен осцилатор	IMPLEMENTED_VERIFIED	qu.oscillator	lib/catalog/v31_quantum.dart	yes	no	no		
+078	U	Закони	Ефект на Зееман	IMPLEMENTED_VERIFIED	qu.zeeman	lib/catalog/v31_quantum.dart	yes	no	no	слабо поле	
+079	U	Закони	Уравнение на Дирак	IMPLEMENTED_VERIFIED	qu.dirac	lib/catalog/v31_quantum.dart	yes	no	no		
+080	U	Закони	Теорема на Бел	IMPLEMENTED_VERIFIED	qu.bell	lib/catalog/v31_quantum.dart	yes	no	no		
+081	U	Закони	Златно правило на Ферми	IMPLEMENTED_VERIFIED	qu.goldenrule	lib/catalog/v31_quantum.dart	yes	no	no		
+082	U	Закони	Теорема на Еренфест	IMPLEMENTED_VERIFIED	qu.ehrenfest	lib/catalog/v31_quantum.dart	yes	no	no	хармонична яма	
+083	U	Закони	Плътност на състоянията	IMPLEMENTED_VERIFIED	qu.dos	lib/catalog/v31_quantum.dart	yes	no	no		
+084	U	Закони	Плътност на вероятностния поток	IMPLEMENTED_VERIFIED	qu.current	lib/catalog/v31_quantum.dart	yes	no	no		
+085	OK	Закони	Момент на импулса: квантови числа	IMPLEMENTED_VERIFIED	qu.angular	lib/catalog/v31_quantum.dart	yes	no	no		
+086	P	Закони	Опит на Франк–Херц	IMPLEMENTED_VERIFIED	qu.franckhertz	lib/catalog/v31_quantum.dart	yes	no	yes	формата на кривата е илюстративна; стъпката и λ са точни	
+087	U	Закони	Ефект на Оже	IMPLEMENTED_VERIFIED	qu.auger	lib/catalog/v31_quantum.dart	yes	no	no	енергии на свързване без релаксация	
+088	U	Закони	Опит на Дейвисън– Джермър	IMPLEMENTED_VERIFIED	qu.davisson	lib/catalog/v31_quantum.dart	yes	no	no		
+089	U	Закони	Ламбово отместване	IMPLEMENTED_VERIFIED	qu.lamb	lib/catalog/v31_quantum.dart	yes	no	no	измерена стойност, без КЕД извод	
+090	U	Закони	Преход на Джоузефсън	IMPLEMENTED_VERIFIED	qu.josephson	lib/catalog/v31_quantum.dart	yes	no	no		
+091	U	Закони	Атомен часовник	IMPLEMENTED_VERIFIED	qu.clock	lib/catalog/v31_quantum.dart	yes	no	no		
+092	U	Закони	Дозиметрия	IMPLEMENTED_VERIFIED	nu.dose	lib/catalog/v31_quantum.dart	yes	no	no	само учебно	
+093	U	Закони	Формула на Брайт– Вигнер	IMPLEMENTED_VERIFIED	nu.breitwigner	lib/catalog/v31_quantum.dart	yes	no	no	един изолиран резонанс	
+094	U	Закони	Разсейване на Мот	IMPLEMENTED_VERIFIED	nu.mott	lib/catalog/v31_quantum.dart	yes	no	no		
+095	U	Закони	Борново приближение	IMPLEMENTED_VERIFIED	qu.born	lib/catalog/v31_quantum.dart	yes	no	no	слаб потенциал	
+096	U	Закони	Фундаментални взаимодействия	IMPLEMENTED_VERIFIED	nu.forces	lib/catalog/v31_quantum.dart	yes	no	no	обхватът е оценка	
+097	U	Закони	Диаграми на Файнман	IMPLEMENTED_VERIFIED	qu.feynman	lib/catalog/v31_quantum.dart	yes	no	no	КЕД, най-нисък ред	
+098	U	Закони	Неутринни осцилации в материя	IMPLEMENTED_VERIFIED	qu.neutrino	lib/catalog/v31_quantum.dart	yes	no	no	две неутрино, постоянна плътност	
 099	U	Закони	Гравитомагнитно поле на въртящо се тяло	NOT_STARTED			todo	todo	todo		
 100	U	Закони	Звездни величини	NOT_STARTED			todo	todo	todo		
 101	U	Закони	Космологични разстояния	NOT_STARTED			todo	todo	todo		
@@ -107,7 +107,7 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 106	C	Закони	Уравнение на Дрейк	NOT_STARTED			todo	todo	todo		
 107	U	Закони	Паралакс	NOT_STARTED			todo	todo	todo		
 108	U	Закони	Опит на Майкелсън–Морли	NOT_STARTED			todo	todo	todo		
-109	U	Закони	Релативистки поправки в GPS	NOT_STARTED			todo	todo	todo		
+109	U	Закони	Релативистки поправки в GPS	ALREADY_EXISTS_VERIFIED	re.general	lib/catalog/relativity.dart	yes	no	no	движение и гравитация, общо за денонощие	
 110	U	Закони	Уравнение на Власов	NOT_STARTED			todo	todo	todo		
 111	U	Закони	Полярно сияние	NOT_STARTED			todo	todo	todo		
 112	U	Електротехника	Метод на клоновите токове	NOT_STARTED			todo	todo	todo		
