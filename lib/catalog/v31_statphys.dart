@@ -310,7 +310,7 @@ final v31StatPhys = <Entry>[
     'Уравнение на Клаузиус–Клапейрон|Clausius–Clapeyron equation',
     'Показва как температурата на кипене зависи от налягането: в планината водата кипи по-рано.|It shows how the boiling point depends on pressure: in the mountains water boils earlier.',
     'Парата е идеален газ с обем много по-голям от течността; L е приблизително постоянна.|Vapour is an ideal gas with volume much larger than the liquid; L roughly constant.',
-    src: 'up2:3 cp',
+    src: 'up2:1 cp',
     formula: r'\frac{dp}{dT} = \frac{L}{T Δv}',
     tags: 'кипене налягане наситена пара тенджера под налягане',
     demos: [
@@ -501,7 +501,7 @@ final v31StatPhys = <Entry>[
     'Уравнение на Ланжевен|Langevin equation',
     'Прашинка в течност изпитва триене и случайни удари. Двете са свързани: колкото по-силно е триенето, толкова по-силен е и шумът.|A grain in a liquid feels friction and random kicks. The two are linked: the stronger the friction, the stronger the noise.',
     'Бял шум с ⟨ξ(t)ξ(t′)⟩ = 2γk_BT δ(t − t′); равновесие.|White noise with ⟨ξ(t)ξ(t′)⟩ = 2γk_BT δ(t − t′); equilibrium.',
-    src: 'up2:3 feyn',
+    src: 'up2:12 feyn',
     formula: r"m v' = -γ v + ξ(t)",
     tags: 'броуново движение шум флуктуации дисипация айнщайн',
     demos: [

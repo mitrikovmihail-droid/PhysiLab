@@ -1,3 +1,5 @@
+import 'dart:math' show sqrt;
+
 import 'ics.dart';
 import 'mixed.dart';
 import 'microcontrollers.dart';
@@ -38,6 +40,7 @@ import 'v31_fields.dart';
 import 'v31_heat.dart';
 import 'v31_mechanics.dart';
 import 'v31_mechanics2.dart';
+import 'v31_electro.dart';
 import 'v31_numeric.dart';
 import 'v31_quantum.dart';
 import 'v31_quantum2.dart';
@@ -92,6 +95,7 @@ class Registry {
     ...v31StatPhys,
     ...v31Quantum2,
     ...v31Numeric,
+    ...v31Electro,
     ...v31Astro,
     ...v31Quantum,
     ...v31Waves,
@@ -136,7 +140,8 @@ class Registry {
     }
     if (hits.isEmpty) return _loose(words);
     hits.sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2.name.s.compareTo(b.$2.name.s));
-    return [for (final h in hits) h.$2];
+    // Малко точни съвпадения: добавят се и близките по корен.
+    return {for (final h in hits) h.$2, if (hits.length < 4 && words.length > 1) ..._loose(words)}.toList();
   }
 
   static const _stop = {
@@ -171,16 +176,19 @@ class Registry {
           if (x.length > 2 && !_stop.contains(x)) _stem(x),
     ];
     if (q.isEmpty) return const [];
+    // Рядката дума тежи повече от често срещаната.
+    final rare = [for (final w in q) 1 / (1 + sqrt(_index.values.where((ix) => ix.contains(w)).length))];
     final hits = <(double, Entry)>[];
     for (final e in all) {
       final name = '${e.name.bg} ${e.name.en} ${e.tags}'.toLowerCase(), ix = _index[e.id]!;
-      var s = 0.0, n = 0;
-      for (final w in q) {
+      var s = 0.0, n = 0, named = false;
+      for (final (i, w) in q.indexed) {
         if (!ix.contains(w)) continue;
         n++;
-        s += name.contains(w) ? 1.5 : 1;
+        named |= name.contains(w);
+        s += (name.contains(w) ? 1.5 : 1) * rare[i];
       }
-      if (n * 2 > q.length || (n == 1 && q.length == 2 && s > 1)) hits.add((s, e));
+      if (n * 2 > q.length || (n == 1 && q.length == 2 && named)) hits.add((s * n, e));
     }
     hits.sort((a, b) => a.$1 != b.$1 ? b.$1.compareTo(a.$1) : a.$2.name.s.compareTo(b.$2.name.s));
     return [for (final h in hits.take(30)) h.$2];

@@ -12,7 +12,7 @@ final v31Heat = <Entry>[
     'Уточнява идеалния газ: молекулите заемат обем (b) и се привличат (a).|It refines the ideal gas: molecules occupy volume (b) and attract each other (a).',
     'Приближение за реален газ; a и b са за конкретното вещество (по подразбиране CO₂).|Approximation for a real gas; a and b belong to a given substance (CO₂ by default).',
     limits: 'Под критичната температура вълнообразната част на изотермата не е равновесна – там течност и пара съществуват заедно.|Below the critical temperature the wavy part of the isotherm is not an equilibrium state – liquid and vapour coexist there.',
-    src: 'up1:18 cp:11',
+    src: 'up2:2 cp:11',
     formula: r'(p + \frac{a n^2}{V^2}) (V - n b) = n R T',
     tags: 'реален газ изотерма критична точка',
     demos: [
@@ -45,7 +45,7 @@ final v31Heat = <Entry>[
     'Закон на Далтон за парциалните налягания|Dalton’s law of partial pressures',
     'Налягането на газова смес е сборът от наляганията, които всеки газ би имал сам в същия съд.|The pressure of a gas mixture is the sum of the pressures each gas would have alone in the vessel.',
     'Идеални газове без химична реакция.|Ideal gases, no chemical reaction.',
-    src: 'cp:13 up1:18',
+    src: 'cp:13 up2:2',
     formula: r'p = p_1 + p_2',
     tags: 'смес въздух кислород парциално',
     demos: [
@@ -79,7 +79,7 @@ final v31Heat = <Entry>[
     'Закон на Греъм|Graham’s law',
     'По-леките молекули са по-бързи и излизат през малък отвор по-често.|Lighter molecules are faster and escape through a small hole more often.',
     'Ефузия: отворът е много по-малък от средния свободен път; еднакви налягане и температура.|Effusion: the hole is much smaller than the mean free path; equal pressure and temperature.',
-    src: 'up1:18',
+    src: 'up2:2',
     formula: r'\frac{r_1}{r_2} = \sqrt{\frac{M_2}{M_1}}',
     tags: 'ефузия хелий балон изотопи',
     demos: [
@@ -238,7 +238,7 @@ final v31Heat = <Entry>[
     'Разпределение на Максуел–Болцман|Maxwell–Boltzmann distribution',
     'В газ молекулите имат различни скорости. Разпределението им зависи само от температурата и масата.|Molecules in a gas have different speeds. Their distribution depends only on temperature and mass.',
     'Идеален газ в топлинно равновесие, нерелативистично.|Ideal gas in thermal equilibrium, non-relativistic.',
-    src: 'up1:18',
+    src: 'up2:2',
     formula: r'f(v) = 4 π (\frac{M}{2 π R T})^{\frac{3}{2}} v^2 \e{-\frac{M v^2}{2 R T}}',
     tags: 'скорости молекули средноквадратична най-вероятна',
     demos: [
@@ -268,7 +268,7 @@ final v31Heat = <Entry>[
     'Среден свободен път|Mean free path',
     'Средното разстояние, което молекулата изминава между два удара. Във вакуум расте до километри.|The average distance a molecule travels between collisions. In vacuum it grows to kilometres.',
     'Модел на твърдите сфери, разреден газ в равновесие.|Hard-sphere model, dilute gas in equilibrium.',
-    src: 'up1:18',
+    src: 'up2:2',
     formula: r'λ = \frac{1}{\sqrt{2} π d^2 n}',
     tags: 'удари вакуум молекула диаметър',
     demos: [
@@ -313,7 +313,7 @@ final v31Heat = <Entry>[
     'Всяка квадратична степен на свобода носи средно ½k_BT. Това определя топлинния капацитет на газа.|Every quadratic degree of freedom carries ½k_BT on average, which sets the heat capacity of a gas.',
     'Класическа система в равновесие, f квадратични степени на свобода.|Classical system in equilibrium with f quadratic degrees of freedom.',
     limits: 'При ниска температура въртенията и трептенията „замръзват“ по квантови причини.|At low temperature rotations and vibrations “freeze out” for quantum reasons.',
-    src: 'up1:18',
+    src: 'up2:2',
     formula: r'E = \frac{f}{2} k_B T',
     tags: 'степени на свобода едноатомен двуатомен',
     demos: [
@@ -398,7 +398,7 @@ final v31Heat = <Entry>[
         T|температура|temperature|K|298|100|600''',
         r'''
         ΔG|промяна на енергията на Гибс|Gibbs energy change|J/mol|ΔH - T ΔS|Отрицателна: процесът протича сам.|Negative: the process runs by itself.
-        T_e|температура на равновесие|equilibrium temperature|K|\frac{ΔH}{ΔS}''',
+        #Равновесие има само при еднакви знаци на ΔH и ΔS|Equilibrium exists only when ΔH and ΔS share a sign|T_e = \frac{ΔH}{ΔS}''',
         x: 'T',
         y: 'ΔG',
         draw: (s) {
@@ -414,7 +414,9 @@ final v31Heat = <Entry>[
             c: s['ΔG'] < 0 ? C.green : C.red,
             bold: true,
           );
-          vals(s, ['ΔG', 'T_e']);
+          vals(s, ['ΔG']);
+          final te = s['ΔH'] / s['ΔS'];
+          s.text(te > 0 && te.isFinite ? 'Tₑ = ${fmt(te, 4)} K' : tr('няма T на равновесие', 'no equilibrium T'), const Offset(12, 40), c: C.yellow);
         },
       ),
       sc(
@@ -504,7 +506,7 @@ final v31Heat = <Entry>[
     'Съотношение на Майер|Mayer’s relation',
     'При постоянно налягане газът се нуждае от повече топлина, защото върши и работа при разширяването.|At constant pressure a gas needs more heat because it also does work while expanding.',
     'Идеален газ; моларни топлинни капацитети.|Ideal gas; molar heat capacities.',
-    src: 'cp:14 up1:19',
+    src: 'cp:14 up2:3',
     formula: r'C_p - C_V = R',
     tags: 'топлинен капацитет газ изобарен изохорен',
     demos: [
@@ -542,7 +544,7 @@ final v31Heat = <Entry>[
     'Топлинно разширение и биметална лента|Thermal expansion and bimetal strip',
     'При нагряване телата се разширяват. Лента от два метала се огъва към метала с по-малкото разширение.|Bodies expand when heated. A strip of two metals bends towards the metal that expands less.',
     'Малки температурни промени, постоянни α. Лентата: две еднакво дебели и еднакво еластични ивици.|Small temperature changes, constant α. Strip: two layers of equal thickness and stiffness.',
-    src: 'up1:17 cp:10',
+    src: 'up2:1 cp:13',
     formula: r'Δl = α l ΔT',
     tags: 'релса мост термостат биметал',
     demos: [
@@ -604,7 +606,7 @@ final v31Heat = <Entry>[
     'Газ нахлува във вакуум: не върши работа и не приема топлина, но ентропията му расте.|A gas rushes into vacuum: it does no work and takes no heat, yet its entropy rises.',
     'Идеален газ, топлоизолиран съд, вакуум от другата страна.|Ideal gas, insulated vessel, vacuum on the other side.',
     limits: 'Процесът е необратим и неравновесен; само началото и краят са точки върху pV диаграма.|The process is irreversible and non-equilibrium; only its start and end are points on a pV diagram.',
-    src: 'cp:15 up1:20',
+    src: 'cp:15 up2:3',
     formula: r'W = 0,  Q = 0,  ΔS = n R \ln \frac{V_2}{V_1}',
     tags: 'вакуум ентропия необратим джаул',
     demos: [
@@ -853,7 +855,7 @@ final v31Heat = <Entry>[
     'Извитата повърхност създава налягане навътре. Колкото по-малка е капката, толкова по-голямо е то.|A curved surface creates an inward pressure. The smaller the drop, the larger it is.',
     'Равновесие, постоянно повърхностно напрежение. R₁ и R₂ са главните радиуси на кривина.|Equilibrium, constant surface tension. R₁ and R₂ are the principal radii of curvature.',
     limits: 'Капката има една повърхност (2σ/r), сапуненият мехур – две (4σ/r).|A drop has one surface (2σ/r), a soap bubble has two (4σ/r).',
-    src: 'cp:11 up1:12',
+    src: 'cp:11',
     formula: r'Δp = σ (\frac{1}{R_1} + \frac{1}{R_2})',
     tags: 'капка мехур капилярно налягане сапун',
     demos: [

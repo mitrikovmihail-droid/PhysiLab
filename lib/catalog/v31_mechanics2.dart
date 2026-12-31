@@ -216,7 +216,7 @@ final v31Mechanics2 = <Entry>[
     'Малки трептения и нормални честоти|Small oscillations and normal modes',
     'Свързани тела трептят сложно, но всяко такова движение е сбор от няколко прости „нормални“ трептения.|Coupled bodies move in a complicated way, but every motion is a sum of a few simple normal modes.',
     'Малки отклонения, без триене: M·q″ + K·q = 0. Две еднакви тела, три пружини.|Small displacements, no friction: M·q″ + K·q = 0. Two equal bodies, three springs.',
-    src: 'up1:14 feyn',
+    src: 'up1:15 feyn',
     formula: r'\v{det}(K - ω^2 M) = 0',
     tags: 'свързани осцилатори биене собствени стойности пружини',
     demos: [
@@ -260,7 +260,7 @@ final v31Mechanics2 = <Entry>[
     'Тежък пумпал с нутация|Heavy top with nutation',
     'Наклоненият пумпал обикаля (прецесия) и същевременно леко кима (нутация).|A tilted top circles slowly (precession) while also nodding slightly (nutation).',
     'Симетричен пумпал с неподвижна точка, без триене. Формулата за прецесия е за бързо въртене.|Symmetric top with a fixed point, no friction. The precession formula is for fast spin.',
-    src: 'feyn up1:10',
+    src: 'feyn up1:11',
     formula: r'Ω ≈ \frac{m g l}{I_3 ω}',
     tags: 'жироскоп прецесия нутация ойлер',
     demos: [
@@ -462,7 +462,7 @@ final v31Mechanics2 = <Entry>[
     'Провисването расте с куба на дължината, а дебелината помага на трета степен.|Deflection grows with the cube of the length, while thickness helps to the third power.',
     'Ойлер–Бернули: малки деформации, постоянно EI, съсредоточен товар.|Euler–Bernoulli: small deflections, constant EI, point load.',
     limits: 'Само учебно; не е за оразмеряване на конструкции.|Educational only; not for structural design.',
-    src: 'callister up1:11',
+    src: 'callister up1:12',
     formula: r"E I y'''' = q(x)",
     tags: 'провисване конзола мост еластичност',
     demos: [
@@ -522,7 +522,7 @@ final v31Mechanics2 = <Entry>[
     'Разсейване на Релей и Томсън|Rayleigh and Thomson scattering',
     'Малките молекули разсейват синьото много повече от червеното – затова небето е синьо. Свободните електрони разсейват еднакво всички цветове.|Small molecules scatter blue far more than red, which is why the sky is blue. Free electrons scatter all colours equally.',
     'Релей: частици много по-малки от λ. Томсън: свободен нерелативистичен електрон, hν ≪ m_ec².|Rayleigh: particles much smaller than λ. Thomson: free non-relativistic electron, hν ≪ m_ec².',
-    src: 'griff:11 up2:16',
+    src: 'griff:11 up3:1',
     formula: r'σ_R ∝ λ^{-4},  σ_T = \frac{8 π}{3} r_e^2',
     tags: 'синьо небе залез електрон сечение',
     demos: [

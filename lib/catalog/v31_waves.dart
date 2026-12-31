@@ -12,7 +12,7 @@ final v31Waves = <Entry>[
     'Гребените се движат с фазовата скорост, а обвивката (сигналът) – с груповата. При дисперсия те се различават.|Crests move with the phase velocity while the envelope (the signal) moves with the group velocity. With dispersion they differ.',
     'Тесен спектър в среда с дисперсия; тук две близки честоти.|Narrow spectrum in a dispersive medium; two nearby frequencies here.',
     limits: 'При силно поглъщане груповата скорост губи смисъла на скорост на сигнала.|With strong absorption the group velocity is no longer the signal velocity.',
-    src: 'up1:15',
+    src: 'up1:16',
     formula: r'v_f = \frac{ω}{k},  v_g = \frac{dω}{dk}',
     tags: 'дисперсия пакет обвивка',
     demos: [
@@ -151,7 +151,7 @@ final v31Waves = <Entry>[
     'Ударна вълна и конус на Мах|Shock wave and Mach cone',
     'Тяло, по-бързо от звука, изпреварва вълните си. Те се събират в конус – той е свръхзвуковият „гръм“.|A body faster than sound outruns its own waves. They pile up into a cone, heard as the sonic boom.',
     'Свръхзвуково движение (v > c) в неподвижна еднородна среда; линейно приближение далеч от тялото.|Supersonic motion (v > c) in a uniform medium at rest; linear approximation away from the body.',
-    src: 'up1:16',
+    src: 'up1:17',
     formula: r'\sin α = \frac{c}{v}',
     tags: 'самолет свръхзвуков число на мах',
     demos: [
@@ -230,7 +230,7 @@ final v31Waves = <Entry>[
     'Енергия и мощност на вълната|Energy and power of a wave',
     'Вълната пренася енергия без да пренася вещество. Мощността расте с квадрата на амплитудата и на честотата.|A wave carries energy without carrying matter. The power grows with the square of both amplitude and frequency.',
     'Хармонична вълна по дълга струна, без загуби.|Harmonic wave on a long string, no losses.',
-    src: 'up1:15',
+    src: 'up1:16',
     formula: r'P = \frac{1}{2} μ v ω^2 A^2',
     tags: 'струна амплитуда мощност',
     demos: [
@@ -266,7 +266,7 @@ final v31Waves = <Entry>[
     'След спиране на звука стаята „звучи“ още малко. Меките повърхности скъсяват това време.|After a sound stops the room keeps ringing briefly. Soft surfaces shorten that time.',
     'Дифузно поле, малко и равномерно поглъщане.|Diffuse field, small and evenly spread absorption.',
     limits: 'При средно поглъщане над около 0,2 формулата надценява времето.|Above an average absorption of about 0.2 the formula overestimates the time.',
-    src: 'up1:16',
+    src: 'up1:17',
     formula: r'T_{60} = 0.161 \frac{V}{A}',
     tags: 'зала ехо акустика поглъщане',
     demos: [
@@ -504,7 +504,7 @@ final v31Waves = <Entry>[
     'Закон на Ламберт (косинусов)|Lambert’s cosine law',
     'Матова повърхност излъчва най-силно перпендикулярно. Наклонена към светлината площ получава по-малко.|A matt surface emits most strongly along its normal. A tilted surface receives less light.',
     'Идеално дифузна (ламбертова) повърхност; точков източник за осветеността.|Ideally diffuse (Lambertian) surface; point source for the illuminance.',
-    src: 'up3:1',
+    src: 'hecht',
     formula: r'I = I_0 \cos θ,  E = \frac{I_0 \cos θ}{r^2}',
     tags: 'осветеност лукс кандела дифузен',
     demos: [

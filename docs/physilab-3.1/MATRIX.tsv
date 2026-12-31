@@ -110,36 +110,36 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 109	U	Закони	Релативистки поправки в GPS	ALREADY_EXISTS_VERIFIED	re.general	lib/catalog/relativity.dart	yes	no	no	движение и гравитация, общо за денонощие	
 110	U	Закони	Уравнение на Власов	IMPLEMENTED_VERIFIED	re.vlasov	lib/catalog/v31_astro.dart	yes	no	no	1D, 400 частици, качествена картина	
 111	U	Закони	Полярно сияние	IMPLEMENTED_VERIFIED	re.aurora	lib/catalog/v31_astro.dart	yes	no	no		
-112	U	Електротехника	Метод на клоновите токове	NOT_STARTED			todo	todo	todo		
-113	U	Електротехника	Свързване на кондензатори	NOT_STARTED			todo	todo	todo		
-114	U	Електротехника	Свързване на бобини	NOT_STARTED			todo	todo	todo		
-115	P	Електротехника	Сечение и токоносимост на проводник	NOT_STARTED			todo	todo	todo		
-116	U	Електротехника	Пробивно напрежение на изолатор	NOT_STARTED			todo	todo	todo		
-117	P	Електротехника	Електробезопасност	NOT_STARTED			todo	todo	todo		
-118	U	Електротехника	Анализ на повреди	NOT_STARTED			todo	todo	todo		
-119	U	Електротехника	Галваничен елемент	NOT_STARTED			todo	todo	todo		
-120	OK	Електротехника	Комплексни числа и векторна диаграма	NOT_STARTED			todo	todo	todo		
-121	U	Електротехника	Адмитанс и сусцептанс	NOT_STARTED			todo	todo	todo		
-122	U	Електротехника	Повърхностен ефект	NOT_STARTED			todo	todo	todo		
-123	U	Електротехника	Сигнали със смесени честоти	NOT_STARTED			todo	todo	todo		
-124	P	Електротехника	Мостове за променлив ток	NOT_STARTED			todo	todo	todo		
-125	U	Електротехника	Резонанс в смесени RLC схеми	NOT_STARTED			todo	todo	todo		
-126	U	Електротехника	Хармоници в трифазна мрежа	NOT_STARTED			todo	todo	todo		
-127	U	Електротехника	Ред на фазите	NOT_STARTED			todo	todo	todo		
-128	U	Електротехника	Трифазен трансформатор	NOT_STARTED			todo	todo	todo		
-129	U	Електротехника	Изменение на напрежението на трансформатор	NOT_STARTED			todo	todo	todo		
-130	U	Електротехника	Синхронен компенсатор	NOT_STARTED			todo	todo	todo		
-131	U	Електротехника	Реактивен синхронен двигател	NOT_STARTED			todo	todo	todo		
-132	U	Електротехника	Асинхронен двигател с навит ротор	NOT_STARTED			todo	todo	todo		
-133	U	Електротехника	Еднофазен асинхронен двигател	NOT_STARTED			todo	todo	todo		
-134	P	Електротехника	Селсин	NOT_STARTED			todo	todo	todo		
-135	U	Електротехника	Универсален колекторен двигател	NOT_STARTED			todo	todo	todo		
-136	U	Електротехника	Тахогенератор	NOT_STARTED			todo	todo	todo		
-137	U	Електротехника	Стълбовидна (ladder) схема	NOT_STARTED			todo	todo	todo		
-138	U	Електротехника	Блокировка между два контактора	NOT_STARTED			todo	todo	todo		
-139	C	Електротехника	Схема, безопасна при отказ	NOT_STARTED			todo	todo	todo		
-140	U	Електротехника	Програмируем логически контролер (PLC)	NOT_STARTED			todo	todo	todo		
-141	P	Електротехника	Защитни релета	NOT_STARTED			todo	todo	todo		
+112	U	Електротехника	Метод на клоновите токове	IMPLEMENTED_VERIFIED	dc.branchcurrent	lib/catalog/v31_electro.dart	yes	no	no		
+113	U	Електротехника	Свързване на кондензатори	IMPLEMENTED_VERIFIED	dc.capacitors	lib/catalog/v31_electro.dart	yes	no	no		
+114	U	Електротехника	Свързване на бобини	IMPLEMENTED_VERIFIED	dc.inductors	lib/catalog/v31_electro.dart	yes	no	no		
+115	P	Електротехника	Сечение и токоносимост на проводник	IMPLEMENTED_VERIFIED	dc.wire	lib/catalog/v31_electro.dart	yes	no	no	Допустимият ток не се изчислява – изисква стандарт и условия на полагане	
+116	U	Електротехника	Пробивно напрежение на изолатор	IMPLEMENTED_VERIFIED	dc.breakdown	lib/catalog/v31_electro.dart	yes	no	no	Еднородно поле; E_b е входна величина	
+117	P	Електротехника	Електробезопасност	IMPLEMENTED_VERIFIED	dc.safety	lib/catalog/v31_electro.dart	no	no	no	Виртуален модел с един резистор; не определя безопасни стойности	
+118	U	Електротехника	Анализ на повреди	IMPLEMENTED_VERIFIED	dc.faults	lib/catalog/v31_electro.dart	yes	no	no		
+119	U	Електротехника	Галваничен елемент	IMPLEMENTED_VERIFIED	dc.galvanic	lib/catalog/v31_electro.dart	yes	no	no	Без поляризация и изчерпване	
+120	OK	Електротехника	Комплексни числа и векторна диаграма	IMPLEMENTED_VERIFIED	ac.complex	lib/catalog/v31_electro.dart	yes	no	no		
+121	U	Електротехника	Адмитанс и сусцептанс	IMPLEMENTED_VERIFIED	ac.admittance	lib/catalog/v31_electro.dart	yes	no	no		
+122	U	Електротехника	Повърхностен ефект	IMPLEMENTED_VERIFIED	ac.skin	lib/catalog/v31_electro.dart	yes	no	no	Без ефект на близост	
+123	U	Електротехника	Сигнали със смесени честоти	IMPLEMENTED_VERIFIED	ac.mixedfreq	lib/catalog/v31_electro.dart	yes	no	no		
+124	P	Електротехника	Мостове за променлив ток	IMPLEMENTED_VERIFIED	ac.bridges	lib/catalog/v31_electro.dart	yes	no	no	Максуел–Вин и Вин; без Шеринг, Хей и Оуен	
+125	U	Електротехника	Резонанс в смесени RLC схеми	IMPLEMENTED_VERIFIED	ac.mixedres	lib/catalog/v31_electro.dart	yes	no	no		
+126	U	Електротехника	Хармоници в трифазна мрежа	IMPLEMENTED_VERIFIED	ac.harmonics3	lib/catalog/v31_electro.dart	no	no	no		
+127	U	Електротехника	Ред на фазите	IMPLEMENTED_VERIFIED	ac.sequence	lib/catalog/v31_electro.dart	yes	no	no		
+128	U	Електротехника	Трифазен трансформатор	IMPLEMENTED_VERIFIED	ac.transf3	lib/catalog/v31_electro.dart	yes	no	no	Връзка Dy; групата е описана, не се избира	
+129	U	Електротехника	Изменение на напрежението на трансформатор	IMPLEMENTED_VERIFIED	ac.regulation	lib/catalog/v31_electro.dart	yes	no	no		
+130	U	Електротехника	Синхронен компенсатор	IMPLEMENTED_VERIFIED	mc.condenser	lib/catalog/v31_electro.dart	yes	no	no		
+131	U	Електротехника	Реактивен синхронен двигател	IMPLEMENTED_VERIFIED	mc.reluctance	lib/catalog/v31_electro.dart	yes	no	no	Без насищане	
+132	U	Електротехника	Асинхронен двигател с навит ротор	IMPLEMENTED_VERIFIED	mc.woundrotor	lib/catalog/v31_electro.dart	yes	no	no	Опростена заместваща схема	
+133	U	Електротехника	Еднофазен асинхронен двигател	IMPLEMENTED_VERIFIED	mc.singlephase	lib/catalog/v31_electro.dart	yes	no	no	Неподвижен ротор	
+134	P	Електротехника	Селсин	IMPLEMENTED_VERIFIED	mc.selsyn	lib/catalog/v31_electro.dart	yes	no	no	Само индикаторна схема	
+135	U	Електротехника	Универсален колекторен двигател	IMPLEMENTED_VERIFIED	mc.universal	lib/catalog/v31_electro.dart	yes	no	no	Без загуби в желязото	
+136	U	Електротехника	Тахогенератор	IMPLEMENTED_VERIFIED	mc.tacho	lib/catalog/v31_electro.dart	yes	no	no		
+137	U	Електротехника	Стълбовидна (ladder) схема	IMPLEMENTED_VERIFIED	mc.ladder	lib/catalog/v31_electro.dart	no	no	no		
+138	U	Електротехника	Блокировка между два контактора	IMPLEMENTED_VERIFIED	mc.interlock	lib/catalog/v31_electro.dart	no	no	no		
+139	C	Електротехника	Схема, безопасна при отказ	IMPLEMENTED_VERIFIED	mc.failsafe	lib/catalog/v31_electro.dart	yes	no	no		
+140	U	Електротехника	Програмируем логически контролер (PLC)	IMPLEMENTED_VERIFIED	mc.plc	lib/catalog/v31_electro.dart	yes	no	no		
+141	P	Електротехника	Защитни релета	IMPLEMENTED_VERIFIED	ac.protection	lib/catalog/v31_electro.dart	yes	no	no	Учебна крива, не настройки	
 142	U	Електроника	Диоден ограничител	NOT_STARTED			todo	todo	todo		
 143	U	Електроника	Диоден фиксатор на ниво	NOT_STARTED			todo	todo	todo		
 144	U	Електроника	Умножител на напрежение	NOT_STARTED			todo	todo	todo		

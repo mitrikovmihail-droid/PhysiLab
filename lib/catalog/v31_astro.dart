@@ -149,11 +149,12 @@ final v31Astro = <Entry>[
     demos: [
       sc(
         r'''
-        B|величина в синьо|blue magnitude|mag|5.48|-2|15
         V|величина в жълто (Слънце)|visual magnitude (Sun)|mag|4.83|-2|15
-        E|зачервяване от праха|dust reddening|mag|0|0|1''',
+        C|измерена разлика B − V|measured difference B − V|mag|0.65|0|2
+        E|зачервяване от праха|dust reddening|mag|0|0|0.3''',
         r'''
-        k|истински цветен индекс|intrinsic colour index|mag|B - V - E
+        B|величина в синьо|blue magnitude|mag|V + C
+        k|истински цветен индекс|intrinsic colour index|mag|C - E
         T|температура|temperature|K|4600 (\frac{1}{0.92 k + 1.7} + \frac{1}{0.92 k + 0.62})|Важи за −0,3 < k < 2.|Valid for −0.3 < k < 2.
         λ|максимум на излъчването|emission peak|m|\frac{0.002897771955}{T}''',
         draw: (s) {
@@ -166,7 +167,6 @@ final v31Astro = <Entry>[
           s.glow(const Offset(250, 70), 50, c);
           s.circle(const Offset(250, 70), 24, c, fill: true);
           vals(s, ['T', 'k', 'λ']);
-          if (s['k'] < -.3 || s['k'] > 2) s.text(tr('извън обхвата', 'out of range'), const Offset(388, 14), align: 1, c: C.red);
         },
       ),
     ],

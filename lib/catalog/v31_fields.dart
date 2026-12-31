@@ -68,7 +68,7 @@ final v31Fields = <Entry>[
     'Електричен дипол|Electric dipole',
     'Два равни разноименни заряда на малко разстояние. Полето ги завърта по посока на силовите линии.|Two equal opposite charges a small distance apart. A field turns them along the field lines.',
     'Еднородно външно поле; полето на самия дипол е за r ≫ d.|Uniform external field; the dipole’s own field is for r ≫ d.',
-    src: 'griff:3 up2:1',
+    src: 'griff:3 up2:5',
     formula: r'p = q d,  τ = p E \sin θ',
     tags: 'диполен момент въртящ момент вода молекула',
     demos: [
@@ -109,7 +109,7 @@ final v31Fields = <Entry>[
     'Полето разтегля молекулите на диелектрика. Свързаните заряди по повърхностите отслабват полето вътре.|The field stretches the molecules of a dielectric. Bound surface charges weaken the field inside.',
     'Линеен, изотропен, еднороден диелектрик между плоски електроди.|Linear, isotropic, uniform dielectric between plane electrodes.',
     limits: 'При силно поле настъпва пробив, който моделът не описва.|Breakdown at strong fields is not modelled.',
-    src: 'griff:4 up2:3',
+    src: 'griff:4 up2:8',
     formula: r'D = ε_0 E + P',
     tags: 'диелектрична проницаемост свързан заряд кондензатор',
     demos: [
@@ -151,7 +151,7 @@ final v31Fields = <Entry>[
     'Магнитен диполен момент|Magnetic dipole moment',
     'Рамка с ток се държи като малък магнит. Полето се стреми да насочи момента ѝ по силовите линии.|A current loop behaves like a small magnet. A field tends to align its moment with the field lines.',
     'Плоска рамка в еднородно поле, постоянен ток.|Plane coil in a uniform field, constant current.',
-    src: 'up2:5 griff:6',
+    src: 'up2:11 griff:6',
     formula: r'm = N I A,  τ = m B \sin θ',
     tags: 'рамка двигател галванометър момент',
     demos: [
@@ -235,7 +235,7 @@ final v31Fields = <Entry>[
     'Закон на Хопкинсън (магнитна верига)|Hopkinson’s law (magnetic circuit)',
     'Магнитният поток е магнитодвижещото напрежение, разделено на магнитното съпротивление. Въздушната междина обикновено доминира.|Magnetic flux is the magnetomotive force divided by the reluctance. An air gap usually dominates.',
     'Линеен магнитопровод (без насищане), без разсейване на потока.|Linear core (no saturation), no flux leakage.',
-    src: 'up2:6 griff:6',
+    src: 'up2:12 griff:6',
     formula: r'N I = Φ (R_m + R_g)',
     tags: 'магнитно съпротивление сърцевина междина релуктанс',
     demos: [
@@ -288,7 +288,7 @@ final v31Fields = <Entry>[
     'Диамагнетици, парамагнетици, феромагнетици|Diamagnets, paramagnets, ferromagnets',
     'Диамагнетикът слабо се отблъсква от полето, парамагнетикът слабо се привлича, а феромагнетикът се намагнитва силно и помни.|A diamagnet is weakly repelled by a field, a paramagnet weakly attracted, and a ferromagnet is strongly magnetised and remembers.',
     'Линейна зависимост M = χH само за дия- и парамагнетици. χ и μ_r на феромагнетик не са константи.|M = χH is linear only for dia- and paramagnets. χ and μ_r of a ferromagnet are not constants.',
-    src: 'griff:6 up2:6',
+    src: 'griff:6 up2:12',
     formula: r'M = χ H,  μ_r = 1 + χ',
     tags: 'бисмут алуминий желязо възприемчивост домени',
     demos: [
@@ -374,7 +374,7 @@ final v31Fields = <Entry>[
     'Електролиза (закони на Фарадей)|Electrolysis (Faraday’s laws)',
     'Отделеното вещество е пропорционално на преминалия заряд и на моларната маса, разделена на валентността.|The deposited substance is proportional to the charge passed and to the molar mass over the valence.',
     'Една електродна реакция; η е добивът по ток.|A single electrode reaction; η is the current efficiency.',
-    src: 'up2:4 cp:20',
+    src: 'up2:9 cp:20',
     formula: r'm = \frac{η Q M}{z F}',
     tags: 'помедняване галваника мед валентност електрод',
     demos: [

@@ -939,7 +939,7 @@ S["qu.neutrino/0"] = _msw
 S["re.framedrag/0"] = lambda J, r: dict(φ=G * J / (2 * c * c * r**3) * 365.25 * 86400 * 180 / pi * 3600 * 1000)
 S["re.magnitude/0"] = lambda M, d, A: dict(m=M + A - 2.5 * log10((10 / d) ** 2), k=(100 ** (1 / 5)) ** (6 - (M + A - 2.5 * log10((10 / d) ** 2))))
 S["re.distances/0"] = lambda z, H_0, Ω_m: (lambda x: dict(D_C=x, D_L=x * (1 + z), D_A=x / (1 + z)))(c / H_0 * quad(lambda x: 1 / sqrt(Ω_m * (1 + x) ** 3 + 1 - Ω_m), 0, z))
-S["re.colour/0"] = lambda B, V, E: dict(T=4600 * (1 / (.92 * (B - V - E) + 1.7) + 1 / (.92 * (B - V - E) + .62)))
+S["re.colour/0"] = lambda V, C, E: (lambda B: dict(B=B, T=4600 * (1 / (.92 * (B - V - E) + 1.7) + 1 / (.92 * (B - V - E) + .62))))(V + C)
 def _lane(n):
     ev = lambda t, y: y[0]
     ev.terminal = True
@@ -1615,6 +1615,29 @@ def _ods(k, T, n):
 
 S["ma.odesolvers/0"] = _ods
 S["ma.roundoff/0"] = lambda x: dict(b=.5 - x * x / 24 + x**4 / 720 - x**6 / 40320 + x**8 / 3628800, s=.1 + .2 - .3, ε=float(np.finfo(float).eps))
+S["dc.wire/0"] = lambda d, l, I, ρ, U: (lambda R: dict(R=R, ΔU=I * R, P=I * I * R, J=4 * I / (pi * d * d), k=I * R / U))(ρ * l / (pi * (d / 2) ** 2))
+S["dc.breakdown/0"] = lambda E_b, d, U, k: dict(U_b=E_b * d, E=U / d, U_w=E_b * d / k)
+S["dc.galvanic/0"] = lambda E_0, a, b, T, r, R_L: (lambda E: dict(E=E, I=E / (r + R_L), U=E - r * E / (r + R_L)))(E_0 - kB * T / qe * log(sqrt(a / b)))
+S["ac.complex/0"] = lambda a, b, U, f: (lambda z: dict(Z=abs(z), φ=np.angle(z), I=abs(U / z)))(complex(a, b))
+
+
+def _skin(f, ρ, μ_r, d):
+    from scipy.special import jv
+    k = np.sqrt(-2j * pi * f * μ_r * sc.mu_0 / ρ)
+    return dict(δ=1 / k.real, k=((k * d / 4) * jv(0, k * d / 2) / jv(1, k * d / 2)).real) if abs(k * d / 2) < 600 else dict(δ=1 / k.real)
+
+
+S["ac.skin/0"] = _skin
+S["mc.condenser/0"] = lambda U, E, X_s, P, Q_L: (lambda I: dict(Q=-(3 * U * np.conj(I)).imag, I=abs(I), S=abs(P + 1j * (Q_L + (3 * U * np.conj(I)).imag)), k=P / abs(P + 1j * (Q_L + (3 * U * np.conj(I)).imag))))((U - E) / (1j * X_s))
+S["mc.reluctance/0"] = lambda L_d, L_q, I, β, p, f: dict(M=0.75 * p * (L_d - L_q) * I * I * sin(2 * β), ω=2 * pi * f / p)
+S["mc.woundrotor/0"] = lambda U, R_1, R_2, R_x, X, s, ω_s: (lambda R: (lambda I, m: dict(I=abs(I), M=3 * abs(I) ** 2 * R / s / ω_s, M_m=m))(U / (R_1 + R / s + 1j * X), max(3 * U * U * x / (ω_s * ((R_1 + x) ** 2 + X * X)) for x in [np.hypot(R_1, X)])))(R_2 + R_x)
+S["mc.selsyn/0"] = lambda θ_1, θ_2, U_m, M_m: dict(U_b=(U_m * np.exp(1j * (θ_1 - 2 * pi / 3))).real, U_c=(U_m * np.exp(1j * (θ_1 + 2 * pi / 3))).real, M=M_m * (sin(θ_1) * cos(θ_2) - cos(θ_1) * sin(θ_2)))
+S["mc.selsyn/1"] = lambda θ_0, k, J, b: (lambda r: dict(ω_0=sqrt(abs(r[0] * r[1])), ζ=-(r[0] + r[1]).real / 2 / sqrt(abs(r[0] * r[1]))))(np.roots([J, b, k]))
+S["mc.universal/0"] = lambda U, f, k, R_a, L, ω: (lambda I: dict(I=I, M=k * I * I, P=k * I * I * ω, η=k * ω / (k * ω + R_a)))(abs(U / (R_a + k * ω + 2j * pi * f * L)))
+S["mc.tacho/0"] = lambda n, k_e, R_a, R_L: dict(E=2 * pi * n * k_e, U=2 * pi * n * k_e / (1 + R_a / R_L))
+S["mc.failsafe/2"] = lambda p, β: dict(P=(p - β * p) ** 2 + β * p, k=1 / (p * (1 - β) ** 2 + β))
+S["mc.plc/0"] = lambda T_s, t_i, t_o, t_p: dict(T_min=T_s + t_i + t_o, T_max=T_s + T_s + t_i + t_o, p=min(1, t_p / T_s))
+S["ac.protection/0"] = lambda I_s, M, k, m: dict(I=M * I_s, t=k * .14 / np.expm1(.02 * log(M)), t_u=m * .14 / np.expm1(.02 * log(M)))
 
 
 def main(src, dst):

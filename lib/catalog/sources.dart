@@ -58,6 +58,11 @@ const sources = <String, String>{
   'fraden': 'J. Fraden, Handbook of Modern Sensors',
   'kundert': 'IEC 61672-1, Electroacoustics – Sound level meters',
   'iec751': 'IEC 60751, Industrial platinum resistance thermometers',
+  'iec60228': 'IEC 60228, Conductors of insulated cables',
+  'iec60255': 'IEC 60255-151, Measuring relays: over/under current protection',
+  'iec60479': 'IEC 60479-1, Effects of current on human beings and livestock',
+  'iec61131': 'IEC 61131-3, Programmable controllers: programming languages',
+  'iso13849': 'ISO 13849-1, Safety-related parts of control systems',
   'hh': 'A. L. Hodgkin, A. F. Huxley, J. Physiol. 117, 1952',
   'planck18': 'Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020',
 };
