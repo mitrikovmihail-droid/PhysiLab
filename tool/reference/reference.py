@@ -666,6 +666,87 @@ S["cd.gain/0"] = lambda L: (lambda p: dict(p=p, P_w=stats.binom.sf(1, 7, p), P_0
 S["cd.capacity/0"] = lambda B, L, R: dict(C=B * log2(1 + dB(L)), η=log2(1 + dB(L)))
 S["cd.parity/1"] = lambda p, b: dict(P=stats.binom.sf(1, 3, p))
 
+# Закони и методи от версия 2.0 – по възможност с друг метод от приложението.
+def _wire(m, T, l, A, U):
+    r0, a = [(1.68e-8, .00393), (2.82e-8, .00403)][int(m) - 1]
+    rho = r0 + r0 * a * (T - 20)
+    R = quad(lambda x: rho / A, 0, l)  # сума от последователни пластове
+    return dict(ρ=rho, σ=rho**-1, R=R, G=quad(lambda s: 1 / (rho * l), 0, A * 1e6) / 1e6, E=U / l, J=U / l / rho, I=U / R)
+
+
+for k in ("resistivity", "conductance", "localOhm"):
+    S[f"em.{k}/0"] = _wire
+
+
+def _drude(E, n, τ):
+    # Средна скорост при експоненциално разпределени времена между ударите.
+    v = quad(lambda x: -qe * E / me * τ * x * exp(-x), 0, 80)
+    return dict(m=me, v=v, σ=-n * qe * v / E if E else n * qe * qe * τ / me, J=-n * qe * v)
+
+
+S["em.drude/0"] = _drude
+S["em.maxwellLocal/0"] = lambda r, ρ: dict(D=ρ / e0, E=quad(lambda x: 4 * pi * x * x * ρ, 0, r) / (4 * pi * e0 * r * r))
+S["em.maxwellLocal/1"] = lambda r, a: dict(D=0, B=quad(lambda x: a, 0, r))
+S["em.maxwellLocal/2"] = lambda r, b: dict(D=-b, E=-quad(lambda x: 2 * pi * x * b, 0, r) / (2 * pi * r))
+S["em.maxwellLocal/3"] = lambda r, J, u: dict(J_d=e0 * u, D=m0 * J + u / c**2, B=quad(lambda x: 2 * pi * x * (m0 * J + u / c**2), 0, r) / (2 * pi * r))
+S["em.poynting/0"] = lambda E_0, A, d: (lambda s: dict(H_0=E_0 * sqrt(e0 / m0), S_m=s, P=s * A))(quad(lambda x: e0 * c * (E_0 * cos(x))**2, 0, pi) / pi)
+
+
+def _wdm(A, B, λ, Δ, w):
+    # Гаусова форма, определена само от това, че на ±w/2 пропуска половината.
+    s2 = optimize.brentq(lambda s: exp(-(w / 2)**2 / s) - .5, w**2 / 100, w**2 * 100, rtol=1e-14)
+    T = exp(-Δ**2 / s2)
+    d = c / (c / λ - Δ) - λ
+    bits = lambda own, other: sum(((int(own) >> i & 1) + T * (int(other) >> i & 1) > .5) != bool(int(own) >> i & 1) for i in range(8))
+    return dict(d=d, T=T, X=10 * log10(T) if T else -inf, e=bits(A, B) + bits(B, A))
+
+
+S["tc.wdm/0"] = lambda A, B, λ, d: dict(λ_b=λ + d, f=c / λ, g=c / (λ + d), Δ=c * d / (λ * (λ + d)))
+S["tc.wdm/1"] = _wdm
+
+
+def _loop(H_c, H_k, B_s, f):
+    # Площ между низходящия и възходящия клон на кривата.
+    Hm = 2 * (H_c + H_k)
+    y = lambda x: B_s * min(1, max(-1, x / H_k))
+    W = quad(lambda H: y(H + H_c) - y(H - H_c), -Hm, Hm, points=sorted({-H_c - H_k, H_c - H_k, H_k - H_c, H_c + H_k}))
+    return dict(H_m=Hm, B_r=y(H_c), W=W, P=W * f)
+
+
+S["em.hysteresis/0"] = _loop
+
+
+def _hb(a, n):
+    # Условия на Галеркин с точна квадратура и общ решавател на системи.
+    n = int(n)
+    th = 2 * pi * np.arange(256) / 256
+    C = np.array([np.cos((2 * k + 1) * th) for k in range(n)])
+    f = lambda x: C @ (np.cos(th) - x @ C - a * (x @ C)**3) / 128
+    x = optimize.fsolve(f, [.8] + [0] * (n - 1), xtol=1e-14)
+    return {f"U_{2 * k + 1}": x[k] if k < n else 0 for k in range(4)}
+
+
+S["ac.harmonicBalance/0"] = _hb
+
+
+def _stray(kind):
+    def f(R, L, C, f):
+        z = lambda F: (1 / (1 / complex(R, 2 * pi * F * L) + 2j * pi * F * C)) if kind == "L" else complex(R, 2 * pi * F * L) + 1 / (2j * pi * F * C)
+        Z = z(f)
+        r = dict(f_0=1 / sqrt(4 * pi**2 * L * C), Z=abs(Z), φ=np.angle(Z), Z_i=2 * pi * f * L if kind == "L" else 1 / (2 * pi * f * C))
+        if kind != "L" or R * R < L / C * .9:
+            r["f_r"] = optimize.brentq(lambda F: z(F).imag, r["f_0"] * .1, r["f_0"] * 1.5, rtol=1e-14)
+        if kind == "wire":
+            r.update({"ℓ": 2 * c / 3 * sqrt(L * C), "n": f * sqrt(L * C)})
+        return r
+    return f
+
+
+for i, k in enumerate(("C", "L", "wire")):
+    S[f"ac.parasitics/{i}"] = _stray(k)
+S["cd.radix/0"] = lambda D, k: dict(b=[2, 8, 10, 16][int(k) - 1], S=int.from_bytes([int(D)], "big", signed=True), N=D)
+S["tc.tdm/0"] = lambda A, B, r: dict(R=2 * r, T=1 / r, A_o=A, B_o=B)
+
 
 def main(src, dst):
     pts = json.load(open(src))

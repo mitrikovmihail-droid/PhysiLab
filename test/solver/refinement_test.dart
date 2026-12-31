@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
-import 'package:physilab/circuit_solver/engine.dart';
 import 'package:physilab/electronics/circuit_sim.dart';
 import 'package:physilab/features/demo/session.dart';
 
