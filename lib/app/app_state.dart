@@ -2,6 +2,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/tx.dart';
+import '../digital/board.dart';
 import '../storage/store.dart';
 import '../storage/archive.dart';
 import '../visualizations/pen.dart' show RenderQuality;
@@ -171,8 +172,27 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   });
 
+  static const _boardsKey = 'logic/boards';
+  List<Object?> get _savedBoards {
+    final raw = store.read(_boardsKey);
+    if (raw == null) return [];
+    if (raw is! List) throw const FormatException('logic/boards');
+    return List<Object?>.of(raw);
+  }
+
+  List<Board> get boards => _savedBoards.map(Board.read).toList();
+  int get boardCount => _savedBoards.length;
+  Board boardAt(int index) => Board.read(_savedBoards[index]);
+
+  Future<int> saveBoard(Board board) => _serialize(() async {
+    final next = _savedBoards..add(board.json());
+    await store.write(_boardsKey, next);
+    notifyListeners();
+    return next.length;
+  });
+
   Future<String> exportArchive() => _serialize(() async {
-    final text = LabArchive(circuits, favorites, toJson()).encode();
+    final text = LabArchive(circuits, favorites, toJson(), boards: boards).encode();
     LabArchive.decode(text);
     return text;
   });
@@ -190,7 +210,12 @@ class AppState extends ChangeNotifier {
       merged.add({...item, 'id': id});
     }
     final fav = {..._fav, ...backup.favorites}.toList();
-    final changes = <String, Object>{'circuits': merged, 'favorites': fav, 'settings': backup.settings};
+    final changes = <String, Object>{
+      'circuits': merged,
+      if (backup.boards.isNotEmpty) _boardsKey: [..._savedBoards, for (final b in backup.boards) b.json()],
+      'favorites': fav,
+      'settings': backup.settings,
+    };
     final previous = {for (final k in changes.keys) k: store.read(k)};
     final written = <String>[];
     try {

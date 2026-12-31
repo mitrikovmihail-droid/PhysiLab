@@ -2,15 +2,24 @@ import 'dart:convert';
 
 import '../catalog/registry.dart';
 import '../electronics/parts.dart';
+import '../digital/board.dart';
 import '../laboratory/lab_model.dart';
 
 /// Собствен формат. Не подава произволни ключове към хранилището.
 class LabArchive {
-  const LabArchive(this.circuits, this.favorites, this.settings);
+  const LabArchive(this.circuits, this.favorites, this.settings, {this.boards = const []});
+  final List<Board> boards;
   final List<Map<String, dynamic>> circuits;
   final List<String> favorites;
   final Map<String, dynamic> settings;
-  String encode() => jsonEncode({'format': 'PhysiLab', 'version': 1, 'circuits': circuits, 'favorites': favorites, 'settings': settings});
+  String encode() => jsonEncode({
+    'format': 'PhysiLab',
+    'version': boards.isEmpty ? 1 : 2,
+    if (boards.isNotEmpty) 'boards': [for (final b in boards) b.json()],
+    'circuits': circuits,
+    'favorites': favorites,
+    'settings': settings,
+  });
 
   static void _check(bool ok) {
     if (!ok) throw const FormatException('Invalid PhysiLab archive');
@@ -19,7 +28,17 @@ class LabArchive {
   static LabArchive decode(String text) {
     _check(utf8.encode(text).length <= 4194304);
     final j = jsonDecode(text) as Map<String, dynamic>;
-    _check(j['format'] == 'PhysiLab' && j['version'] == 1);
+    _check(j['format'] == 'PhysiLab' && j['version'] is int && (j['version'] == 1 || j['version'] == 2));
+    final boards = <Board>[];
+    if (j['version'] == 1) {
+      _check(!j.containsKey('boards'));
+    } else {
+      final raw = j['boards'];
+      _check(raw is List && raw.length <= 4096);
+      for (final record in raw as List) {
+        boards.add(Board.read(record));
+      }
+    }
     final favorites = (j['favorites'] as List).cast<String>().toList();
     _check(favorites.every((id) => Registry.byId(id) != null) && favorites.toSet().length == favorites.length);
     final circuits = (j['circuits'] as List).cast<Map<String, dynamic>>().toList();
@@ -66,6 +85,6 @@ class LabArchive {
     }
     final settings = j['settings'] as Map<String, dynamic>;
     _check(const ['bg', 'en'].contains(settings['lang']) && settings.values.every((v) => v is String || v is bool || v is num && v.isFinite));
-    return LabArchive(circuits, favorites, settings);
+    return LabArchive(circuits, favorites, settings, boards: boards);
   }
 }

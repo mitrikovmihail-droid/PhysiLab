@@ -63,7 +63,7 @@ class Board {
   Board([List<Block> blocks = const []]) : blocks = List.unmodifiable(blocks) {
     if (blocks.length > 64 || blocks.map((b) => b.id).toSet().length != blocks.length) throw const FormatException('blocks');
     for (final b in blocks) {
-      if (b.id < 1 || !Module.all.containsKey(b.type) || b.links.keys.any((pin) => !b.model.inputs.contains(pin))) {
+      if (b.id < 1 || b.id > 2147483647 || !Module.all.containsKey(b.type) || b.links.keys.any((pin) => !b.model.inputs.contains(pin))) {
         throw const FormatException('block');
       }
     }
@@ -132,7 +132,13 @@ class Board {
 
   Map<String, Object> json() => {'version': 1, 'blocks': blocks.map((b) => b.json()).toList()};
   factory Board.read(Object? raw) {
-    if (raw is! Map || raw['version'] != 1 || raw['blocks'] is! List) throw const FormatException('schema');
-    return Board([for (final b in raw['blocks'] as List) Block(b['id'] as int, b['type'] as String, Map<String, String>.from(b['links'] as Map))]);
+    if (raw is! Map || raw['version'] != 1 || raw['blocks'] is! List || (raw['blocks'] as List).length > 64) throw const FormatException('schema');
+    try {
+      return Board([
+        for (final b in raw['blocks'] as List) Block((b as Map)['id'] as int, b['type'] as String, Map<String, String>.from(b['links'] as Map)),
+      ]);
+    } on TypeError {
+      throw const FormatException('block data');
+    }
   }
 }

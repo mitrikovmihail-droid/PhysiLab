@@ -8,7 +8,6 @@ import '../app/app_state.dart';
 import '../core/tx.dart';
 import '../digital/board.dart';
 import '../digital/logic.dart';
-import '../storage/store.dart';
 import '../visualizations/palette.dart';
 
 class LogicLab extends StatefulWidget {
@@ -24,8 +23,7 @@ class _LogicLabState extends State<LogicLab> {
   LogicCircuit? circuit;
   Timer? clock;
   bool saving = false;
-  static const key = 'logic/boards';
-  late final store = AppState.read(context).store;
+  late final app = AppState.read(context);
   String t(String bg, String en) => Tx(bg, en).s;
   @override
   void dispose() {
@@ -99,11 +97,8 @@ class _LogicLabState extends State<LogicLab> {
       saving = true;
     });
     try {
-      final existing = store.read(key) ?? <Object?>[];
-      if (existing is! List) throw const FormatException();
-      final next = [...existing, board.json()];
-      await store.write(key, next);
-      if (mounted) message(store is MemoryStore ? t('Само в паметта', 'Memory only') : '${t('Запазено', 'Saved')} #${next.length}');
+      final count = await app.saveBoard(board);
+      if (mounted) message(app.temporary ? t('Само в паметта', 'Memory only') : '${t('Запазено', 'Saved')} #$count');
     } on Object {
       if (mounted) message(t('Неуспешен запис', 'Save failed'));
     } finally {
@@ -112,15 +107,15 @@ class _LogicLabState extends State<LogicLab> {
   }
 
   Future<void> open() async {
-    final list = store.read(key);
-    if (list is! List || list.isEmpty) {
-      message(t('Няма достъпни записи', 'No available saves'));
-      return;
-    }
-    final k = await choose({for (var i = list.length - 1; i >= 0; i--) '$i': '${t('Схема', 'Circuit')} #${i + 1}'});
-    if (k == null || !mounted) return;
     try {
-      change(Board.read(list[int.parse(k)]));
+      final count = app.boardCount;
+      if (count == 0) {
+        message(t('Няма достъпни записи', 'No available saves'));
+        return;
+      }
+      final k = await choose({for (var i = count - 1; i >= 0; i--) '$i': '${t('Схема', 'Circuit')} #${i + 1}'});
+      if (k == null || !mounted) return;
+      change(app.boardAt(int.parse(k)));
     } on Object {
       message(t('Непознат или повреден запис', 'Unknown or damaged save'));
     }

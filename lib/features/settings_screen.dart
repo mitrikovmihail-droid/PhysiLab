@@ -31,15 +31,15 @@ class SettingsScreen extends StatelessWidget {
       }
       final data = await _files.invokeMethod<String>('import');
       if (data == null || !context.mounted) return;
-      final n = LabArchive.decode(data).circuits.length;
+      final backup = LabArchive.decode(data), n = backup.circuits.length, d = backup.boards.length;
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
           title: Text(const Tx('Възстановяване от архив', 'Restore backup').s),
           content: Text(
             Tx(
-              'Добавяне на $n схеми и любими и замяна на настройките? Съществуващите схеми остават.',
-              'Add $n circuits and favourites and replace settings? Existing circuits will be kept.',
+              'Добавяне на $n аналогови и $d цифрови схеми и любими и замяна на настройките? Съществуващите схеми остават.',
+              'Add $n analogue and $d digital circuits and favourites and replace settings? Existing circuits will be kept.',
             ).s,
           ),
           actions: [
@@ -214,8 +214,8 @@ class SettingsScreen extends StatelessWidget {
                   head(const Tx('Локален архив', 'Local backup')),
                   Text(
                     const Tx(
-                      'JSON файл със запазени схеми, любими и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
-                      'JSON file with saved circuits, favourites and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
+                      'JSON файл със запазени аналогови и цифрови схеми, любими и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
+                      'JSON file with saved analogue and digital circuits, favourites and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
                     ).s,
                   ),
                   OutlinedButton.icon(

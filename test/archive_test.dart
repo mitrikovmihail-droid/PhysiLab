@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/app/app_state.dart';
+import 'package:physilab/digital/board.dart';
+import 'package:physilab/storage/archive.dart';
 import 'package:physilab/electronics/schematic.dart';
 import 'package:physilab/laboratory/lab_model.dart';
 import 'package:physilab/storage/store.dart';
@@ -47,6 +49,72 @@ void main() {
     bad['version'] = 42;
     await expectLater(dest.importArchive(jsonEncode(bad)), throwsFormatException);
     expect(dest.circuits, lengthHasTwo);
+  });
+  final gate = Board().add('gt.not/0').connect(1, 'A', '0');
+  test('Archive v1 and v2, concurrent writes, rollback and restart', () async {
+    final s = AppState(MemoryStore());
+    final old = await s.exportArchive();
+    expect(jsonDecode(old)['version'], 1);
+    final first = s.saveBoard(gate);
+    final second = s.saveBoard(gate.add('rom4'));
+    final archive = await s.exportArchive();
+    expect(await first, 1);
+    expect(await second, 2);
+    expect(jsonDecode(archive)['version'], 2);
+    final disk = FailingStore(), app = AppState(disk);
+    await app.saveBoard(gate);
+    disk.fail = 'settings';
+    await expectLater(app.importArchive(archive), throwsStateError);
+    expect(app.boards, hasLength(1));
+    disk.fail = null;
+    await app.importArchive(old);
+    expect(app.boards, hasLength(1));
+    final merged = app.importArchive(archive);
+    final end = app.saveBoard(gate);
+    await merged;
+    expect(await end, 4);
+    final reopened = AppState(disk);
+    expect(reopened.boards.map((b) => b.blocks.length), [1, 1, 2, 1]);
+    expect(reopened.boards[1].compile()['B1.Y'], isTrue);
+    expect(LabArchive.decode(await reopened.exportArchive()).boards.length, 4);
+  });
+  test('Bad board, broken wire, excessive blocks or hidden v2 data never change storage', () async {
+    final disk = MemoryStore(), app = AppState(disk);
+    await app.saveBoard(gate);
+    final saved = await app.exportArchive();
+    final block = gate.blocks.first.json();
+    for (final broken in [
+      {'version': 1},
+      {'boards': null},
+      {
+        'boards': [
+          {'version': 4, 'blocks': []},
+        ],
+      },
+      for (final blocks in [
+        [block, block],
+        [
+          {
+            ...block,
+            'links': {'A': 'B9.Y'},
+          },
+        ],
+        [
+          {...block, 'type': 'missing'},
+        ],
+        List.filled(65, block),
+      ])
+        {
+          'boards': [
+            {'version': 1, 'blocks': blocks},
+          ],
+        },
+    ]) {
+      final data = jsonDecode(saved) as Map;
+      data.addAll(broken);
+      await expectLater(app.importArchive(jsonEncode(data)), throwsFormatException);
+      expect(await app.exportArchive(), saved);
+    }
   });
   test('Failed save can be retried', () async {
     final store = FailingStore()..fail = 'circuits';
