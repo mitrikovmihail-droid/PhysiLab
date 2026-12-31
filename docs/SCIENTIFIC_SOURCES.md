@@ -54,15 +54,15 @@
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 30 записа |
 | `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 132 записа |
-| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 33 записа |
-| `haykin` | S. Haykin, Communication Systems, 4th ed. | 52 записа |
+| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 39 записа |
+| `haykin` | S. Haykin, Communication Systems, 4th ed. | 55 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
 | `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
-| `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 5 записа |
-| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 24 записа |
+| `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 25 записа |
+| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 29 записа |
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
-| `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 5 записа |
+| `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 6 записа |
 | `white` | F. M. White, Fluid Mechanics | 28 записа |
 | `hecht` | E. Hecht, Optics, 5th ed. | 21 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 31 записа |
@@ -100,5 +100,7 @@
 | `gallager` | R. G. Gallager, IRE Trans. Inf. Theory 8, 21–28, 1962 | 1 записа |
 | `arikan` | E. Arıkan, IEEE Trans. Inf. Theory 55, 3051–3073, 2009 | 1 записа |
 | `mackay` | D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms | 1 записа |
-| `tanenbaum` | A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed. | 1 записа |
+| `tanenbaum` | A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed. | 4 записа |
+| `kleinrock` | L. Kleinrock, Queueing Systems, Vol. 1: Theory | 8 записа |
+| `saleh` | B. E. A. Saleh, M. C. Teich, Fundamentals of Photonics, 3rd ed. | 1 записа |
 | `planck18` | Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020 | 3 записа |

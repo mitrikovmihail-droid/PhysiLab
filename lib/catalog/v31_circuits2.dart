@@ -1077,12 +1077,12 @@ final v31Circuits2 = <Entry>[
         ),
         (p) => 1.4,
         (c) {
-          String q(double t) => c.at('LED1', t).cur > 1e-3 ? tr('свети', 'on') : tr('не свети', 'off');
+          String q(double t, bool bg) => c.at('LED1', t).cur > 1e-3 ? (bg ? 'свети' : 'on') : (bg ? 'не свети' : 'off');
           return [
             say('В покой входът е в средата', 'At rest the input sits in the middle', r'U_b = U \frac{R_2}{R_1 + R_2}'),
-            say('Преди първото натискане', 'Before the first press', null, q(.28), q(.28)),
-            say('След първото натискане', 'After the first press', null, q(.8), q(.8)),
-            say('След второто натискане', 'After the second press', null, q(1.35), q(1.35)),
+            say('Преди първото натискане', 'Before the first press', null, q(.28, true), q(.28, false)),
+            say('След първото натискане', 'After the first press', null, q(.8, true), q(.8, false)),
+            say('След второто натискане', 'After the second press', null, q(1.35, true), q(1.35, false)),
             _q('Нужно време между натисканията', 'Time needed between presses', r't ≈ 3 R_3 C_1', 3 * c.p('R3', 'R') * c.p('C1', 'C'), 's'),
           ];
         },
@@ -1222,7 +1222,7 @@ final v31Circuits2 = <Entry>[
         (p) => .08,
         (c) {
           final i = c.at('RS', .04).cur, a = 1 + c.p('R1', 'R') / c.p('R2', 'R'), it = 2 * c.p('U', 'U') / 3 / c.p('RS', 'R') / a;
-          String l(double t) => c.at('LED1', t).cur > 1e-3 ? tr('свети', 'on') : tr('не свети', 'off');
+          String l(double t, bool bg) => c.at('LED1', t).cur > 1e-3 ? (bg ? 'свети' : 'on') : (bg ? 'не свети' : 'off');
           return [
             cmp('Ток на товара', 'Load current', r'I = \frac{U}{R_L + R_S}', 'A', c.p('U', 'U') / (c.p('RL', 'R') + c.p('RS', 'R')), i, tol: .01),
             say('Усилване', 'Gain', r'A = 1 + \frac{R_1}{R_2}', fmt(a, 3), fmt(a, 3)),
@@ -1236,7 +1236,13 @@ final v31Circuits2 = <Entry>[
               tol: .01,
             ),
             _q('Праг на сработване', 'Trip current', r'I_t = \frac{2 U}{3 R_S A}', it, 'A'),
-            say('Индикатор с товар и без товар', 'Indicator with and without load', null, '${l(.05)} / ${l(.075)}', '${l(.05)} / ${l(.075)}'),
+            say(
+              'Индикатор с товар и без товар',
+              'Indicator with and without load',
+              null,
+              '${l(.05, true)} / ${l(.075, true)}',
+              '${l(.05, false)} / ${l(.075, false)}',
+            ),
           ];
         },
         n: 3000,

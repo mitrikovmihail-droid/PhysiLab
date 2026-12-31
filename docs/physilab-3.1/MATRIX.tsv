@@ -498,51 +498,51 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 497	U	Телекомуникации	Пренареждане на битове срещу пакетни грешки	IMPLEMENTED_VERIFIED	cd.interleave	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
 498	U	Телекомуникации	ARQ	IMPLEMENTED_VERIFIED	cd.arq	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
 499	U	Телекомуникации	Хибридно ARQ (HARQ)	IMPLEMENTED_VERIFIED	cd.harq	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
-500	OK	Телекомуникации	FDM	NOT_STARTED			todo	todo	todo		
-501	U	Телекомуникации	CDM	NOT_STARTED			todo	todo	todo		
-502	U	Телекомуникации	Статистическо мултиплексиране	NOT_STARTED			todo	todo	todo		
-503	U	Телекомуникации	Пространствено мултиплексиране	NOT_STARTED			todo	todo	todo		
-504	U	Телекомуникации	Поляризационно мултиплексиране	NOT_STARTED			todo	todo	todo		
-505	P	Телекомуникации	Мултиплексиране с орбитален момент	NOT_STARTED			todo	todo	todo		
-506	OK	Телекомуникации	FDMA	NOT_STARTED			todo	todo	todo		
-507	OK	Телекомуникации	TDMA	NOT_STARTED			todo	todo	todo		
-508	U	Телекомуникации	CDMA	NOT_STARTED			todo	todo	todo		
-509	U	Телекомуникации	OFDMA	NOT_STARTED			todo	todo	todo		
-510	U	Телекомуникации	CSMA	NOT_STARTED			todo	todo	todo		
-511	U	Телекомуникации	Четвъртвълнов монопол	NOT_STARTED			todo	todo	todo		
-512	U	Телекомуникации	Сгънат дипол	NOT_STARTED			todo	todo	todo		
-513	P	Телекомуникации	Рамкова антена	NOT_STARTED			todo	todo	todo		
-514	P	Телекомуникации	Феритна антена	NOT_STARTED			todo	todo	todo		
-515	P	Телекомуникации	Антена Яги–Уда	NOT_STARTED			todo	todo	todo		
-516	P	Телекомуникации	Логопериодична антена	NOT_STARTED			todo	todo	todo		
-517	U	Телекомуникации	Микролентова антена	NOT_STARTED			todo	todo	todo		
-518	P	Телекомуникации	Инвертирана F антена	NOT_STARTED			todo	todo	todo		
-519	P	Телекомуникации	Рупорна антена	NOT_STARTED			todo	todo	todo		
-520	U	Телекомуникации	Параболична антена	NOT_STARTED			todo	todo	todo		
-521	P	Телекомуникации	Лещова антена	NOT_STARTED			todo	todo	todo		
-522	P	Телекомуникации	Процепна антена	NOT_STARTED			todo	todo	todo		
-523	C	Телекомуникации	Спирална антена	NOT_STARTED			todo	todo	todo		
-524	U	Телекомуникации	Турникетна антена	NOT_STARTED			todo	todo	todo		
-525	P	Телекомуникации	Биконична антена	NOT_STARTED			todo	todo	todo		
-526	U	Телекомуникации	Дискоконусна антена	NOT_STARTED			todo	todo	todo		
-527	P	Телекомуникации	Ромбична антена	NOT_STARTED			todo	todo	todo		
-528	U	Телекомуникации	Фазирана антенна решетка	NOT_STARTED			todo	todo	todo		
-529	U	Телекомуникации	Вълновод	NOT_STARTED			todo	todo	todo		
-530	U	Телекомуникации	Балун	NOT_STARTED			todo	todo	todo		
-531	U	Телекомуникации	Насочен отклонител	NOT_STARTED			todo	todo	todo		
-532	U	Телекомуникации	Циркулатор	NOT_STARTED			todo	todo	todo		
-533	U	Телекомуникации	Малошумящ усилвател	NOT_STARTED			todo	todo	todo		
-534	P	Телекомуникации	Оптичен приемо- предавател	NOT_STARTED			todo	todo	todo		
-535	C	Телекомуникации	RFID и NFC	NOT_STARTED			todo	todo	todo		
-536	U	Телекомуникации	Мрежови топологии	NOT_STARTED			todo	todo	todo		
-537	U	Телекомуникации	Мрежови протоколи	NOT_STARTED			todo	todo	todo		
-538	U	Телекомуникации	Поасонов поток от повиквания	NOT_STARTED			todo	todo	todo		
-539	OK	Телекомуникации	Предложен трафик в ерланги	NOT_STARTED			todo	todo	todo		
-540	U	Телекомуникации	Формула на Ерланг B	NOT_STARTED			todo	todo	todo		
-541	P	Телекомуникации	Разширена формула на Ерланг B	NOT_STARTED			todo	todo	todo		
-542	U	Телекомуникации	Формула на Ерланг C	NOT_STARTED			todo	todo	todo		
-543	U	Телекомуникации	Формула на Енгсет	NOT_STARTED			todo	todo	todo		
-544	U	Телекомуникации	Закон на Литъл	NOT_STARTED			todo	todo	todo		
+500	OK	Телекомуникации	FDM	IMPLEMENTED_VERIFIED	tc.fdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+501	U	Телекомуникации	CDM	IMPLEMENTED_VERIFIED	tc.cdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+502	U	Телекомуникации	Статистическо мултиплексиране	IMPLEMENTED_VERIFIED	tc.statmux	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+503	U	Телекомуникации	Пространствено мултиплексиране	IMPLEMENTED_VERIFIED	tc.sdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+504	U	Телекомуникации	Поляризационно мултиплексиране	IMPLEMENTED_VERIFIED	tc.pdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+505	P	Телекомуникации	Мултиплексиране с орбитален момент	IMPLEMENTED_VERIFIED	tc.oam	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+506	OK	Телекомуникации	FDMA	IMPLEMENTED_VERIFIED	tc.fdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+507	OK	Телекомуникации	TDMA	IMPLEMENTED_VERIFIED	tc.tdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+508	U	Телекомуникации	CDMA	IMPLEMENTED_VERIFIED	tc.cdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+509	U	Телекомуникации	OFDMA	IMPLEMENTED_VERIFIED	tc.ofdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+510	U	Телекомуникации	CSMA	IMPLEMENTED_VERIFIED	tc.csma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+511	U	Телекомуникации	Четвъртвълнов монопол	IMPLEMENTED_VERIFIED	ln.monopole	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+512	U	Телекомуникации	Сгънат дипол	IMPLEMENTED_VERIFIED	ln.foldeddipole	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+513	P	Телекомуникации	Рамкова антена	IMPLEMENTED_VERIFIED	ln.loop	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+514	P	Телекомуникации	Феритна антена	IMPLEMENTED_VERIFIED	ln.ferriterod	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+515	P	Телекомуникации	Антена Яги–Уда	IMPLEMENTED_VERIFIED	ln.yagi	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+516	P	Телекомуникации	Логопериодична антена	IMPLEMENTED_VERIFIED	ln.logperiodic	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+517	U	Телекомуникации	Микролентова антена	IMPLEMENTED_VERIFIED	ln.patch	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+518	P	Телекомуникации	Инвертирана F антена	IMPLEMENTED_VERIFIED	ln.ifa	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+519	P	Телекомуникации	Рупорна антена	IMPLEMENTED_VERIFIED	ln.horn	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+520	U	Телекомуникации	Параболична антена	IMPLEMENTED_VERIFIED	ln.parabolic	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+521	P	Телекомуникации	Лещова антена	IMPLEMENTED_VERIFIED	ln.lens	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+522	P	Телекомуникации	Процепна антена	IMPLEMENTED_VERIFIED	ln.slot	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+523	C	Телекомуникации	Спирална антена	IMPLEMENTED_VERIFIED	ln.helical	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+524	U	Телекомуникации	Турникетна антена	IMPLEMENTED_VERIFIED	ln.turnstile	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+525	P	Телекомуникации	Биконична антена	IMPLEMENTED_VERIFIED	ln.biconical	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+526	U	Телекомуникации	Дискоконусна антена	IMPLEMENTED_VERIFIED	ln.discone	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+527	P	Телекомуникации	Ромбична антена	IMPLEMENTED_VERIFIED	ln.rhombic	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+528	U	Телекомуникации	Фазирана антенна решетка	IMPLEMENTED_VERIFIED	ln.phasedarray	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+529	U	Телекомуникации	Вълновод	IMPLEMENTED_VERIFIED	ln.waveguide	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+530	U	Телекомуникации	Балун	IMPLEMENTED_VERIFIED	ln.balun	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+531	U	Телекомуникации	Насочен отклонител	IMPLEMENTED_VERIFIED	ln.coupler	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+532	U	Телекомуникации	Циркулатор	IMPLEMENTED_VERIFIED	ln.circulator	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+533	U	Телекомуникации	Малошумящ усилвател	IMPLEMENTED_VERIFIED	ln.lna	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+534	P	Телекомуникации	Оптичен приемо- предавател	IMPLEMENTED_VERIFIED	ln.transceiver	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+535	C	Телекомуникации	RFID и NFC	IMPLEMENTED_VERIFIED	ln.rfidnfc	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+536	U	Телекомуникации	Мрежови топологии	IMPLEMENTED_VERIFIED	tc.topology	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+537	U	Телекомуникации	Мрежови протоколи	IMPLEMENTED_VERIFIED	tc.protocols	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+538	U	Телекомуникации	Поасонов поток от повиквания	IMPLEMENTED_VERIFIED	tc.poisson	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+539	OK	Телекомуникации	Предложен трафик в ерланги	IMPLEMENTED_VERIFIED	tc.erlang	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+540	U	Телекомуникации	Формула на Ерланг B	IMPLEMENTED_VERIFIED	tc.erlangb	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+541	P	Телекомуникации	Разширена формула на Ерланг B	IMPLEMENTED_VERIFIED	tc.erlangext	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+542	U	Телекомуникации	Формула на Ерланг C	IMPLEMENTED_VERIFIED	tc.erlangc	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+543	U	Телекомуникации	Формула на Енгсет	IMPLEMENTED_VERIFIED	tc.engset	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+544	U	Телекомуникации	Закон на Литъл	IMPLEMENTED_VERIFIED	tc.little	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
 545	U	Виртуална лаборатория	Лабораторно захранване	NOT_STARTED			todo	todo	todo		
 546	U	Виртуална лаборатория	Електронен товар	NOT_STARTED			todo	todo	todo		
 547	P	Виртуална лаборатория	Тестер за компоненти	NOT_STARTED			todo	todo	todo		
@@ -674,6 +674,6 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 673	U	Закони	Числено интегриране	IMPLEMENTED_VERIFIED	ma.quadrature	lib/catalog/v31_numeric.dart	yes	no	no		
 674	U	Закони	Числено решаване на диференциални уравнения	IMPLEMENTED_VERIFIED	ma.odesolvers	lib/catalog/v31_numeric.dart	yes	no	no		
 675	U	Закони	Грешки от закръгляване	IMPLEMENTED_VERIFIED	ma.roundoff	lib/catalog/v31_numeric.dart	yes	no	no		
-676	U	Телекомуникации	Конволюция и импулсна характеристика	NOT_STARTED			todo	todo	todo		
-677	U	Телекомуникации	Z-преобразуване	NOT_STARTED			todo	todo	todo		
+676	U	Телекомуникации	Конволюция и импулсна характеристика	IMPLEMENTED_VERIFIED	tc.convolution	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+677	U	Телекомуникации	Z-преобразуване	IMPLEMENTED_VERIFIED	tc.ztransform	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
 678	P	Виртуална лаборатория	Печатна платка	NOT_STARTED			todo	todo	todo		

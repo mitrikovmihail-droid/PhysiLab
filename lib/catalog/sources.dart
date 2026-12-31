@@ -82,6 +82,8 @@ const sources = <String, String>{
   'arikan': 'E. Arıkan, IEEE Trans. Inf. Theory 55, 3051–3073, 2009',
   'mackay': 'D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms',
   'tanenbaum': 'A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed.',
+  'kleinrock': 'L. Kleinrock, Queueing Systems, Vol. 1: Theory',
+  'saleh': 'B. E. A. Saleh, M. C. Teich, Fundamentals of Photonics, 3rd ed.',
   'planck18': 'Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020',
 };
 

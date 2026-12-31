@@ -2230,6 +2230,229 @@ S["cd.barker/0"] = lambda k, s: (lambda b: dict(N=len(b), C=float(np.correlate(b
 S["cd.interleave/0"] = lambda D, n, b, a, t: dict(e=max([0] + [min(n, sum(1 for i in range(int(b)) if i % D == r)) for r in range(int(D))]), T=2 * D * n, b_m=D * t)
 S["cd.arq/0"] = lambda L, R, t, P, W: (lambda T: dict(T=T, a=t / T, n=1 / (1 - P), η_1=(1 - P) * T / (T + 2 * t), η_2=(1 - P) * min(1, W * T / (T + 2 * t))))(L / R)
 S["cd.harq/0"] = lambda L, R, n: (lambda g: dict(γ=g, C_1=log2(1 + n * g), C_2=n * log2(1 + g), G=10 * log10(n), R_n=R / n))(10 ** (L / 10))
+S["tc.fdm/0"] = lambda N, b, g, f_1, n: dict(B=N * (b + g) - g, f_n=f_1 + (n - 1) * (b + g) + b / 2, η=100 * N * b / (N * (b + g) - g))
+
+
+def _cdm(k, A, s):
+    from scipy.linalg import hadamard
+
+    H, k = hadamard(8), int(k)
+    a = np.array([1.0, 1, -1]) * np.where(np.arange(3) == k, 1, A)
+    r = float(a @ H[1:4] @ np.roll(H[k + 1], -int(s)) / 8)
+    d = [1, 1, -1][k]
+    return dict(r=r, d=d, e=r - d)
+
+
+S["tc.cdm/0"] = _cdm
+S["tc.statmux/0"] = lambda N, p, n, r: dict(C=n * r, m=N * p, P=float(stats.binom.sf(n, N, p)), G=N / n)
+S["tc.sdm/0"] = lambda L, k: (lambda ρ: dict(ρ=ρ, σ_1=1 + k, σ_2=1 - k, C=float(np.linalg.slogdet(np.eye(2) + ρ / 2 * np.array([[1, k], [k, 1]]) @ np.array([[1, k], [k, 1]]))[1] / log(2)), C_0=log2(1 + ρ)))(10 ** (L / 10))
+S["tc.pdm/0"] = lambda θ, R: dict(P_1=(1 + cos(2 * θ)) / 2, P_2=(1 - cos(2 * θ)) / 2, X=-20 * log10(tan(θ)), R_2=2 * R)
+
+
+def _oam(l, λ, w_0, z):
+    zr = pi * w_0**2 / λ
+    w = w_0 * hypot(1, z / zr)
+    r = 0.0
+    if l:
+        r = optimize.minimize_scalar(lambda q: -(2 * abs(l) * log(q) - 2 * q * q), bounds=(1e-3, 5), method="bounded", options=dict(xatol=1e-10)).x * w
+    return dict(z_R=zr, w=w, r=r, L=l)
+
+
+S["tc.oam/0"] = _oam
+S["tc.fdma/0"] = lambda B, Δ, g, K: (lambda N: dict(N=N, M=N / K, P_n=kB * 290 * Δ))(max(0, floor((B - 2 * g) / Δ + 1e-9)))
+S["tc.tdma/0"] = lambda T, N, g, R: dict(t=T / N, b=R * (T / N - g), R_1=R * (1 / N - g / T), d=c * g / 2)
+S["tc.cdma/0"] = lambda W, R, N, a, L: dict(G=W / R, E=10 * log10(W / R / (N - 1) / a), N_m=1 + W / R / a / 10 ** (L / 10))
+S["tc.ofdma/0"] = lambda Δf, M, m, b, g: (lambda T: dict(T=T, B=12 * M * Δf, R=12 * min(m, M) * b / T, e=100 * g / T))(1 / Δf + g)
+S["tc.csma/0"] = lambda N, p, d, R: dict(S=float(stats.binom.pmf(1, N, p)), Q=float(stats.binom.sf(1, N, p)), p_m=1 / N, L=2 * d / 2e8 * R)
+
+
+def _topo(k, N):
+    # Графи: брой ребра, диаметър и откъснати при премахване на ребро.
+    k, n = int(k), int(N)
+    m = n + (n if k == 0 else 1 if k == 1 else 0)
+    E = {0: [(i, n + i) for i in range(n)], 1: [(i, n) for i in range(n)], 2: [(i, (i + 1) % n) for i in range(n)], 3: [(i, j) for i in range(n) for j in range(i)]}[k]
+    bus = [(n + i, n + j) for i in range(n) for j in range(i)] if k == 0 else []
+
+    def dist(ed):
+        D = np.full((m, m), np.inf)
+        np.fill_diagonal(D, 0)
+        for a, b in ed:
+            D[a, b] = D[b, a] = 1
+        for x in range(m):
+            D = np.minimum(D, D[:, [x]] + D[[x], :])
+        return D[:n, :n]
+
+    cut = min(int(np.isinf(dist(E[1:] + bus)[i]).sum()) for i in range(n))
+    return dict(L=len(E), h=float(dist(E + bus).max()), c=cut)
+
+
+S["tc.topology/0"] = _topo
+S["tc.protocols/0"] = lambda D, M, R: (lambda n: dict(n=n, W=(D + 78 * n) * 8, η=100 * D / (D + 78 * n), t=(D + 78 * n) * 8 / R))(ceil(D / (floor(M + .5) - 40)))
+S["tc.poisson/0"] = lambda λ, t, k: dict(m=λ * t, P=float(stats.poisson.pmf(k, λ * t)), P_0=float(stats.poisson.pmf(0, λ * t)), τ=1 / λ)
+S["tc.erlang/0"] = lambda λ, h, n: dict(A=λ * h, a=λ * h / n, N=3600 * n / h)
+
+
+def _erb(A, n):
+    # Обратното на интеграла на Ерланг.
+    return float(stats.poisson.pmf(n, A) / stats.poisson.cdf(n, A))
+
+
+S["tc.erlangb/0"] = lambda A, n: (lambda B: dict(B=B, A_c=A * (1 - B), a=A * (1 - B) / n))(_erb(A, n))
+S["tc.erlangext/0"] = lambda A, n, r: (lambda T: dict(A_t=T, B=_erb(T, n), B_0=_erb(A, n)))(optimize.brentq(lambda T: T * (1 - r * _erb(T, n)) - A, A * (1 - 1e-12), A / (1 - r) + 1, xtol=1e-13, rtol=1e-14))
+
+
+def _erc(A, n, h):
+    if A >= n:
+        return dict(C=1)
+    t = [A**k / float(special.factorial(k)) for k in range(int(n))]
+    q = A**n / float(special.factorial(n)) / (1 - A / n)
+    C = q / (sum(t) + q)
+    return dict(C=C, W=C * h / (n - A), L=C * A / (n - A))
+
+
+S["tc.erlangc/0"] = _erc
+
+
+def _eng(S, n, g):
+    # Биномно разпределение на заетите линии, отрязано при n.
+    p = g / (1 + g)
+    f = lambda m: float(stats.binom.pmf(n, m, p) / stats.binom.cdf(n, m, p))
+    return dict(E=f(S), B=f(S - 1) if S > 1 else 0, B_e=_erb(S * p, n))
+
+
+S["tc.engset/0"] = _eng
+S["tc.little/0"] = lambda λ, W: dict(L=λ * W, τ=1 / λ)
+S["tc.convolution/0"] = lambda U, T, τ, t: dict(h_0=1 / τ, y=integrate.quad(lambda x: U * exp(-(t - x) / τ) / τ, 0, min(t, T), epsabs=0, epsrel=1e-11, points=[max(0, min(t, T) - 5 * τ)])[0], y_m=U * -np.expm1(-T / τ))
+
+
+def _ztr(r, θ, ω, n):
+    h = [1.0, 2 * r * cos(θ)]
+    for i in range(2, int(n) + 1):
+        h.append(2 * r * cos(θ) * h[-1] - r * r * h[-2])
+    o = dict(h=h[int(n)], m=-1 / log(r))
+    if r < 1:
+        z = np.exp(-1j * ω)
+        o["A"] = float(abs(1 / (1 - 2 * r * cos(θ) * z + r * r * z * z)))
+    return o
+
+
+S["tc.ztransform/0"] = _ztr
+_E0 = 376.730313412
+S["ln.monopole/0"] = lambda f, k: dict(λ=c / f, l=k * c / f / 4, R=73.13 / 2, G=10 * log10(2 * 1.641))
+S["ln.foldeddipole/0"] = lambda f, n, k, Z_0: (lambda R: dict(l=k * c / f / 2, R=R, Γ=abs(R - Z_0) / (R + Z_0), S=max(R / Z_0, Z_0 / R)))(73.13 * n * n)
+S["ln.loop/0"] = lambda f, D, N: (lambda k: dict(k=k, R=20 * pi**2 * N**2 * k**4, G=10 * log10(1.5)))(pi * D * f / c)
+S["ln.ferriterod/0"] = lambda f, E, N, d, μ_e, Q, θ: (lambda A, k: dict(h=k * N * A * μ_e, U=k * N * A * μ_e * E * Q * cos(θ), R=20 * k**4 * (N * A * μ_e) ** 2))(pi * d * d / 4, 2 * pi * f / c)
+
+
+def _yagi(a, b, X_1, X_3):
+    # Взаимни импеданси чрез интегрален синус и косинус; системата – с NumPy.
+    k = 2 * pi
+
+    def z(d):
+        u = [k * d, k * (sqrt(d * d + .25) + .5), k * (sqrt(d * d + .25) - .5)]
+        si, ci = special.sici(u)
+        return 30 * (2 * ci[0] - ci[1] - ci[2]) - 30j * (2 * si[0] - si[1] - si[2])
+
+    Z = np.array([[73.1296 + 1j * X_1, z(a), z(a + b)], [z(a), 73.1296, z(b)], [z(a + b), z(b), 73.1296 + 1j * X_3]])
+    I = np.linalg.solve(Z, [0, 1, 0])
+    I, R = I / I[1], (1 / I[1]).real
+    x = np.array([-a, 0, b])
+    F = lambda s: abs(I @ np.exp(1j * k * s * x)) ** 2
+    return dict(G=10 * log10(120 * F(1) / R), F=10 * log10(F(1) / F(-1)), R=float(R))
+
+
+S["ln.yagi/0"] = _yagi
+S["ln.logperiodic/0"] = lambda f_1, f_2, τ, σ, f: (lambda α: (lambda B: {"α": α, "B": B, "N": 1 + log(B) / -log(τ), "l_1": c / f_1 / 2, "l": c / f / 2})(f_2 / f_1 * (1.1 + 7.7 * (1 - τ) ** 2 / tan(α))))(atan2(1 - τ, 4 * σ))
+
+
+def _patch(f, ε, h):
+    W = c / f / 2 / sqrt((ε + 1) / 2)
+    e = (ε + 1) / 2 + (ε - 1) / 2 * (1 + 12 * h / W) ** -.5
+    dl = .412 * h * (e + .3) / (e - .258) * (W + .264 * h) / (W + .8 * h)
+    return {"W": W, "ε_e": e, "ΔL": dl, "L": c / f / 2 / sqrt(e) - 2 * dl}
+
+
+S["ln.patch/0"] = _patch
+S["ln.ifa/0"] = lambda f, H, ε_e: (lambda g: dict(λ_g=g, L=g / 4 - H, l=g / 4))(c / f / sqrt(ε_e))
+S["ln.horn/0"] = lambda f, A, B, η: (lambda λ: dict(λ=λ, G=10 * log10(4 * pi * η * A * B / λ**2), R_H=A * A / 3 / λ, R_E=B * B / 2 / λ))(c / f)
+
+
+def _dish(f, D, η, F):
+    # Парабола z = y²/4F: дълбочина и посока от фокуса към ръба.
+    h = (D / 2) ** 2 / (4 * F)
+    return dict(G=10 * log10(η) + 20 * log10(pi * D * f / c), β=70 * c / f / D * pi / 180, h=h, ψ=float(np.angle(complex(F - h, D / 2))))
+
+
+S["ln.parabolic/0"] = _dish
+S["ln.lens/0"] = lambda n, D, F, f: dict(T=optimize.brentq(lambda t: hypot(F + t, D / 2) - F - n * t, 1e-9, D, xtol=1e-15), G=20 * log10(pi * D * f / c), ρ=100 * ((n - 1) / (n + 1)) ** 2)
+
+
+def _slot(f, R, X):
+    z = _E0**2 / 4 / complex(R, X)
+    return dict(l=c / f / 2, R_s=z.real, X_s=z.imag, Z=abs(z))
+
+
+S["ln.slot/0"] = _slot
+S["ln.helical/0"] = lambda f, C, α, N: (lambda s: dict(S=s, d=C * c / f / pi, D=10 * log10(15 * N * C * C * s), β=52 / C / sqrt(N * s) * pi / 180, R=140 * C, A=1 + 1 / (2 * N)))(C * tan(α))
+
+
+def _turn(δ, φ):
+    # Полетата се интегрират по тока на двата дипола.
+    k = 2 * pi
+    f = lambda q: pi * integrate.quad(lambda z: cos(k * z) * cos(k * z * sin(q)), -.25, .25)[0] * cos(q)
+    a, b = f(pi / 2 - φ), f(φ)
+    return dict(f_1=a, f_2=b, E=abs(a + b * np.exp(1j * δ)))
+
+
+S["ln.turnstile/0"] = _turn
+S["ln.biconical/0"] = lambda θ, l, Z_0: (lambda Z: dict(Z=Z, f_1=c / l / 4, Γ=abs(Z - Z_0) / (Z + Z_0)))(_E0 / (2 * pi) * integrate.quad(lambda t: 1 / sin(t), θ, pi - θ)[0])
+S["ln.discone/0"] = lambda f_1, θ: (lambda l: dict(l=l, C=2 * l * sin(θ), D=1.4 * l * sin(θ), Z=_E0 / (2 * pi) * integrate.quad(lambda t: 1 / sin(t), θ, pi / 2)[0]))(c / f_1 / 4)
+S["ln.rhombic/0"] = lambda f, β: (lambda λ: dict(λ=λ, h=λ / 4 / sin(β), l=λ / (1 - cos(2 * β)), φ=pi / 2 - β))(c / f)
+
+
+def _phased(N, d, α, θ):
+    ψ = 2 * pi * d * sin(θ) - α
+    s = α / (2 * pi * d)
+    return dict(ψ=ψ, A=float(abs(np.exp(1j * ψ * np.arange(int(N))).mean())), s=s, d_m=1 / (1 + abs(s)))
+
+
+S["ln.phasedarray/0"] = _phased
+
+
+def _wg(a, f):
+    k = np.sqrt(complex((2 * pi * f / c) ** 2 - (pi / a) ** 2))
+    o = dict(f_c=c / a / 2, f_2=c / a, α=20 / log(10) * k.imag)
+    if k.real > 0:
+        o.update(λ_g=2 * pi / k.real, v_g=c * c * k.real / (2 * pi * f))
+    return o
+
+
+S["ln.waveguide/0"] = _wg
+S["ln.balun/0"] = lambda U, Z_1, n, R: dict(Z_2=Z_1 * n**2, U_1=n * U / 2, U_2=-n * U / 2, I=n * U / R, Γ=abs(R - Z_1 * n**2) / (R + Z_1 * n**2))
+S["ln.coupler/0"] = lambda P, C, D, Γ: (lambda k: dict(P_3=P * k, P_o=P * (1 - k), P_r=Γ**2 * P * (1 - k), P_4=Γ**2 * P * (1 - k) * k, P_e=P * k * 10 ** (-D / 10)))(10 ** (-C / 10))
+S["ln.circulator/0"] = lambda P, L, I, Γ: (lambda t, i: dict(P_2=P * t, P_i=P * i, P_r=P * t * t * Γ**2, P_3=P * (i + t * t * Γ**2)))(10 ** (-L / 10), 10 ** (-I / 10))
+S["ln.lna/0"] = lambda N_1, G_1, N_2, B: (lambda a, b, g: (lambda F: dict(F_1=a, F_2=b, F=F, N=10 * log10(F), T=290 * (F - 1), P=kB * 290 * F * B))(a + (b - 1) / g))(10 ** (N_1 / 10), 10 ** (N_2 / 10), 10 ** (G_1 / 10))
+
+
+def _trx(P, L, r, R, s, B):
+    p, x = P * 10 ** (-L / 10), 10 ** (r / 10)
+    i1, i0 = R * p * 2 * x / (1 + x), R * p * 2 / (1 + x)
+    a, b = hypot(s, sqrt(2 * qe * i1 * B)), hypot(s, sqrt(2 * qe * i0 * B))
+    q = (i1 - i0) / (a + b)
+    return dict(P_r=p, I_1=i1, I_0=i0, σ_1=a, σ_0=b, Q=q, E=float(stats.norm.sf(q)))
+
+
+S["ln.transceiver/0"] = _trx
+
+
+def _nfc(f, I, N_1, N_2, a, b, d):
+    # Полето на оста – от закона на Био–Савар.
+    B = N_1 * (_E0 / c) * I / (4 * pi) * integrate.quad(lambda t: a * a / (a * a + d * d) ** 1.5, 0, 2 * pi)[0]
+    M = N_2 * pi * b * b * B / I
+    return dict(B=B, M=M, U=2 * pi * f * M * I, r=c / (2 * pi * f))
+
+
+S["ln.rfidnfc/0"] = _nfc
 
 
 def main(src, dst):
