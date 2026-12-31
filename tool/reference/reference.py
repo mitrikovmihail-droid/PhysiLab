@@ -747,6 +747,49 @@ for i, k in enumerate(("C", "L", "wire")):
 S["cd.radix/0"] = lambda D, k: dict(b=[2, 8, 10, 16][int(k) - 1], S=int.from_bytes([int(D)], "big", signed=True), N=D)
 S["tc.tdm/0"] = lambda A, B, r: dict(R=2 * r, T=1 / r, A_o=A, B_o=B)
 
+# ───────────── PhysiLab 3.1 · механика и флуиди ─────────────
+S["mech.com/0"] = lambda m_1, m_2, x_1, x_2: dict(x_c=float(np.average([x_1, x_2], weights=[m_1, m_2])))
+S["mech.reduced/0"] = lambda m_1, m_2, k: (lambda w2: dict(ω=sqrt(w2), T=2 * pi / sqrt(w2)))(max(np.linalg.eigvals(np.array([[k / m_1, -k / m_1], [-k / m_2, k / m_2]])).real))
+S["mech.steiner/0"] = lambda m, l, d: dict(I=quad(lambda x: m / l * x * x, d - l / 2, d + l / 2))
+S["mech.physpend/0"] = lambda I, m, d, **k: dict(T=2 * pi / sqrt(m * k["g"] * d / I), l_r=k["g"] * (sqrt(I / (m * k["g"] * d))) ** 2)
+S["mech.torsion/0"] = lambda I, κ, θ_0: dict(T=sqrt(4 * pi**2 * I / κ), M_0=κ * θ_0)
+S["mech.ballistic/0"] = lambda m, M, v, l, **k: (lambda p: dict(V=p / (m + M), h=p * p / (2 * k["g"] * (m + M) ** 2), Q=.5 * m * M / (m + M) * v * v))(m * v)
+S["mech.atwood/0"] = lambda m_1, m_2, **k: (lambda x: dict(a=x[0], F=x[1]))(np.linalg.solve([[m_1, 1], [m_2, -1]], [m_1 * k["g"], -m_2 * k["g"]]))
+S["mech.rolling/0"] = lambda m, C, μ, **k: dict(F_r=C * m * k["g"], n=μ / C)
+S["mech.dalembert/0"] = lambda m_1, m_2, α, s, **k: (lambda x: dict(a=x[0], A_2=x[1] * s))(np.linalg.solve([[m_1, -1], [m_2, 1]], [-m_1 * k["g"] * sin(α), m_2 * k["g"]]))
+S["mech.lagrange/0"] = lambda α, β, m, l, **k: dict(V=-m * k["g"] * l * cos(α) - m * k["g"] * (l * cos(α) + l * cos(β)))
+S["mech.hamilton/0"] = lambda q, p, m, l, **k: dict(H=.5 * m * (p / (m * l)) ** 2 + 2 * m * k["g"] * l * sin(q / 2) ** 2, H_s=m * k["g"] * 2 * l)
+S["mech.noether/0"] = lambda ε, k, m, x_0, u_0: dict(L_0=m * x_0 * u_0, E=.5 * (m * u_0**2 + k * x_0**2))
+S["mech.galilean/0"] = lambda x, u, v, t: {"x′": x - v * t, "u′": u - v}
+S["mech.centrifugal/0"] = lambda m, ω, r, **k: dict(F=m * (ω * r) ** 2 / r, φ=atan2(ω * ω * r, k["g"]))
+S["mech.eulerRigid/0"] = lambda I_1, I_2, I_3, ω_1, ω_2, ω_3: (lambda I, w: dict(E=.5 * w @ I @ w, L=np.linalg.norm(I @ w), a_1=np.linalg.solve(I, -np.cross(w, I @ w))[0], a_2=np.linalg.solve(I, -np.cross(w, I @ w))[1]))(np.diag([I_1, I_2, I_3]), np.array([ω_1, ω_2, ω_3]))
+S["mech.lagrangePoints/0"] = lambda M, m, R: dict(r=R * (m / (3 * M)) ** (1 / 3), T=2 * pi * R**1.5 / sqrt(G * (M + m)))
+S["mech.fatigue/0"] = lambda σ_f, b, N: dict(σ_a=σ_f * exp(b * log(2 * N)))
+S["mech.hollomon/0"] = lambda K, n, ε: dict(σ=K * exp(n * log(ε)), ε_n=optimize.brentq(lambda e: n * e ** (n - 1) - e**n, 1e-6, 5))
+S["fl.darcy/0"] = lambda k, A, Δp, η, L: dict(Q=k / η * Δp / L * A)
+S["fl.dalembert/0"] = lambda v, ρ, θ: dict(c_p=1 - (2 * sin(θ)) ** 2, Δp=.5 * ρ * (v**2 - 4 * v**2 * sin(θ) ** 2))
+S["fl.euler/0"] = lambda u_1, A_1, A_2, L, ρ: dict(Δp=quad(lambda u: ρ * u, u_1, u_1 * A_1 / A_2) if u_1 * A_1 / A_2 != u_1 else 0)
+S["fl.faxen/0"] = lambda η, a, u_0, v, b, h: dict(u_s=quad(lambda t: u_0 * (1 - (a * t / b) ** 2) / 2, -1, 1), F=6 * pi * η * a * (quad(lambda t: u_0 * (1 - (a * t / b) ** 2) / 2, -1, 1) - v), λ=1 / (1 - 9 / 16 * (a / h) + (a / h) ** 3 / 8))
+S["fl.green/0"] = lambda A_1, h_1, h_2, **k: dict(A_2=A_1 * sqrt(sqrt(h_1) / sqrt(h_2)), c_2=sqrt(k["g"] * h_2))
+S["fl.jet/0"] = lambda ρ, A, v, θ: dict(F=2 * ρ * A * v * v * sin(θ / 2) ** 2, F_y=-ρ * A * v * v * sin(θ), P=.5 * ρ * A * v**3)
+# ───────────── PhysiLab 3.1 · полета ─────────────
+def _laplace(U, q, h):
+    f = lambda n: 4 * U / (n * pi) * sin(n * pi * q) * np.sinh(n * pi * h) / np.sinh(n * pi)
+    return dict(φ=f(1) + f(3) + f(5))
+
+
+S["em.laplace/0"] = _laplace
+S["em.dipole/0"] = lambda q, d, E, θ, r: dict(τ=np.linalg.norm(np.cross([q * d * cos(θ), q * d * sin(θ), 0], [E, 0, 0])), W=-q * d * E * cos(θ), E_p=2 * q * d / (4 * pi * e0 * r**3))
+S["em.dielectric/0"] = lambda U, d, ε_r, A: dict(P=ε_r * e0 * U / d - e0 * U / d, D=ε_r * e0 * U / d, C=ε_r * e0 * A / d) if U else dict(P=0, D=0)
+S["em.mmoment/0"] = lambda N, I, A, B, θ: dict(m=N * I * A, τ=N * np.linalg.norm(np.cross([I * A * cos(θ), I * A * sin(θ), 0], [B, 0, 0])), W=-N * I * A * B * cos(θ))
+S["em.vecpot/0"] = lambda B, R, r: dict(A=quad(lambda x: B * x * (x <= R), 0, min(r, R)) / r, Φ=pi * min(r, R) ** 2 * B)
+S["em.hopkinson/0"] = lambda N, I, l, A, μ_r, g: (lambda H: dict(B=m0 * μ_r * H, Φ=m0 * μ_r * H * A, L=N * N * m0 * A / (l / μ_r + g)))(N * I / (l + μ_r * g))
+S["em.magnetics/0"] = lambda χ, H: dict(μ_r=1 + χ, B=m0 * (1 + χ) * H, p=.5 * m0 * χ * H * H)
+S["em.curie/0"] = lambda C, T: dict(χ=C / T)
+S["em.curie/1"] = lambda C, θ, ΔT: dict(χ=C / ΔT, χ_0=C / (θ + ΔT))
+S["em.electrolysis/0"] = lambda I, t, M, z, η: dict(m=I * t * η / (z * 1.602176634e-19 * 6.02214076e23) * M)
+S["em.larmor/0"] = lambda q, a, θ, r: dict(P=2 / 3 * q * q * a * a / (4 * pi * e0 * c**3), S=q * q * a * a * sin(θ) ** 2 / (16 * pi**2 * e0 * c**3 * r * r))
+
 
 def main(src, dst):
     pts = json.load(open(src))

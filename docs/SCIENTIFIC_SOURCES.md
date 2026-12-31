@@ -26,20 +26,20 @@
 | `pic16` | Microchip, PIC16F84A Data Sheet (DS35007B) | 1 записа |
 | `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
 | `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
-| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 63 записа |
-| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 97 записа |
-| `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 48 записа |
-| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 6 записа |
-| `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | константи и единици |
+| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 75 записа |
+| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 103 записа |
+| `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 49 записа |
+| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 9 записа |
+| `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 1 записа |
 | `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 2 записа |
 | `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 6 записа |
 | `si` | BIPM, The International System of Units (SI Brochure), 9th ed., 2019 | константи и единици |
 | `nistasd` | NIST Atomic Spectra Database | 3 записа |
 | `ame` | AME2020 Atomic Mass Evaluation (Wang et al., Chin. Phys. C 45, 030003, 2021) | 5 записа |
-| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 5 записа |
-| `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 1 записа |
+| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 10 записа |
+| `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 9 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 7 записа |
-| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 9 записа |
+| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 10 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
 | `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 25 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
@@ -63,15 +63,15 @@
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
-| `white` | F. M. White, Fluid Mechanics | 7 записа |
+| `white` | F. M. White, Fluid Mechanics | 13 записа |
 | `hecht` | E. Hecht, Optics, 5th ed. | 14 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 13 записа |
 | `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 7 записа |
-| `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 1 записа |
+| `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 2 записа |
 | `chen` | F. F. Chen, Introduction to Plasma Physics and Controlled Fusion | 2 записа |
 | `tinkham` | M. Tinkham, Introduction to Superconductivity | 1 записа |
-| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 2 записа |
-| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 4 записа |
+| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 5 записа |
+| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 6 записа |
 | `pdg` | Particle Data Group, Review of Particle Physics | 2 записа |
 | `usstd` | U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF) | 2 записа |
 | `fraden` | J. Fraden, Handbook of Modern Sensors | 18 записа |

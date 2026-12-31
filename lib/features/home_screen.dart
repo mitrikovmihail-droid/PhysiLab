@@ -10,8 +10,10 @@ import '../laboratory/lab_screen.dart';
 import '../shared/section_art.dart';
 import '../shared/widgets.dart';
 import '../visualizations/palette.dart';
+import 'calculator/calculator_screen.dart';
 import 'catalog_screen.dart';
 import 'constants_screen.dart';
+import 'experiments_screen.dart';
 import 'favorites_screen.dart';
 import 'search_screen.dart';
 import 'settings_screen.dart';
@@ -34,8 +36,10 @@ class HomeScreen extends StatelessWidget {
       ])
         (s.name, s.name_, '${n(s)}', c, () => CatalogScreen(s)),
       ('lab', const Tx('Виртуална лаборатория', 'Virtual laboratory'), '', C.yellow, () => const LabScreen()),
+      ('experiments', const Tx('Физични опити', 'Physics experiments'), '', C.green, () => const ExperimentsScreen()),
       ('constants', const Tx('Физични константи', 'Physical constants'), '', C.violet, () => const ConstantsScreen()),
       ('units', const Tx('Мерни единици', 'Units of measurement'), '', C.blue, () => const UnitsScreen()),
+      ('calculator', const Tx('Калкулатор', 'Calculator'), '', C.teal, () => const CalculatorHome()),
       (
         'favorites',
         const Tx('Любими', 'Favourites'),

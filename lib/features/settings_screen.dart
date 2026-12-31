@@ -134,6 +134,33 @@ class SettingsScreen extends StatelessWidget {
                       child: FormulaView.src(r'U = I R', color: scheme.onSurface, size: 19 * s.formulaScale),
                     ),
                   ),
+                  head(const Tx('Калкулатор', 'Calculator')),
+                  Row(
+                    children: [
+                      Expanded(child: Text(const Tx('Десетични знаци в резултата', 'Decimal places in results').s)),
+                      DropdownButton<int>(
+                        value: s.calcDecimals,
+                        items: [
+                          for (var n = -1; n <= 10; n++)
+                            DropdownMenuItem(value: n, child: Text(n < 0 ? const Tx('автоматично', 'automatic').s : '$n')),
+                        ],
+                        onChanged: (v) => s.update((s) => s.calcDecimals = v!),
+                      ),
+                    ],
+                  ),
+                  sw(
+                    const Tx('Научен запис', 'Scientific notation'),
+                    const Tx('Променя само показването, не и точността на сметката', 'Changes only the display, not the precision'),
+                    s.calcScientific,
+                    (s, v) => s.calcScientific = v,
+                  ),
+                  Text(
+                    const Tx(
+                      'Калкулаторът пази само последните 10 завършени изчисления. При единадесетото най-старото се изтрива. Те се съхраняват на устройството и влизат в локалния архив.',
+                      'The calculator keeps only the last 10 completed calculations. The eleventh removes the oldest one. They stay on the device and are included in the local backup.',
+                    ).s,
+                    style: TextStyle(color: l.dim, fontSize: 12.5),
+                  ),
                   head(const Tx('Графика', 'Graphics')),
                   Wrap(
                     spacing: 6,
@@ -214,8 +241,8 @@ class SettingsScreen extends StatelessWidget {
                   head(const Tx('Локален архив', 'Local backup')),
                   Text(
                     const Tx(
-                      'JSON файл със запазени аналогови и цифрови схеми, любими и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
-                      'JSON file with saved analogue and digital circuits, favourites and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
+                      'JSON файл със запазени аналогови и цифрови схеми, любими, изчисления и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
+                      'JSON file with saved analogue and digital circuits, favourites, calculations and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
                     ).s,
                   ),
                   OutlinedButton.icon(

@@ -21,12 +21,17 @@ class MainActivity : FlutterActivity() {
                     result.error("busy", null, null)
                     return@setMethodCallHandler
                 }
-                val save = call.method == "export"
+                val document = call.method == "save"
+                val save = document || call.method == "export"
                 if (!save && call.method != "import") {
                     result.notImplemented()
                     return@setMethodCallHandler
                 }
-                val bytes = if (save) (call.arguments as? String)?.toByteArray() else null
+                val bytes = when {
+                    document -> call.argument<ByteArray>("bytes")
+                    save -> (call.arguments as? String)?.toByteArray()
+                    else -> null
+                }
                 if (save && (bytes == null || bytes.size > maxBytes)) {
                     result.error("size", null, null)
                     return@setMethodCallHandler
@@ -34,8 +39,11 @@ class MainActivity : FlutterActivity() {
                 val intent = Intent(if (save) Intent.ACTION_CREATE_DOCUMENT else Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE)
                     .putExtra(Intent.EXTRA_LOCAL_ONLY, true)
-                intent.type = "application/json"
-                if (save) intent.putExtra(Intent.EXTRA_TITLE, "PhysiLab.json")
+                intent.type = if (document) call.argument<String>("mime") ?: "application/octet-stream" else "application/json"
+                if (save) {
+                    val name = if (document) call.argument<String>("name") ?: "PhysiLab" else "PhysiLab.json"
+                    intent.putExtra(Intent.EXTRA_TITLE, name)
+                }
                 payload = bytes
                 pending = result
                 try {

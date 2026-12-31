@@ -1,33 +1,33 @@
 id	review	group	title	status	model	path	calc	lab	experiment	limits	next
-001	OK	Закони	Център на масите	NOT_STARTED			todo	todo	todo		
-002	OK	Закони	Редуцирана маса на две тела	NOT_STARTED			todo	todo	todo		
-003	OK	Закони	Теорема на Щайнер	NOT_STARTED			todo	todo	todo		
-004	U	Закони	Физично махало	NOT_STARTED			todo	todo	todo		
-005	U	Закони	Торзионно трептене	NOT_STARTED			todo	todo	todo		
-006	U	Закони	Балистично махало	NOT_STARTED			todo	todo	todo		
-007	U	Закони	Машина на Атууд	NOT_STARTED			todo	todo	todo		
-008	U	Закони	Триене при търкаляне	NOT_STARTED			todo	todo	todo		
-009	U	Закони	Принцип на Даламбер	NOT_STARTED			todo	todo	todo		
-010	U	Закони	Лагранжева механика	NOT_STARTED			todo	todo	todo		
-011	U	Закони	Хамилтонова механика	NOT_STARTED			todo	todo	todo		
-012	U	Закони	Теорема на Ньотер	NOT_STARTED			todo	todo	todo		
-013	OK	Закони	Галилееви трансформации	NOT_STARTED			todo	todo	todo		
-014	U	Закони	Центробежна сила във въртяща се система	NOT_STARTED			todo	todo	todo		
-015	OK	Закони	Ойлерови уравнения за твърдо тяло	NOT_STARTED			todo	todo	todo		
-016	U	Закони	Точки на Лагранж	NOT_STARTED			todo	todo	todo		
-017	U	Закони	Умора на материала (закон на Баскин)	NOT_STARTED			todo	todo	todo		
-018	U	Закони	Пластично уякчаване (закон на Холомон)	NOT_STARTED			todo	todo	todo		
-019	U	Закони	Уравнение на Лаплас за потенциала	NOT_STARTED			todo	todo	todo		
-020	OK	Закони	Електричен дипол	NOT_STARTED			todo	todo	todo		
-021	OK	Закони	Поляризация и електрично изместване	NOT_STARTED			todo	todo	todo		
-022	OK	Закони	Магнитен момент на токова рамка	NOT_STARTED			todo	todo	todo		
-023	OK	Закони	Векторен магнитен потенциал	NOT_STARTED			todo	todo	todo		
-024	U	Закони	Магнитна верига (закон на Хопкинсон)	NOT_STARTED			todo	todo	todo		
-025	U	Закони	Диа-, пара- и феромагнетизъм	NOT_STARTED			todo	todo	todo		
-026	U	Закони	Закон на Кюри	NOT_STARTED			todo	todo	todo		
-027	U	Закони	Закон на Кюри–Вайс	NOT_STARTED			todo	todo	todo		
-028	OK	Закони	Закони на Фарадей за електролизата	NOT_STARTED			todo	todo	todo		
-029	U	Закони	Формула на Лармор	NOT_STARTED			todo	todo	todo		
+001	OK	Закони	Център на масите	IMPLEMENTED_VERIFIED	mech.com	lib/catalog/v31_mechanics.dart	yes	no	no		
+002	OK	Закони	Редуцирана маса на две тела	IMPLEMENTED_VERIFIED	mech.reduced	lib/catalog/v31_mechanics.dart	yes	no	no		
+003	OK	Закони	Теорема на Щайнер	IMPLEMENTED_VERIFIED	mech.steiner	lib/catalog/v31_mechanics.dart	yes	no	no		
+004	U	Закони	Физично махало	IMPLEMENTED_VERIFIED	mech.physpend	lib/catalog/v31_mechanics.dart	yes	no	yes	малки ъгли	
+005	U	Закони	Торзионно трептене	IMPLEMENTED_VERIFIED	mech.torsion	lib/catalog/v31_mechanics.dart	yes	no	no		
+006	U	Закони	Балистично махало	IMPLEMENTED_VERIFIED	mech.ballistic	lib/catalog/v31_mechanics.dart	yes	no	yes	абстрактен нееластичен удар	
+007	U	Закони	Машина на Атууд	IMPLEMENTED_VERIFIED	mech.atwood	lib/catalog/v31_mechanics.dart	yes	no	no		
+008	U	Закони	Триене при търкаляне	IMPLEMENTED_VERIFIED	mech.rolling	lib/catalog/v31_mechanics.dart	yes	no	no	емпиричен коефициент	
+009	U	Закони	Принцип на Даламбер	IMPLEMENTED_VERIFIED	mech.dalembert	lib/catalog/v31_mechanics.dart	yes	no	no		
+010	U	Закони	Лагранжева механика	IMPLEMENTED_VERIFIED	mech.lagrange	lib/catalog/v31_mechanics.dart	yes	no	yes		
+011	U	Закони	Хамилтонова механика	IMPLEMENTED_VERIFIED	mech.hamilton	lib/catalog/v31_mechanics.dart	yes	no	yes		
+012	U	Закони	Теорема на Ньотер	IMPLEMENTED_VERIFIED	mech.noether	lib/catalog/v31_mechanics.dart	yes	no	no		
+013	OK	Закони	Галилееви трансформации	IMPLEMENTED_VERIFIED	mech.galilean	lib/catalog/v31_mechanics.dart	yes	no	no		
+014	U	Закони	Центробежна сила във въртяща се система	IMPLEMENTED_VERIFIED	mech.centrifugal	lib/catalog/v31_mechanics.dart	yes	no	no		
+015	OK	Закони	Ойлерови уравнения за твърдо тяло	IMPLEMENTED_VERIFIED	mech.eulerRigid	lib/catalog/v31_mechanics.dart	yes	no	no		
+016	U	Закони	Точки на Лагранж	IMPLEMENTED_VERIFIED	mech.lagrangePoints	lib/catalog/v31_mechanics.dart	yes	no	no	L1/L2 приближение на Хил	
+017	U	Закони	Умора на материала (закон на Баскин)	IMPLEMENTED_VERIFIED	mech.fatigue	lib/catalog/v31_mechanics.dart	yes	no	no	само учебно	
+018	U	Закони	Пластично уякчаване (закон на Холомон)	IMPLEMENTED_VERIFIED	mech.hollomon	lib/catalog/v31_mechanics.dart	yes	no	no		
+019	U	Закони	Уравнение на Лаплас за потенциала	IMPLEMENTED_VERIFIED	em.laplace	lib/catalog/v31_fields.dart	yes	no	no	квадрат, три члена на реда; картата е числена релаксация	
+020	OK	Закони	Електричен дипол	IMPLEMENTED_VERIFIED	em.dipole	lib/catalog/v31_fields.dart	yes	no	no		
+021	OK	Закони	Поляризация и електрично изместване	IMPLEMENTED_VERIFIED	em.dielectric	lib/catalog/v31_fields.dart	yes	no	no	линеен диелектрик	
+022	OK	Закони	Магнитен момент на токова рамка	IMPLEMENTED_VERIFIED	em.mmoment	lib/catalog/v31_fields.dart	yes	no	no		
+023	OK	Закони	Векторен магнитен потенциал	IMPLEMENTED_VERIFIED	em.vecpot	lib/catalog/v31_fields.dart	yes	no	no		
+024	U	Закони	Магнитна верига (закон на Хопкинсон)	IMPLEMENTED_VERIFIED	em.hopkinson	lib/catalog/v31_fields.dart	yes	no	no	без насищане и разсейване	
+025	U	Закони	Диа-, пара- и феромагнетизъм	IMPLEMENTED_VERIFIED	em.magnetics	lib/catalog/v31_fields.dart	yes	no	no	линейно само за диа/пара	
+026	U	Закони	Закон на Кюри	IMPLEMENTED_VERIFIED	em.curie	lib/catalog/v31_fields.dart	yes	no	no		
+027	U	Закони	Закон на Кюри–Вайс	IMPLEMENTED_VERIFIED	em.curie	lib/catalog/v31_fields.dart	yes	no	no	T > θ	
+028	OK	Закони	Закони на Фарадей за електролизата	IMPLEMENTED_VERIFIED	em.electrolysis	lib/catalog/v31_fields.dart	yes	no	yes		
+029	U	Закони	Формула на Лармор	IMPLEMENTED_VERIFIED	em.larmor	lib/catalog/v31_fields.dart	yes	no	no		
 030	U	Закони	Уравнение на Ван дер Ваалс	NOT_STARTED			todo	todo	todo		
 031	U	Закони	Закон на Далтон	NOT_STARTED			todo	todo	todo		
 032	U	Закони	Закон на Греъм	NOT_STARTED			todo	todo	todo		
@@ -49,13 +49,13 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 048	U	Закони	Правило на Коп	NOT_STARTED			todo	todo	todo		
 049	P	Закони	Ефект на Лайденфрост	NOT_STARTED			todo	todo	todo		
 050	U	Закони	Топлопроводност на многослойна стена	NOT_STARTED			todo	todo	todo		
-051	U	Закони	Закон на Дарси	NOT_STARTED			todo	todo	todo		
-052	U	Закони	Парадокс на Даламбер	NOT_STARTED			todo	todo	todo		
-053	U	Закони	Ойлерови уравнения за идеален флуид	NOT_STARTED			todo	todo	todo		
+051	U	Закони	Закон на Дарси	IMPLEMENTED_VERIFIED	fl.darcy	lib/catalog/v31_mechanics.dart	yes	no	no		
+052	U	Закони	Парадокс на Даламбер	IMPLEMENTED_VERIFIED	fl.dalembert	lib/catalog/v31_mechanics.dart	yes	no	no		
+053	U	Закони	Ойлерови уравнения за идеален флуид	IMPLEMENTED_VERIFIED	fl.euler	lib/catalog/v31_mechanics.dart	yes	no	no		
 054	C	Закони	Уравнение на Юнг– Лаплас	NOT_STARTED			todo	todo	todo		
-055	C	Закони	Закон на Факсен	NOT_STARTED			todo	todo	todo		
-056	U	Закони	Закон на Грийн	NOT_STARTED			todo	todo	todo		
-057	U	Закони	Импулсен поток	NOT_STARTED			todo	todo	todo		
+055	C	Закони	Закон на Факсен	IMPLEMENTED_VERIFIED	fl.faxen	lib/catalog/v31_mechanics.dart	yes	no	no	първи закон; стена a/h<0,5	
+056	U	Закони	Закон на Грийн	IMPLEMENTED_VERIFIED	fl.green	lib/catalog/v31_mechanics.dart	yes	no	no		
+057	U	Закони	Импулсен поток	IMPLEMENTED_VERIFIED	fl.jet	lib/catalog/v31_mechanics.dart	yes	no	no		
 058	OK	Закони	Фазова и групова скорост	NOT_STARTED			todo	todo	todo		
 059	U	Закони	Акустичен импеданс	NOT_STARTED			todo	todo	todo		
 060	U	Закони	Резонатор на Хелмхолц	NOT_STARTED			todo	todo	todo		

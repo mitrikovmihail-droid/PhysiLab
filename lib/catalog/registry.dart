@@ -33,6 +33,8 @@ import 'sensors.dart';
 import 'supply.dart';
 import 'telecom.dart';
 import 'thermo.dart';
+import 'v31_fields.dart';
+import 'v31_mechanics.dart';
 import 'waves.dart';
 
 /// Единен регистър. Нова област се добавя като списък от записи тук –
@@ -77,6 +79,8 @@ class Registry {
     ...displayLessons,
     ...controllers,
     mixed,
+    ...v31Mechanics,
+    ...v31Fields,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};

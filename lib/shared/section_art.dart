@@ -115,6 +115,18 @@ class SectionGlyph extends CustomPainter {
         for (var i = 1; i < 8; i++) {
           l(3 + i * 5.25, 16, 3 + i * 5.25, i.isEven ? 25 : 21);
         }
+      case 'calculator':
+        canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(9, 4, 30, 40), const Radius.circular(4)), p);
+        canvas.drawRect(const Rect.fromLTWH(14, 9, 20, 8), p);
+        for (var i = 0; i < 9; i++) {
+          c(16 + (i % 3) * 8, 24.0 + (i ~/ 3) * 7, 1.6, true);
+        }
+      case 'experiments':
+        poly([19, 5, 19, 18, 8, 39, 10, 43, 38, 43, 40, 39, 29, 18, 29, 5]);
+        l(16, 5, 32, 5);
+        l(13, 31, 35, 31);
+        c(21, 37, 1.8, true);
+        c(28, 35, 1.8, true);
       case 'favorites':
         poly([
           for (var i = 0; i < 10; i++) ...[
