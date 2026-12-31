@@ -1,6 +1,6 @@
 part of 'parts.dart';
 
-double generatorWave(Map<String, double> p, double t) {
+double signalGeneratorWave(Map<String, double> p, double t) {
   final a = (t * p['f']! + p['φ']! / 360) % 1;
   final y = switch (p['shape']!.round()) {
     1 => a < .5 ? 1.0 : -1.0,
@@ -11,7 +11,7 @@ double generatorWave(Map<String, double> p, double t) {
 }
 
 class _Generator extends VSourceModel {
-  const _Generator() : super(generatorWave);
+  const _Generator() : super(signalGeneratorWave);
   @override
   void stampAc(AcCtx c, Dev d) {
     if (d['shape'] != 0) throw CircuitError(CircuitFault.unsupportedAc, [d.id]);

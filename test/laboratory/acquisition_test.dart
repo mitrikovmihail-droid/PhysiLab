@@ -20,13 +20,13 @@ void main() {
   });
   test('Форма, фаза и изходен импеданс', () {
     final p = PartLib.of('signalGen').defaults;
-    expect(generatorWave(p, .0025), closeTo(4.5, 1e-12));
+    expect(signalGeneratorWave(p, .0025), closeTo(4.5, 1e-12));
     p['shape'] = 1;
-    expect(generatorWave(p, .0075), .5);
+    expect(signalGeneratorWave(p, .0075), .5);
     p['shape'] = 2;
-    expect(generatorWave(p, .005), 4.5);
+    expect(signalGeneratorWave(p, .005), 4.5);
     p['φ'] = 180;
-    expect(generatorWave(p, 0), 4.5);
+    expect(signalGeneratorWave(p, 0), 4.5);
     final lab = LabModel(
       initial: loop(r('R', 50), type: 'signalGen', p: p),
     )..power(true);

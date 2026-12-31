@@ -19,6 +19,9 @@
 
 | Код | Източник | Използван в |
 |---|---|---|
+| `stpin` | STMicroelectronics, STM32_open_pin_data, mcu/STM32F103C(8-B)Tx.xml, 45c04599 | 1 записа |
+| `streg` | STMicroelectronics, cmsis-device-f1, Include/stm32f103xb.h, c8e9a4a4 | 1 записа |
+| `sthal` | STMicroelectronics, stm32f1xx-hal-driver, Inc/stm32f1xx_hal_adc.h, a56ee24a | 1 записа |
 | `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 63 записа |
 | `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 97 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 48 записа |

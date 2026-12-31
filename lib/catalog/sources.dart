@@ -1,5 +1,8 @@
 /// Библиография. Ключът „up1:5“ означава глава 5 от източник „up1“.
 const sources = <String, String>{
+  'stpin': 'STMicroelectronics, STM32_open_pin_data, mcu/STM32F103C(8-B)Tx.xml, 45c04599',
+  'streg': 'STMicroelectronics, cmsis-device-f1, Include/stm32f103xb.h, c8e9a4a4',
+  'sthal': 'STMicroelectronics, stm32f1xx-hal-driver, Inc/stm32f1xx_hal_adc.h, a56ee24a',
   'up1': 'OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016)',
   'up2': 'OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016)',
   'up3': 'OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016)',

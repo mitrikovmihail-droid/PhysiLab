@@ -1,3 +1,4 @@
+import '../circuit_solver/stm32.dart';
 import '../circuit_solver/protections.dart';
 
 import 'dart:math' as math;
@@ -17,6 +18,7 @@ import 'schematic.dart' show GP;
 
 part 'passive_parts.dart';
 part 'instruments.dart';
+part 'stm32_part.dart';
 part 'protection_parts.dart';
 part 'drive_parts.dart';
 part 'transducer_parts.dart';
@@ -261,6 +263,7 @@ class PartLib {
     ..._reactive,
     ..._resonators,
     ..._instruments, ..._receivers,
+    _stm32,
     ..._safety,
     ..._junctions,
     ..._powerParts,
@@ -1185,6 +1188,12 @@ Tx fetMode(PartState s) {
 
 /// Текстово състояние на компонента за надписа под символа.
 Tx? partMode(PartState s) => switch (s.type.id) {
+  'stm32f103c8t6' =>
+    s.s.isEmpty || s.s.first == 0
+        ? const Tx('! Изисква 3…3,6 V', '! Requires 3…3.6 V')
+        : s.v[2] < s.v[1] || s.v[2] > s.v[0]
+        ? const Tx('! PA0 извън обхват', '! PA0 out of range')
+        : null,
   'thermalCutoff' || 'rcd' => s.s.isNotEmpty && s.s[0] == 1 ? const Tx('изключил', 'tripped') : const Tx('затворен', 'closed'),
   'gdt' => s.s.isNotEmpty && s.s[0] == 1 ? const Tx('разряд', 'discharge') : const Tx('блокира', 'blocking'),
   'resistor' => 25 + s.power * s.p['Rθ']! > 300 ? const Tx('прегряване!', 'overheating!') : null,

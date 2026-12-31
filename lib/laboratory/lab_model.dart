@@ -640,10 +640,12 @@ class LabModel extends ChangeNotifier {
 
   void _timing() {
     final f = <double>[], rs = <double>[], cs = <double>[], ls = <double>[];
-    var slow = 0.0;
+    var slow = 0.0, timerHz = 0.0;
     for (final p in sch.parts) {
       if (p.p.containsKey('f') && p.p['f']! > 0) f.add(p.p['f']!);
       switch (p.type) {
+        case 'stm32f103c8t6':
+          timerHz = math.max(timerHz, 256 * p.p['f']!);
         case 'resistor' || 'rheostat' || 'pot' || 'ntc' || 'ptc' || 'ldr':
           rs.add(p.p['R']!);
         case 'lamp':
@@ -683,7 +685,8 @@ class LabModel extends ChangeNotifier {
     }
     if (timeScale > _maxScale) timeScale = _maxScale;
     final h0 = _h;
-    _sub = math.max(5, (100 * fmax * timeScale / 60).ceil());
+    // Even a single PWM count must span at least one solver step.
+    _sub = math.max(5, (math.max(100 * fmax, timerHz) * timeScale / 60).ceil());
     _every = math.max(1, (scopeSeconds * 60 * _sub / 3000).ceil());
     if ((_h - h0).abs() > 1e-9 * h0) {
       _e?.ctx.first = true;

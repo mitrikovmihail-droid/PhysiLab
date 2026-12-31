@@ -223,9 +223,33 @@ String siUnitOf(String u) => switch (u) {
 
 /// Сигнал за осцилоскопа: напрежение върху или ток през компонент.
 class Probe {
-  const Probe.u(this.part, {this.color, this.scale = 1, this.pins = (0, 1), this.label}) : current = false, pin = 0, state = -1, unit = 'V';
-  const Probe.i(this.part, {this.color, this.scale = 1, this.pin = 0, this.label}) : current = true, pins = (0, 1), state = -1, unit = 'A';
-  const Probe.x(this.part, int index, this.unit, {this.color, this.scale = 1, this.label}) : state = index, current = false, pins = (0, 1), pin = 0;
+  const Probe.u(this.part, {this.color, this.scale = 1, this.pins = (0, 1), this.label})
+    : current = false,
+      pin = 0,
+      state = -1,
+      isRegister = false,
+      unit = 'V';
+  const Probe.i(this.part, {this.color, this.scale = 1, this.pin = 0, this.label})
+    : current = true,
+      pins = (0, 1),
+      state = -1,
+      isRegister = false,
+      unit = 'A';
+  const Probe.x(this.part, int index, this.unit, {this.color, this.scale = 1, this.label})
+    : state = index,
+      current = false,
+      pins = (0, 1),
+      pin = 0,
+      isRegister = false;
+
+  /// Persistent device state, distinct from the MNA solution vector.
+  const Probe.register(this.part, int index, this.unit, {this.color, this.scale = 1, required this.label})
+    : state = index,
+      current = false,
+      pins = (0, 1),
+      pin = 0,
+      isRegister = true;
+  final bool isRegister;
   final String part;
   final bool current;
   final (int, int) pins;
@@ -239,7 +263,8 @@ class Probe {
   final String? label;
 
   /// pins.$2 = −1 означава спрямо маса.
-  double read(PartState s) => scale * (state >= 0 ? s.x[state] : (current ? s.i[pin] : s.v[pins.$1] - (pins.$2 < 0 ? 0 : s.v[pins.$2])));
+  double read(PartState s) =>
+      scale * (state >= 0 ? (isRegister ? s.s : s.x)[state] : (current ? s.i[pin] : s.v[pins.$1] - (pins.$2 < 0 ? 0 : s.v[pins.$2])));
   String get name => label ?? (state >= 0 ? 'x($part)' : '${current ? 'i' : 'u'}($part)');
 }
 

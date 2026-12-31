@@ -279,6 +279,8 @@ class PartPainter {
         _motor();
       case 'opamp' || 'comparator':
         _opamp();
+      case 'stm32f103c8t6':
+        _chip(const Rect.fromLTRB(-3, -3, 3, 3), 'F103');
       case 'ne555':
         _chip(const Rect.fromLTRB(-3, -3, 3, 3), '555');
       case 'regulator':

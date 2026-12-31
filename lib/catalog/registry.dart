@@ -1,3 +1,4 @@
+import 'microcontrollers.dart';
 import 'panels.dart';
 import 'resonance.dart';
 import 'protection.dart';
@@ -71,6 +72,7 @@ class Registry {
     ...protection,
     ...resonances,
     ...displayLessons,
+    ...controllers,
   ];
 
   static final Map<String, Entry> _ids = {for (final e in all) e.id: e};
