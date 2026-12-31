@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../catalog/entry.dart';
 import '../../core/format.dart';
 import '../../core/formula_ast.dart';
+import '../../core/radix.dart';
 import '../../electronics/explain.dart' show keyOf;
 import '../../shared/widgets.dart';
 import '../../visualizations/circuit_painter.dart' show partColor;
@@ -93,6 +94,14 @@ class ParamSlider extends StatelessWidget {
 
   Future<void> _type(BuildContext context, double v) async {
     final s = r.spec;
+    if (s.byte) {
+      final n = await showDialog<int>(context: context, builder: (_) => ByteDialog(s.name, v.round()));
+      if (n != null) {
+        r.set(n * s.scale);
+        onChanged?.call();
+      }
+      return;
+    }
     final c = TextEditingController(text: fmt(v, 6).contains('×') ? v.toString() : fmt(v, 6));
     final x = await showDialog<double>(
       context: context,
@@ -131,6 +140,82 @@ class ParamSlider extends StatelessWidget {
       r.set(x * s.scale);
       onChanged?.call();
     }
+  }
+}
+
+/// Въвеждане на байт като текст в избрана основа.
+class ByteDialog extends StatefulWidget {
+  const ByteDialog(this.title, this.value, {super.key});
+  final Tx title;
+  final int value;
+  @override
+  State<ByteDialog> createState() => _ByteDialogState();
+}
+
+class _ByteDialogState extends State<ByteDialog> {
+  int _base = 2;
+  late final _text = TextEditingController(text: _show(widget.value));
+  String _show(int n) => n.toRadixString(_base).toUpperCase();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final (value, error) = parseByte(_text.text, _base);
+    void submit() {
+      if (value != null) Navigator.pop(context, value);
+    }
+
+    return AlertDialog(
+      scrollable: true,
+      title: Text(widget.title.s),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(const Tx('Основа', 'Base').s),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final b in radixBases)
+                ChoiceChip(
+                  key: ValueKey('base-$b'),
+                  label: Text('$b'),
+                  selected: b == _base,
+                  // Валидната стойност се преобразува, невалидният текст остава за поправка.
+                  onSelected: (_) => setState(() {
+                    _base = b;
+                    if (value != null) _text.text = _show(value);
+                  }),
+                ),
+            ],
+          ),
+          TextField(
+            key: const ValueKey('byte-text'),
+            controller: _text,
+            autofocus: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            keyboardType: TextInputType.visiblePassword,
+            decoration: InputDecoration(
+              errorText: error?.s,
+              errorMaxLines: 3,
+              helperText: value == null ? null : 'uint8 = $value   int8 = ${value.toSigned(8)}',
+            ),
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) => submit(),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(const Tx('Отказ', 'Cancel').s)),
+        FilledButton(onPressed: value == null ? null : submit, child: Text(const Tx('Приложи', 'Apply').s)),
+      ],
+    );
   }
 }
 

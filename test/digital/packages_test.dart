@@ -7,12 +7,13 @@ void main() {
     for (final p in packages.where((p) => p.pins > 0)) {
       final c = p.build();
       final pins = [
-        p.pins,
-        p.pins ~/ 2,
+        p.supply,
+        p.ground,
         ...p.unused,
         for (final pin in [...c.inputs, ...c.outputs]) int.parse(pin.split('-').first),
       ]..sort();
       expect(pins, List.generate(p.pins, (i) => i + 1), reason: p.id);
+      expect(p.doc, matches(RegExp(r'^SC[LH]S\d{3}[A-Z]$')), reason: p.id);
       expect(Module.all.containsKey('ic.${p.id}'), isTrue);
     }
   });
@@ -102,6 +103,32 @@ void main() {
       }
     });
   }
+  test('74HC75 · transparent, hold, complementary outputs, independent enables', () {
+    final c = packages.singleWhere((p) => p.id == '74HC75').build();
+    final want = [false, false, false, false];
+    // Every input combination in a Gray-like and a descending order.
+    for (final k in [for (var i = 0; i < 64; i++) i ^ (i >> 1), for (var i = 63; i >= 0; i--) i]) {
+      final d = [for (var i = 0; i < 4; i++) k & (1 << i) != 0], e = [k & 16 != 0, k & 32 != 0];
+      c.apply({'2-1D0': d[0], '3-1D1': d[1], '6-2D0': d[2], '7-2D1': d[3], '13-1E': e[0], '4-2E': e[1]});
+      for (var i = 0; i < 4; i++) {
+        if (e[i ~/ 2]) want[i] = d[i];
+      }
+      expect(
+        [
+          for (final p in ['16-1Q0', '15-1Q1', '10-2Q0', '9-2Q1']) c[p],
+        ],
+        want,
+        reason: '$k',
+      );
+      expect(
+        [
+          for (final p in ['1-/1Q0', '14-/1Q1', '11-/2Q0', '8-/2Q1']) !c[p],
+        ],
+        want,
+        reason: '$k',
+      );
+    }
+  });
   test('Two latch groups update independently', () {
     final c = packages.singleWhere((p) => p.id == 'Latch 2×2').build();
     c.apply({'D0': true, 'D2': true, 'G01': true});

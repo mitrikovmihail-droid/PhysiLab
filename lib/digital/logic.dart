@@ -114,13 +114,40 @@ class LogicCircuit {
     _run(dirty);
   }
 
+  /// Пълното състояние: възли, памет и чакащи елементи. Моделът е
+  /// детерминиран, затова повторено състояние означава безкраен цикъл.
+  String _configuration(Set<LGate> dirty) {
+    final b = StringBuffer();
+    for (final v in nets.values) {
+      b.write(v ? 1 : 0);
+    }
+    for (final g in gates) {
+      b.write(dirty.contains(g) ? '!' : '.');
+      if (g.state.isNotEmpty) b.write(g.state);
+    }
+    return b.toString();
+  }
+
   void _run(Set<LGate> dirty) {
     oscillates = false;
+    // Дълга каскада може да се установява повече от 60 стъпки, без да
+    // генерира. След шейсетата търсим повторение на състоянието (метод на Брент).
+    String? mark;
+    var renew = 64;
+    final cap = 4096 + 64 * gates.length;
     for (var t = 1; dirty.isNotEmpty; t++) {
       if (t > 60) {
-        // Няма устойчиво състояние (напр. нечетен брой инвертори в кръг).
-        oscillates = true;
-        return;
+        final now = _configuration(dirty);
+        if (now == mark || t > cap) {
+          // Няма устойчиво състояние (напр. нечетен брой инвертори в кръг).
+          oscillates = true;
+          events.removeWhere((e) => e.t > 60);
+          return;
+        }
+        if (mark == null || t >= renew) {
+          mark = now;
+          renew = 2 * t;
+        }
       }
       final change = <String, bool>{};
       for (final g in dirty) {

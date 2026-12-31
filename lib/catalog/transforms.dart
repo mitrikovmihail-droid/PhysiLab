@@ -117,12 +117,30 @@ SceneDemo _stray(String kind, Tx title) {
       o('f_r', 'нулева реактивност', 'zero reactance', 'Hz', (v) => coil ? sqrt(1 / (v['L'] * v['C']) - sq(v['R'] / v['L'])) / (2 * pi) : v['f_0']),
       o('Z', 'модул', 'magnitude', 'Ω', (v) => z(v, v['f']).$1),
       o('φ', 'фаза', 'phase', 'rad', (v) => z(v, v['f']).$2),
+      if (kind == 'wire') ...[
+        o('ℓ', 'дължина при 2/3 c', 'length at 2/3 c', 'm', (v) => 2 / 3 * K.c * sqrt(v['L'] * v['C'])),
+        o('n', 'дължини на вълната в кабела', 'wavelengths along the cable', '', (v) => v['f'] * sqrt(v['L'] * v['C'])),
+      ],
       o('Z_i', 'идеален модул', 'ideal magnitude', 'Ω', (v) => coil ? 2 * pi * v['f'] * v['L'] : 1 / (2 * pi * v['f'] * v['C'])),
     ],
     (v) => [
       law('Еквивалентна схема', 'Equivalent network', coil ? '1/Z = 1/(R+j ω L) + j ω C' : 'Z = R + j (ω L - 1/(ω C))'),
       st('Без загуби', 'Lossless', r'f_0 = 1 / (2 π \sqrt{L C})'),
       if (coil) st('Нулева реактивна проводимост', 'Zero susceptance', r'f_r = \sqrt{1/(L C) - (R/L)^2} / (2 π)'),
+      if (kind == 'wire') ...[
+        st('Дължина от общите L и C', 'Length from total L and C', r'ℓ = \frac{2}{3} c \sqrt{L C}'),
+        st(
+          'Електрическа дължина',
+          'Electrical length',
+          r'n = f \sqrt{L C}',
+          v['n'] < .1
+              ? 'Под 1/10 от вълната: съсредоточеният модел е приложим.'
+              : 'Над 1/10 от вълната: нужна е разпределена линия, показаната крива вече не важи.',
+          v['n'] < .1
+              ? 'Below 1/10 of a wavelength: the lumped model applies.'
+              : 'Above 1/10 of a wavelength: a distributed line is needed, the curve no longer holds.',
+        ),
+      ],
       st('Идеален елемент', 'Ideal element', coil ? 'Z_i = 2 π f L' : 'Z_i = 1 / (2 π f C)'),
     ],
     (s) {

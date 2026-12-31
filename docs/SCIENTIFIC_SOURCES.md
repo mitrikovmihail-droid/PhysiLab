@@ -22,6 +22,10 @@
 | `stpin` | STMicroelectronics, STM32_open_pin_data, mcu/STM32F103C(8-B)Tx.xml, 45c04599 | 1 записа |
 | `streg` | STMicroelectronics, cmsis-device-f1, Include/stm32f103xb.h, c8e9a4a4 | 1 записа |
 | `sthal` | STMicroelectronics, stm32f1xx-hal-driver, Inc/stm32f1xx_hal_adc.h, a56ee24a | 1 записа |
+| `stds` | STMicroelectronics, STM32F103x8/xB datasheet (DS5319) | 1 записа |
+| `pic16` | Microchip, PIC16F84A Data Sheet (DS35007B) | 1 записа |
+| `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
+| `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
 | `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 63 записа |
 | `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 97 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 48 записа |
@@ -37,7 +41,7 @@
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 7 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 9 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 28 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 25 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
 | `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 84 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 1 записа |

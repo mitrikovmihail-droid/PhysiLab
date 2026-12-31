@@ -46,6 +46,7 @@ class PSpec {
     this.step,
     this.toggle = false,
     this.integer = false,
+    this.byte = false,
   });
 
   /// Същият параметър с обхват, съобразен с работната стойност [si] на
@@ -79,6 +80,9 @@ class PSpec {
   final double? step;
   final bool toggle;
   final bool integer;
+
+  /// Осембитово число: ръчното въвеждане приема основа 2, 8, 10 или 16.
+  final bool byte;
 
   double get si => def * scale;
 }

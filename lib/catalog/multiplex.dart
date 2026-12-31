@@ -12,11 +12,17 @@ int byteOf(String digits, int base) {
 
 String _repr(int n, int b) => n.toRadixString(b).toUpperCase();
 String _bits(num n) => _repr(n.round(), 2).padLeft(8, '0');
-PSpec _input(String k, double d) => p(k, 'байт $k', 'byte $k', '', d, 0, 255, integer: true);
+PSpec _input(String k, double d) => PSpec(k, Tx('байт $k', 'byte $k'), '', d, 0, 255, integer: true, byte: true);
 List<int> interleave(int a, int b) => [
   for (var i = 7; i >= 0; i--) ...[a >> i & 1, b >> i & 1],
 ];
 int recover(List<int> stream, int slot) => [for (var i = slot; i < stream.length; i += 2) stream[i]].fold(0, (a, b) => a * 2 + b);
+
+/// Пропускане на гаусов филтър с пълна ширина [w] на ниво −3 dB.
+double gaussianFilter(double offset, double w) => exp(-4 * log(2) * sq(offset / w));
+
+/// Битовете на [own] след филтър, който пропуска дял [t] от [other]; праг 0,5.
+List<int> demux(int own, int other, double t) => [for (var i = 7; i >= 0; i--) (own >> i & 1) + t * (other >> i & 1) > .5 ? 1 : 0];
 
 void _row(Pen s, String label, String digits, double y, Color color, int pos) {
   s.mid(label, Offset(39, y), c: color);
@@ -41,8 +47,8 @@ final multiplex = [
     Level.university,
     const Tx('Бройни системи и осембитов регистър', 'Number bases and eight-bit register'),
     const Tx(
-      'Променете байта, изберете основа и проследете деленията с остатък и обратното натрупване по Хорнер.',
-      'Set a byte and a base. Trace repeated division and reconstruct the value with Horner’s rule.',
+      'Променете байта или го въведете като текст, изберете основа и проследете деленията с остатък и обратното натрупване по Хорнер.',
+      'Set a byte or type it as text, pick a base. Trace repeated division and reconstruct the value with Horner’s rule.',
     ),
     tags: 'двоична осмична десетична шестнадесетична binary octal decimal hexadecimal two’s complement',
     formula: 'N = b Q + r',
@@ -179,6 +185,53 @@ final multiplex = [
             s.mid('${(e.key / 1e12).toStringAsFixed(2)} THz', Offset(plot.at(e.key, 0).dx, 108), c: color);
           }
           s.mid('P = $sum mW', const Offset(200, 259), c: C.yellow);
+        },
+      ),
+      SceneDemo(
+        title: const Tx('Реални филтри и преслушване', 'Real filters and crosstalk'),
+        [
+          _input('A', 202),
+          _input('B', 108),
+          p('λ', 'канал A', 'channel A', 'nm', 1550, 1500, 1560, scale: 1e-9),
+          p('Δ', 'разстояние между каналите', 'channel spacing', 'GHz', 100, 12.5, 400, scale: 1e9, log: true),
+          p('w', 'ширина на филтъра (−3 dB)', 'filter width (−3 dB)', 'GHz', 60, 10, 400, scale: 1e9, log: true),
+        ],
+        [
+          o('d', 'разлика в дължините', 'wavelength spacing', 'm', (v) => sq(v['λ']) * v['Δ'] / (K.c - v['λ'] * v['Δ'])),
+          o('T', 'пропуснат дял от съседа', 'fraction leaked from the neighbour', '', (v) => gaussianFilter(v['Δ'], v['w'])),
+          o('X', 'преслушване', 'crosstalk', 'dB', (v) => 10 * log(v['T']) / ln10),
+          o('e', 'грешни битове в A и B', 'wrong bits in A and B', '', (v) {
+            final a = v['A'].round(), b = v['B'].round();
+            return [
+              ...demux(a, b, v['T']),
+              ...demux(b, a, v['T']),
+            ].indexed.where((q) => q.$2 != ((q.$1 < 8 ? a : b) >> (7 - q.$1 % 8) & 1)).length.toDouble();
+          }),
+        ],
+        (v) => [
+          st('Разлика в дължините', 'Wavelength spacing', r'd = \frac{λ^2 Δ}{c - λ Δ}'),
+          st('Филтър с форма на Гаус', 'Gaussian filter', r'T = \e{-4 \ln 2 (Δ / w)^2}'),
+          st('Преслушване', 'Crosstalk', r'X = 10 \lg T'),
+          law(
+            'Решение за бита',
+            'Bit decision',
+            r'P = b_A + T b_B > 0.5',
+            'Грешка се появява, щом пропуснатият дял надхвърли половината: филтърът е по-широк от удвоеното разстояние. Преди това запасът намалява.',
+            'Errors appear once the leaked part exceeds one half: the filter is wider than twice the spacing. Before that the margin shrinks.',
+          ),
+        ],
+        (s) {
+          final i = (s.t * 2 % 8).floor(), d = s['Δ'] / 1e9, w = s['w'] / 1e9, span = max(d, w) * 1.4;
+          final a = _bits(s['A']), b = _bits(s['B']);
+          _row(s, 'A', a, 30, C.teal, i);
+          _row(s, 'B', b, 66, C.orange, i);
+          final plot = s.plot(const Rect.fromLTWH(52, 100, 300, 96), -span, d + span, 0, 1.25, x: tr('Δf, GHz', 'Δf, GHz'), y: 'T');
+          plot.fn((x) => gaussianFilter(x, w), C.teal, w: 2, n: 240);
+          plot.fn((x) => gaussianFilter(x - d, w), C.orange, w: 2, n: 240);
+          s.line(plot.at(0, 0), plot.at(0, double.parse(a[i])), C.teal, 4);
+          s.line(plot.at(d, 0), plot.at(d, double.parse(b[i])), C.orange, 4);
+          final got = [for (final q in demux(s['A'].round(), s['B'].round(), s['T'])) q].join();
+          _row(s, '→ A', got, 246, C.teal, i);
         },
       ),
     ],

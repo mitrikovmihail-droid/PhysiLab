@@ -21,14 +21,51 @@ enum GraphicsProfile {
 /// Настройки, любими, последно разглеждани и запазени параметри.
 class AppState extends ChangeNotifier {
   AppState(this.store) {
-    final m = store.read('settings');
+    final m = _read('settings');
     if (m is Map) _load(m.cast<String, dynamic>());
     Lang.current = lang;
     _fav.addAll(_strings('favorites'));
     _recent.addAll(_strings('recent'));
+    // Довършва връщането след импорт, прекъснат от отказ или затваряне.
+    if (_journal != null) _serialize(() async {}).ignore();
   }
 
   final Store store;
+
+  // ── Дневник на импорта ──
+  //
+  // Докато той съществува, меродавни са старите стойности в него: четенето ги
+  // връща направо, а следващият запис първо ги възстановява. Изтриването му
+  // потвърждава импорта, затова частичен импорт никога не се вижда.
+
+  static const _journalKey = 'import/journal';
+  Map<String, Object?>? get _journal {
+    final j = store.read(_journalKey);
+    return j is Map ? j.cast<String, Object?>() : null;
+  }
+
+  Object? _read(String key) {
+    final j = _journal;
+    return j != null && j.containsKey(key) ? j[key] : store.read(key);
+  }
+
+  Future<void> _recover() async {
+    final j = _journal;
+    if (j == null) return;
+    for (final e in j.entries) {
+      await store.write(e.key, e.value);
+    }
+    await store.write(_journalKey, null);
+  }
+
+  /// Запис на малък ключ. При незавършен импорт изчаква реда си.
+  void _put(String key, Object Function() value) {
+    if (_journal == null) {
+      store.write(key, value());
+    } else {
+      _serialize(() => store.write(key, value()));
+    }
+  }
 
   String lang = 'bg';
   bool dark = true;
@@ -51,7 +88,7 @@ class AppState extends ChangeNotifier {
   int _autoLevel = 2;
 
   List<String> _strings(String k) {
-    final v = store.read(k);
+    final v = _read(k);
     return v is List ? v.whereType<String>().toList() : [];
   }
 
@@ -81,7 +118,7 @@ class AppState extends ChangeNotifier {
   void update(void Function(AppState s) f) {
     f(this);
     Lang.current = lang;
-    store.write('settings', toJson());
+    _put('settings', toJson);
     notifyListeners();
   }
 
@@ -101,7 +138,7 @@ class AppState extends ChangeNotifier {
   bool isFavorite(String id) => _fav.contains(id);
   void toggleFavorite(String id) {
     _fav.contains(id) ? _fav.remove(id) : _fav.insert(0, id);
-    store.write('favorites', _fav);
+    _put('favorites', () => _fav);
     notifyListeners();
   }
 
@@ -137,7 +174,7 @@ class AppState extends ChangeNotifier {
 
   /// Запазени схеми, най-новата първа: {id, name, at, data}.
   List<Map<String, dynamic>> get circuits {
-    final v = store.read('circuits');
+    final v = _read('circuits');
     return v is List
         ? [
             for (final e in v)
@@ -150,7 +187,10 @@ class AppState extends ChangeNotifier {
   // едновременен запис. Отказът на една не блокира повторния опит.
   Future<void> _pending = Future.value();
   Future<T> _serialize<T>(Future<T> Function() action) {
-    final result = _pending.then((_) => action());
+    final result = _pending.then((_) async {
+      await _recover();
+      return action();
+    });
     _pending = result.then<void>((_) {}, onError: (Object _) {});
     return result;
   }
@@ -174,7 +214,7 @@ class AppState extends ChangeNotifier {
 
   static const _boardsKey = 'logic/boards';
   List<Object?> get _savedBoards {
-    final raw = store.read(_boardsKey);
+    final raw = _read(_boardsKey);
     if (raw == null) return [];
     if (raw is! List) throw const FormatException('logic/boards');
     return List<Object?>.of(raw);
@@ -216,22 +256,24 @@ class AppState extends ChangeNotifier {
       'favorites': fav,
       'settings': backup.settings,
     };
-    final previous = {for (final k in changes.keys) k: store.read(k)};
-    final written = <String>[];
+    await store.write(_journalKey, {for (final k in changes.keys) k: store.read(k)});
     try {
       for (final e in changes.entries) {
         await store.write(e.key, e.value);
-        written.add(e.key);
       }
+      await store.write(_journalKey, null);
     } catch (_) {
-      for (final key in written.reversed) {
-        await store.write(key, previous[key]);
-      }
+      // Ако и връщането откаже, дневникът остава и пази старите данни.
+      try {
+        await _recover();
+      } catch (_) {}
       rethrow;
     }
+    // Любима, променена по време на импорта, се запазва.
+    final now = {..._fav, ...backup.favorites}.toList();
     _fav
       ..clear()
-      ..addAll(fav);
+      ..addAll(now);
     _load(backup.settings);
     Lang.current = lang;
     notifyListeners();

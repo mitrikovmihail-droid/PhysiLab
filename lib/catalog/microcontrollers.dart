@@ -50,7 +50,7 @@ final controllers = [
     ),
     part: 'stm32f103c8t6',
     tags: 'MCU микроконтролер GPIO Cortex M3 timer TIM2 ADC1',
-    src: ['stpin', 'sthal', 'streg'],
+    src: ['stds', 'stpin', 'sthal', 'streg'],
     formula: 'D = E K / 256',
     cond: const Tx(
       'Учебна програма за LQFP48 при 3…3,6 V. Съединени захранващи домейни. Един отчет на период, без изпълнение на инструкции, време за преобразуване или шум.',
@@ -141,12 +141,19 @@ Entry _lesson8(Mcu8 chip) {
     ),
     part: chip.id,
     tags: 'microcontroller GPIO PWM timer микроконтролер $program',
-    src: ['mano', 'sedra'],
+    src: [
+      switch (chip) {
+        Mcu8.pic16 => 'pic16',
+        Mcu8.pic18 => 'pic18',
+        Mcu8.avr => 'avr',
+      },
+      'mano',
+    ],
     formula: 'f = F / N',
     cond: steps,
     limits: const Tx(
-      'Учебна програма при 4,5…5,5 V. Изводите не са сверени по паспорт. Входове 10 MΩ, прагове 0,3/0,7 от захранването, изходи 50 Ω. Без изпълнение на инструкции или закъснения.',
-      'Teaching program at 4.5…5.5 V. Pins not verified against a datasheet. Inputs 10 MΩ, thresholds 0.3/0.7 of supply, outputs 50 Ω. No instruction execution or latency.',
+      'Учебна програма при 4,5…5,5 V. Изводите, таймерът и преобразуването са по документа на Microchip. Входове 10 MΩ, прагове 0,3/0,7 от захранването, изходи 50 Ω. Без изпълнение на инструкции или закъснения.',
+      'Teaching program at 4.5…5.5 V. Pins, timer and conversion follow the Microchip document. Inputs 10 MΩ, thresholds 0.3/0.7 of supply, outputs 50 Ω. No instruction execution or latency.',
     ),
     demos: [
       tran(

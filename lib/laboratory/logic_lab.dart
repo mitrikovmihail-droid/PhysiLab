@@ -130,21 +130,34 @@ class _LogicLabState extends State<LogicLab> {
   Widget packageNote(Block b) {
     final ic = packages.singleWhere((p) => b.type == 'ic.${p.id}');
     final level = switch (ic.family) {
-      'HCT' => 'HCT · 0,8 / 2 V',
-      'HC' => 'HC · 0,3 / 0,7 VCC',
-      'CMOS' => 'CMOS · 0,3 / 0,7 VDD',
+      'HCT' => t('захранване 4,5…5,5 V, прагове 0,8 / 2 V', 'supply 4.5…5.5 V, thresholds 0.8 / 2 V'),
+      'HC' when ic.id == '74HC14' => t(
+        'захранване 2…6 V, хистерезис: U_T+ 1,55…3,13 V, U_T− 0,9…2,45 V при 4,5 V',
+        'supply 2…6 V, hysteresis: V_T+ 1.55…3.13 V, V_T− 0.9…2.45 V at 4.5 V',
+      ),
+      'HC' => t('захранване 2…6 V, прагове 1,35 / 3,15 V при 4,5 V', 'supply 2…6 V, thresholds 1.35 / 3.15 V at 4.5 V'),
+      'CMOS' when ic.id == 'CD4069' => t('захранване 3…18 V, прагове 2 / 8 V при 10 V', 'supply 3…18 V, thresholds 2 / 8 V at 10 V'),
+      'CMOS' => t('захранване 3…18 V, прагове 1,5 / 3,5 V при 5 V', 'supply 3…18 V, thresholds 1.5 / 3.5 V at 5 V'),
       _ => '',
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (ic.pins > 0) Text('${ic.power} · 5 V · $level'),
+        if (ic.pins > 0) Text('${ic.power} · $level'),
+        if (ic.doc.isNotEmpty) Text(t('Изводи и функция по TI ${ic.doc}.', 'Pins and function per TI ${ic.doc}.')),
         Text(
           t(
-            'Учебна логика 0/1. Изводите и примерните нива не са потвърдени по паспорт. Без аналогови прагове или реални времена.',
-            'Teaching logic 0/1. Pins and example levels are unverified. No analogue thresholds or physical delays.',
+            'Моделът работи с нива 0/1 и единично закъснение. Праговете са само за справка.',
+            'The model uses 0/1 levels and unit delays. Thresholds are for reference only.',
           ),
         ),
+        if (ic.id == '74HC75')
+          Text(
+            t(
+              'За „74HC77“ не е намерен документ на Texas Instruments. 74HC75 е документираният корпус със същите четири ключалки и допълнителни инверсни изходи.',
+              'No Texas Instruments document was found for “74HC77”. 74HC75 is the documented package with the same four latches plus inverted outputs.',
+            ),
+          ),
         if (ic.id == 'CD4013' || ic.id == '74HC74')
           Text(
             t(

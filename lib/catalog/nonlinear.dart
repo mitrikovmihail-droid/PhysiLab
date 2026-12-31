@@ -2,11 +2,12 @@ import 'dsl.dart';
 
 /// Symmetric play operator and piecewise-linear saturation.
 /// Return a full cycle after preconditioning at negative saturation.
-List<(double, double)> bh(double hc, double knee, double bs, double peak) {
+/// [n] – брой интервали за цикъл, кратен на 4.
+List<(double, double)> bh(double hc, double knee, double bs, double peak, [int n = 800]) {
   var x = -peak + hc;
   final cycle = <(double, double)>[];
-  for (var i = 0; i <= 800; i++) {
-    final h = peak * (1 - (i - 400).abs() / 200);
+  for (var i = 0; i <= n; i++) {
+    final h = peak * (1 - (i - n / 2).abs() / (n / 4));
     x = x.clamp(h - hc, h + hc);
     cycle.add((h, bs * (x / knee).clamp(-1, 1)));
   }
@@ -131,7 +132,13 @@ final nonlinear = [
             'Интегралът ∮H dB има ширина 2Hc за всеки dB от −Bs до Bs.',
             'The integral ∮H dB has width 2Hc for every dB from −Bs to Bs.',
           ),
-          st('Средни загуби', 'Mean loss', 'P = f W'),
+          st(
+            'Средни загуби',
+            'Mean loss',
+            'P = f W',
+            'W е енергия за един цикъл в 1 m³, P е мощност. Измерените материали имат и вихрови загуби, които растат по-бързо от f.',
+            'W is energy per cycle in 1 m³, P is power. Measured materials also have eddy losses, which grow faster than f.',
+          ),
         ],
         (s) {
           final h = s['H_m'], b = s['B_s'] * 1.25, curve = bh(s['H_c'], s['H_k'], s['B_s'], h);

@@ -16,6 +16,64 @@ Schematic _parallel() => Schematic()
   ..wire('10,8 10,12')
   ..wire('10,12 20,12 20,8');
 
+/// Идеален източник E2 между двата неизвестни възела A (R1, R2) и B (R3).
+Schematic _super() => Schematic()
+  ..add('E1', 'vdc', 0, 6, rot: 1, p: {'U': 12})
+  ..add('R1', 'resistor', 5, 0, p: {'R': 100})
+  ..add('R2', 'resistor', 9, 6, rot: 1, p: {'R': 200})
+  ..add('E2', 'vdc', 13, 0, rot: 2, p: {'U': 5})
+  ..add('R3', 'resistor', 17, 6, rot: 1, p: {'R': 300})
+  ..wire('0,4 0,0 3,0')
+  ..wire('7,0 9,0')
+  ..wire('9,0 11,0')
+  ..wire('9,0 9,4')
+  ..wire('15,0 17,0 17,4')
+  ..wire('0,8 0,12 9,12')
+  ..wire('9,8 9,12')
+  ..wire('9,12 17,12 17,8');
+
+List<CalcStep> _supernode(CircuitCtx c) {
+  final v = {
+    'R_1': c.p('R1', 'R'),
+    'R_2': c.p('R2', 'R'),
+    'R_3': c.p('R3', 'R'),
+    'E_1': c.p('E1', 'U'),
+    'E_2': c.p('E2', 'U'),
+    'V_A': c.dcAt('R2').u,
+    'V_B': c.dcAt('R3').u,
+    'I_1': c.dcAt('R1').cur,
+    'I_2': c.dcAt('R2').cur,
+    'I_3': c.dcAt('R3').cur,
+  };
+  v['G'] = 1 / v['R_1']! + 1 / v['R_2']! + 1 / v['R_3']!;
+  v['I_s'] = v['I_1']! - v['I_2']! - v['I_3']!;
+  return [
+    law(
+      'Обща обвивка около A и B',
+      'One boundary around A and B',
+      r'\frac{V_A-E_1}{R_1} + \frac{V_A}{R_2} + \frac{V_B}{R_3} = 0',
+      'Токът през E2 е вътрешен за обвивката и не участва.',
+      'The current through E2 is internal to the boundary and drops out.',
+    ),
+    law('Връзка между потенциалите', 'Voltage constraint', 'V_B = V_A + E_2'),
+    c.st('Обща проводимост', 'Total conductance', r'G = \frac{1}{R_1}+\frac{1}{R_2}+\frac{1}{R_3}', 'S', v),
+    c.st(
+      'Потенциал на A',
+      'Potential of A',
+      r'V_A = \frac{E_1/R_1 - E_2/R_3}{G}',
+      'V',
+      v,
+      'Две уравнения с две неизвестни. Сравнено с модифицирания възлов анализ.',
+      'Two equations with two unknowns, compared with modified nodal analysis.',
+    ),
+    c.st('Потенциал на B', 'Potential of B', 'V_B = V_A + E_2', 'V', v),
+    c.st('Ток през R1', 'Current in R1', 'I_1 = (E_1 - V_A) / R_1', 'A', v),
+    c.st('Ток през R2', 'Current in R2', 'I_2 = V_A / R_2', 'A', v),
+    c.st('Ток през R3', 'Current in R3', 'I_3 = V_B / R_3', 'A', v),
+    c.st('Остатък за супервъзела', 'Supernode residual', 'I_s = I_1 - I_2 - I_3', 'A', v),
+  ];
+}
+
 List<CalcStep> _balance(CircuitCtx c) {
   final p = [for (final item in c.sim.sch.parts) c.run == null ? c.dcAt(item.id) : c.at(item.id, c.end * .25)];
   final sum = p.fold(0.0, (a, d) => a + d.power);
@@ -92,8 +150,8 @@ List<CalcStep> _solve(CircuitCtx c, String method) {
           'Токове от възела',
           'Currents out of the node',
           r'\frac{V-E_1}{R_1} + \frac{V-E_2}{R_2} + \frac{V}{R_3} = 0',
-          'Долният проводник е 0 V. Ако идеален източник свързва два неизвестни възела, използвайте общ KCL за супервъзела и отделно уравнение за разликата на потенциалите.',
-          'The bottom wire is 0 V. A voltage source between two unknown nodes calls for a supernode KCL and a voltage constraint.',
+          'Долният проводник е 0 V. За идеален източник между два неизвестни възела вижте втората схема.',
+          'The bottom wire is 0 V. For an ideal source between two unknown nodes see the second circuit.',
         ),
       c.st('Обща проводимост', 'Total conductance', r'G = \frac{1}{R_1}+\frac{1}{R_2}+\frac{1}{R_3}', 'S', v),
       c.st(
@@ -177,6 +235,14 @@ final networkMethods = [
           knobs: const ['E1.U', 'E2.U', 'R1.R', 'R2.R', 'R3.R'],
           steps: (c) => _solve(c, id),
         ),
+        if (id == 'nodal')
+          dc(
+            'Супервъзел: източник между два възела',
+            'Supernode: a source between two nodes',
+            _super,
+            knobs: const ['E1.U', 'E2.U', 'R1.R', 'R2.R', 'R3.R'],
+            steps: _supernode,
+          ),
         if (id == 'tellegen')
           tran(
             'Моментен баланс при заряд',

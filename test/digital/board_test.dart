@@ -36,6 +36,42 @@ void main() {
     final loop = Board().add('gt.not/0').connect(1, 'A', 'B1.Y');
     expect(loop.compile().oscillates, isTrue);
   });
+  test('64 инвертора в каскада се установяват, 63 в пръстен генерират', () {
+    var b = Board();
+    for (var i = 1; i <= 64; i++) {
+      b = b.add('gt.not/0').connect(i, 'A', i == 1 ? 'A' : 'B${i - 1}.Y');
+    }
+    final c = b.compile();
+    expect(c.oscillates, isFalse);
+    expect(c['B64.Y'], isFalse);
+    c.apply({'A': true});
+    expect(c.oscillates, isFalse);
+    expect(c['B64.Y'], isTrue);
+    expect(c.depth, 64);
+    expect(b.remove(64).connect(1, 'A', 'B63.Y').compile().oscillates, isTrue);
+    // Четен брой: две устойчиви състояния, но едновременният старт може да циклира.
+    final ring = b.connect(1, 'A', 'B64.Y').compile();
+    expect(ring.oscillates || [for (var i = 1; i < 64; i++) ring['B$i.Y'] != ring['B${i + 1}.Y']].every((x) => x), isTrue);
+  });
+  test('Каскада от 32 AND и 32 OR: пълна дълбочина, запис и отваряне', () {
+    // 32 степени по AND+OR: всяка добавя две закъснения, общо 64.
+    var b = Board();
+    for (var i = 0; i < 32; i++) {
+      final n = 2 * i + 1;
+      b = b
+          .add('gt.and/0')
+          .connect(n, 'A', '1')
+          .connect(n, 'B', i == 0 ? 'A' : 'B${n - 1}.Y')
+          .add('gt.or/0')
+          .connect(n + 1, 'A', '0')
+          .connect(n + 1, 'B', 'B$n.Y');
+    }
+    final c = b.compile()..apply({'A': true});
+    expect(c.oscillates, isFalse);
+    expect(c['B64.Y'], isTrue);
+    expect(c.depth, 64);
+    expect(Board.read(b.json()).compile().gates.length, c.gates.length);
+  });
   test('Независими тригери, фронт, запис и отваряне', () async {
     final store = MemoryStore();
     final b = Board().add('sq.d/0').connect(1, 'D', 'A').connect(1, 'C', 'CLK').add('sq.d/0').connect(2, 'D', 'B1.Q').connect(2, 'C', 'CLK');

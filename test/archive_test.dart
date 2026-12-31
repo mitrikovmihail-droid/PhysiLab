@@ -17,6 +17,16 @@ class FailingStore extends MemoryStore {
   }
 }
 
+class CountingStore extends MemoryStore {
+  int writes = 0, from = 0, to = 0;
+  @override
+  Future<void> write(String key, Object? value) async {
+    writes++;
+    if (writes >= from && writes < to) throw StateError('rejected');
+    return super.write(key, value);
+  }
+}
+
 void main() {
   test('Legacy storage, archive, conflict and rollback', () async {
     final src = AppState(MemoryStore())
@@ -49,6 +59,50 @@ void main() {
     bad['version'] = 42;
     await expectLater(dest.importArchive(jsonEncode(bad)), throwsFormatException);
     expect(dest.circuits, lengthHasTwo);
+  });
+  test('Second failure during rollback and restart never lose or mix data', () async {
+    final src = AppState(MemoryStore())..toggleFavorite('em.ohm');
+    await src.saveCircuit('new', {
+      'sch': {'v': 1, 'parts': <Object>[], 'wires': <Object>[]},
+      'scale': 1,
+    }, id: 'n');
+    await src.saveBoard(Board().add('gt.not/0').connect(1, 'A', '0'));
+    final archive = await src.exportArchive();
+    // Every position of a persistent failure, then every length of a temporary one.
+    for (var first = 1; first <= 12; first++) {
+      for (final length in [1, 2, 3, 100]) {
+        final disk = CountingStore(), app = AppState(disk)..toggleFavorite('em.power');
+        await app.saveCircuit('old', {'x': 1}, id: 'o');
+        final before = (app.circuits.toString(), app.favorites.toString(), app.boardCount, app.toJson().toString());
+        disk
+          ..writes = 0
+          ..from = first
+          ..to = first + length;
+        Object? error;
+        try {
+          await app.importArchive(archive);
+        } on StateError catch (e) {
+          error = e;
+        }
+        (String, String, int, String) seen(AppState s) => (s.circuits.toString(), s.favorites.toString(), s.boardCount, s.toJson().toString());
+        final imported = error == null;
+        if (!imported) expect(seen(app), before, reason: '$first+$length');
+        if (imported) expect(app.circuits, hasLength(2));
+        // A restart with a disk which is still broken shows the same data.
+        final view = seen(app);
+        expect(seen(AppState(disk)), view, reason: 'restart $first+$length');
+        await pumpEventQueue();
+        disk.to = 0;
+        // The next edits neither lose nor resurrect anything.
+        final next = AppState(disk)..toggleFavorite('em.charge');
+        await next.saveCircuit('later', {'x': 2}, id: 'l');
+        await pumpEventQueue();
+        final last = AppState(disk);
+        expect(last.circuits.map((c) => c['id']), ['l', 'o', if (imported) 'n'], reason: '$first+$length');
+        expect(last.favorites, ['em.charge', 'em.power', if (imported) 'em.ohm']);
+        expect(disk.data.containsKey('import/journal'), isFalse);
+      }
+    }
   });
   final gate = Board().add('gt.not/0').connect(1, 'A', '0');
   test('Archive v1 and v2, concurrent writes, rollback and restart', () async {
