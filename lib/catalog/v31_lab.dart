@@ -646,7 +646,7 @@ final v31Lab = <Entry>[
               r't = τ \ln(\frac{T_1 - T_a}{T_2 - T_a})',
               's',
               p['τ']! * log(hot / cold),
-              c.mean((t) => off(t) > 0 ? 1 : 0, 0, c.end, 6000) * c.end / max(1, _rises(c, off)),
+              _firstOff(c, off),
               tol: .1,
             ),
           ];
@@ -761,12 +761,13 @@ final v31Lab = <Entry>[
   ),
 ];
 
-double _rises(CircuitCtx c, double Function(double t) f, [int n = 6000]) {
-  var k = 0, y = f(0);
-  for (var i = 1; i <= n; i++) {
-    final z = f(c.end * i / n);
-    if (y < 0 && z >= 0) k++;
-    y = z;
+/// Продължителност на първия цял интервал, в който [f] е положителна.
+double _firstOff(CircuitCtx c, double Function(double t) f, [int n = 6000]) {
+  var from = -1.0;
+  for (var i = 0; i <= n; i++) {
+    final t = c.end * i / n, on = f(t) > 0;
+    if (on && from < 0) from = t;
+    if (!on && from >= 0) return t - from;
   }
-  return k.toDouble();
+  return double.nan;
 }

@@ -135,3 +135,62 @@ Iterable<GP> _points(List<GP> w) sync* {
     }
   }
 }
+
+/// Подрежда произволен списък от елементи в един ред, с по една хоризонтална
+/// шина за всеки възел над тях. Не е красиво, но е еднозначно: пресичанията
+/// не са връзки, а всяко съединение е с точка.
+Schematic busLayout(List<(String id, String type, List<String> nodes, Map<String, double> p)> list) {
+  final s = Schematic(), rails = <String, int>{'0': -5}, spans = <String, List<int>>{};
+  for (final e in list) {
+    for (final n in e.$3) {
+      rails.putIfAbsent(n, () => -5 - rails.length);
+    }
+  }
+  var x = 0;
+  for (final (id, type, nodes, p) in list) {
+    final q = Part(id, type, const GP(0, 0), p: p), pins = q.def.pins;
+    final xs = [for (final b in q.def.body) b.x, for (final k in pins) k.at.x], ys = [for (final b in q.def.body) b.y, for (final k in pins) k.at.y];
+    final left = xs.reduce(math.min), right = xs.reduce(math.max), low = ys.reduce(math.max);
+    // Извод с друг извод над него се извежда отстрани и чак тогава нагоре.
+    final blocked = [for (final a in pins) pins.any((b) => b.at.x == a.at.x && b.at.y < a.at.y) || a.at.y > 0];
+    final outL = [
+      for (var i = 0; i < pins.length; i++)
+        if (blocked[i] && pins[i].at.x < 0) i,
+    ];
+    final at = GP(x + 1 + outL.length - left, 0);
+    s.add(id, type, at.x, at.y, p: p);
+    var l = 0, r = 0;
+    for (var i = 0; i < pins.length; i++) {
+      final g = at + pins[i].at, y = rails[nodes[i]]!;
+      var c = g.x;
+      if (blocked[i]) {
+        final side = outL.contains(i), k = side ? ++l : ++r, turn = g.y > 0 && pins[i].at.y >= low ? g.y + k + (side ? 0 : outL.length) : g.y;
+        c = side ? at.x + left - k : at.x + right + k;
+        s.wires.add(Wire(WireRouter.clean([g, GP(g.x, turn), GP(c, turn), GP(c, y)])));
+      } else {
+        s.wires.add(Wire([g, GP(c, y)]));
+      }
+      (spans[nodes[i]] ??= []).add(c);
+    }
+    x = at.x + right + r + 1;
+  }
+  for (final e in spans.entries) {
+    final a = e.value.reduce(math.min), b = e.value.reduce(math.max);
+    if (a != b) s.wires.add(Wire([GP(a, rails[e.key]!), GP(b, rails[e.key]!)]));
+  }
+  if (spans['0'] case final g?) {
+    final c = g.reduce(math.min);
+    s
+      ..add('GND1', 'gnd', c - 1, -4)
+      ..wires.add(Wire([GP(c, -5), GP(c - 1, -5), GP(c - 1, -4)]));
+  }
+  final top = Topology(s), seen = <int, String>{};
+  for (final (k, e) in list.indexed) {
+    for (final (i, n) in e.$3.indexed) {
+      final t = top.nodeAt[s.parts[k].pin(i)]!;
+      if ((seen[t] ??= n) != n) throw StateError('Възлите „$n“ и „${seen[t]}“ са слети');
+      if (seen.entries.any((q) => q.value == n && q.key != t)) throw StateError('Възел „$n“ е прекъснат');
+    }
+  }
+  return s;
+}

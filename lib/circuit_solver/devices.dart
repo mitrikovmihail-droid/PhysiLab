@@ -351,6 +351,12 @@ class ISourceModel extends TwoTerminal {
   void stamp(Ctx c, Dev d) => c.current(d.n[0], d.n[1], -d['I'] * c.sourceScale);
   @override
   double current(Ctx c, Dev d) => -d['I'];
+
+  /// Постоянният източник на ток е прекъсване за малкия сигнал.
+  @override
+  void stampAc(AcCtx c, Dev d) {}
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) => const [Complex.zero, Complex.zero];
 }
 
 // ───────────────────────── Ключове и защита ─────────────────────────
