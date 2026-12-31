@@ -1,4 +1,5 @@
 import 'logic_lab.dart';
+import 'routing_picker.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -644,6 +645,7 @@ class _Inspector extends StatelessWidget {
           ),
         ],
       ),
+      if (p.type == 'logicIO') RoutingPicker(m, p),
       if (p.type != 'gnd') ...[
         ListenableBuilder(
           listenable: frame,

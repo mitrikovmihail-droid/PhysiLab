@@ -1,3 +1,4 @@
+import '../digital/coupler.dart';
 import '../circuit_solver/stm32.dart';
 import '../circuit_solver/protections.dart';
 
@@ -19,6 +20,7 @@ import 'schematic.dart' show GP;
 part 'passive_parts.dart';
 part 'instruments.dart';
 part 'stm32_part.dart';
+part 'coupler_part.dart';
 part 'protection_parts.dart';
 part 'drive_parts.dart';
 part 'transducer_parts.dart';
@@ -264,6 +266,7 @@ class PartLib {
     ..._resonators,
     ..._instruments, ..._receivers,
     _stm32,
+    _coupler,
     ..._safety,
     ..._junctions,
     ..._powerParts,
@@ -1188,6 +1191,12 @@ Tx fetMode(PartState s) {
 
 /// Текстово състояние на компонента за надписа под символа.
 Tx? partMode(PartState s) => switch (s.type.id) {
+  'logicIO' =>
+    s.s.isEmpty || s.s[0] == 0
+        ? const Tx('! Изисква 3…5,5 V', '! Requires 3…5.5 V')
+        : s.v[2] < s.v[1] || s.v[2] > s.v[0]
+        ? const Tx('! Ограничен вход', '! Input clipped')
+        : null,
   'stm32f103c8t6' =>
     s.s.isEmpty || s.s.first == 0
         ? const Tx('! Изисква 3…3,6 V', '! Requires 3…3.6 V')

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'parts.dart';
+import '../digital/coupler.dart';
 
 /// Точка от координатната мрежа на схемата.
 class GP {
@@ -26,8 +27,9 @@ class GP {
 
 /// Поставен върху схемата компонент.
 class Part {
-  Part(this.id, this.type, this.at, {this.rot = 0, Map<String, double>? p}) : p = {...PartLib.of(type).defaults, ...?p};
+  Part(this.id, this.type, this.at, {this.rot = 0, this.routing, Map<String, double>? p}) : p = {...PartLib.of(type).defaults, ...?p};
 
+  Routing? routing;
   final String id;
   final String type;
   GP at;
@@ -38,13 +40,15 @@ class Part {
   GP pin(int i) => at + def.pins[i].at.rot(rot);
   Iterable<GP> get pinPoints => [for (var i = 0; i < def.pins.length; i++) pin(i)];
 
-  Map<String, Object> toJson() => {'id': id, 'type': type, 'at': at.toJson(), 'rot': rot, 'p': p};
+  Map<String, Object> toJson() => {'id': id, 'type': type, 'at': at.toJson(), 'rot': rot, 'p': p, if (routing != null) 'routing': routing!.json()};
   static Part fromJson(Map<String, dynamic> j) {
     final at = (j['at'] as List).cast<num>();
+    if (j.containsKey('routing') && j['type'] != 'logicIO') throw const FormatException('unexpected routing');
     return Part(
       j['id'] as String,
       j['type'] as String,
       GP(at[0].toInt(), at[1].toInt()),
+      routing: j.containsKey('routing') ? Routing.read(j['routing']) : null,
       rot: (j['rot'] as num).toInt() & 3,
       p: (j['p'] as Map).map((k, v) => MapEntry(k as String, (v as num).toDouble())),
     );
@@ -83,7 +87,10 @@ class Schematic {
 
   Part part(String id) => parts.firstWhere((e) => e.id == id);
 
-  Schematic copy() => Schematic([for (final q in parts) Part(q.id, q.type, q.at, rot: q.rot, p: q.p)], [for (final w in wires) Wire(List.of(w.pts))]);
+  Schematic copy() => Schematic(
+    [for (final q in parts) Part(q.id, q.type, q.at, rot: q.rot, p: q.p, routing: q.routing)],
+    [for (final w in wires) Wire(List.of(w.pts))],
+  );
 
   /// Свободен номер за нов компонент: R1, R2, …
   String nextId(String prefix) {

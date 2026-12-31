@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../circuit_solver/engine.dart';
 import '../circuit_solver/reactive.dart';
 import '../core/tx.dart';
+import '../digital/coupler.dart';
 import '../electronics/parts.dart';
 import '../electronics/schematic.dart';
 import '../electronics/topology.dart';
@@ -327,6 +328,14 @@ class LabModel extends ChangeNotifier {
   }
 
   List<GP> preview(GP a, GP b) => WireRouter(sch).route(a, b);
+
+  void setRouting(String id, Routing routing) {
+    final io = sch.part(id);
+    if (io.type != 'logicIO') throw ArgumentError(id);
+    _push();
+    io.routing = routing;
+    _structure();
+  }
 
   void setParam(String id, String key, double v) {
     _push('$id.$key');

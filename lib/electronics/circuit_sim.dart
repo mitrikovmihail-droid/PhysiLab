@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import '../circuit_solver/engine.dart';
 import 'parts.dart';
+import '../digital/coupler.dart';
 import 'schematic.dart';
 import 'topology.dart';
 
@@ -32,7 +33,8 @@ class CircuitSim {
       throw CircuitError(CircuitFault.empty);
     }
     devs = [
-      for (final p in sch.parts) Dev(p.id, p.def.model, p.p)..n = [for (final g in p.pinPoints) topo.nodeAt[g]! - 1],
+      for (final p in sch.parts)
+        Dev(p.id, p.type == 'logicIO' ? Coupler(p.routing) : p.def.model, p.p)..n = [for (final g in p.pinPoints) topo.nodeAt[g]! - 1],
     ];
     ties = [for (final n in topo.floatingIslands()) n - 1];
   }
