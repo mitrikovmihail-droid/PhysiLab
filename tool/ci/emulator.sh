@@ -18,6 +18,15 @@ echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 if ! timeout 420 "$adb" -s emulator-5554 wait-for-device shell 'while [ "$(getprop sys.boot_completed | tr -d "\r")" != 1 ]; do sleep 2; done'; then
   tail -50 "$RUNNER_TEMP/emulator.log"; exit 1
 fi
+# При API 24 adbd понякога се рестартира веднага след зареждането. Продължаваме
+# едва след пет последователни успешни отговора; иначе стъпката се проваля.
+ok=0
+for _ in $(seq 60); do
+  if [[ -n "$(timeout 10 "$adb" -s emulator-5554 shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r')" ]]; then ok=$((ok + 1)); else ok=0; fi
+  [[ $ok -ge 5 ]] && break
+  sleep 2
+done
+[[ $ok -ge 5 ]] || { tail -50 "$RUNNER_TEMP/emulator.log"; echo "Емулаторът не отговаря стабилно"; exit 1; }
 for k in window_animation_scale transition_animation_scale animator_duration_scale; do
   "$adb" -s emulator-5554 shell settings put global $k 0
 done

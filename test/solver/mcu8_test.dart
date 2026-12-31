@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/kit.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/circuit_solver/mcu8.dart';
+import 'package:physilab/electronics/parts.dart';
 
 import 'node_balance_test.dart' show residual;
 
@@ -55,6 +56,36 @@ void main() {
         e.step(period / n);
         expect(sim.stateOf('M', e.snapshot()).s, everyElement(0));
       }
+    });
+    test('${chip.name} · двата края на захранването, хистерезис и тесен импулс', () {
+      final sch = demo.build(), sim = CircuitSim(sch), e = sim.engine();
+      final h = 1 / (chip.hz * chip.ticks * 4);
+      PartState at(double u, double enable) {
+        sch.part('U').p['U'] = u;
+        sch.part('E').p['U'] = enable;
+        e.step(h);
+        expect(residual(sim, e.snapshot()), lessThan(1e-6));
+        return sim.stateOf('M', e.snapshot());
+      }
+
+      for (final (u, on) in [(4.49, 0), (4.5, 1), (5.5, 1), (5.51, 0), (5.0, 1), (0.0, 0)]) {
+        final m = at(u, u);
+        expect(m.s[0], on, reason: '$u V');
+        // Извън обхвата изводите са във високо съпротивление и регистрите са нулирани.
+        if (on == 0) {
+          expect(m.s, everyElement(0));
+          expect(m.i[4].abs() + m.i[5].abs(), lessThan(1e-8));
+        }
+      }
+      // Праговете 0,3 и 0,7 от захранването; между тях нивото се пази.
+      expect(at(5, 3.49).s[4], 0);
+      expect(at(5, 3.51).s[4], 1);
+      expect(at(5, 1.51).s[4], 1);
+      expect(at(5, 1.49).s[4], 0);
+      // Импулс от една стъпка (¼ такт) се вижда точно една стъпка.
+      expect(at(5, 5).s[4], 1);
+      expect(at(5, 0).s[4], 0);
+      expect(at(5, 0).s[5], 0);
     });
     if (chip != Mcu8.pic16) {
       test('${chip.name} · every ADC interval sampled once per cycle', () {

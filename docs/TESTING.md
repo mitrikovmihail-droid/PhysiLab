@@ -1,6 +1,6 @@
 # Тестване и научна проверка
 
-> Резултатите по-долу са за старата реализация. За 2.0 вижте [дневника](PHYSILAB_2.md). Преди тестовете обновете каталозите с flutter test tool/docs.dart. Новите проверки са в test/solver/node_balance_test.dart, physical_limits_test.dart, reactive_test.dart, junction_devices_test.dart и power_devices_test.dart, както и test/archive_test.dart. За самостоятелно измерване на настолен JIT използвайте flutter test -j 1 test/performance_test.dart без конкуриращи се компилации.
+> Таблиците с бройки по-долу са за версия 1. Резултатите за 2.0 са в [окончателния отчет](FINAL_REPORT_2_BG.md). За 2.0 вижте [дневника](PHYSILAB_2.md). Преди тестовете обновете каталозите с flutter test tool/docs.dart. Новите проверки са в test/solver/node_balance_test.dart, physical_limits_test.dart, reactive_test.dart, junction_devices_test.dart и power_devices_test.dart, както и test/archive_test.dart. За самостоятелно измерване на настолен JIT използвайте flutter test -j 1 test/performance_test.dart без конкуриращи се компилации.
 
 ## Как се пуска
 
@@ -125,6 +125,21 @@ flutter test test/solver     # само една група
 | памет след 200 отваряния | без нарастване | 120 MB |
 
 Времето на графичния процесор не е включено.
+
+## Добавени проверки в 2.0.0-preview.13
+
+| Файл | Какво проверява |
+|---|---|
+| `test/solver/refinement_test.dart` | всяка преходна схема при h, h/2, h/4 |
+| `test/solver/chips_test.dart` | LM317, LM358, LM386, NE556 |
+| `test/solver/device_limits_test.dart` | машини, контактор, защити, уреди, акумулатор |
+| `test/solver/sensor_chain_test.dart` | датчик → АЦП → логика → товар |
+| `test/simulation/motion_in_time_test.dart` | път на маркера = интеграл на тока |
+| `test/visual/light_test.dart` | измерена светлина в пикселите |
+| `test/laboratory/every_part_test.dart` | всеки тип: баланс, завъртане, архив, отмяна |
+| `test/catalog/completion_test.dart` | §34, §36, §42, §43, §45, §46 |
+| `test/ui/accessibility_test.dart` | шрифт 2,2×, тесен екран, завъртане, менюта |
+| `test/ui/follow_test.dart`, `byte_dialog_test.dart` | следване на стъпките, въвеждане на байт |
 
 ## 9. Какво не е проверено
 

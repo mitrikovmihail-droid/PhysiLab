@@ -1,5 +1,7 @@
 # PhysiLab 2.0 · дневник на разработката
 
+> Записи до preview.12. За preview.13 вижте [окончателния отчет](FINAL_REPORT_2_BG.md).
+
 ## Начална проверка на 30.12.2026 UTC
 
 Единствена цел за запис е refs/heads/codex/physilab-2.0 в mitrikovmihail-droid/PhysiLab. Git и API на GitHub потвърдиха началния commit 23e56f9788caf949878ea5de5bd453169e29a1dc. Същата е главата на защитения claude/relaxed-keller-a4c9hm и PR №1, който вече е затворен без сливане. Защитеният main е 5a2d7c3f8679f0cb6a186474cbdadc74e2cae9e0. Първоначалното дърво беше чисто. Извън проекта са запазени архив на кода и провереният предишен одит с 433 съвпадащи SHA-256.
