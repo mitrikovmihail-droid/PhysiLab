@@ -33,6 +33,7 @@ migrate_working_dir/
 /build/
 /dist/
 /android/build/
+/android/.kotlin/
 /coverage/
 
 # Symbolication related

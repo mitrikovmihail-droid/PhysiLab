@@ -33,7 +33,7 @@
 
 ## Инсталиране
 
-Файлът **PhysiLab.apk** се изтегля от раздел **Actions** → последното успешно изпълнение → **Artifacts**. Нужен е Android 7.0 или по-нов. Файлът е с тестов подпис и не е версия за Google Play. Стъпките са в [BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
+Файлът **PhysiLab.apk** се изтегля от раздел **Actions** → последното успешно изпълнение → **Artifacts**. Нужен е Android 7.0 или по-нов. Файлът е с постоянен подпис и се обновява върху предишната версия ([RELEASE_ANDROID.md](docs/RELEASE_ANDROID.md)). Не е версия за Google Play. Стъпките са в [BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
 
 ## За разработчици
 
