@@ -1638,6 +1638,87 @@ S["mc.tacho/0"] = lambda n, k_e, R_a, R_L: dict(E=2 * pi * n * k_e, U=2 * pi * n
 S["mc.failsafe/2"] = lambda p, β: dict(P=(p - β * p) ** 2 + β * p, k=1 / (p * (1 - β) ** 2 + β))
 S["mc.plc/0"] = lambda T_s, t_i, t_o, t_p: dict(T_min=T_s + t_i + t_o, T_max=T_s + T_s + t_i + t_o, p=min(1, t_p / T_s))
 S["ac.protection/0"] = lambda I_s, M, k, m: dict(I=M * I_s, t=k * .14 / np.expm1(.02 * log(M)), t_u=m * .14 / np.expm1(.02 * log(M)))
+S["an.attenuator/2"] = lambda L, Z: (lambda k: (lambda a, b: dict(k=k, R_1=a, R_2=b, R_3=(a * a + 2 * a * b) / a, R_4=(a * a + 2 * a * b) / b, η=10 ** (-L / 10)))(Z * np.tanh(log(k) / 2), Z / np.sinh(log(k))))(10 ** (L / 20))
+S["pw.ups/1"] = lambda U, Q, k, η, P: dict(E=U * Q * k * 3600, t=η * U * Q * k * 3600 / P)
+
+
+def _cv(Q, I_0, R, U_m, τ):
+    f = lambda t, y: [min(I_0, (U_m - 3 - 1.2 * y[0]) / R) / (Q * 3600)]
+    z = solve_ivp(f, (0, max(τ, 1e-6)), [0], rtol=1e-10, atol=1e-12, max_step=max(τ, 1e-6) / 200).y[0, -1]
+    i = min(I_0, (U_m - 3 - 1.2 * z) / R)
+    return dict(z=z, u=3 + 1.2 * z + i * R)
+
+
+S["pw.charger/0"] = _cv
+S["an.pll/0"] = lambda f_n, ζ, Δf: dict(ω_n=2 * pi * f_n, B_n=quad(lambda x: abs((2j * ζ * x + 1) / (1 - x * x + 2j * ζ * x)) ** 2, 0, np.inf, limit=400)[0] * f_n, f_L=2 * ζ * f_n)
+S["an.fmreceiver/0"] = lambda Δf, f_m, K_d, ε: dict(β=Δf / f_m, B=2 * Δf + 2 * f_m, U_m=K_d * Δf, U_0=K_d * ε)
+S["an.crystalosc/1"] = lambda f, L, R, R_n, k: dict(τ=1 / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], t_s=log(k) / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], m=R_n / R)
+S["an.chaser/0"] = lambda R_1, R_2, C, U, U_D, R: (lambda T: dict(f=1 / T, T=10 * T, I=(U - U_D) / R))((R_1 + R_2) * C * log(2) + R_2 * C * log(2))
+S["an.irrigation/0"] = lambda W_1, d, a, b: dict(W_2=W_1 + d, D=a / b, n=24 / (d / a + d / (b - a)))
+S["an.laseraudio/0"] = lambda I_0, I_m, I_t, η, k, S, R: dict(P_m=η * I_m, U_m=R * S * k * η * I_m, m=I_m / (I_0 - I_t))
+S["an.attenuator/2"] = lambda L, Z: (lambda k: (lambda a, b: dict(k=k, R_1=a, R_2=b, R_3=(a * a + 2 * a * b) / a, R_4=(a * a + 2 * a * b) / b, η=10 ** (-L / 10)))(Z * np.tanh(log(k) / 2), Z / np.sinh(log(k))))(10 ** (L / 20))
+S["pw.ups/1"] = lambda U, Q, k, η, P: dict(E=U * Q * k * 3600, t=η * U * Q * k * 3600 / P)
+
+
+from scipy.integrate import solve_ivp
+
+
+def _cv(Q, I_0, R, U_m, τ):
+    f = lambda t, y: [min(I_0, (U_m - 3 - 1.2 * y[0]) / R) / (Q * 3600)]
+    z = solve_ivp(f, (0, max(τ, 1e-6)), [0], rtol=1e-10, atol=1e-12, max_step=max(τ, 1e-6) / 200).y[0, -1]
+    i = min(I_0, (U_m - 3 - 1.2 * z) / R)
+    return dict(z=z, u=3 + 1.2 * z + i * R)
+
+
+S["pw.charger/0"] = _cv
+S["an.pll/0"] = lambda f_n, ζ, Δf: dict(ω_n=2 * pi * f_n, B_n=quad(lambda x: abs((2j * ζ * x + 1) / (1 - x * x + 2j * ζ * x)) ** 2, 0, np.inf, limit=400)[0] * f_n, f_L=2 * ζ * f_n)
+S["an.fmreceiver/0"] = lambda Δf, f_m, K_d, ε: dict(β=Δf / f_m, B=2 * Δf + 2 * f_m, U_m=K_d * Δf, U_0=K_d * ε)
+S["an.crystalosc/1"] = lambda f, L, R, R_n, k: dict(τ=1 / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], t_s=log(k) / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], m=R_n / R)
+S["an.chaser/0"] = lambda R_1, R_2, C, U, U_D, R: (lambda T: dict(f=1 / T, T=10 * T, I=(U - U_D) / R))((R_1 + R_2) * C * log(2) + R_2 * C * log(2))
+S["an.irrigation/0"] = lambda W_1, d, a, b: dict(W_2=W_1 + d, D=a / b, n=24 / (d / a + d / (b - a)))
+S["an.laseraudio/0"] = lambda I_0, I_m, I_t, η, k, S, R: dict(P_m=η * I_m, U_m=R * S * k * η * I_m, m=I_m / (I_0 - I_t))
+S["an.attenuator/2"] = lambda L, Z: (lambda k: (lambda a, b: dict(k=k, R_1=a, R_2=b, R_3=(a * a + 2 * a * b) / a, R_4=(a * a + 2 * a * b) / b, η=10 ** (-L / 10)))(Z * np.tanh(log(k) / 2), Z / np.sinh(log(k))))(10 ** (L / 20))
+S["pw.ups/1"] = lambda U, Q, k, η, P: dict(E=U * Q * k * 3600, t=η * U * Q * k * 3600 / P)
+
+
+from scipy.integrate import solve_ivp
+
+
+def _cv(Q, I_0, R, U_m, τ):
+    f = lambda t, y: [min(I_0, (U_m - 3 - 1.2 * y[0]) / R) / (Q * 3600)]
+    z = solve_ivp(f, (0, max(τ, 1e-6)), [0], rtol=1e-10, atol=1e-12, max_step=max(τ, 1e-6) / 200).y[0, -1]
+    i = min(I_0, (U_m - 3 - 1.2 * z) / R)
+    return dict(z=z, u=3 + 1.2 * z + i * R)
+
+
+S["pw.charger/0"] = _cv
+S["an.pll/0"] = lambda f_n, ζ, Δf: dict(ω_n=2 * pi * f_n, B_n=quad(lambda x: abs((2j * ζ * x + 1) / (1 - x * x + 2j * ζ * x)) ** 2, 0, np.inf) * f_n, f_L=2 * ζ * f_n)
+S["an.fmreceiver/0"] = lambda Δf, f_m, K_d, ε: dict(β=Δf / f_m, B=2 * Δf + 2 * f_m, U_m=K_d * Δf, U_0=K_d * ε)
+S["an.crystalosc/1"] = lambda f, L, R, R_n, k: dict(τ=1 / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], t_s=log(k) / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], m=R_n / R)
+S["an.chaser/0"] = lambda R_1, R_2, C, U, U_D, R: (lambda T: dict(f=1 / T, T=10 * T, I=(U - U_D) / R))((R_1 + R_2) * C * log(2) + R_2 * C * log(2))
+S["an.irrigation/0"] = lambda W_1, d, a, b: dict(W_2=W_1 + d, D=a / b, n=24 / (d / a + d / (b - a)))
+S["an.laseraudio/0"] = lambda I_0, I_m, I_t, η, k, S, R: dict(P_m=η * I_m, U_m=R * S * k * η * I_m, m=I_m / (I_0 - I_t))
+S["an.attenuator/2"] = lambda L, Z: (lambda k: (lambda a, b: dict(k=k, R_1=a, R_2=b, R_3=(a * a + 2 * a * b) / a, R_4=(a * a + 2 * a * b) / b, η=10 ** (-L / 10)))(Z * np.tanh(log(k) / 2), Z / np.sinh(log(k))))(10 ** (L / 20))
+S["pw.ups/1"] = lambda U, Q, k, η, P: dict(E=U * Q * k, t=η * U * Q * k / P)
+
+
+from scipy.integrate import solve_ivp
+
+
+def _cv(Q, I_0, R, U_m, τ):
+    f = lambda t, y: [min(I_0, (U_m - 3 - 1.2 * y[0]) / R) / Q]
+    z = solve_ivp(f, (0, max(τ, 1e-6)), [0], rtol=1e-10, atol=1e-12, max_step=max(τ, 1e-6) / 200).y[0, -1]
+    i = min(I_0, (U_m - 3 - 1.2 * z) / R)
+    return dict(z=z, u=3 + 1.2 * z + i * R)
+
+
+S["pw.charger/0"] = _cv
+S["an.pll/0"] = lambda f_n, ζ, Δf: dict(ω_n=2 * pi * f_n, B_n=quad(lambda x: abs((2j * ζ * x + 1) / (1 - x * x + 2j * ζ * x)) ** 2, 0, np.inf) * f_n, f_L=2 * ζ * f_n)
+S["an.fmreceiver/0"] = lambda Δf, f_m, K_d, ε: dict(β=Δf / f_m, B=2 * Δf + 2 * f_m, U_m=K_d * Δf, U_0=K_d * ε)
+S["an.crystalosc/1"] = lambda f, L, R, R_n, k: dict(τ=1 / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], t_s=log(k) / np.roots([L, R - R_n, L * (2 * pi * f) ** 2]).real[0], m=R_n / R)
+S["an.chaser/0"] = lambda R_1, R_2, C, U, U_D, R: (lambda T: dict(f=1 / T, T=10 * T, I=(U - U_D) / R))((R_1 + R_2) * C * log(2) + R_2 * C * log(2))
+S["an.irrigation/0"] = lambda W_1, d, a, b: dict(W_2=W_1 + d, D=a / b, n=24 / (d / a + d / (b - a)))
+S["an.laseraudio/0"] = lambda I_0, I_m, I_t, η, k, S, R: dict(P_m=η * I_m, U_m=R * S * k * η * I_m, m=I_m / (I_0 - I_t))
 
 
 def main(src, dst):

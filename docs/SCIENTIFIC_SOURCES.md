@@ -27,7 +27,7 @@
 | `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
 | `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
 | `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 88 записа |
-| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 126 записа |
+| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 127 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 59 записа |
 | `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 36 записа |
 | `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 4 записа |
@@ -40,29 +40,29 @@
 | `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 20 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 36 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 34 записа |
-| `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 45 записа |
+| `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 12 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 48 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 53 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 102 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 126 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 1 записа |
-| `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 2 записа |
-| `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 1 записа |
+| `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 7 записа |
+| `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 2 записа |
 | `lm358` | Texas Instruments, Industry-Standard Dual Operational Amplifiers datasheet (SLOS068AB, 2024) | 1 записа |
 | `lm386` | Texas Instruments, LM386 Low Voltage Audio Power Amplifier datasheet (SNAS545D, 2023) | 1 записа |
-| `ne556` | Texas Instruments, xx556 Dual Precision Timers datasheet (SLFS023I, 2025) | 1 записа |
+| `ne556` | Texas Instruments, xx556 Dual Precision Timers datasheet (SLFS023I, 2025) | 2 записа |
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | константи и единици |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 25 записа |
-| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 18 записа |
+| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 21 записа |
 | `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 37 записа |
-| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 18 записа |
-| `haykin` | S. Haykin, Communication Systems, 4th ed. | 18 записа |
+| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 19 записа |
+| `haykin` | S. Haykin, Communication Systems, 4th ed. | 21 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
 | `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
 | `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 5 записа |
-| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 8 записа |
+| `pozar` | D. M. Pozar, Microwave Engineering, 4th ed. | 9 записа |
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
-| `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
+| `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 4 записа |
 | `white` | F. M. White, Fluid Mechanics | 27 записа |
 | `hecht` | E. Hecht, Optics, 5th ed. | 20 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 29 записа |

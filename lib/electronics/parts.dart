@@ -1198,9 +1198,10 @@ Tx bjtMode(PartState s) {
 Tx fetMode(PartState s) {
   final j = s.type.id == 'njfet';
   final pol = s.type.id == 'pmos' ? -1 : 1;
-  final ov = pol * (s.v[1] - s.v[2]) - FetModel.vtOf(s.p, j);
+  // Каналът е симетричен: при обратен ток сорсът и дрейнът си сменят ролите.
+  final ov = math.max(pol * (s.v[1] - s.v[2]), pol * (s.v[1] - s.v[0])) - FetModel.vtOf(s.p, j);
   if (ov <= 0) return const Tx('запушен', 'cut-off');
-  return pol * (s.v[0] - s.v[2]) < ov ? const Tx('линеен (омичен)', 'triode (ohmic)') : const Tx('насищане на канала', 'saturation');
+  return (s.v[0] - s.v[2]).abs() < ov ? const Tx('линеен (омичен)', 'triode (ohmic)') : const Tx('насищане на канала', 'saturation');
 }
 
 /// Текстово състояние на компонента за надписа под символа.

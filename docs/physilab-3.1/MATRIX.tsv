@@ -162,35 +162,35 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 161	U	Електроника	Детектор на преминаване през нулата	IMPLEMENTED_VERIFIED	an.zerocross	lib/catalog/v31_circuits.dart	no	yes	no		
 162	P	Електроника	Тонкоректор	IMPLEMENTED_VERIFIED	an.tone	lib/catalog/v31_circuits.dart	no	yes	no	Топология на Баксандал	
 163	U	Електроника	Усилвател с програмируемо усилване	IMPLEMENTED_VERIFIED	an.pga	lib/catalog/v31_circuits.dart	no	yes	no	Без комутационни преходи	
-164	U	Електроника	Консуматор на постоянен ток	NOT_STARTED			todo	todo	todo		
-165	U	Електроника	Индикатор за заряд на батерия	NOT_STARTED			todo	todo	todo		
-166	U	Електроника	Генератор на триъгълно напрежение	NOT_STARTED			todo	todo	todo		
-167	U	Електроника	SEPIC преобразувател	NOT_STARTED			todo	todo	todo		
-168	U	Електроника	Зарядна помпа	NOT_STARTED			todo	todo	todo		
-169	U	Електроника	Защита от обратна полярност	NOT_STARTED			todo	todo	todo		
-170	U	Електроника	Joule Thief	NOT_STARTED			todo	todo	todo		
-171	P	Електроника	Защита от мрежово пренапрежение	NOT_STARTED			todo	todo	todo		
-172	C	Електроника	Двуполярно регулируемо захранване	NOT_STARTED			todo	todo	todo		
-173	U	Електроника	Непрекъсваемо захранване (UPS)	NOT_STARTED			todo	todo	todo		
-174	U	Електроника	Зарядно устройство за батерии	NOT_STARTED			todo	todo	todo		
-175	U	Електроника	Драйвер за светодиоди	NOT_STARTED			todo	todo	todo		
-176	U	Електроника	Фазова автоматична донастройка (PLL)	NOT_STARTED			todo	todo	todo		
-177	U	Електроника	Радиоприемник за AM	NOT_STARTED			todo	todo	todo		
-178	U	Електроника	Радиоприемник за FM	NOT_STARTED			todo	todo	todo		
-179	U	Електроника	Режекторен филтър	NOT_STARTED			todo	todo	todo		
-180	U	Електроника	Кварцов генератор	NOT_STARTED			todo	todo	todo		
-181	U	Електроника	Бягаща светлина с 555 и CD4017	NOT_STARTED			todo	todo	todo		
-182	P	Електроника	Сирена с 555	NOT_STARTED			todo	todo	todo		
-183	P	Електроника	Бутон „включи–изключи“ с 555	NOT_STARTED			todo	todo	todo		
-184	U	Електроника	Димер за LED с 555	NOT_STARTED			todo	todo	todo		
-185	U	Електроника	Светлинна ограда с аларма	NOT_STARTED			todo	todo	todo		
-186	P	Електроника	Детектор на ток с 555	NOT_STARTED			todo	todo	todo		
-187	U	Електроника	Измерване на ESR с осцилоскоп	NOT_STARTED			todo	todo	todo		
-188	U	Електроника	Характериограф	NOT_STARTED			todo	todo	todo		
-189	U	Електроника	Тестер за оптрони	NOT_STARTED			todo	todo	todo		
-190	P	Електроника	Безконтактен детектор на напрежение	NOT_STARTED			todo	todo	todo		
-191	U	Електроника	Автоматично поливане	NOT_STARTED			todo	todo	todo		
-192	P	Електроника	Пренос на звук с лазер	NOT_STARTED			todo	todo	todo		
+164	U	Електроника	Консуматор на постоянен ток	IMPLEMENTED_VERIFIED	pw.load	lib/catalog/v31_circuits2.dart	no	yes	no		
+165	U	Електроника	Индикатор за заряд на батерия	IMPLEMENTED_VERIFIED	pw.batterylevel	lib/catalog/v31_circuits2.dart	no	yes	no	Показва напрежение, а не точен заряд	
+166	U	Електроника	Генератор на триъгълно напрежение	IMPLEMENTED_VERIFIED	an.triangle	lib/catalog/v31_circuits2.dart	no	yes	no		
+167	U	Електроника	SEPIC преобразувател	IMPLEMENTED_VERIFIED	pw.sepic	lib/catalog/v31_circuits2.dart	no	yes	no	Пусковият процес затихва бавно в модела без загуби	
+168	U	Електроника	Зарядна помпа	IMPLEMENTED_VERIFIED	pw.chargepump	lib/catalog/v31_circuits2.dart	no	yes	no		
+169	U	Електроника	Защита от обратна полярност	IMPLEMENTED_VERIFIED	pw.reverse	lib/catalog/v31_circuits2.dart	no	yes	no		
+170	U	Електроника	Joule Thief	IMPLEMENTED_VERIFIED	pw.joulethief	lib/catalog/v31_circuits2.dart	no	yes	no	Насищането на сърцевината не се моделира	
+171	P	Електроника	Защита от мрежово пренапрежение	IMPLEMENTED_VERIFIED	pw.overvoltage	lib/catalog/v31_circuits2.dart	no	yes	no	Виртуален модел; не е устройство за 230 V	
+172	C	Електроника	Двуполярно регулируемо захранване	IMPLEMENTED_VERIFIED	pw.dual	lib/catalog/v31_circuits2.dart	no	yes	no		
+173	U	Електроника	Непрекъсваемо захранване (UPS)	IMPLEMENTED_VERIFIED	pw.ups	lib/catalog/v31_circuits2.dart	yes	yes	no	Модел на постояннотоковата част	
+174	U	Електроника	Зарядно устройство за батерии	IMPLEMENTED_VERIFIED	pw.charger	lib/catalog/v31_circuits2.dart	yes	no	no	Само CC/CV за опростена литиево-йонна клетка	
+175	U	Електроника	Драйвер за светодиоди	IMPLEMENTED_VERIFIED	pw.leddriver	lib/catalog/v31_circuits2.dart	no	yes	no		
+176	U	Електроника	Фазова автоматична донастройка (PLL)	IMPLEMENTED_VERIFIED	an.pll	lib/catalog/v31_circuits2.dart	yes	no	no		
+177	U	Електроника	Радиоприемник за AM	IMPLEMENTED_VERIFIED	an.amreceiver	lib/catalog/v31_circuits2.dart	no	yes	no	Детекторен приемник с настроен кръг	
+178	U	Електроника	Радиоприемник за FM	IMPLEMENTED_VERIFIED	an.fmreceiver	lib/catalog/v31_circuits2.dart	yes	no	no		
+179	U	Електроника	Режекторен филтър	IMPLEMENTED_VERIFIED	an.notch	lib/catalog/v31_circuits2.dart	no	yes	no		
+180	U	Електроника	Кварцов генератор	IMPLEMENTED_VERIFIED	an.crystalosc	lib/catalog/v31_circuits2.dart	yes	yes	no	Пускането е с линеен модел на обвивката	
+181	U	Електроника	Бягаща светлина с 555 и CD4017	IMPLEMENTED_VERIFIED	an.chaser	lib/catalog/v31_circuits2.dart	yes	no	no	Функционален модел на тактовете и брояча	
+182	P	Електроника	Сирена с 555	IMPLEMENTED_VERIFIED	an.siren	lib/catalog/v31_circuits2.dart	no	yes	no	Бавният таймер е ускорен за показване	
+183	P	Електроника	Бутон „включи–изключи“ с 555	IMPLEMENTED_VERIFIED	an.toggle555	lib/catalog/v31_circuits2.dart	no	yes	no		
+184	U	Електроника	Димер за LED с 555	IMPLEMENTED_VERIFIED	an.dimmer555	lib/catalog/v31_circuits2.dart	no	yes	no		
+185	U	Електроника	Светлинна ограда с аларма	IMPLEMENTED_VERIFIED	an.lightbarrier	lib/catalog/v31_circuits2.dart	no	yes	no		
+186	P	Електроника	Детектор на ток с 555	IMPLEMENTED_VERIFIED	an.currentdetector	lib/catalog/v31_circuits2.dart	no	yes	no		
+187	U	Електроника	Измерване на ESR с осцилоскоп	IMPLEMENTED_VERIFIED	mt.esr	lib/catalog/v31_circuits2.dart	no	yes	no		
+188	U	Електроника	Характериограф	IMPLEMENTED_VERIFIED	mt.curvetracer	lib/catalog/v31_circuits2.dart	no	yes	no		
+189	U	Електроника	Тестер за оптрони	IMPLEMENTED_VERIFIED	mt.optotester	lib/catalog/v31_circuits2.dart	no	yes	no		
+190	P	Електроника	Безконтактен детектор на напрежение	IMPLEMENTED_VERIFIED	mt.noncontact	lib/catalog/v31_circuits2.dart	no	yes	no	Не доказва липса на напрежение	
+191	U	Електроника	Автоматично поливане	IMPLEMENTED_VERIFIED	an.irrigation	lib/catalog/v31_circuits2.dart	yes	no	no	Постоянни скорости на изсъхване и поливане	
+192	P	Електроника	Пренос на звук с лазер	IMPLEMENTED_VERIFIED	an.laseraudio	lib/catalog/v31_circuits2.dart	yes	no	no	Само виртуална връзка	
 193	P	Компоненти	Тример-потенциометър	NOT_STARTED			todo	todo	todo		
 194	P	Компоненти	Филмов кондензатор	NOT_STARTED			todo	todo	todo		
 195	P	Компоненти	Слюден кондензатор	NOT_STARTED			todo	todo	todo		

@@ -85,6 +85,21 @@ extension CtxRun on CircuitCtx {
     return rmsOf((t) => at(part, t).u - m, a, end);
   }
 
+  /// Среден период между нарастващите преминавания на [f] през [level] в [a, b].
+  double period(double Function(double t) f, double level, double a, double b, [int n = 4000]) {
+    double? first, last;
+    var k = 0, y = f(a);
+    for (var i = 1; i <= n; i++) {
+      final t = a + (b - a) * i / n, z = f(t);
+      if (y < level && z >= level) {
+        last = t - (b - a) / n * (z - level) / (z - y);
+        first == null ? first = last : k++;
+      }
+      y = z;
+    }
+    return k == 0 ? double.nan : (last! - first!) / k;
+  }
+
   /// Комплексна амплитуда на напрежението на [part] при честота [f].
   Complex uAt(String part, double f) {
     final s = sim.ac(f), d = sim.devs[sim.indexOf(part)];
