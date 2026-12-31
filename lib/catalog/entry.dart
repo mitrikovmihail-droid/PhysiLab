@@ -53,6 +53,7 @@ enum Cat {
   gates(Section.digital, Tx('Логически елементи', 'Logic gates')),
   sequential(Section.digital, Tx('Тригери, броячи и регистри', 'Flip-flops, counters and registers')),
   combinational(Section.digital, Tx('Комбинационни схеми', 'Combinational circuits')),
+  ics(Section.digital, Tx('Логически интегрални схеми', 'Logic integrated circuits')),
   telecom(Section.telecom, Tx('Сигнали и модулации', 'Signals and modulation')),
   links(Section.telecom, Tx('Преносна среда и антени', 'Transmission media and antennas')),
   coding(Section.telecom, Tx('Кодиране и капацитет', 'Coding and capacity'));

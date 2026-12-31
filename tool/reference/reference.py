@@ -1859,6 +1859,33 @@ S["cp.digipot/0"] = lambda D, R, R_w, U: dict(R_b=R * D / 256 + R_w, U_w=U * D /
 S["an.tda2050/0"] = lambda U_s, R_L, ΔU, G: (lambda a: dict(P=a * a / 2 / R_L, P_c=1.28 * a * a / 2 / R_L, P_d=-optimize.minimize_scalar(lambda x: -(2 * U_s * x / pi / R_L - x * x / 2 / R_L), bounds=(0, U_s), method="bounded", options=dict(xatol=1e-10)).fun, U_i=a / G))(U_s - ΔU)
 S["an.switchedcap/0"] = lambda f_k, C_1, C_2, N: dict(R_e=1 / f_k / C_1, f_1=1 / (2 * pi * (1 / f_k / C_1) * C_2), f_c=f_k / N, f_a=f_k / 2)
 S["cp.isolator/0"] = lambda f_b, t_p, t_w, C, U: dict(T=1e-6 / f_b, q=t_w * f_b * 1e6, I=2 * pi * 50 * C * U)
+_osc = lambda U, a, b, R, C: (lambda T: dict(h=a * U - b * U, T=T, f=1 / T))(integrate.quad(lambda x: R * C / (1 - x), b, a)[0] + integrate.quad(lambda x: R * C / x, b, a)[0])
+S["ics.74hc132/1"] = S["ics.cd4093/1"] = _osc
+_rn = lambda U_i, R_n, R_L, C: dict(U_o=U_i / (1 + R_n / R_L), δ=1 - 1 / (1 + R_n / R_L), f=(1 / R_n + 1 / R_L) / 2 / pi / C)
+for _k in ("4016", "4066", "4051", "4052", "4053"):
+    S[f"ics.cd{_k}/1"] = _rn
+
+
+def _ms(k, re):
+    def f(R, C, T):
+        w = k * R * C
+        end = w
+        if T >= w or re:
+            end = T + w
+        return dict(t_w=w, t_o=(end if T < w else 2 * w))
+
+    return f
+
+
+S["ics.74121/0"] = _ms(log(2), False)
+S["ics.74hc123/0"] = _ms(0.45, True)
+S["ics.74hc221/0"] = _ms(0.7, False)
+S["ics.cd4098/0"] = _ms(0.5, True)
+S["ics.cd4538/0"] = _ms(1, True)
+S["ics.cd4046/0"] = lambda U, f_1, f_2, f, τ: dict(f_0=f_1 + (f_2 - f_1) / 2, f_L=(f_2 - f_1) / 2, f_C=sqrt((f_2 - f_1) / 2 / (2 * pi * τ)), U_v=np.interp(f, [f_1, f_2], [0, U]) if f_1 <= f <= f_2 else U * (f - f_1) / (f_2 - f_1), φ=pi * (f - f_1) / (f_2 - f_1))
+S["ics.cd4047/0"] = lambda R, C: dict(T=2 * 2.2 * R * C, f=1 / (4.4 * R * C), f_o=2 / (4.4 * R * C), t_M=2.48 * R * C)
+S["ics.cd4060/1"] = lambda R, C, n: dict(f=1 / (2.2 * R * C), f_n=0.5**n / (2.2 * R * C), T=2.2 * R * C * 2**n)
+S["ics.cd4541/0"] = lambda R, C, a, b: (lambda c: dict(f=1 / (2.3 * R * C), N=log2(c), T=c * 2.3 * R * C, t=c / 2 * 2.3 * R * C))({(0, 0): 8192, (0, 1): 1024, (1, 0): 256, (1, 1): 65536}[(int(a), int(b))])
 
 
 def main(src, dst):

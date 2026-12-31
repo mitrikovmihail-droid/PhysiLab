@@ -31,6 +31,9 @@ class LogicLayout {
   final List<LogicWire> wires = [];
   late double width, height;
 
+  /// Изходите са нагъсто: имената им се пишат отдясно, а не отгоре.
+  bool tight = false;
+
   static double _h(LGate g) => g.kind == GateKind.block ? math.max(g.rows, 2) * .62 + .3 : 1;
   double _inputY(int i) => i * 1.0 + .5;
 
@@ -110,7 +113,7 @@ class LogicLayout {
       final a = driver(o);
       if (a == null) continue;
       final x = math.max(a.dx + 8, width - 40), src = c.gates.where((e) => e.outs.contains(o)).toSet();
-      if (_blocked(a.dy, a.dx, x, src) || ends.any((y) => (y - a.dy).abs() < 28)) {
+      if (_blocked(a.dy, a.dx, x, src) || ends.any((y) => (y - a.dy).abs() < 24)) {
         final ax = drop(o, a.dx);
         outLow += ends.isEmpty || ends.last < outLow - 30 ? 8 : 0;
         wires.add(LogicWire(o, [a, Offset(ax, a.dy), Offset(ax, outLow), Offset(x, outLow)], output: true));
@@ -118,9 +121,11 @@ class LogicLayout {
         outLow += 32;
       } else {
         wires.add(LogicWire(o, [a, Offset(x, a.dy)], output: true));
+        tight = tight || ends.any((y) => (y - a.dy).abs() < 34);
         ends.add(a.dy);
       }
     }
+    if (tight) width += 50;
     for (final w in wires) {
       for (final p in w.pts) {
         height = math.max(height, p.dy + 16);
@@ -280,7 +285,7 @@ class LogicPainter extends CustomPainter {
           ..strokeWidth = 1.4,
       );
       _t(canvas, v ? '1' : '0', a, 11, v ? C.bg : C.text);
-      _t(canvas, w.net, a.translate(0, -17), 11, C.dim);
+      _t(canvas, w.net, layout.tight ? a.translate(14, 0) : a.translate(0, -17), 11, C.dim, align: layout.tight ? -1 : 0);
     }
     canvas.restore();
   }

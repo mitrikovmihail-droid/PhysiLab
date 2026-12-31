@@ -1263,7 +1263,7 @@ Entry _fetStage(int k) => en(
         _ => net(
           '''
           U1 vac 2,16,1 in 0 ; U=0.02 f=1000
-          C1 capacitor 7,13 in s ; C=1e-3
+          C1 capacitor 6,13 in s ; C=1e-3
           RS resistor 12,16,1 s 0 ; R=560
           VT1 nmos 11,8 d g s ; K=0.02
           RD resistor 12,3,1 v d ; R=2200

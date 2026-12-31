@@ -261,7 +261,13 @@ const catColors = <Cat, Color>{
   Cat.sensors: C.blue,
   Cat.tubes: C.yellow,
   Cat.wiring: C.violet,
-  Cat.gates: C.green, Cat.sequential: C.blue, Cat.combinational: C.violet, Cat.telecom: C.teal, Cat.links: C.orange, Cat.coding: C.violet,
+  Cat.gates: C.green,
+  Cat.sequential: C.blue,
+  Cat.combinational: C.violet,
+  Cat.ics: C.orange,
+  Cat.telecom: C.teal,
+  Cat.links: C.orange,
+  Cat.coding: C.violet,
 };
 
 /// За компоненти – истинският им схемен символ; за останалите – темата.

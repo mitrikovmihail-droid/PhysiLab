@@ -67,7 +67,7 @@ def main():
         if r['status'] in STATUS[:3]:
             assert r['model'], f"{r['id']}: липсва модел"
             for m in re.split(r'[ ,;]+', r['model']):
-                assert f"'{m}'" in entries or m.split('.')[-1] in entries, f"{r['id']}: няма {m}"
+                assert f"'{m}'" in entries or m.split('.')[-1] in entries or m.split('.')[-1].upper() in entries, f"{r['id']}: няма {m}"
             for p in filter(None, re.split(r'[ ,;]+', r['path'])):
                 assert (ROOT / p).exists(), f"{r['id']}: няма {p}"
         if r['status'] in ('PARTIAL', 'BLOCKED'):

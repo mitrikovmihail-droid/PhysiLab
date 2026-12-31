@@ -43,7 +43,7 @@
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 31 записа |
 | `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 56 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 57 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 170 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 257 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 3 записа |
 | `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 7 записа |
 | `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 2 записа |
@@ -53,9 +53,9 @@
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | 3 записа |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 30 записа |
-| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 40 записа |
+| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 119 записа |
 | `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 19 записа |
-| `haykin` | S. Haykin, Communication Systems, 4th ed. | 22 записа |
+| `haykin` | S. Haykin, Communication Systems, 4th ed. | 23 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
 | `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
 | `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 5 записа |

@@ -324,93 +324,93 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 323	P	Компоненти	Драйвер за двигател	IMPLEMENTED_VERIFIED	pw.motordriver	lib/catalog/v31_parts3.dart	no	yes	no		
 324	P	Компоненти	Активен филтър в корпус	IMPLEMENTED_VERIFIED	an.switchedcap	lib/catalog/v31_parts3.dart	yes	no	no		
 325	P	Компоненти	Цифров изолатор	IMPLEMENTED_VERIFIED	cp.isolator	lib/catalog/v31_parts3.dart	yes	no	no		
-326	D	Цифрова електроника	74HC03	NOT_STARTED			todo	todo	todo		
-327	D	Цифрова електроника	74HC05	NOT_STARTED			todo	todo	todo		
-328	D	Цифрова електроника	74HC11	NOT_STARTED			todo	todo	todo		
-329	D	Цифрова електроника	74HC21	NOT_STARTED			todo	todo	todo		
-330	D	Цифрова електроника	74HC27	NOT_STARTED			todo	todo	todo		
-331	P	Цифрова електроника	74HC47	NOT_STARTED			todo	todo	todo		
-332	D	Цифрова електроника	74HC73	NOT_STARTED			todo	todo	todo		
-333	D	Цифрова електроника	74HC85	NOT_STARTED			todo	todo	todo		
-334	P	Цифрова електроника	74HC121	NOT_STARTED			todo	todo	todo		
-335	D	Цифрова електроника	74HC123	NOT_STARTED			todo	todo	todo		
-336	D	Цифрова електроника	74HC125	NOT_STARTED			todo	todo	todo		
-337	D	Цифрова електроника	74HC132	NOT_STARTED			todo	todo	todo		
-338	D	Цифрова електроника	74HC138	NOT_STARTED			todo	todo	todo		
-339	D	Цифрова електроника	74HC139	NOT_STARTED			todo	todo	todo		
-340	D	Цифрова електроника	74HC147	NOT_STARTED			todo	todo	todo		
-341	D	Цифрова електроника	74HC148	NOT_STARTED			todo	todo	todo		
-342	D	Цифрова електроника	74HC151	NOT_STARTED			todo	todo	todo		
-343	D	Цифрова електроника	74HC153	NOT_STARTED			todo	todo	todo		
-344	D	Цифрова електроника	74HC157	NOT_STARTED			todo	todo	todo		
-345	D	Цифрова електроника	74HC160	NOT_STARTED			todo	todo	todo		
-346	D	Цифрова електроника	74HC161	NOT_STARTED			todo	todo	todo		
-347	D	Цифрова електроника	74HC163	NOT_STARTED			todo	todo	todo		
-348	D	Цифрова електроника	74HC164	NOT_STARTED			todo	todo	todo		
-349	D	Цифрова електроника	74HC165	NOT_STARTED			todo	todo	todo		
-350	D	Цифрова електроника	74HC173	NOT_STARTED			todo	todo	todo		
-351	D	Цифрова електроника	74HC174	NOT_STARTED			todo	todo	todo		
-352	D	Цифрова електроника	74HC181	NOT_STARTED			todo	todo	todo		
-353	D	Цифрова електроника	74HC189	NOT_STARTED			todo	todo	todo		
-354	D	Цифрова електроника	74HC190	NOT_STARTED			todo	todo	todo		
-355	D	Цифрова електроника	74HC193	NOT_STARTED			todo	todo	todo		
-356	D	Цифрова електроника	74HC194	NOT_STARTED			todo	todo	todo		
-357	D	Цифрова електроника	74HC221	NOT_STARTED			todo	todo	todo		
-358	D	Цифрова електроника	74HC240	NOT_STARTED			todo	todo	todo		
-359	D	Цифрова електроника	74HC244	NOT_STARTED			todo	todo	todo		
-360	D	Цифрова електроника	74HC245	NOT_STARTED			todo	todo	todo		
-361	D	Цифрова електроника	74HC257	NOT_STARTED			todo	todo	todo		
-362	D	Цифрова електроника	74HC259	NOT_STARTED			todo	todo	todo		
-363	D	Цифрова електроника	74HC273	NOT_STARTED			todo	todo	todo		
-364	D	Цифрова електроника	74HC283	NOT_STARTED			todo	todo	todo		
-365	D	Цифрова електроника	74HC373	NOT_STARTED			todo	todo	todo		
-366	D	Цифрова електроника	74HC374	NOT_STARTED			todo	todo	todo		
-367	D	Цифрова електроника	74HC390	NOT_STARTED			todo	todo	todo		
-368	D	Цифрова електроника	74HC393	NOT_STARTED			todo	todo	todo		
-369	D	Цифрова електроника	74HC573	NOT_STARTED			todo	todo	todo		
-370	D	Цифрова електроника	74HC574	NOT_STARTED			todo	todo	todo		
-371	D	Цифрова електроника	74HC595	NOT_STARTED			todo	todo	todo		
-372	D	Цифрова електроника	CD4002	NOT_STARTED			todo	todo	todo		
-373	D	Цифрова електроника	CD4012	NOT_STARTED			todo	todo	todo		
-374	D	Цифрова електроника	CD4014	NOT_STARTED			todo	todo	todo		
-375	D	Цифрова електроника	CD4015	NOT_STARTED			todo	todo	todo		
-376	D	Цифрова електроника	CD4016	NOT_STARTED			todo	todo	todo		
-377	D	Цифрова електроника	CD4020	NOT_STARTED			todo	todo	todo		
-378	D	Цифрова електроника	CD4021	NOT_STARTED			todo	todo	todo		
-379	D	Цифрова електроника	CD4022	NOT_STARTED			todo	todo	todo		
-380	D	Цифрова електроника	CD4023	NOT_STARTED			todo	todo	todo		
-381	D	Цифрова електроника	CD4024	NOT_STARTED			todo	todo	todo		
-382	D	Цифрова електроника	CD4025	NOT_STARTED			todo	todo	todo		
-383	D	Цифрова електроника	CD4026	NOT_STARTED			todo	todo	todo		
-384	D	Цифрова електроника	CD4027	NOT_STARTED			todo	todo	todo		
-385	D	Цифрова електроника	CD4028	NOT_STARTED			todo	todo	todo		
-386	D	Цифрова електроника	CD4029	NOT_STARTED			todo	todo	todo		
-387	D	Цифрова електроника	CD4040	NOT_STARTED			todo	todo	todo		
-388	D	Цифрова електроника	CD4043	NOT_STARTED			todo	todo	todo		
-389	D	Цифрова електроника	CD4046	NOT_STARTED			todo	todo	todo		
-390	D	Цифрова електроника	CD4047	NOT_STARTED			todo	todo	todo		
-391	D	Цифрова електроника	CD4049	NOT_STARTED			todo	todo	todo		
-392	D	Цифрова електроника	CD4050	NOT_STARTED			todo	todo	todo		
-393	D	Цифрова електроника	CD4051	NOT_STARTED			todo	todo	todo		
-394	D	Цифрова електроника	CD4052	NOT_STARTED			todo	todo	todo		
-395	D	Цифрова електроника	CD4053	NOT_STARTED			todo	todo	todo		
-396	D	Цифрова електроника	CD4060	NOT_STARTED			todo	todo	todo		
-397	D	Цифрова електроника	CD4066	NOT_STARTED			todo	todo	todo		
-398	D	Цифрова електроника	CD4070	NOT_STARTED			todo	todo	todo		
-399	D	Цифрова електроника	CD4071	NOT_STARTED			todo	todo	todo		
-400	D	Цифрова електроника	CD4072	NOT_STARTED			todo	todo	todo		
-401	D	Цифрова електроника	CD4073	NOT_STARTED			todo	todo	todo		
-402	D	Цифрова електроника	CD4081	NOT_STARTED			todo	todo	todo		
-403	D	Цифрова електроника	CD4082	NOT_STARTED			todo	todo	todo		
-404	D	Цифрова електроника	CD4093	NOT_STARTED			todo	todo	todo		
-405	D	Цифрова електроника	CD4094	NOT_STARTED			todo	todo	todo		
-406	D	Цифрова електроника	CD4098	NOT_STARTED			todo	todo	todo		
-407	D	Цифрова електроника	CD4511	NOT_STARTED			todo	todo	todo		
-408	D	Цифрова електроника	CD4518	NOT_STARTED			todo	todo	todo		
-409	D	Цифрова електроника	CD4520	NOT_STARTED			todo	todo	todo		
-410	P	Цифрова електроника	CD4538	NOT_STARTED			todo	todo	todo		
-411	D	Цифрова електроника	CD4541	NOT_STARTED			todo	todo	todo		
-412	D	Цифрова електроника	CD4543	NOT_STARTED			todo	todo	todo		
+326	D	Цифрова електроника	74HC03	IMPLEMENTED_VERIFIED	ics.74hc03	lib/catalog/v31_ics.dart	no	no	no		
+327	D	Цифрова електроника	74HC05	IMPLEMENTED_VERIFIED	ics.74hc05	lib/catalog/v31_ics.dart	no	no	no		
+328	D	Цифрова електроника	74HC11	IMPLEMENTED_VERIFIED	ics.74hc11	lib/catalog/v31_ics.dart	no	no	no		
+329	D	Цифрова електроника	74HC21	IMPLEMENTED_VERIFIED	ics.74hc21	lib/catalog/v31_ics.dart	no	no	no		
+330	D	Цифрова електроника	74HC27	IMPLEMENTED_VERIFIED	ics.74hc27	lib/catalog/v31_ics.dart	no	no	no		
+331	P	Цифрова електроника	74HC47	PARTIAL	ics.74ls47	lib/catalog/v31_ics.dart	no	no	no	Описан е SN74LS47; за точно 74HC47 няма намерен паспорт	Паспорт на 74HC47, ако съществува
+332	D	Цифрова електроника	74HC73	IMPLEMENTED_VERIFIED	ics.74hc73	lib/catalog/v31_ics.dart	no	no	no		
+333	D	Цифрова електроника	74HC85	IMPLEMENTED_VERIFIED	ics.74hc85	lib/catalog/v31_ics.dart	no	no	no		
+334	P	Цифрова електроника	74HC121	PARTIAL	ics.74121	lib/catalog/v31_ics.dart	yes	no	no	Описан е SN74121; за точно 74HC121 няма намерен паспорт	Паспорт на 74HC121, ако съществува
+335	D	Цифрова електроника	74HC123	IMPLEMENTED_VERIFIED	ics.74hc123	lib/catalog/v31_ics.dart	yes	no	no		
+336	D	Цифрова електроника	74HC125	IMPLEMENTED_VERIFIED	ics.74hc125	lib/catalog/v31_ics.dart	no	no	no		
+337	D	Цифрова електроника	74HC132	IMPLEMENTED_VERIFIED	ics.74hc132	lib/catalog/v31_ics.dart	yes	no	no		
+338	D	Цифрова електроника	74HC138	IMPLEMENTED_VERIFIED	ics.74hc138	lib/catalog/v31_ics.dart	no	no	no		
+339	D	Цифрова електроника	74HC139	IMPLEMENTED_VERIFIED	ics.74hc139	lib/catalog/v31_ics.dart	no	no	no		
+340	D	Цифрова електроника	74HC147	IMPLEMENTED_VERIFIED	ics.74hc147	lib/catalog/v31_ics.dart	no	no	no		
+341	D	Цифрова електроника	74HC148	IMPLEMENTED_VERIFIED	ics.74hc148	lib/catalog/v31_ics.dart	no	no	no		
+342	D	Цифрова електроника	74HC151	IMPLEMENTED_VERIFIED	ics.74hc151	lib/catalog/v31_ics.dart	no	no	no		
+343	D	Цифрова електроника	74HC153	IMPLEMENTED_VERIFIED	ics.74hc153	lib/catalog/v31_ics.dart	no	no	no		
+344	D	Цифрова електроника	74HC157	IMPLEMENTED_VERIFIED	ics.74hc157	lib/catalog/v31_ics.dart	no	no	no		
+345	D	Цифрова електроника	74HC160	PARTIAL	ics.74hc160	lib/catalog/v31_ics.dart	no	no	no	Функция по фамилията 160/161/163; изводи по KiCad, без достъпен паспорт	Сверка с паспорт на 74HC160
+346	D	Цифрова електроника	74HC161	IMPLEMENTED_VERIFIED	ics.74hc161	lib/catalog/v31_ics.dart	no	no	no		
+347	D	Цифрова електроника	74HC163	IMPLEMENTED_VERIFIED	ics.74hc163	lib/catalog/v31_ics.dart	no	no	no		
+348	D	Цифрова електроника	74HC164	IMPLEMENTED_VERIFIED	ics.74hc164	lib/catalog/v31_ics.dart	no	no	no		
+349	D	Цифрова електроника	74HC165	IMPLEMENTED_VERIFIED	ics.74hc165	lib/catalog/v31_ics.dart	no	no	no		
+350	D	Цифрова електроника	74HC173	IMPLEMENTED_VERIFIED	ics.74hc173	lib/catalog/v31_ics.dart	no	no	no		
+351	D	Цифрова електроника	74HC174	IMPLEMENTED_VERIFIED	ics.74hc174	lib/catalog/v31_ics.dart	no	no	no		
+352	D	Цифрова електроника	74HC181	IMPLEMENTED_VERIFIED	ics.74hc181	lib/catalog/v31_ics.dart	no	no	no	Паспорт SN74LS181 (SDLS136); HC версията е архивна	
+353	D	Цифрова електроника	74HC189	PARTIAL	ics.74hc189	lib/catalog/v31_ics.dart	no	no	no	Изводите не са потвърдени с паспорт	Паспорт на 74HC189
+354	D	Цифрова електроника	74HC190	IMPLEMENTED_VERIFIED	ics.74hc190	lib/catalog/v31_ics.dart	no	no	no		
+355	D	Цифрова електроника	74HC193	IMPLEMENTED_VERIFIED	ics.74hc193	lib/catalog/v31_ics.dart	no	no	no		
+356	D	Цифрова електроника	74HC194	IMPLEMENTED_VERIFIED	ics.74hc194	lib/catalog/v31_ics.dart	no	no	no		
+357	D	Цифрова електроника	74HC221	IMPLEMENTED_VERIFIED	ics.74hc221	lib/catalog/v31_ics.dart	yes	no	no		
+358	D	Цифрова електроника	74HC240	IMPLEMENTED_VERIFIED	ics.74hc240	lib/catalog/v31_ics.dart	no	no	no		
+359	D	Цифрова електроника	74HC244	IMPLEMENTED_VERIFIED	ics.74hc244	lib/catalog/v31_ics.dart	no	no	no		
+360	D	Цифрова електроника	74HC245	IMPLEMENTED_VERIFIED	ics.74hc245	lib/catalog/v31_ics.dart	no	no	no		
+361	D	Цифрова електроника	74HC257	IMPLEMENTED_VERIFIED	ics.74hc257	lib/catalog/v31_ics.dart	no	no	no		
+362	D	Цифрова електроника	74HC259	IMPLEMENTED_VERIFIED	ics.74hc259	lib/catalog/v31_ics.dart	no	no	no		
+363	D	Цифрова електроника	74HC273	IMPLEMENTED_VERIFIED	ics.74hc273	lib/catalog/v31_ics.dart	no	no	no		
+364	D	Цифрова електроника	74HC283	IMPLEMENTED_VERIFIED	ics.74hc283	lib/catalog/v31_ics.dart	no	no	no		
+365	D	Цифрова електроника	74HC373	IMPLEMENTED_VERIFIED	ics.74hc373	lib/catalog/v31_ics.dart	no	no	no		
+366	D	Цифрова електроника	74HC374	IMPLEMENTED_VERIFIED	ics.74hc374	lib/catalog/v31_ics.dart	no	no	no		
+367	D	Цифрова електроника	74HC390	IMPLEMENTED_VERIFIED	ics.74hc390	lib/catalog/v31_ics.dart	no	no	no		
+368	D	Цифрова електроника	74HC393	IMPLEMENTED_VERIFIED	ics.74hc393	lib/catalog/v31_ics.dart	no	no	no		
+369	D	Цифрова електроника	74HC573	IMPLEMENTED_VERIFIED	ics.74hc573	lib/catalog/v31_ics.dart	no	no	no		
+370	D	Цифрова електроника	74HC574	IMPLEMENTED_VERIFIED	ics.74hc574	lib/catalog/v31_ics.dart	no	no	no		
+371	D	Цифрова електроника	74HC595	IMPLEMENTED_VERIFIED	ics.74hc595	lib/catalog/v31_ics.dart	no	no	no		
+372	D	Цифрова електроника	CD4002	IMPLEMENTED_VERIFIED	ics.cd4002	lib/catalog/v31_ics.dart	no	no	no		
+373	D	Цифрова електроника	CD4012	IMPLEMENTED_VERIFIED	ics.cd4012	lib/catalog/v31_ics.dart	no	no	no		
+374	D	Цифрова електроника	CD4014	IMPLEMENTED_VERIFIED	ics.cd4014	lib/catalog/v31_ics.dart	no	no	no		
+375	D	Цифрова електроника	CD4015	IMPLEMENTED_VERIFIED	ics.cd4015	lib/catalog/v31_ics.dart	no	no	no		
+376	D	Цифрова електроника	CD4016	IMPLEMENTED_VERIFIED	ics.cd4016	lib/catalog/v31_ics.dart	yes	no	no		
+377	D	Цифрова електроника	CD4020	IMPLEMENTED_VERIFIED	ics.cd4020	lib/catalog/v31_ics.dart	no	no	no		
+378	D	Цифрова електроника	CD4021	IMPLEMENTED_VERIFIED	ics.cd4021	lib/catalog/v31_ics.dart	no	no	no		
+379	D	Цифрова електроника	CD4022	IMPLEMENTED_VERIFIED	ics.cd4022	lib/catalog/v31_ics.dart	no	no	no		
+380	D	Цифрова електроника	CD4023	IMPLEMENTED_VERIFIED	ics.cd4023	lib/catalog/v31_ics.dart	no	no	no		
+381	D	Цифрова електроника	CD4024	IMPLEMENTED_VERIFIED	ics.cd4024	lib/catalog/v31_ics.dart	no	no	no		
+382	D	Цифрова електроника	CD4025	IMPLEMENTED_VERIFIED	ics.cd4025	lib/catalog/v31_ics.dart	no	no	no		
+383	D	Цифрова електроника	CD4026	IMPLEMENTED_VERIFIED	ics.cd4026	lib/catalog/v31_ics.dart	no	no	no		
+384	D	Цифрова електроника	CD4027	IMPLEMENTED_VERIFIED	ics.cd4027	lib/catalog/v31_ics.dart	no	no	no		
+385	D	Цифрова електроника	CD4028	IMPLEMENTED_VERIFIED	ics.cd4028	lib/catalog/v31_ics.dart	no	no	no		
+386	D	Цифрова електроника	CD4029	IMPLEMENTED_VERIFIED	ics.cd4029	lib/catalog/v31_ics.dart	no	no	no		
+387	D	Цифрова електроника	CD4040	IMPLEMENTED_VERIFIED	ics.cd4040	lib/catalog/v31_ics.dart	no	no	no		
+388	D	Цифрова електроника	CD4043	IMPLEMENTED_VERIFIED	ics.cd4043	lib/catalog/v31_ics.dart	no	no	no		
+389	D	Цифрова електроника	CD4046	IMPLEMENTED_VERIFIED	ics.cd4046	lib/catalog/v31_ics.dart	yes	no	no		
+390	D	Цифрова електроника	CD4047	IMPLEMENTED_VERIFIED	ics.cd4047	lib/catalog/v31_ics.dart	yes	no	no		
+391	D	Цифрова електроника	CD4049	IMPLEMENTED_VERIFIED	ics.cd4049	lib/catalog/v31_ics.dart	no	no	no		
+392	D	Цифрова електроника	CD4050	IMPLEMENTED_VERIFIED	ics.cd4050	lib/catalog/v31_ics.dart	no	no	no		
+393	D	Цифрова електроника	CD4051	IMPLEMENTED_VERIFIED	ics.cd4051	lib/catalog/v31_ics.dart	yes	no	no		
+394	D	Цифрова електроника	CD4052	IMPLEMENTED_VERIFIED	ics.cd4052	lib/catalog/v31_ics.dart	yes	no	no		
+395	D	Цифрова електроника	CD4053	IMPLEMENTED_VERIFIED	ics.cd4053	lib/catalog/v31_ics.dart	yes	no	no		
+396	D	Цифрова електроника	CD4060	IMPLEMENTED_VERIFIED	ics.cd4060	lib/catalog/v31_ics.dart	yes	no	no		
+397	D	Цифрова електроника	CD4066	IMPLEMENTED_VERIFIED	ics.cd4066	lib/catalog/v31_ics.dart	yes	no	no		
+398	D	Цифрова електроника	CD4070	IMPLEMENTED_VERIFIED	ics.cd4070	lib/catalog/v31_ics.dart	no	no	no		
+399	D	Цифрова електроника	CD4071	IMPLEMENTED_VERIFIED	ics.cd4071	lib/catalog/v31_ics.dart	no	no	no		
+400	D	Цифрова електроника	CD4072	IMPLEMENTED_VERIFIED	ics.cd4072	lib/catalog/v31_ics.dart	no	no	no		
+401	D	Цифрова електроника	CD4073	IMPLEMENTED_VERIFIED	ics.cd4073	lib/catalog/v31_ics.dart	no	no	no		
+402	D	Цифрова електроника	CD4081	IMPLEMENTED_VERIFIED	ics.cd4081	lib/catalog/v31_ics.dart	no	no	no		
+403	D	Цифрова електроника	CD4082	IMPLEMENTED_VERIFIED	ics.cd4082	lib/catalog/v31_ics.dart	no	no	no		
+404	D	Цифрова електроника	CD4093	IMPLEMENTED_VERIFIED	ics.cd4093	lib/catalog/v31_ics.dart	yes	no	no		
+405	D	Цифрова електроника	CD4094	IMPLEMENTED_VERIFIED	ics.cd4094	lib/catalog/v31_ics.dart	no	no	no		
+406	D	Цифрова електроника	CD4098	IMPLEMENTED_VERIFIED	ics.cd4098	lib/catalog/v31_ics.dart	yes	no	no		
+407	D	Цифрова електроника	CD4511	IMPLEMENTED_VERIFIED	ics.cd4511	lib/catalog/v31_ics.dart	no	no	no		
+408	D	Цифрова електроника	CD4518	IMPLEMENTED_VERIFIED	ics.cd4518	lib/catalog/v31_ics.dart	no	no	no		
+409	D	Цифрова електроника	CD4520	IMPLEMENTED_VERIFIED	ics.cd4520	lib/catalog/v31_ics.dart	no	no	no		
+410	P	Цифрова електроника	CD4538	IMPLEMENTED_VERIFIED	ics.cd4538	lib/catalog/v31_ics.dart	yes	no	no	Данни по CD14538B, който според TI заменя CD4538B и е съвместим по изводи	
+411	D	Цифрова електроника	CD4541	IMPLEMENTED_VERIFIED	ics.cd4541	lib/catalog/v31_ics.dart	yes	no	no		
+412	D	Цифрова електроника	CD4543	IMPLEMENTED_VERIFIED	ics.cd4543	lib/catalog/v31_ics.dart	no	no	no		
 413	OK	Цифрова електроника	Булева алгебра	NOT_STARTED			todo	todo	todo		
 414	U	Цифрова електроника	Карта на Карно	NOT_STARTED			todo	todo	todo		
 415	U	Цифрова електроника	Диаграми на Вен	NOT_STARTED			todo	todo	todo		

@@ -12,7 +12,8 @@ class Module {
   final Tx title;
   final LogicCircuit Function() create;
   static final all = <String, Module>{
-    for (final e in Registry.all)
+    // Корпусите се добавят по-долу направо, без да се повтарят от справочника.
+    for (final e in Registry.all.where((e) => e.cat != Cat.ics))
       for (final (i, d) in e.demos.indexed)
         if (d is LogicDemo) '${e.id}/$i': Module(Tx('${e.name.bg} · ${d.title.bg}', '${e.name.en} · ${d.title.en}'), d.build),
     for (final p in packages)
