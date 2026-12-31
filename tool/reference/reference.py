@@ -1752,6 +1752,62 @@ S["sd.tft/0"] = lambda μ, k, C_i, U, C, n, f, I_L: (lambda R: dict(R=R, q=1 - e
 S["sd.finfet/0"] = lambda H, W, p, n, j: dict(W_e=n * (H + W + H), I=j * n * (H + W + H), k=n * (H + W + H) / (n * p))
 S["sn.slot/0"] = lambda n, N, I_F, k, R: dict(f=n * N, I_C=k * I_F, U=k * I_F * R, γ=2 * pi / N)
 S["sd.irled/0"] = lambda λ, I, η: dict(E=sc.h * sc.c / λ, U=sc.h * sc.c / λ / sc.e, n=η * I / sc.e, P=η * I * sc.h * sc.c / λ / sc.e)
+def _vtd(U, d, A, T, W):
+    J = 4 * sc.epsilon_0 / 9 * sqrt(2 * sc.e / sc.m_e) * max(U, 0) ** 1.5 / d**2
+    R = 4 * pi * sc.m_e * sc.k**2 * sc.e / sc.h**3 * T * T * exp(-W / sc.k / T)
+    return dict(I_s=A * R, I=A * min(J, R))
+
+
+S["vt.diode/0"] = _vtd
+
+
+def _vtt(U_g, U_a, μ, K, R_a):
+    f = lambda g: K * 1e-6 * max(0, μ * g + U_a) ** 1.5
+    h = 1e-5
+    gm = (f(U_g + h) - f(U_g - h)) / 2 / h
+    gp = K * 1e-6 * (max(0, μ * U_g + U_a + h) ** 1.5 - max(0, μ * U_g + U_a - h) ** 1.5) / 2 / h
+    return dict(I=f(U_g), S=gm, k=gm / (gp + 1 / R_a))
+
+
+S["vt.triode/0"] = _vtt
+S["vt.tetrode/0"] = lambda U_1, U_2, U_a, μ, K: dict(I_k=K * 1e-6 * max(0, μ * U_1 + U_2) ** 1.5)
+S["vt.pentode/0"] = S["vt.tetrode/0"]
+S["vt.photocell/0"] = lambda P, λ, W, η: dict(E=sc.h * sc.c / λ, λ_m=sc.h * sc.c / W, I=0 if sc.h * sc.c / λ < W else η * P / (sc.h * sc.c / λ) * sc.e)
+S["vt.pmt/0"] = lambda U, N, a, k, q, n: (lambda g: dict(δ=g ** (1 / N), G=g, I=q * n * g * sc.e))(np.prod([a * (U / (N + 1)) ** k] * int(N)))
+
+
+S["vt.crt/0"] = lambda U, U_d, l, d, L: (lambda v: (lambda ay: dict(v=v, y=ay * (l / v) ** 2 / 2 + ay * l / v * L / v))(sc.e * U_d / d / sc.m_e))(sqrt(2 * sc.e * U / sc.m_e))
+S["vt.xray/0"] = lambda U, I, Z: dict(E_m=sc.e * U, λ_m=sc.h * sc.c / sc.e / U, P=U * I)
+S["vt.magnetron/0"] = lambda U, B, a, b: (lambda Bc: dict(B_c=Bc, k=B / Bc, f_c=sc.e * B / sc.m_e / 2 / pi))(optimize.brentq(lambda x: sc.e * x / 2 / sc.m_e * (b * b - a * a) / b - sqrt(2 * sc.e * U / sc.m_e), 0, 100, xtol=1e-14))
+S["vt.klystron/0"] = lambda U, U_r, L, n: (lambda v, a: dict(v=v, t=2 * v / a, f=(n + 0.75) * a / 2 / v))(sqrt(2 * sc.e * U / sc.m_e), sc.e * (U + U_r) / L / sc.m_e)
+S["vt.mercuryarc/0"] = lambda U, U_B, R: (lambda d: dict(U_d=d, I=d / R, P=U_B * d / R))(integrate.quad(lambda x: sqrt(2) * U * sin(x) - U_B, 0, pi)[0] / pi)
+S["vt.gasreg/0"] = lambda U, U_s, U_m, R, R_L: dict(U_0=U / (1 + R / R_L), I_L=U_m / R_L, I=U / R - U_m * (1 / R + 1 / R_L))
+S["vt.neon/0"] = lambda U, U_1, U_2, R, C: dict(T=integrate.quad(lambda u: R * C / (U - u), U_2, U_1)[0] if U > U_1 else 0, W=integrate.quad(lambda u: C * u, U_2, U_1)[0])
+S["vt.vfd/0"] = lambda N, f, b, I, U: dict(D=(1 - b) / N, t=(1 - b) / N / f, P=U * I * (1 - b))
+S["vt.nixie/0"] = lambda n, U, U_m, I: dict(R=(U - U_m) / I, P=I * (U - U_m), P_L=U_m * I)
+S["vt.numitron/0"] = lambda n, U, R, A, ε: dict(I=U / R, P=U * U / R, T=optimize.brentq(lambda T: ε * sc.sigma * A * T**4 - U * U / R, 1, 2e4))
+S["vt.dekatron/0"] = lambda f, k: dict(f_o=f / 10, N=int("9" * int(k)), T=10**k / f)
+S["vt.plasma/0"] = lambda n, f, m: dict(k=sum((int(n) >> i & 1) * 2**i for i in range(8)) / 255, N=n * m * f)
+S["vt.microled/0"] = lambda N, I, d, a: dict(I_p=I * N / d, j=I * N / d / a / a, I_a=I / d)
+S["vt.flipdisc/0"] = lambda U, R, t, n, T: dict(W=(U / R) ** 2 * R * t, P=n * U * U / R * t / T)
+S["ps.fuelcell/0"] = lambda i, A, j, r, L, S, n: (lambda U: dict(U=U, P=n * U * i * S, η=U / 1.48, m=n * i * S / (2 * sc.physical_constants["Faraday constant"][0]) * 2.016e-3))(1.2 - A * (log(i) - log(j)) - i * r + 0.05 * log1p(-i / L))
+S["ps.teg/0"] = lambda α, T_h, T_c, r, R, K: (lambda I: dict(I=I, P=I * I * R, Q=I * I * (R + r / 2) + α * T_c * I + K * (T_h - T_c), η=I * I * R / (α * T_h * I + K * (T_h - T_c) - I * I * r / 2)))(α * (T_h - T_c) / (r + R))
+S["ps.vandegraaff/0"] = lambda r, σ, b, v, R: dict(C=r / 8.9875517923e9, I=σ * b * v, U_m=3e6 * r, U_R=σ * b * v * R, τ=R * r / 8.9875517923e9)
+S["ps.polyfuse/0"] = lambda I_h, T_a, T_t, U, P_d: dict(I_1=I_h * sqrt((T_t - T_a) / (T_t - 293)), I_L=P_d / U, R=U / (P_d / U))
+S["ps.sparkgap/0"] = lambda d, p, γ: (lambda U: dict(U_b=U, E=U / d))(273.8 * p * d / log(11.25 * p * d / log(1 + 1 / γ)))
+S["ps.arrester/0"] = lambda U_0, α, I_p, t: (lambda U: dict(U_p=U, k=U / U_0, W=U * I_p * t, I_w=1e-3 * 10 ** (α * log10(0.7))))(U_0 * 10 ** (log10(I_p / 1e-3) / α))
+S["ps.afci/0"] = lambda U_d, U, q, f: dict(θ=optimize.brentq(lambda x: sqrt(2) * U * sin(x) - U_d, 0, pi / 2), N=2 * f * 0.5 * q)
+
+
+def _rec(t_f, t_1, d_1, d_2):
+    s = [0, t_1 + d_1, t_1 + d_1 + t_1 + d_2]
+    n = 1 if t_f <= t_1 else next((i + 1 for i in (1, 2) if t_f <= s[i]), 0)
+    return dict(T_2=s[1], T_3=s[2], n=n)
+
+
+S["ps.recloser/0"] = _rec
+S["ps.netprotector/0"] = lambda U_1, U_2, δ, X, P_s: (lambda s_: dict(P=s_.real, Q=s_.imag, k=-s_.real / P_s))(U_1 * np.exp(1j * δ) * np.conj((U_1 * np.exp(1j * δ) - U_2) / (1j * X)))
+S["ps.rotary/0"] = lambda n, U, R: dict(U_o=U * 10.0**-n, R_n=R * 10.0**-n, I=U / R)
 
 
 def main(src, dst):

@@ -254,7 +254,13 @@ const catColors = <Cat, Color>{
   Cat.mechanics: C.orange, Cat.em: C.blue, Cat.thermo: C.red, Cat.fluids: Color(0xFF38BDF8), Cat.waves: C.teal, //
   Cat.optics: C.yellow, Cat.quantum: C.violet, Cat.nuclear: C.green, Cat.relativity: C.pink, Cat.advanced: Color(0xFF94A3FF),
   Cat.dcCircuits: C.orange, Cat.acCircuits: C.teal, Cat.machines: C.green, Cat.analog: C.violet, Cat.power: C.red, Cat.meters: C.yellow,
-  Cat.passive: C.orange, Cat.semi: C.green, Cat.supply: C.red, Cat.electromech: C.teal, Cat.sensors: C.blue,
+  Cat.passive: C.orange,
+  Cat.semi: C.green,
+  Cat.supply: C.red,
+  Cat.electromech: C.teal,
+  Cat.sensors: C.blue,
+  Cat.tubes: C.yellow,
+  Cat.wiring: C.violet,
   Cat.gates: C.green, Cat.sequential: C.blue, Cat.combinational: C.violet, Cat.telecom: C.teal, Cat.links: C.orange, Cat.coding: C.violet,
 };
 

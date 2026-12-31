@@ -48,6 +48,8 @@ enum Cat {
   supply(Section.components, Tx('Захранващи и защитни', 'Supply and protection')),
   electromech(Section.components, Tx('Електромеханични', 'Electromechanical')),
   sensors(Section.components, Tx('Сензори и преобразуватели', 'Sensors and transducers')),
+  tubes(Section.components, Tx('Електронни лампи и дисплеи', 'Electron tubes and displays')),
+  wiring(Section.components, Tx('Съединители и кабели', 'Connectors and cables')),
   gates(Section.digital, Tx('Логически елементи', 'Logic gates')),
   sequential(Section.digital, Tx('Тригери, броячи и регистри', 'Flip-flops, counters and registers')),
   combinational(Section.digital, Tx('Комбинационни схеми', 'Combinational circuits')),

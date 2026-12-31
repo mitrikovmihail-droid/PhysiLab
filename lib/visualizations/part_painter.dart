@@ -277,6 +277,22 @@ class PartPainter {
         c.drawCircle(Offset(.79 * math.cos(theta), .79 * math.sin(theta)), .14, Paint()..color = color);
       case 'motor':
         _motor();
+      case 'vcvs' || 'vccs':
+        _poly([2, -1.2, 3, 0, 2, 1.2, 1, 0], close: true);
+        _l(2, -2, 2, -1.2);
+        _l(2, 1.2, 2, 2);
+        for (final y in const [-2.0, 2.0]) {
+          _l(-3, y, -2, y);
+          c.drawCircle(Offset(-1.85, y), .15, Paint()..color = color);
+          _txt(y < 0 ? '+' : '−', Offset(-1.2, y), .8);
+        }
+        if (s.type.id == 'vcvs') {
+          _txt('+', const Offset(2, -.5), .7);
+          _txt('−', const Offset(2, .45), .7);
+        } else {
+          _l(2, .7, 2, -.6);
+          _poly([1.7, -.25, 2, -.7, 2.3, -.25]);
+        }
       case 'opamp' || 'comparator':
         _opamp();
       case 'logicIO':

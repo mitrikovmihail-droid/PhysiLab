@@ -191,6 +191,8 @@ class CircuitPainter extends CustomPainter {
       'vdc' || 'battery' || 'pulse' => fq(v['U']!, 'V', 3),
       'vac' => '${fq(v['U']!, 'V', 3)} RMS, ${fq(v['f']!, 'Hz', 3)}',
       'idc' => fq(v['I']!, 'A', 3),
+      'vcvs' => 'k = ${fmt(v['k']!, 3)}',
+      'vccs' => 'g = ${fq(v['k']!, 'S', 3)}',
       'zener' || 'tvs' => fq(v['Uz']!, 'V', 3),
       'fuse' || 'breaker' => fq(v['In']!, 'A', 3),
       'npn' || 'pnp' => 'β = ${fmt(v['β']!, 3)}',

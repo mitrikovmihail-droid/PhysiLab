@@ -235,6 +235,16 @@ const _opPins = [
 const _opPaths = [
   InnerPath(2, [(0, 0), (3, 0)], out: true),
 ];
+const _ctlPins = [
+  PinDef('C+', GP(-3, -2), Tx('управляващ вход +', 'control input +')),
+  PinDef('C−', GP(-3, 2), Tx('управляващ вход −', 'control input −')),
+  PinDef('O+', GP(2, -2), Tx('изход +', 'output +')),
+  PinDef('O−', GP(2, 2), Tx('изход −', 'output −')),
+];
+const _ctlPaths = [
+  InnerPath(3, [(2, 2), (2, -2)], out: true),
+];
+const _ctlBody = [GP(-3, -2), GP(3, 2)];
 const _opBody = [GP(-3, -2), GP(3, 2)];
 const _scrPins = [
   PinDef('A', GP(-2, 0), Tx('анод', 'anode')),
@@ -1053,6 +1063,34 @@ class PartLib {
       extras: _spkX,
     ),
     // ── Аналогови ──
+    const PartType(
+      id: 'vcvs',
+      prefix: 'E',
+      name: Tx('Управляем източник на напрежение', 'Voltage-controlled voltage source'),
+      group: PartGroup.analog,
+      model: ControlledSource(true),
+      color: 0xFF55EFC4,
+      params: [PSpec('k', Tx('коефициент k', 'gain k'), '', 2, -1000, 1000)],
+      pins: _ctlPins,
+      body: _ctlBody,
+      paths: _ctlPaths,
+      source: true,
+      isLoad: false,
+    ),
+    const PartType(
+      id: 'vccs',
+      prefix: 'G',
+      name: Tx('Управляем източник на ток', 'Voltage-controlled current source'),
+      group: PartGroup.analog,
+      model: ControlledSource(false),
+      color: 0xFFFAB1A0,
+      params: [PSpec('k', Tx('стръмност g', 'transconductance g'), 'mS', 1, -1000, 1000, scale: 1e-3)],
+      pins: _ctlPins,
+      body: _ctlBody,
+      paths: _ctlPaths,
+      source: true,
+      isLoad: false,
+    ),
     const PartType(
       id: 'opamp',
       prefix: 'DA',

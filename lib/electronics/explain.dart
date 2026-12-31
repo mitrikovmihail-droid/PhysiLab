@@ -736,6 +736,18 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
           note: Tx('Обратното ЕДН kω расте с оборотите и ограничава тока.', 'The back EMF kω grows with speed and limits the current.'),
         ),
       ];
+    case 'vcvs' || 'vccs':
+      final e = s.type.id == 'vcvs';
+      return [
+        CalcStep(
+          Tx('$id: зависим източник', '$id: dependent source'),
+          formula: e ? 'U_o = k U_c' : 'I_o = g U_c',
+          vars: {'U_c': s.v[0] - s.v[1], if (e) 'k': s.p['k']! else 'g': s.p['k']!},
+          unit: e ? 'V' : 'A',
+          focus: f,
+          note: const Tx('Идеален източник: входът не консумира ток.', 'Ideal source: the input draws no current.'),
+        ),
+      ];
     case 'opamp':
       return [
         CalcStep(

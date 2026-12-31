@@ -235,44 +235,44 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 234	P	Компоненти	FinFET	IMPLEMENTED_VERIFIED	sd.finfet	lib/catalog/v31_parts1.dart	yes	no	no	Геометрична оценка	
 235	U	Компоненти	Процепен оптичен ключ	IMPLEMENTED_VERIFIED	sn.slot	lib/catalog/v31_parts1.dart	yes	no	no		
 236	U	Компоненти	Инфрачервен и UV светодиод	IMPLEMENTED_VERIFIED	sd.irled	lib/catalog/v31_parts1.dart	yes	no	no		
-237	P	Компоненти	Вакуумен диод	NOT_STARTED			todo	todo	todo		
-238	P	Компоненти	Вакуумен триод	NOT_STARTED			todo	todo	todo		
-239	P	Компоненти	Тетрод	NOT_STARTED			todo	todo	todo		
-240	P	Компоненти	Пентод	NOT_STARTED			todo	todo	todo		
-241	P	Компоненти	Фотоклетка (вакуумна)	NOT_STARTED			todo	todo	todo		
-242	U	Компоненти	Фотоумножител	NOT_STARTED			todo	todo	todo		
-243	P	Компоненти	Електроннолъчева тръба	NOT_STARTED			todo	todo	todo		
-244	P	Компоненти	Рентгенова тръба	NOT_STARTED			todo	todo	todo		
-245	P	Компоненти	Магнетрон	NOT_STARTED			todo	todo	todo		
-246	P	Компоненти	Отражателен клистрон	NOT_STARTED			todo	todo	todo		
-247	P	Компоненти	Живачен изправител	NOT_STARTED			todo	todo	todo		
-248	U	Компоненти	Газоразряден стабилитрон	NOT_STARTED			todo	todo	todo		
-249	P	Компоненти	Магическо око	NOT_STARTED			todo	todo	todo		
-250	C	Компоненти	Неонова лампа	NOT_STARTED			todo	todo	todo		
-251	P	Компоненти	Вакуумен флуоресцентен дисплей (VFD)	NOT_STARTED			todo	todo	todo		
-252	P	Компоненти	Nixie лампа	NOT_STARTED			todo	todo	todo		
-253	P	Компоненти	Numitron	NOT_STARTED			todo	todo	todo		
-254	P	Компоненти	Dekatron	NOT_STARTED			todo	todo	todo		
-255	P	Компоненти	Плазмен дисплей	NOT_STARTED			todo	todo	todo		
-256	U	Компоненти	Micro-LED дисплей	NOT_STARTED			todo	todo	todo		
-257	U	Компоненти	Дисплей с обръщащи се плочки	NOT_STARTED			todo	todo	todo		
-258	P	Компоненти	Горивен елемент	NOT_STARTED			todo	todo	todo		
-259	U	Компоненти	Термоелектричен генератор	NOT_STARTED			todo	todo	todo		
-260	P	Компоненти	Генератор на Ван де Грааф	NOT_STARTED			todo	todo	todo		
-261	OK	Компоненти	Управляем източник на напрежение	NOT_STARTED			todo	todo	todo		
-262	OK	Компоненти	Управляем източник на ток	NOT_STARTED			todo	todo	todo		
-263	P	Компоненти	Самовъзстановяващ се предпазител (PTC)	NOT_STARTED			todo	todo	todo		
-264	P	Компоненти	Искрова междина	NOT_STARTED			todo	todo	todo		
-265	P	Компоненти	Вентилен отвод	NOT_STARTED			todo	todo	todo		
-266	P	Компоненти	Защита от електрическа дъга (AFCI)	NOT_STARTED			todo	todo	todo		
-267	P	Компоненти	Защитен тиристор	NOT_STARTED			todo	todo	todo		
-268	U	Компоненти	Разединител	NOT_STARTED			todo	todo	todo		
-269	P	Компоненти	Автоматично повторно включване	NOT_STARTED			todo	todo	todo		
-270	P	Компоненти	Мрежов протектор	NOT_STARTED			todo	todo	todo		
-271	U	Компоненти	Двуполюсен ключ (DPST)	NOT_STARTED			todo	todo	todo		
-272	U	Компоненти	Двуполюсен превключвател (DPDT)	NOT_STARTED			todo	todo	todo		
-273	P	Компоненти	Въртящ превключвател	NOT_STARTED			todo	todo	todo		
-274	U	Компоненти	Плъзгащ ключ	NOT_STARTED			todo	todo	todo		
+237	P	Компоненти	Вакуумен диод	IMPLEMENTED_VERIFIED	vt.diode	lib/catalog/v31_parts2.dart	yes	no	no		
+238	P	Компоненти	Вакуумен триод	IMPLEMENTED_VERIFIED	vt.triode	lib/catalog/v31_parts2.dart	yes	no	no		
+239	P	Компоненти	Тетрод	IMPLEMENTED_VERIFIED	vt.tetrode	lib/catalog/v31_parts2.dart	yes	no	no	Качествена форма на динатронното прегъване	
+240	P	Компоненти	Пентод	IMPLEMENTED_VERIFIED	vt.pentode	lib/catalog/v31_parts2.dart	yes	no	no	Качествено разпределение на тока	
+241	P	Компоненти	Фотоклетка (вакуумна)	IMPLEMENTED_VERIFIED	vt.photocell	lib/catalog/v31_parts2.dart	yes	no	no		
+242	U	Компоненти	Фотоумножител	IMPLEMENTED_VERIFIED	vt.pmt	lib/catalog/v31_parts2.dart	yes	no	no	Еднакво умножение на динодите	
+243	P	Компоненти	Електроннолъчева тръба	IMPLEMENTED_VERIFIED	vt.crt	lib/catalog/v31_parts2.dart	yes	no	no		
+244	P	Компоненти	Рентгенова тръба	IMPLEMENTED_VERIFIED	vt.xray	lib/catalog/v31_parts2.dart	yes	no	no	Качествен спектър	
+245	P	Компоненти	Магнетрон	IMPLEMENTED_VERIFIED	vt.magnetron	lib/catalog/v31_parts2.dart	yes	no	no	Концептуален модел	
+246	P	Компоненти	Отражателен клистрон	IMPLEMENTED_VERIFIED	vt.klystron	lib/catalog/v31_parts2.dart	yes	no	no	Опростена учебна сцена	
+247	P	Компоненти	Живачен изправител	IMPLEMENTED_VERIFIED	vt.mercuryarc	lib/catalog/v31_parts2.dart	yes	no	no		
+248	U	Компоненти	Газоразряден стабилитрон	IMPLEMENTED_VERIFIED	vt.gasreg	lib/catalog/v31_parts2.dart	yes	no	no		
+249	P	Компоненти	Магическо око	IMPLEMENTED_VERIFIED	vt.magiceye	lib/catalog/v31_parts2.dart	yes	no	no	Линейно приближение	
+250	C	Компоненти	Неонова лампа	IMPLEMENTED_VERIFIED	vt.neon	lib/catalog/v31_parts2.dart	yes	no	no	90 V е показано само като пример	
+251	P	Компоненти	Вакуумен флуоресцентен дисплей (VFD)	IMPLEMENTED_VERIFIED	vt.vfd	lib/catalog/v31_parts2.dart	yes	no	no		
+252	P	Компоненти	Nixie лампа	IMPLEMENTED_VERIFIED	vt.nixie	lib/catalog/v31_parts2.dart	yes	no	no		
+253	P	Компоненти	Numitron	IMPLEMENTED_VERIFIED	vt.numitron	lib/catalog/v31_parts2.dart	yes	no	no		
+254	P	Компоненти	Dekatron	IMPLEMENTED_VERIFIED	vt.dekatron	lib/catalog/v31_parts2.dart	yes	no	no		
+255	P	Компоненти	Плазмен дисплей	IMPLEMENTED_VERIFIED	vt.plasma	lib/catalog/v31_parts2.dart	yes	no	no	Концептуално адресиране	
+256	U	Компоненти	Micro-LED дисплей	IMPLEMENTED_VERIFIED	vt.microled	lib/catalog/v31_parts2.dart	yes	no	no		
+257	U	Компоненти	Дисплей с обръщащи се плочки	IMPLEMENTED_VERIFIED	vt.flipdisc	lib/catalog/v31_parts2.dart	yes	no	no		
+258	P	Компоненти	Горивен елемент	IMPLEMENTED_VERIFIED	ps.fuelcell	lib/catalog/v31_parts2.dart	yes	no	no		
+259	U	Компоненти	Термоелектричен генератор	IMPLEMENTED_VERIFIED	ps.teg	lib/catalog/v31_parts2.dart	yes	no	no		
+260	P	Компоненти	Генератор на Ван де Грааф	IMPLEMENTED_VERIFIED	ps.vandegraaff	lib/catalog/v31_parts2.dart	yes	no	no	Само виртуална сцена	
+261	OK	Компоненти	Управляем източник на напрежение	IMPLEMENTED_VERIFIED	ps.vcvs	lib/catalog/v31_parts2.dart	no	yes	no	Нов компонент vcvs в лабораторията	
+262	OK	Компоненти	Управляем източник на ток	IMPLEMENTED_VERIFIED	ps.vccs	lib/catalog/v31_parts2.dart	no	yes	no	Нов компонент vccs в лабораторията	
+263	P	Компоненти	Самовъзстановяващ се предпазител (PTC)	IMPLEMENTED_VERIFIED	ps.polyfuse	lib/catalog/v31_parts2.dart	yes	no	no	Статичен модел на прага	
+264	P	Компоненти	Искрова междина	IMPLEMENTED_VERIFIED	ps.sparkgap	lib/catalog/v31_parts2.dart	yes	no	no		
+265	P	Компоненти	Вентилен отвод	IMPLEMENTED_VERIFIED	ps.arrester	lib/catalog/v31_parts2.dart	yes	no	no		
+266	P	Компоненти	Защита от електрическа дъга (AFCI)	IMPLEMENTED_VERIFIED	ps.afci	lib/catalog/v31_parts2.dart	yes	no	no	Опростено правило за 8 полувълни	
+267	P	Компоненти	Защитен тиристор	IMPLEMENTED_VERIFIED	ps.sidactor	lib/catalog/v31_parts2.dart	no	yes	no	Еквивалентна схема	
+268	U	Компоненти	Разединител	IMPLEMENTED_VERIFIED	ps.disconnector	lib/catalog/v31_parts2.dart	no	yes	no		
+269	P	Компоненти	Автоматично повторно включване	IMPLEMENTED_VERIFIED	ps.recloser	lib/catalog/v31_parts2.dart	yes	no	no	Примерни времена	
+270	P	Компоненти	Мрежов протектор	IMPLEMENTED_VERIFIED	ps.netprotector	lib/catalog/v31_parts2.dart	yes	no	no	Опростена логика	
+271	U	Компоненти	Двуполюсен ключ (DPST)	IMPLEMENTED_VERIFIED	ps.dpst	lib/catalog/v31_parts2.dart	no	yes	no		
+272	U	Компоненти	Двуполюсен превключвател (DPDT)	IMPLEMENTED_VERIFIED	ps.dpdt	lib/catalog/v31_parts2.dart	no	yes	no		
+273	P	Компоненти	Въртящ превключвател	IMPLEMENTED_VERIFIED	ps.rotary	lib/catalog/v31_parts2.dart	yes	no	no		
+274	U	Компоненти	Плъзгащ ключ	IMPLEMENTED_VERIFIED	ps.slide	lib/catalog/v31_parts2.dart	no	yes	no		
 275	U	Компоненти	DIP ключ	NOT_STARTED			todo	todo	todo		
 276	U	Компоненти	Клавиатура 4×4	NOT_STARTED			todo	todo	todo		
 277	U	Компоненти	Краен изключвател	NOT_STARTED			todo	todo	todo		
