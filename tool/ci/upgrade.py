@@ -89,8 +89,13 @@ def stop():
 
 def package():
     d = adb("shell", "dumpsys", "package", APP)
-    return {k: re.search(rf"{k}=(.*?)(?: minSdk| targetSdk|\s*$)", d, re.M).group(1).strip()
-            for k in ("versionCode", "versionName", "userId", "firstInstallTime", "lastUpdateTime")}
+    info = {"uid": adb("shell", "stat", "-c", "%u", f"/data/data/{APP}").strip()}
+    for k in ("versionCode", "versionName", "firstInstallTime", "lastUpdateTime"):
+        m = re.search(rf"\b{k}=(.*?)(?: minSdk.*)?\s*$", d, re.M)
+        if not m:
+            sys.exit(f"dumpsys package не съдържа {k}:\n{d}")
+        info[k] = m.group(1)
+    return info
 
 
 def prefs():
@@ -137,7 +142,7 @@ def main(old, new):
     after = package()
     print("Нова версия:", after)
     assert int(after["versionCode"]) > int(before["versionCode"]), "versionCode не е по-голям"
-    assert (after["userId"], after["firstInstallTime"]) == (before["userId"], before["firstInstallTime"]), "Приложението е преинсталирано"
+    assert (after["uid"], after["firstInstallTime"]) == (before["uid"], before["firstInstallTime"]), "Приложението е преинсталирано"
     assert after["lastUpdateTime"] != before["lastUpdateTime"], "Няма обновяване"
     assert prefs() == saved, "Записите са променени при обновяването"
 
