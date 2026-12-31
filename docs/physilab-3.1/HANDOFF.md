@@ -55,7 +55,17 @@ flutter test tool/docs.dart
 python3 tool/matrix.py
 ```
 
-Последно изпълнение: виж `PROGRESS.md`.
+Последно пълно изпълнение, върху кода на `8cd4443`: **4275 теста, 0 неуспешни**.
+
+| Папка | Тестове | | Папка | Тестове |
+|---|---:|---|---|---:|
+| catalog | 1854 | | digital | 85 |
+| ui | 1193 | | core | 23 |
+| solver | 484 | | calculator | 22 |
+| robustness | 383 | | simulation | 16 |
+| laboratory | 195 | | visual, docs, архив, запис, скорост | 20 |
+
+`flutter analyze`: без забележки. `flutter build apk --debug`: компилира се, включително кодът за сензорите; файлът не е за разпространение. Подписана компилация за 3.1.0 не е правена.
 
 ## Към release
 
