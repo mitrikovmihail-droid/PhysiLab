@@ -13,7 +13,8 @@ if ! LC_ALL=C keytool -certreq -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env
 fi
 grep -E "Subject Public Key Algorithm|Valid from" <<< "$cert"
 sha=$(sed -n 's/.*SHA256: *//p' <<< "$cert" | head -1 | tr -d ':' | tr 'A-F' 'a-f')
-pin=$(cat "$pin_file" 2>/dev/null | tr -d "[:space:]")
+pin=
+if [[ -f "$pin_file" ]]; then pin=$(tr -d "[:space:]" < "$pin_file"); fi
 if [[ "$sha" != "$pin" ]]; then
   echo "::error title=Друг сертификат::SHA-256 на ключа е $sha, а в $pin_file е записан „$pin“. С друг ключ обновяването е невъзможно."
   exit 1
