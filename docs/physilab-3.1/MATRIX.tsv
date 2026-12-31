@@ -97,19 +97,19 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 096	U	Закони	Фундаментални взаимодействия	IMPLEMENTED_VERIFIED	nu.forces	lib/catalog/v31_quantum.dart	yes	no	no	обхватът е оценка	
 097	U	Закони	Диаграми на Файнман	IMPLEMENTED_VERIFIED	qu.feynman	lib/catalog/v31_quantum.dart	yes	no	no	КЕД, най-нисък ред	
 098	U	Закони	Неутринни осцилации в материя	IMPLEMENTED_VERIFIED	qu.neutrino	lib/catalog/v31_quantum.dart	yes	no	no	две неутрино, постоянна плътност	
-099	U	Закони	Гравитомагнитно поле на въртящо се тяло	NOT_STARTED			todo	todo	todo		
-100	U	Закони	Звездни величини	NOT_STARTED			todo	todo	todo		
-101	U	Закони	Космологични разстояния	NOT_STARTED			todo	todo	todo		
-102	U	Закони	Цветни индекси на звездите	NOT_STARTED			todo	todo	todo		
-103	U	Закони	Граница на Чандрасекар	NOT_STARTED			todo	todo	todo		
-104	C	Закони	Правило на Тициус–Боде	NOT_STARTED			todo	todo	todo		
-105	U	Закони	Уравнение на Саха	NOT_STARTED			todo	todo	todo		
-106	C	Закони	Уравнение на Дрейк	NOT_STARTED			todo	todo	todo		
-107	U	Закони	Паралакс	NOT_STARTED			todo	todo	todo		
-108	U	Закони	Опит на Майкелсън–Морли	NOT_STARTED			todo	todo	todo		
+099	U	Закони	Гравитомагнитно поле на въртящо се тяло	IMPLEMENTED_VERIFIED	re.framedrag	lib/catalog/v31_astro.dart	yes	no	no	слабо поле	
+100	U	Закони	Звездни величини	IMPLEMENTED_VERIFIED	re.magnitude	lib/catalog/v31_astro.dart	yes	no	no		
+101	U	Закони	Космологични разстояния	IMPLEMENTED_VERIFIED	re.distances	lib/catalog/v31_astro.dart	yes	no	no	плоска Вселена; калкулаторът покрива D_L и D_A	
+102	U	Закони	Цветни индекси на звездите	IMPLEMENTED_VERIFIED	re.colour	lib/catalog/v31_astro.dart	yes	no	no	емпирична калибровка	
+103	U	Закони	Граница на Чандрасекар	IMPLEMENTED_VERIFIED	re.chandrasekhar	lib/catalog/v31_astro.dart	yes	no	no		
+104	C	Закони	Правило на Тициус–Боде	IMPLEMENTED_VERIFIED	re.titius	lib/catalog/v31_astro.dart	yes	no	no	историческо правило, не закон	
+105	U	Закони	Уравнение на Саха	IMPLEMENTED_VERIFIED	re.saha	lib/catalog/v31_astro.dart	yes	no	no		
+106	C	Закони	Уравнение на Дрейк	IMPLEMENTED_VERIFIED	re.drake	lib/catalog/v31_astro.dart	yes	no	no	вероятностна оценка	
+107	U	Закони	Паралакс	IMPLEMENTED_VERIFIED	re.parallax	lib/catalog/v31_astro.dart	yes	no	no		
+108	U	Закони	Опит на Майкелсън–Морли	IMPLEMENTED_VERIFIED	re.michelsonmorley	lib/catalog/v31_astro.dart	yes	no	yes		
 109	U	Закони	Релативистки поправки в GPS	ALREADY_EXISTS_VERIFIED	re.general	lib/catalog/relativity.dart	yes	no	no	движение и гравитация, общо за денонощие	
-110	U	Закони	Уравнение на Власов	NOT_STARTED			todo	todo	todo		
-111	U	Закони	Полярно сияние	NOT_STARTED			todo	todo	todo		
+110	U	Закони	Уравнение на Власов	IMPLEMENTED_VERIFIED	re.vlasov	lib/catalog/v31_astro.dart	yes	no	no	1D, 400 частици, качествена картина	
+111	U	Закони	Полярно сияние	IMPLEMENTED_VERIFIED	re.aurora	lib/catalog/v31_astro.dart	yes	no	no		
 112	U	Електротехника	Метод на клоновите токове	NOT_STARTED			todo	todo	todo		
 113	U	Електротехника	Свързване на кондензатори	NOT_STARTED			todo	todo	todo		
 114	U	Електротехника	Свързване на бобини	NOT_STARTED			todo	todo	todo		

@@ -34,7 +34,7 @@ const experiments = <(Tx, List<Experiment>)>[
   ),
   (
     Tx('Съвременна физика', 'Modern physics'),
-    [Experiment('qu.photo'), Experiment('qu.franckhertz'), Experiment('qu.davisson'), Experiment('nu.decay')],
+    [Experiment('qu.photo'), Experiment('qu.franckhertz'), Experiment('qu.davisson'), Experiment('nu.decay'), Experiment('re.michelsonmorley')],
   ),
 ];
 

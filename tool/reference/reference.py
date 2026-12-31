@@ -935,6 +935,50 @@ def _msw(D, θ, E, ρ, L):
 
 S["qu.neutrino/0"] = _msw
 
+# ───────────── PhysiLab 3.1 · астрофизика ─────────────
+S["re.framedrag/0"] = lambda J, r: dict(φ=G * J / (2 * c * c * r**3) * 365.25 * 86400 * 180 / pi * 3600 * 1000)
+S["re.magnitude/0"] = lambda M, d, A: dict(m=M + A - 2.5 * log10((10 / d) ** 2), k=(100 ** (1 / 5)) ** (6 - (M + A - 2.5 * log10((10 / d) ** 2))))
+S["re.distances/0"] = lambda z, H_0, Ω_m: (lambda x: dict(D_C=x, D_L=x * (1 + z), D_A=x / (1 + z)))(c / H_0 * quad(lambda x: 1 / sqrt(Ω_m * (1 + x) ** 3 + 1 - Ω_m), 0, z))
+S["re.colour/0"] = lambda B, V, E: dict(T=4600 * (1 / (.92 * (B - V - E) + 1.7) + 1 / (.92 * (B - V - E) + .62)))
+def _lane(n):
+    ev = lambda t, y: y[0]
+    ev.terminal = True
+    s = integrate.solve_ivp(lambda x, y: [y[1], -max(y[0], 0) ** n - 2 * y[1] / x], (1e-6, 20), [1, -1e-6 / 3], events=ev, rtol=1e-11, atol=1e-13)
+    return s.t[-1], -s.t[-1] ** 2 * s.y[1, -1]
+
+
+_L3, _L15 = _lane(3), _lane(1.5)
+def _wd(μ, M):
+    mu = μ * u
+    K1 = (3 * pi**2) ** (2 / 3) * hb**2 / (5 * me) / mu ** (5 / 3)
+    x, w = _L15
+    R = K1 * 2.5 / (4 * pi * G) * (4 * pi) ** (2 / 3) * x ** (5 / 3 - 1 + 1 / 3) * w ** (1 / 3) / M ** (1 / 3) if False else None
+    rc = lambda R: M * x**3 / (4 * pi * R**3 * w)
+    f = lambda lR: sqrt(2.5 * K1 / (4 * pi * G) * rc(exp(lR)) ** (-1 / 3)) * x / exp(lR) - 1
+    return dict(M_C=_L3[1] * sqrt(3 * pi) / 2 * (hb * c / G) ** 1.5 / mu**2, R=exp(optimize.brentq(f, log(1e4), log(1e10), xtol=1e-13)))
+
+
+S["re.chandrasekhar/0"] = _wd
+S["re.titius/0"] = lambda n: dict(a=(4 + 3 * (1 << int(n))) / 10)
+S["re.saha/0"] = lambda T, n, χ: (lambda K: dict(x=optimize.brentq(lambda x: x * x - K * (1 - x), 0, 1, xtol=1e-18, rtol=1e-13)))((2 * pi * me * kB * T / h**2) ** 1.5 * exp(-χ / (kB * T)) / n)
+S["re.drake/0"] = lambda R, f_p, n_e, f_l, f_i, f_c, L: dict(N=float(np.prod([R, f_p, n_e, f_l, f_i, f_c, L])))
+S["re.parallax/0"] = lambda p: dict(d=1 / p, d_m=sc.au / tan(p * sc.arcsec), d_y=sc.au / tan(p * sc.arcsec) / sc.light_year)
+def _mm(L, v, λ, u):
+    from fractions import Fraction as F
+    b2 = (v / c) ** 2
+    t = 2 * L * (-expm1(.5 * log1p(-b2))) / (1 - b2)
+    return dict(ΔN=2 * t / λ) if v < 5e4 else dict(v_m=c * sqrt(u * λ / (2 * L)))
+
+
+S["re.michelsonmorley/0"] = _mm
+def _two(n, v, K):
+    w = np.roots([1, 0, -(2 * K * K + 1), 0, K**4 - K * K])
+    return dict(ω_p=sqrt(n * qe**2 / (e0 * me)), D=min((x * x).real for x in w))
+
+
+S["re.vlasov/0"] = _two
+S["re.aurora/0"] = lambda E, B, ε: (lambda p: dict(v=p * c * c / (E + me * c * c), r_L=p / (qe * B), λ=h * c / ε))(sqrt(E * E + 2 * E * me * c * c) / c)
+
 
 def main(src, dst):
     pts = json.load(open(src))
