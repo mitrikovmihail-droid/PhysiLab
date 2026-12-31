@@ -190,7 +190,7 @@ final v31Astro = <Entry>[
         r'''
         M_C|гранична маса|limiting mass|kg|3.09797 \frac{(\frac{ħ c}{G})^{\frac{3}{2}}}{(μ · 1.66053907 · 10^{-27})^2}
         k|дял от границата|fraction of the limit||\frac{M}{M_C}
-        R|радиус (за нерелативистично приближение)|radius (non-relativistic estimate)|m|4.5122 \frac{ħ^2}{G m_e (μ · 1.66053907 · 10^{-27})^{\frac{5}{3}} M^{\frac{1}{3}}}|По-тежкото бяло джудже е по-малко. Близо до границата радиусът пада още по-бързо.|A heavier white dwarf is smaller. Near the limit the radius drops even faster.''',
+        R|радиус (за нерелативистично приближение)|radius (non-relativistic estimate)|m|4.512213 \frac{ħ^2}{G m_e (μ · 1.66053907 · 10^{-27})^{\frac{5}{3}} M^{\frac{1}{3}}}|По-тежкото бяло джудже е по-малко. Близо до границата радиусът пада още по-бързо.|A heavier white dwarf is smaller. Near the limit the radius drops even faster.''',
         x: 'M',
         y: 'R',
         draw: (s) {

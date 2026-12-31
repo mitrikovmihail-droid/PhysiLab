@@ -952,7 +952,6 @@ def _wd(μ, M):
     mu = μ * u
     K1 = (3 * pi**2) ** (2 / 3) * hb**2 / (5 * me) / mu ** (5 / 3)
     x, w = _L15
-    R = K1 * 2.5 / (4 * pi * G) * (4 * pi) ** (2 / 3) * x ** (5 / 3 - 1 + 1 / 3) * w ** (1 / 3) / M ** (1 / 3) if False else None
     rc = lambda R: M * x**3 / (4 * pi * R**3 * w)
     f = lambda lR: sqrt(2.5 * K1 / (4 * pi * G) * rc(exp(lR)) ** (-1 / 3)) * x / exp(lR) - 1
     return dict(M_C=_L3[1] * sqrt(3 * pi) / 2 * (hb * c / G) ** 1.5 / mu**2, R=exp(optimize.brentq(f, log(1e4), log(1e10), xtol=1e-13)))
@@ -1206,6 +1205,231 @@ def _rac():
 _RAC = _rac()
 S["fl.benard/0"] = lambda ΔT, d, β, ν, α, **g_: dict(R_a=g_["g"] * β * ΔT * d**3 / (ν * α), ΔT_c=round(_RAC) * ν * α / (sc.g * β * d**3), λ=round(2 * pi / 3.117, 3) * d)
 S["fl.kolmogorov/0"] = lambda u, L, ν: dict(ε=u**3 / L, η=L * (u * L / ν) ** -.75, τ=L / u * (u * L / ν) ** -.5, n=(u * L / ν) ** .75)
+
+# ───────────── PhysiLab 3.1 · квантова механика и твърдо тяло ─────────────
+Ha, a0_ = sc.value("Hartree energy"), sc.value("Bohr radius")
+def _var(s, **k):
+    b = (a0_ / s) ** 2  # атомни единици
+    E = lambda b: 1.5 * b - 2 * sqrt(2 * b / pi)
+    N = integrate.quad(lambda r: r * r * exp(-2 * b * r * r), 0, 40 / sqrt(b))[0]
+    V = -integrate.quad(lambda r: r * exp(-2 * b * r * r), 0, 40 / sqrt(b))[0] / N
+    T = .5 * integrate.quad(lambda r: r * r * (2 * b * r) ** 2 * exp(-2 * b * r * r), 0, 40 / sqrt(b))[0] / N
+    return dict(E=(T + V) * Ha, T=T * Ha, E_m=optimize.minimize_scalar(E, bounds=(.01, 3), method="bounded", options=dict(xatol=1e-10)).fun * Ha, E_0=-Ha / 2)
+
+
+S["qu.variational/0"] = _var
+S["qu.wkb/0"] = lambda φ, E: (lambda d: dict(B=2 * d * integrate.quad(lambda u: sqrt(2 * me * φ * (1 - u)) / hb, 0, 1)[0], d=d))(φ / (qe * E))
+def _he(Z):
+    z = optimize.minimize_scalar(lambda x: x * x - 2 * Z * x + .625 * x, bounds=(.5, 10), method="bounded", options=dict(xatol=1e-10))
+    return dict(E=z.fun * Ha, z=z.x, I=(-Z * Z / 2 - z.fun) * Ha)
+
+
+S["qu.helium/0"] = _he
+def _hf(Z, n):
+    from scipy.linalg import eigh
+    a = np.array([.298073, 1.242567, 5.782948, 38.474970]) * ((Z - .3125) / 1.6875) ** 2
+    p = a[:, None] + a[None, :]
+    Sm = (pi / p) ** 1.5
+    H = 3 * np.outer(a, a) * pi**1.5 / p**2.5 - 2 * pi * Z / p
+    Q = 2 * pi**2.5 / (p[:, None, :, None] * p[None, :, None, :] * np.sqrt(p[:, None, :, None] + p[None, :, None, :]))
+    C = eigh(H, Sm)[1][:, 0]
+    for _ in range(int(n)):
+        F = H + np.einsum("prqs,r,s->pq", Q, C, C)
+        C = eigh(F, Sm)[1][:, 0]
+    F = H + np.einsum("prqs,r,s->pq", Q, C, C)
+    return dict(E=(C @ H @ C + C @ F @ C) * Ha, ε=C @ F @ C * Ha)
+
+
+S["qu.hartreefock/0"] = _hf
+def _fine(n, Z):
+    a = sc.alpha
+    f = lambda j: Ha * a * a * Z**4 / n**4 * (.75 - n / (j + .5)) / 2
+    nu = 8 / 3 * a * a * c * sc.Rydberg * sc.value("proton g factor") * me / mp
+    return dict(ΔE=f(1.5) - f(.5), E_1=f(.5), ν=nu, λ=c / nu)
+
+
+S["qu.finestructure/0"] = _fine
+def _stark(E):
+    if E < 1e6: return {}
+    f = E / sc.value("atomic unit of electric field")
+    r21 = integrate.quad(lambda r: r**3 * (1 - r / 2) / sqrt(2) * r / sqrt(24) * exp(-r), 0, 80)[0] / sqrt(3)
+    w = np.linalg.eigvalsh(np.array([[0, r21 * f], [r21 * f, 0]]))
+    return dict(ΔE=w[1] * Ha, E_q=-2.25 * f * f * Ha)
+
+
+S["qu.stark/0"] = _stark
+def _rabi(Ω, δ, t):
+    from scipy.linalg import expm
+    U = expm(-1j * t / 2 * np.array([[-δ, Ω], [Ω, δ]]))
+    return dict(P=abs(U[1, 0]) ** 2, t_π=pi / Ω)
+
+
+S["qu.rabi/0"] = _rabi
+S["qu.selection/0"] = lambda n_1, l_1, n_2, l_2, d: dict(k=float(abs(l_1 - l_2) == 1 and abs(d) < 2 and l_2 < n_2), λ=h * c * (1 + me / mp) / (Ha / 2 * (1 / n_2**2 - 1 / n_1**2)))
+def _jc(N, χ, τ):
+    m = 160
+    A = np.zeros((2, m, 2, m))
+    pn = stats.poisson(N).pmf(np.arange(m))
+    P = sum(p * abs(np.exp(1j * τ * sqrt(k + 1)) + np.exp(-1j * τ * sqrt(k + 1))) ** 2 / 4 for k, p in enumerate(pn))
+    return dict(P=P, t_r=2 * pi * sqrt(N) / χ)
+
+
+S["qu.jaynescummings/0"] = _jc
+def _bo(D, a, r_0, μ, n):
+    m = μ / NA
+    w0 = hb * a * sqrt(2 * D / m)
+    if w0 * (n + 1) > 1.2 * D: return dict(B=hb**2 / (2 * m * r_0**2))
+    # Числено решение на Морс с крайни разлики (Нумеров порядък чрез екстраполация)
+    from scipy.linalg import eigh_tridiagonal
+    def f(M):
+        x = np.linspace(-1.6, 26, M + 1)[1:-1]; dx = x[1] - x[0]
+        kin = hb**2 * a * a / (2 * m * dx * dx)
+        return eigh_tridiagonal(2 * kin + D * (1 - np.exp(-x)) ** 2, -kin * np.ones(M - 2), select="i", select_range=(0, int(n)))[0]
+    e1, e2, e3 = f(6000), f(12000), f(24000)
+    r1, r2 = (4 * e2 - e1) / 3, (4 * e3 - e2) / 3
+    e = (16 * r2 - r1) / 15
+    return dict(E_n=e[int(n)], D_0=D - e[0], B=hb**2 / (2 * m * r_0**2))
+
+
+S["qu.bornoppenheimer/0"] = _bo
+def _berry(θ):
+    if θ < .02: return {}
+    st = [np.array([cos(θ / 2), sin(θ / 2) * np.exp(1j * f)]) for f in np.linspace(0, 2 * pi, 20001)]
+    A = np.array(st); A[-1] = A[0]
+    ov = np.sum(np.conj(A[:-1]) * A[1:], axis=1)
+    return dict(γ=-float(np.sum(np.angle(ov))) , W=quad(lambda t: 2 * pi * sin(t), 0, θ))
+
+
+S["qu.berry/0"] = _berry
+def _hard(k, a):
+    from scipy.special import spherical_jn as j, spherical_yn as y
+    l = np.arange(0, int(k * a) + 25)
+    d = np.arctan2(j(l, k * a), y(l, k * a))
+    f0 = np.nansum((2 * l + 1) * np.exp(1j * d) * np.sin(d)) / k
+    return dict(σ=4 * pi / k**2 * np.nansum((2 * l + 1) * np.sin(d) ** 2), f=f0.imag)
+
+
+S["qu.opticaltheorem/0"] = _hard
+def _dm(θ, T_2, t):
+    v = np.array([cos(θ / 2), sin(θ / 2)])
+    r = np.outer(v, v); r[0, 1] *= exp(-t / T_2); r[1, 0] *= exp(-t / T_2)
+    return dict(P=np.trace(r @ r), p_0=r[0, 0], V=abs(r[0, 1]) * 2)
+
+
+S["qu.densitymatrix/0"] = _dm
+def _cn(θ):
+    Ry = np.array([[cos(θ / 2), -sin(θ / 2)], [sin(θ / 2), cos(θ / 2)]])
+    v = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]) @ np.kron(Ry, np.eye(2)) @ np.array([1, 0, 0, 0])
+    X = np.array([[0, 1], [1, 0]])
+    return dict(P_0=v[0] ** 2, P_1=v[3] ** 2, C=2 * abs(v[0] * v[3] - v[1] * v[2]), X=v @ np.kron(X, X) @ v)
+
+
+S["qu.cnot/0"] = _cn
+def _tp(θ, m):
+    psi = np.array([cos(θ / 2), sin(θ / 2)]); bell = np.array([1, 0, 0, 1]) / sqrt(2)
+    s3 = np.kron(psi, bell).reshape(4, 2)
+    B = np.array([[1, 0, 0, 1], [0, 1, 1, 0], [1, 0, 0, -1], [0, 1, -1, 0]]) / sqrt(2)
+    b = B[int(m)] @ s3; pr = b @ b; b = b / sqrt(pr)
+    X, Z = np.array([[0, 1], [1, 0]]), np.diag([1, -1])
+    q = b
+    if int(m) & 1: q = X @ q
+    if int(m) & 2: q = Z @ q
+    return dict(b=b[0] ** 2, q=q[0] ** 2, s=.5)
+
+
+S["qu.teleportation/0"] = _tp
+def _gr(n, M, k):
+    N = 2 ** int(n); v = np.ones(N) / sqrt(N)
+    for _ in range(int(k)):
+        v[:int(M)] *= -1; v = 2 * v.mean() - v
+    return dict(P=np.sum(v[:int(M)] ** 2), c=(N + 1) / (M + 1))
+
+
+S["qu.grover/0"] = _gr
+def _sq(α, r):
+    m = 220
+    A = np.diag(np.sqrt(np.arange(1, m)), 1)
+    from scipy.linalg import expm
+    v = np.zeros(m); v[0] = 1
+    v = expm(α * (A.T - A)) @ expm(r / 2 * (A @ A - A.T @ A.T)) @ v
+    X = (A + A.T) / sqrt(2); P2 = -(A - A.T) @ (A - A.T) / 2
+    return dict(X=sqrt(v @ X @ X @ v - (v @ X @ v) ** 2), P=sqrt(v @ P2 @ v), n=v @ A.T @ A @ v) if r < 1.2 else {}
+
+
+S["qu.squeezed/0"] = _sq
+def _kp(a, P):
+    f = lambda x, c_: cos(x) + P * sin(x) / x - c_
+    e_ = hb**2 / (2 * me * a * a)
+    x, y = optimize.brentq(f, 1e-9, pi, args=(1,)), optimize.brentq(f, pi + 1e-9, 2 * pi - 1e-9, args=(-1,)) if P > 0 else pi
+    return dict(x=x, y=y, E_g=e_ * (y * y - pi**2))
+
+
+S["cm.bloch/0"] = _kp
+def _tb(E_0, t, a, q):
+    n = 720; k = round(q / (2 * pi / n))
+    H = lambda f: E_0 - t * (np.exp(1j * f) + np.exp(-1j * f)).real
+    return dict(E=H(q), v=(H(q + 1e-4) - H(q - 1e-4)) / 2e-4 * a / hb, W=H(pi) - H(0)) if abs(sin(q)) > .02 else dict(E=H(q))
+
+
+S["cm.tightbinding/0"] = _tb
+def _rec(a_1, a_2, γ):
+    A = np.array([[a_1, 0], [a_2 * cos(γ), a_2 * sin(γ)]])
+    B = 2 * pi * np.linalg.inv(A).T
+    return dict(b_1=np.linalg.norm(B[0]), b_2=np.linalg.norm(B[1]), A=abs(np.linalg.det(B)), S=abs(np.linalg.det(A)))
+
+
+S["cm.reciprocal/0"] = _rec
+def _fs(x):
+    from scipy.special import ellipk
+    if abs(x) >= 4: return dict(n=0.0 if x < 0 else 2.0)
+    d = lambda e: 1 / (2 * pi * pi) * ellipk(1 - (e / 4) ** 2)
+    return dict(n=1 + 2 * integrate.quad(d, 0, x, epsabs=1e-12, limit=200)[0])
+
+
+S["cm.fermisurface/0"] = _fs
+def _em(t, a, q, E):
+    f = lambda z: -2 * t * cos(z)
+    w = (f(q + 1e-3) - 2 * f(q) + f(q - 1e-3)) / 1e-6 * a * a / hb**2
+    return dict(w=w, A=qe * E * w) if abs(cos(q)) > .02 else {}
+
+
+S["cm.effectivemass/0"] = _em
+S["cm.blochosc/0"] = lambda E, a, W, τ: dict(T=h / (qe * E * a), L=W / (qe * E), k=2 * pi * τ * qe * E * a / h)
+def _ph(C, m_1, m_2, a, q):
+    m, M = m_1 / NA, m_2 / NA
+    D = np.array([[2 * C / m, -C * (1 + np.exp(-1j * q)) / sqrt(m * M)], [-C * (1 + np.exp(1j * q)) / sqrt(m * M), 2 * C / M]])
+    w = np.sqrt(np.linalg.eigvalsh(D))
+    return dict(ω_a=w[0], ω_o=w[1], v=a * sqrt(C / (2 * (m + M)))) if q > .1 else dict(ω_o=w[1])
+
+
+S["cm.phonons/0"] = _ph
+S["cm.landaulevels/0"] = lambda B, k, n, T: dict(E_n=2 * sc.value("Bohr magneton") * B / k * (n + .5), l=sqrt(h / (2 * pi * qe * B)), N=B / (2 * sc.value("mag. flux quantum")), z=2 * sc.value("Bohr magneton") * B / k / (kB * T))
+S["qu.aharonovbohm/0"] = lambda B, r, d, λ, L: (lambda n: dict(n=n, φ=2 * pi * n, x=n * λ * L / d))(pi * r * r * B / (2 * sc.value("mag. flux quantum")))
+S["cm.dehaas/0"] = lambda n, B, T: (lambda EF: dict(F=me * EF / (hb * qe), x=2 * pi**2 * kB * T / (2 * sc.value("Bohr magneton") * B)))(hb**2 / (2 * me) * (3 * pi**2 * n) ** (2 / 3))
+def _gra(t, d, q, B):
+    a = d
+    H = lambda kx, ky: abs(t * (1 + np.exp(-1j * (1.5 * a * kx + sqrt(3) / 2 * a * ky)) + np.exp(-1j * (1.5 * a * kx - sqrt(3) / 2 * a * ky))))
+    K = 4 * pi / (3 * sqrt(3) * a)
+    e_ = 1e-5 / a
+    v = H(e_, K) / e_ / hb
+    return dict(v_F=v, E_1=v * sqrt(2 * qe * hb * B), N=q * q / pi)
+
+
+S["cm.graphene/0"] = _gra
+def _pei(t, δ, κ):
+    from scipy.special import ellipe
+    e_ = -4 * t / pi * ellipe(1 - δ * δ)
+    return dict(E_e=e_, E_t=e_ + κ * t * δ * δ / 2 + 4 * t / pi, E_g=2 * abs(t * (1 + δ) - t * (1 - δ))) if abs(κ * δ * δ / 2 + 4 / pi - 4 / pi * ellipe(1 - δ * δ)) > 1e-3 else dict(E_e=e_)
+
+
+S["cm.peierls/0"] = _pei
+def _mil(H, K, L, a, λ):
+    G = 2 * pi / a * np.array([H, K, L])
+    return dict(d=2 * pi / np.linalg.norm(G), θ=asin(λ * np.linalg.norm(G) / (4 * pi)))
+
+
+S["cm.miller/0"] = _mil
+S["cm.pointgroups/0"] = lambda n: dict(s=(np.exp(2j * pi / n) + np.exp(-2j * pi / n)).real, k=float(abs(2 * cos(2 * pi / n) - round(2 * cos(2 * pi / n))) < 1e-9)) if n != 4 else dict(k=1.0)
 
 
 def main(src, dst):

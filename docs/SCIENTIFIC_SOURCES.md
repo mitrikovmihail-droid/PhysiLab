@@ -32,14 +32,14 @@
 | `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 28 записа |
 | `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 4 записа |
 | `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 2 записа |
-| `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 6 записа |
+| `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 7 записа |
 | `si` | BIPM, The International System of Units (SI Brochure), 9th ed., 2019 | 1 записа |
 | `nistasd` | NIST Atomic Spectra Database | 3 записа |
 | `ame` | AME2020 Atomic Mass Evaluation (Wang et al., Chin. Phys. C 45, 030003, 2021) | 5 записа |
-| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 29 записа |
+| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 31 записа |
 | `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 19 записа |
-| `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 17 записа |
-| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 21 записа |
+| `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 36 записа |
+| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 34 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
 | `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 26 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
@@ -65,13 +65,13 @@
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
 | `white` | F. M. White, Fluid Mechanics | 27 записа |
 | `hecht` | E. Hecht, Optics, 5th ed. | 19 записа |
-| `krane` | K. S. Krane, Introductory Nuclear Physics | 24 записа |
+| `krane` | K. S. Krane, Introductory Nuclear Physics | 27 записа |
 | `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 10 записа |
 | `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 4 записа |
 | `chen` | F. F. Chen, Introduction to Plasma Physics and Controlled Fusion | 6 записа |
 | `tinkham` | M. Tinkham, Introduction to Superconductivity | 2 записа |
 | `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 10 записа |
-| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 8 записа |
+| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 9 записа |
 | `pdg` | Particle Data Group, Review of Particle Physics | 13 записа |
 | `usstd` | U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF) | 2 записа |
 | `fraden` | J. Fraden, Handbook of Modern Sensors | 18 записа |

@@ -55,9 +55,8 @@ final v31Mechanics2 = <Entry>[
     demos: [
       sc(
         '''
-        N|брой точки|number of points||1000|10|20000|log int
-        k|номер на опита|trial number||1|1|50|int'''
-            .replaceAll('|log int', '|log|int'),
+        N|брой точки|number of points||1000|10|20000|log|int
+        k|номер на опита|trial number||1|1|50|int''',
         r'''
         N_i|точки в окръжността|points inside the circle||=
         P|оценка на π|estimate of π||4 \frac{N_i}{N}
@@ -218,7 +217,7 @@ final v31Mechanics2 = <Entry>[
     'Свързани тела трептят сложно, но всяко такова движение е сбор от няколко прости „нормални“ трептения.|Coupled bodies move in a complicated way, but every motion is a sum of a few simple normal modes.',
     'Малки отклонения, без триене: M·q″ + K·q = 0. Две еднакви тела, три пружини.|Small displacements, no friction: M·q″ + K·q = 0. Two equal bodies, three springs.',
     src: 'up1:14 feyn',
-    formula: r'\t{det}(K - ω^2 M) = 0'.replaceAll(r'\t{det}', '\\v{det}'),
+    formula: r'\v{det}(K - ω^2 M) = 0',
     tags: 'свързани осцилатори биене собствени стойности пружини',
     demos: [
       sc(

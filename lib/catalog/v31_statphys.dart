@@ -773,7 +773,7 @@ final v31StatPhys = <Entry>[
     'До самата повърхност флуидът е неподвижен. Тънкият слой, в който скоростта нараства, се удебелява надолу по течението.|Right at the surface the fluid is at rest. The thin layer in which the speed rises gets thicker downstream.',
     'Плоска плоча, ламинарно (Re_x < 5·10⁵), без градиент на налягането – решение на Блазиус.|Flat plate, laminar (Re_x < 5·10⁵), no pressure gradient – Blasius solution.',
     src: 'white:7',
-    formula: r'δ ≈ \frac{5 x}{\sqrt{Re_x}}'.replaceAll('Re_x', 'R_x'),
+    formula: r'δ ≈ \frac{5 x}{\sqrt{R_x}}',
     tags: 'блазиус прандтл плоча триене ламинарен',
     demos: [
       sc(
@@ -917,7 +917,7 @@ final v31StatPhys = <Entry>[
     'Огромни меандри във въздушните и океанските течения, породени от въртенето на Земята. Те определят времето за дни напред.|Huge meanders in air and ocean currents caused by the Earth’s rotation. They shape the weather for days ahead.',
     'Бета-равнина, квазигеострофично движение, малка амплитуда, без среден поток.|Beta plane, quasi-geostrophic motion, small amplitude, no mean flow.',
     src: 'feyn',
-    formula: r'ω = -\frac{β k}{k^2 + l^2 + L^{-2}}'.replaceAll('l^2', 'l^2'),
+    formula: r'ω = -\frac{β k}{k^2 + l^2 + L^{-2}}',
     tags: 'кориолис атмосфера океан планетарни време струйно течение',
     demos: [
       sc(

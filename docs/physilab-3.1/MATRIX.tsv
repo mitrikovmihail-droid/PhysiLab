@@ -621,37 +621,37 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 620	U	Закони	Неустойчивост на Релей– Тейлър	IMPLEMENTED_VERIFIED	fl.rayleightaylor	lib/catalog/v31_statphys.dart	yes	no	no	Линеен стадий; формата е качествена	
 621	U	Закони	Конвекция на Релей–Бенар	IMPLEMENTED_VERIFIED	fl.benard	lib/catalog/v31_statphys.dart	yes	no	no		
 622	U	Закони	Турбулентност на Колмогоров	IMPLEMENTED_VERIFIED	fl.kolmogorov	lib/catalog/v31_statphys.dart	yes	no	no		
-623	U	Закони	Вариационен метод	NOT_STARTED			todo	todo	todo		
-624	U	Закони	Приближение WKB	NOT_STARTED			todo	todo	todo		
-625	U	Закони	Атом на хелия	NOT_STARTED			todo	todo	todo		
-626	U	Закони	Метод на Хартри–Фок	NOT_STARTED			todo	todo	todo		
-627	U	Закони	Фина и свръхфина структура	NOT_STARTED			todo	todo	todo		
-628	U	Закони	Ефект на Щарк	NOT_STARTED			todo	todo	todo		
-629	U	Закони	Осцилации на Раби	NOT_STARTED			todo	todo	todo		
-630	U	Закони	Спонтанно излъчване и подборни правила	NOT_STARTED			todo	todo	todo		
-631	U	Закони	Модел на Джейнс– Къмингс	NOT_STARTED			todo	todo	todo		
-632	U	Закони	Приближение на Борн– Опенхаймер	NOT_STARTED			todo	todo	todo		
-633	U	Закони	Фаза на Бери	NOT_STARTED			todo	todo	todo		
-634	U	Закони	Парциални вълни и оптична теорема	NOT_STARTED			todo	todo	todo		
-635	U	Закони	Матрица на плътността и декохеренция	NOT_STARTED			todo	todo	todo		
-636	U	Закони	Квантова схема с CNOT	NOT_STARTED			todo	todo	todo		
-637	U	Закони	Квантова телепортация	NOT_STARTED			todo	todo	todo		
-638	U	Закони	Алгоритъм на Гроувър	NOT_STARTED			todo	todo	todo		
-639	U	Закони	Кохерентни и свити състояния на светлината	NOT_STARTED			todo	todo	todo		
-640	U	Закони	Теорема на Блох и енергийни зони	NOT_STARTED			todo	todo	todo		
-641	U	Закони	Модел на силната връзка	NOT_STARTED			todo	todo	todo		
-642	U	Закони	Обратна решетка и зона на Брилюен	NOT_STARTED			todo	todo	todo		
-643	U	Закони	Повърхнина на Ферми	NOT_STARTED			todo	todo	todo		
-644	U	Закони	Ефективна маса	NOT_STARTED			todo	todo	todo		
-645	U	Закони	Блохови осцилации	NOT_STARTED			todo	todo	todo		
-646	C	Закони	Фонони	NOT_STARTED			todo	todo	todo		
-647	U	Закони	Нива на Ландау	NOT_STARTED			todo	todo	todo		
-648	U	Закони	Ефект на Ахаронов– Бом	NOT_STARTED			todo	todo	todo		
-649	U	Закони	Осцилации на де Хаас– ван Алфен	NOT_STARTED			todo	todo	todo		
-650	U	Закони	Графен	NOT_STARTED			todo	todo	todo		
-651	U	Закони	Неустойчивост на Пайерлс	NOT_STARTED			todo	todo	todo		
-652	U	Закони	Индекси на Милър	NOT_STARTED			todo	todo	todo		
-653	U	Закони	Точкова симетрия на молекули и кристали	NOT_STARTED			todo	todo	todo		
+623	U	Закони	Вариационен метод	IMPLEMENTED_VERIFIED	qu.variational	lib/catalog/v31_quantum2.dart	yes	no	no		
+624	U	Закони	Приближение WKB	IMPLEMENTED_VERIFIED	qu.wkb	lib/catalog/v31_quantum2.dart	yes	no	no	Показател без предекспоненциален множител	
+625	U	Закони	Атом на хелия	IMPLEMENTED_VERIFIED	qu.helium	lib/catalog/v31_quantum2.dart	yes	no	no	Без корелация (−77,5 спрямо −79,0 eV)	
+626	U	Закони	Метод на Хартри–Фок	IMPLEMENTED_VERIFIED	qu.hartreefock	lib/catalog/v31_quantum2.dart	yes	no	no	1s² с четири гаусови функции	
+627	U	Закони	Фина и свръхфина структура	IMPLEMENTED_VERIFIED	qu.finestructure	lib/catalog/v31_quantum2.dart	yes	no	no		
+628	U	Закони	Ефект на Щарк	IMPLEMENTED_VERIFIED	qu.stark	lib/catalog/v31_quantum2.dart	yes	no	no		
+629	U	Закони	Осцилации на Раби	IMPLEMENTED_VERIFIED	qu.rabi	lib/catalog/v31_quantum2.dart	yes	no	no		
+630	U	Закони	Спонтанно излъчване и подборни правила	IMPLEMENTED_VERIFIED	qu.selection	lib/catalog/v31_quantum2.dart	yes	no	no	Електрични диполни преходи без спин	
+631	U	Закони	Модел на Джейнс– Къмингс	IMPLEMENTED_VERIFIED	qu.jaynescummings	lib/catalog/v31_quantum2.dart	yes	no	no		
+632	U	Закони	Приближение на Борн– Опенхаймер	IMPLEMENTED_VERIFIED	qu.bornoppenheimer	lib/catalog/v31_quantum2.dart	yes	no	no		
+633	U	Закони	Фаза на Бери	IMPLEMENTED_VERIFIED	qu.berry	lib/catalog/v31_quantum2.dart	yes	no	no		
+634	U	Закони	Парциални вълни и оптична теорема	IMPLEMENTED_VERIFIED	qu.opticaltheorem	lib/catalog/v31_quantum2.dart	yes	no	no	Твърда сфера	
+635	U	Закони	Матрица на плътността и декохеренция	IMPLEMENTED_VERIFIED	qu.densitymatrix	lib/catalog/v31_quantum2.dart	yes	no	no		
+636	U	Закони	Квантова схема с CNOT	IMPLEMENTED_VERIFIED	qu.cnot	lib/catalog/v31_quantum2.dart	yes	no	no		
+637	U	Закони	Квантова телепортация	IMPLEMENTED_VERIFIED	qu.teleportation	lib/catalog/v31_quantum2.dart	yes	no	no		
+638	U	Закони	Алгоритъм на Гроувър	IMPLEMENTED_VERIFIED	qu.grover	lib/catalog/v31_quantum2.dart	yes	no	no		
+639	U	Закони	Кохерентни и свити състояния на светлината	IMPLEMENTED_VERIFIED	qu.squeezed	lib/catalog/v31_quantum2.dart	yes	no	no		
+640	U	Закони	Теорема на Блох и енергийни зони	IMPLEMENTED_VERIFIED	cm.bloch	lib/catalog/v31_quantum2.dart	yes	no	no	Крониг–Пени	
+641	U	Закони	Модел на силната връзка	IMPLEMENTED_VERIFIED	cm.tightbinding	lib/catalog/v31_quantum2.dart	yes	no	no		
+642	U	Закони	Обратна решетка и зона на Брилюен	IMPLEMENTED_VERIFIED	cm.reciprocal	lib/catalog/v31_quantum2.dart	yes	no	no		
+643	U	Закони	Повърхнина на Ферми	IMPLEMENTED_VERIFIED	cm.fermisurface	lib/catalog/v31_quantum2.dart	yes	no	no	Двумерна квадратна решетка	
+644	U	Закони	Ефективна маса	IMPLEMENTED_VERIFIED	cm.effectivemass	lib/catalog/v31_quantum2.dart	yes	no	no		
+645	U	Закони	Блохови осцилации	IMPLEMENTED_VERIFIED	cm.blochosc	lib/catalog/v31_quantum2.dart	yes	no	no		
+646	C	Закони	Фонони	IMPLEMENTED_VERIFIED	cm.phonons	lib/catalog/v31_quantum2.dart	yes	no	no	Едномерна верига	
+647	U	Закони	Нива на Ландау	IMPLEMENTED_VERIFIED	cm.landaulevels	lib/catalog/v31_quantum2.dart	yes	no	no		
+648	U	Закони	Ефект на Ахаронов– Бом	IMPLEMENTED_VERIFIED	qu.aharonovbohm	lib/catalog/v31_quantum2.dart	yes	no	no		
+649	U	Закони	Осцилации на де Хаас– ван Алфен	IMPLEMENTED_VERIFIED	cm.dehaas	lib/catalog/v31_quantum2.dart	yes	no	no	Сферична повърхнина; осцилациите са рисувани по-редки	
+650	U	Закони	Графен	IMPLEMENTED_VERIFIED	cm.graphene	lib/catalog/v31_quantum2.dart	yes	no	no	Линейна област	
+651	U	Закони	Неустойчивост на Пайерлс	IMPLEMENTED_VERIFIED	cm.peierls	lib/catalog/v31_quantum2.dart	yes	no	no		
+652	U	Закони	Индекси на Милър	IMPLEMENTED_VERIFIED	cm.miller	lib/catalog/v31_quantum2.dart	yes	no	no	Кубична решетка	
+653	U	Закони	Точкова симетрия на молекули и кристали	IMPLEMENTED_VERIFIED	cm.pointgroups	lib/catalog/v31_quantum2.dart	yes	no	no		
 654	U	Закони	Прецесия на перихелия	NOT_STARTED			todo	todo	todo		
 655	U	Закони	Геодезично отклонение	NOT_STARTED			todo	todo	todo		
 656	U	Закони	Въртяща се черна дупка (Кер)	NOT_STARTED			todo	todo	todo		
