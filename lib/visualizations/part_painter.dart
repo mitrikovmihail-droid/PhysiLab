@@ -281,6 +281,12 @@ class PartPainter {
         _opamp();
       case 'logicIO':
         _chip(const Rect.fromLTRB(-3, -4, 3, 4), 'I/O');
+      case 'pic16f84a' || 'pic18f452' || 'atmega328p':
+        _chip(const Rect.fromLTRB(-3, -3, 3, 3), switch (s.type.id) {
+          'pic16f84a' => '16F84A',
+          'pic18f452' => '18F452',
+          _ => '328P',
+        });
       case 'stm32f103c8t6':
         _chip(const Rect.fromLTRB(-3, -3, 3, 3), 'F103');
       case 'ne555':

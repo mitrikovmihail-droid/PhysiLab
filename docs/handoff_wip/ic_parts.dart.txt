@@ -1,0 +1,59 @@
+part of 'parts.dart';
+
+// Logical pin order follows the model, not the physical package. Each
+// declaration carries an explicit tentative pin number for the inspector.
+PartType _ic(String id,String prefix,String bg,String en,DeviceModel model,List<(String,int,int,String)> ports,{List<PSpec> params=const []}){
+  final height=ports.map((p)=>p.$3.abs()).reduce(math.max);
+  return PartType(
+    id:id,prefix:prefix,
+    name:Tx('$bg · учебен модел','$en · teaching model'),group:PartGroup.analog,model:model,
+    color:0xFF67CCB1,params:params,
+    pins:[for(final (name,x,y,no) in ports)PinDef(name,GP(x,y),Tx('$name · $no, непотвърден','$name · $no, unverified'))],
+    body:[GP(-4,-height),GP(4,height)],
+    paths:[for(final (i,p) in ports.indexed)InnerPath(i,[(p.$2.toDouble(),p.$3.toDouble()),(0,0)])],
+    extras:(s)=>s.s.isEmpty?[]:switch(id){
+      'lm317'=>[Readout(const Tx('пад','drop'),'ΔU',s.v[0]-s.v[1],'V')],
+      'ne556'=>[for(var i=0;i<2;i++)Readout(const Tx('състояние','state'),'Q${i+1}',s.s[i],'')],
+      _=>[for(var i=0;i<s.s.length~/4;i++)Readout(const Tx('изход преди товара','internal output'),'E${i+1}',s.s[4*i],'V')],
+    },
+  );
+}
+
+final _integrated=[
+  _ic('lm317','VR','LM317 · регулируем стабилизатор','LM317 · adjustable regulator',const Adjustable317(),[
+    ('IN',-4,0,'3'),('OUT',4,0,'2'),('ADJ',0,3,'1')
+  ],params:const [
+    PSpec('drop',Tx('запас по напрежение','headroom'),'V',2.5,2,3),
+    PSpec('limit',Tx('граница на тока','current limit'),'A',1.5,.1,1.5)
+  ]),
+  _ic('lm358','IC','LM358 · два ОУ','LM358 · dual op amp',const PoweredAmplifier(audio:false),[
+    ('V+',0,-5,'8'),('V−',0,5,'4'),
+    ('+A',-4,-3,'3'),('−A',-4,-1,'2'),('A',4,-2,'1'),
+    ('+B',-4,1,'5'),('−B',-4,3,'6'),('B',4,2,'7')
+  ]),
+  _ic('lm386','IC','LM386 · аудиоусилвател','LM386 · audio amplifier',const PoweredAmplifier(audio:true),[
+    ('V+',0,-4,'6'),('GND',0,4,'4'),('+',-4,-2,'3'),('−',-4,2,'2'),('OUT',4,0,'5')
+  ],params:const [PSpec('gain',Tx('усилване, изводи 1/8','gain, pins 1/8'),'',20,20,200)]),
+  _ic('ne556','IC','NE556 · два таймера','NE556 · dual timer',const DualTimer(),[
+    ('V+',0,-7,'14'),('GND',0,7,'7'),
+    ('TR1',-4,-5,'6'),('TH1',-4,-3,'2'),('R1',-4,-1,'4'),('CV1',4,-5,'3'),('Q1',4,-3,'5'),('DIS1',4,-1,'1'),
+    ('TR2',-4,1,'8'),('TH2',-4,3,'12'),('R2',-4,5,'10'),('CV2',4,1,'11'),('Q2',4,3,'9'),('DIS2',4,5,'13'),
+  ]),
+];
+
+Tx? _chipMode(PartState s){
+  if(s.s.isEmpty)return null;
+  switch(s.type.id){
+    case 'lm317':
+      return [const Tx('отсечка','cut off'),const Tx('стабилизация','regulated'),const Tx('недостиг на запас','dropout'),const Tx('ограничен ток','current limit')][s.s[0].toInt()];
+    case 'ne556':
+      if(s.s[2]==0)return const Tx('! Изисква 4,5…16 V','! Requires 4.5…16 V');
+    case 'lm358'||'lm386':
+      if(s.s[1]==2)return s.type.id=='lm358'?const Tx('! Изисква 3…30 V','! Requires 3…30 V'):const Tx('! Изисква 4…12 V','! Requires 4…12 V');
+      for(var i=0;i<s.s.length;i+=4){
+        if(s.s[i+3]!=0)return const Tx('ограничен ток','current limit');
+        if(s.s[i+1]!=0)return const Tx('насищане','clipping');
+      }
+  }
+  return const Tx('учебен модел','teaching model');
+}

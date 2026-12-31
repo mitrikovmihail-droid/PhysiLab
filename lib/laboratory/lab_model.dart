@@ -653,7 +653,9 @@ class LabModel extends ChangeNotifier {
     for (final p in sch.parts) {
       if (p.p.containsKey('f') && p.p['f']! > 0) f.add(p.p['f']!);
       switch (p.type) {
-        case 'stm32f103c8t6':
+        case 'pic18f452':
+          timerHz = math.max(timerHz, 1024 * p.p['f']!);
+        case 'stm32f103c8t6' || 'atmega328p' || 'pic16f84a':
           timerHz = math.max(timerHz, 256 * p.p['f']!);
         case 'resistor' || 'rheostat' || 'pot' || 'ntc' || 'ptc' || 'ldr':
           rs.add(p.p['R']!);

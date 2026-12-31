@@ -37,7 +37,7 @@
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 7 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 9 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 24 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 27 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
 | `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 84 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 1 записа |
@@ -45,7 +45,7 @@
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | константи и единици |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 11 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 14 записа |
-| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 34 записа |
+| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 37 записа |
 | `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 18 записа |
 | `haykin` | S. Haykin, Communication Systems, 4th ed. | 17 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |

@@ -1,10 +1,24 @@
+import '../circuit_solver/mcu8.dart';
 import 'kit.dart';
 
-Schematic _board() => Schematic()
-  ..add('M', 'stm32f103c8t6', 12, 6)
-  ..add('U', 'vdc', 0, 6, rot: 1, p: {'U': 3.3})
-  ..add('A', 'vdc', 4, 8, rot: 1, p: {'U': 1.65})
-  ..add('E', 'vdc', 7, 11, rot: 1, p: {'U': 3.3})
+Schematic _board([Mcu8? chip]) => Schematic()
+  ..add('M', chip?.id ?? 'stm32f103c8t6', 12, 6)
+  ..add('U', 'vdc', 0, 6, rot: 1, p: {'U': chip == null ? 3.3 : 5.0})
+  ..add(
+    'A',
+    'vdc',
+    4,
+    8,
+    rot: 1,
+    p: {
+      'U': chip == null
+          ? 1.65
+          : chip == Mcu8.pic16
+          ? 0.0
+          : 2.5,
+    },
+  )
+  ..add('E', 'vdc', 7, 11, rot: 1, p: {'U': chip == null ? 3.3 : 5.0})
   ..add('R1', 'resistor', 20, 4, p: {'R': 330})
   ..add('D', 'led', 24, 8, rot: 1)
   ..add('R2', 'resistor', 18, 11, rot: 1, p: {'R': 10000})
@@ -50,7 +64,7 @@ final controllers = [
       tran(
         'PA0 → TIM2 → LED',
         'PA0 → TIM2 → LED',
-        _board,
+        () => _board(),
         (p) => 4 / p('M', 'f'),
         (c) {
           final s = c.at('M', c.end / 2).s;
@@ -92,4 +106,101 @@ final controllers = [
       ),
     ],
   ),
+  for (final chip in Mcu8.values) _lesson8(chip),
 ];
+
+Entry _lesson8(Mcu8 chip) {
+  final pic16 = chip == Mcu8.pic16, avr = chip == Mcu8.avr;
+  final program = switch (chip) {
+    Mcu8.pic16 => 'RA2 ⊕ TMR0[7] → RB0',
+    Mcu8.pic18 => 'AN0 → CCP1 → RC2',
+    Mcu8.avr => 'ADC0 → OC0A → PD6',
+  };
+  final steps = switch (chip) {
+    Mcu8.pic16 => const Tx(
+      'Timer0 с вътрешен такт F/4 и делител 32. RA0 разрешава RB0 и се копира в RA1. RA2 обръща бит 7 на TMR0. Няма АЦП.',
+      'Timer0 uses F/4 and prescaler 32. RA0 enables RB0 and is copied to RA1. RA2 inverts TMR0 bit 7. No ADC.',
+    ),
+    Mcu8.pic18 => const Tx(
+      'Timer2 с PR2=255 и делител 16. Ниво RB0 разрешава CCP1 и се повтаря на RB1. Десетте бита на ADRES задават CCPR1L и DC1B.',
+      'Timer2 with PR2=255 and prescaler 16. RB0 enables CCP1 and is copied to RB1. The ten ADRES bits set CCPR1L and DC1B.',
+    ),
+    Mcu8.avr => const Tx(
+      'Timer0, Fast PWM, делител 64. PD2 разрешава OC0A и се копира в PD4. OCR0A получава старшите 8 бита. При код 0 програмата изключва OC0A, иначе високите тактове са OCR0A+1.',
+      'Timer0, Fast PWM, prescaler 64. PD2 enables OC0A and is mirrored on PD4. OCR0A takes the top byte. Code 0 disconnects OC0A, otherwise high counts equal OCR0A+1.',
+    ),
+  };
+  return Entry(
+    'cb.${chip.id}',
+    Cat.combinational,
+    Level.university,
+    Tx('${chip.name} · ${pic16 ? "таймер и входове" : "АЦП и ШИМ"}', '${chip.name} · ${pic16 ? "timer and GPIO" : "ADC and PWM"}'),
+    Tx(
+      '$program. Променете A и разрешението E, проследете LED и напрежението върху R2.',
+      '$program. Adjust A and enable E, observe the LED and voltage across R2.',
+    ),
+    part: chip.id,
+    tags: 'microcontroller GPIO PWM timer микроконтролер $program',
+    src: ['mano', 'sedra'],
+    formula: 'f = F / N',
+    cond: steps,
+    limits: const Tx(
+      'Учебна програма при 4,5…5,5 V. Изводите не са сверени по паспорт. Входове 10 MΩ, прагове 0,3/0,7 от захранването, изходи 50 Ω. Без изпълнение на инструкции или закъснения.',
+      'Teaching program at 4.5…5.5 V. Pins not verified against a datasheet. Inputs 10 MΩ, thresholds 0.3/0.7 of supply, outputs 50 Ω. No instruction execution or latency.',
+    ),
+    demos: [
+      tran(
+        program,
+        program,
+        () => _board(chip),
+        (p) => 2 / p('M', 'f'),
+        (c) {
+          final s = c.at('M', c.end / 2).s;
+          final f = c.p('M', 'f');
+          return [
+            law(program, program, null, steps.bg, steps.en),
+            c.st('Деление на такта', 'Clock division', 'f = F / N', 'Hz', {'F': f * chip.divisor, 'N': chip.divisor.toDouble(), 'f': f}),
+            if (!pic16) ...[
+              law(
+                'Отчет в началото на периода',
+                'Sample at period start',
+                null,
+                'Кодът е цялата част на 1024 A/VDD с ограничение 0…1023. Получено ${s[1].round()}.',
+                'Code is floor(1024 A/VDD) limited to 0…1023. Captured ${s[1].round()}.',
+              ),
+              c.st('Високи тактове H от L при разрешение E', 'H high counts out of L with enable E', 'D = H E / L', '', {
+                'H': s[2],
+                'L': chip.ticks.toDouble(),
+                'E': s[4],
+                'D': s[2] * s[4] / chip.ticks,
+              }),
+            ] else
+              law(
+                'Входове',
+                'Inputs',
+                null,
+                'RA2 = ${s[1].round()}, RA0 = ${s[4].round()}. При разрешение RB0 е висок за 128 от 256 такта.',
+                'RA2 = ${s[1].round()}, RA0 = ${s[4].round()}. Enabled RB0 is high for 128 of 256 counts.',
+              ),
+          ];
+        },
+        n: chip.ticks * 2,
+        knobs: ['A.U', 'E.U', 'M.f'],
+        probes: [
+          const Probe.i('D'),
+          const Probe.u('R2'),
+          Probe.register(
+            'M',
+            7,
+            '',
+            label: avr
+                ? 'TCNT0'
+                : pic16
+                ? 'TMR0'
+                : 'TMR2',
+          ),
+        ],
+      ),
+    ],
+  );
+}

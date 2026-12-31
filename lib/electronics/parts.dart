@@ -1,5 +1,6 @@
 import '../digital/coupler.dart';
 import '../circuit_solver/stm32.dart';
+import '../circuit_solver/mcu8.dart';
 import '../circuit_solver/protections.dart';
 
 import 'dart:math' as math;
@@ -20,6 +21,7 @@ import 'schematic.dart' show GP;
 part 'passive_parts.dart';
 part 'instruments.dart';
 part 'stm32_part.dart';
+part 'mcu8_part.dart';
 part 'coupler_part.dart';
 part 'protection_parts.dart';
 part 'drive_parts.dart';
@@ -266,6 +268,7 @@ class PartLib {
     ..._resonators,
     ..._instruments, ..._receivers,
     _stm32,
+    for (final chip in Mcu8.values) _micro8(chip),
     _coupler,
     ..._safety,
     ..._junctions,
@@ -1197,6 +1200,10 @@ Tx? partMode(PartState s) => switch (s.type.id) {
         : s.v[2] < s.v[1] || s.v[2] > s.v[0]
         ? const Tx('! Ограничен вход', '! Input clipped')
         : null,
+  'pic16f84a' || 'pic18f452' || 'atmega328p' =>
+    s.s.isEmpty || s.s[0] == 0
+        ? const Tx('! Изисква 4,5…5,5 V', '! Requires 4.5…5.5 V')
+        : const Tx('учебен · непотвърдени изводи', 'teaching · unverified pins'),
   'stm32f103c8t6' =>
     s.s.isEmpty || s.s.first == 0
         ? const Tx('! Изисква 3…3,6 V', '! Requires 3…3.6 V')
