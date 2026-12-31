@@ -140,28 +140,28 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 139	C	Електротехника	Схема, безопасна при отказ	IMPLEMENTED_VERIFIED	mc.failsafe	lib/catalog/v31_electro.dart	yes	no	no		
 140	U	Електротехника	Програмируем логически контролер (PLC)	IMPLEMENTED_VERIFIED	mc.plc	lib/catalog/v31_electro.dart	yes	no	no		
 141	P	Електротехника	Защитни релета	IMPLEMENTED_VERIFIED	ac.protection	lib/catalog/v31_electro.dart	yes	no	no	Учебна крива, не настройки	
-142	U	Електроника	Диоден ограничител	NOT_STARTED			todo	todo	todo		
-143	U	Електроника	Диоден фиксатор на ниво	NOT_STARTED			todo	todo	todo		
-144	U	Електроника	Умножител на напрежение	NOT_STARTED			todo	todo	todo		
-145	U	Електроника	Диодни превключващи схеми	NOT_STARTED			todo	todo	todo		
-146	U	Електроника	Усилвател с общ колектор	NOT_STARTED			todo	todo	todo		
-147	U	Електроника	Усилвател с обща база	NOT_STARTED			todo	todo	todo		
-148	U	Електроника	Каскоден усилвател	NOT_STARTED			todo	todo	todo		
-149	U	Електроника	Схеми за работна точка на BJT	NOT_STARTED			todo	todo	todo		
-150	U	Електроника	Отрицателна обратна връзка в транзисторно стъпало	NOT_STARTED			todo	todo	todo		
-151	U	Електроника	Усилвател с общ сорс	NOT_STARTED			todo	todo	todo		
-152	U	Електроника	Усилвател с общ дрейн	NOT_STARTED			todo	todo	todo		
-153	U	Електроника	Усилвател с общ гейт	NOT_STARTED			todo	todo	todo		
-154	U	Електроника	Атенюатор	NOT_STARTED			todo	todo	todo		
-155	U	Електроника	Усилвател клас D	NOT_STARTED			todo	todo	todo		
-156	U	Електроника	Инструментален усилвател	NOT_STARTED			todo	todo	todo		
-157	C	Електроника	Преобразувател напрежение–ток	NOT_STARTED			todo	todo	todo		
-158	U	Електроника	Изчислителни схеми	NOT_STARTED			todo	todo	todo		
-159	P	Електроника	Моностабилен мултивибратор с ОУ	NOT_STARTED			todo	todo	todo		
-160	U	Електроника	Бистабилен мултивибратор с ОУ	NOT_STARTED			todo	todo	todo		
-161	U	Електроника	Детектор на преминаване през нулата	NOT_STARTED			todo	todo	todo		
-162	P	Електроника	Тонкоректор	NOT_STARTED			todo	todo	todo		
-163	U	Електроника	Усилвател с програмируемо усилване	NOT_STARTED			todo	todo	todo		
+142	U	Електроника	Диоден ограничител	IMPLEMENTED_VERIFIED	an.clipper	lib/catalog/v31_circuits.dart	no	yes	no		
+143	U	Електроника	Диоден фиксатор на ниво	IMPLEMENTED_VERIFIED	an.clamper	lib/catalog/v31_circuits.dart	no	yes	no		
+144	U	Електроника	Умножител на напрежение	IMPLEMENTED_VERIFIED	an.multiplier	lib/catalog/v31_circuits.dart	no	yes	no		
+145	U	Електроника	Диодни превключващи схеми	IMPLEMENTED_VERIFIED	an.diodelogic	lib/catalog/v31_circuits.dart	no	yes	no		
+146	U	Електроника	Усилвател с общ колектор	IMPLEMENTED_VERIFIED	an.cc	lib/catalog/v31_circuits.dart	no	yes	no	Без паразитни капацитети	
+147	U	Електроника	Усилвател с обща база	IMPLEMENTED_VERIFIED	an.cb	lib/catalog/v31_circuits.dart	no	yes	no	Без паразитни капацитети	
+148	U	Електроника	Каскоден усилвател	IMPLEMENTED_VERIFIED	an.cascode	lib/catalog/v31_circuits.dart	no	yes	no	Без паразитни капацитети	
+149	U	Електроника	Схеми за работна точка на BJT	IMPLEMENTED_VERIFIED	an.bias	lib/catalog/v31_circuits.dart	no	yes	no		
+150	U	Електроника	Отрицателна обратна връзка в транзисторно стъпало	IMPLEMENTED_VERIFIED	an.feedback	lib/catalog/v31_circuits.dart	no	yes	no		
+151	U	Електроника	Усилвател с общ сорс	IMPLEMENTED_VERIFIED	an.cs	lib/catalog/v31_circuits.dart	no	yes	no		
+152	U	Електроника	Усилвател с общ дрейн	IMPLEMENTED_VERIFIED	an.cd	lib/catalog/v31_circuits.dart	no	yes	no		
+153	U	Електроника	Усилвател с общ гейт	IMPLEMENTED_VERIFIED	an.cg	lib/catalog/v31_circuits.dart	no	yes	no		
+154	U	Електроника	Атенюатор	IMPLEMENTED_VERIFIED	an.attenuator	lib/catalog/v31_circuits.dart	yes	yes	no		
+155	U	Електроника	Усилвател клас D	IMPLEMENTED_VERIFIED	an.classd	lib/catalog/v31_circuits.dart	no	yes	no	Без мъртво време и комутационни загуби	
+156	U	Електроника	Инструментален усилвател	IMPLEMENTED_VERIFIED	an.instrumentation	lib/catalog/v31_circuits.dart	no	yes	no		
+157	C	Електроника	Преобразувател напрежение–ток	IMPLEMENTED_VERIFIED	an.vtoi	lib/catalog/v31_circuits.dart	no	yes	no		
+158	U	Електроника	Изчислителни схеми	IMPLEMENTED_VERIFIED	an.logamp	lib/catalog/v31_circuits.dart	no	yes	no		
+159	P	Електроника	Моностабилен мултивибратор с ОУ	IMPLEMENTED_VERIFIED	an.monostable	lib/catalog/v31_circuits.dart	no	yes	no	Конкретна топология	
+160	U	Електроника	Бистабилен мултивибратор с ОУ	IMPLEMENTED_VERIFIED	an.bistable	lib/catalog/v31_circuits.dart	no	yes	no		
+161	U	Електроника	Детектор на преминаване през нулата	IMPLEMENTED_VERIFIED	an.zerocross	lib/catalog/v31_circuits.dart	no	yes	no		
+162	P	Електроника	Тонкоректор	IMPLEMENTED_VERIFIED	an.tone	lib/catalog/v31_circuits.dart	no	yes	no	Топология на Баксандал	
+163	U	Електроника	Усилвател с програмируемо усилване	IMPLEMENTED_VERIFIED	an.pga	lib/catalog/v31_circuits.dart	no	yes	no	Без комутационни преходи	
 164	U	Електроника	Консуматор на постоянен ток	NOT_STARTED			todo	todo	todo		
 165	U	Електроника	Индикатор за заряд на батерия	NOT_STARTED			todo	todo	todo		
 166	U	Електроника	Генератор на триъгълно напрежение	NOT_STARTED			todo	todo	todo		

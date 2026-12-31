@@ -60,6 +60,18 @@ class PotModel extends DeviceModel {
     out[2] = (c.v(d.n[2]) - c.v(d.n[1])) / _bot(d);
     out[1] = -out[0] - out[2];
   }
+
+  @override
+  void stampAc(AcCtx c, Dev d) {
+    c.y(d.n[0], d.n[1], Complex(1 / _top(d)));
+    c.y(d.n[1], d.n[2], Complex(1 / _bot(d)));
+  }
+
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) {
+    final a = (_acV(x, d.n[0]) - _acV(x, d.n[1])).scale(1 / _top(d)), b = (_acV(x, d.n[2]) - _acV(x, d.n[1])).scale(1 / _bot(d));
+    return [a, -(a + b), b];
+  }
 }
 
 /// Кондензатор; състояние: u, u₋₁, ток. Начално напрежение – параметър U0.
