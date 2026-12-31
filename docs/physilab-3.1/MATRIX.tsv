@@ -652,28 +652,28 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 651	U	Закони	Неустойчивост на Пайерлс	IMPLEMENTED_VERIFIED	cm.peierls	lib/catalog/v31_quantum2.dart	yes	no	no		
 652	U	Закони	Индекси на Милър	IMPLEMENTED_VERIFIED	cm.miller	lib/catalog/v31_quantum2.dart	yes	no	no	Кубична решетка	
 653	U	Закони	Точкова симетрия на молекули и кристали	IMPLEMENTED_VERIFIED	cm.pointgroups	lib/catalog/v31_quantum2.dart	yes	no	no		
-654	U	Закони	Прецесия на перихелия	NOT_STARTED			todo	todo	todo		
-655	U	Закони	Геодезично отклонение	NOT_STARTED			todo	todo	todo		
-656	U	Закони	Въртяща се черна дупка (Кер)	NOT_STARTED			todo	todo	todo		
-657	U	Закони	Процес на Пенроуз	NOT_STARTED			todo	todo	todo		
-658	C	Закони	Заредена черна дупка (Райснер–Нордстрьом)	NOT_STARTED			todo	todo	todo		
-659	U	Закони	Диаграма на Пенроуз	NOT_STARTED			todo	todo	todo		
-660	U	Закони	Слоест модел на ядрото	NOT_STARTED			todo	todo	todo		
-661	P	Закони	Деформирани ядра	NOT_STARTED			todo	todo	todo		
-662	U	Закони	Строеж на звезда	NOT_STARTED			todo	todo	todo		
-663	U	Закони	Критерий на Джийнс	NOT_STARTED			todo	todo	todo		
-664	U	Закони	Плазма в космоса	NOT_STARTED			todo	todo	todo		
-665	U	Закони	Хоризонтални координати и алмукантарат	NOT_STARTED			todo	todo	todo		
-666	U	Закони	Фазов портрет	NOT_STARTED			todo	todo	todo		
-667	U	Закони	Осцилатор на Ван дер Пол	NOT_STARTED			todo	todo	todo		
-668	U	Закони	Фрактална размерност	NOT_STARTED			todo	todo	todo		
-669	U	Закони	Централна гранична теорема	NOT_STARTED			todo	todo	todo		
-670	U	Закони	Метод на най-малките квадрати	NOT_STARTED			todo	todo	todo		
-671	U	Закони	Интерполация	NOT_STARTED			todo	todo	todo		
-672	U	Закони	Числено търсене на корен	NOT_STARTED			todo	todo	todo		
-673	U	Закони	Числено интегриране	NOT_STARTED			todo	todo	todo		
-674	U	Закони	Числено решаване на диференциални уравнения	NOT_STARTED			todo	todo	todo		
-675	U	Закони	Грешки от закръгляване	NOT_STARTED			todo	todo	todo		
+654	U	Закони	Прецесия на перихелия	IMPLEMENTED_VERIFIED	re.perihelion	lib/catalog/v31_numeric.dart	yes	no	no		
+655	U	Закони	Геодезично отклонение	IMPLEMENTED_VERIFIED	re.tidal	lib/catalog/v31_numeric.dart	yes	no	no		
+656	U	Закони	Въртяща се черна дупка (Кер)	IMPLEMENTED_VERIFIED	re.kerr	lib/catalog/v31_numeric.dart	yes	no	no		
+657	U	Закони	Процес на Пенроуз	IMPLEMENTED_VERIFIED	re.penrose	lib/catalog/v31_numeric.dart	yes	no	no	Теоретична граница	
+658	C	Закони	Заредена черна дупка (Райснер–Нордстрьом)	IMPLEMENTED_VERIFIED	re.reissner	lib/catalog/v31_numeric.dart	yes	no	no		
+659	U	Закони	Диаграма на Пенроуз	IMPLEMENTED_VERIFIED	re.penrosediagram	lib/catalog/v31_numeric.dart	yes	no	no	Само плоско пространство-време	
+660	U	Закони	Слоест модел на ядрото	IMPLEMENTED_VERIFIED	nu.shell	lib/catalog/v31_numeric.dart	yes	no	no		
+661	P	Закони	Деформирани ядра	IMPLEMENTED_VERIFIED	nu.nilsson	lib/catalog/v31_numeric.dart	yes	no	no	Само слой N = 2 с κ = 0,08 и μ = 0	
+662	U	Закони	Строеж на звезда	IMPLEMENTED_VERIFIED	re.starstructure	lib/catalog/v31_numeric.dart	yes	no	no	Политропа; без пренос на енергия	
+663	U	Закони	Критерий на Джийнс	IMPLEMENTED_VERIFIED	re.jeans	lib/catalog/v31_numeric.dart	yes	no	no		
+664	U	Закони	Плазма в космоса	IMPLEMENTED_VERIFIED	re.fluxfreezing	lib/catalog/v31_numeric.dart	yes	no	no		
+665	U	Закони	Хоризонтални координати и алмукантарат	IMPLEMENTED_VERIFIED	re.horizontal	lib/catalog/v31_numeric.dart	yes	no	no	Без атмосферна рефракция	
+666	U	Закони	Фазов портрет	IMPLEMENTED_VERIFIED	ad.phaseportrait	lib/catalog/v31_numeric.dart	yes	no	no		
+667	U	Закони	Осцилатор на Ван дер Пол	IMPLEMENTED_VERIFIED	ad.vanderpol	lib/catalog/v31_numeric.dart	yes	no	no		
+668	U	Закони	Фрактална размерност	IMPLEMENTED_VERIFIED	ad.fractal	lib/catalog/v31_numeric.dart	yes	no	no		
+669	U	Закони	Централна гранична теорема	IMPLEMENTED_VERIFIED	ma.clt	lib/catalog/v31_numeric.dart	yes	no	no		
+670	U	Закони	Метод на най-малките квадрати	IMPLEMENTED_VERIFIED	ma.leastsquares	lib/catalog/v31_numeric.dart	yes	no	yes		
+671	U	Закони	Интерполация	IMPLEMENTED_VERIFIED	ma.interpolation	lib/catalog/v31_numeric.dart	yes	no	no		
+672	U	Закони	Числено търсене на корен	IMPLEMENTED_VERIFIED	ma.roots	lib/catalog/v31_numeric.dart	yes	no	no		
+673	U	Закони	Числено интегриране	IMPLEMENTED_VERIFIED	ma.quadrature	lib/catalog/v31_numeric.dart	yes	no	no		
+674	U	Закони	Числено решаване на диференциални уравнения	IMPLEMENTED_VERIFIED	ma.odesolvers	lib/catalog/v31_numeric.dart	yes	no	no		
+675	U	Закони	Грешки от закръгляване	IMPLEMENTED_VERIFIED	ma.roundoff	lib/catalog/v31_numeric.dart	yes	no	no		
 676	U	Телекомуникации	Конволюция и импулсна характеристика	NOT_STARTED			todo	todo	todo		
 677	U	Телекомуникации	Z-преобразуване	NOT_STARTED			todo	todo	todo		
 678	P	Виртуална лаборатория	Печатна платка	NOT_STARTED			todo	todo	todo		

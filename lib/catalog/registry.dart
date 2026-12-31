@@ -38,6 +38,7 @@ import 'v31_fields.dart';
 import 'v31_heat.dart';
 import 'v31_mechanics.dart';
 import 'v31_mechanics2.dart';
+import 'v31_numeric.dart';
 import 'v31_quantum.dart';
 import 'v31_quantum2.dart';
 import 'v31_statphys.dart';
@@ -90,6 +91,7 @@ class Registry {
     ...v31Mechanics2,
     ...v31StatPhys,
     ...v31Quantum2,
+    ...v31Numeric,
     ...v31Astro,
     ...v31Quantum,
     ...v31Waves,

@@ -37,7 +37,7 @@ const experiments = <(Tx, List<Experiment>)>[
     Tx('Съвременна физика', 'Modern physics'),
     [Experiment('qu.photo'), Experiment('qu.franckhertz'), Experiment('qu.davisson'), Experiment('nu.decay'), Experiment('re.michelsonmorley')],
   ),
-  (Tx('Измерване и случайност', 'Measurement and chance'), [Experiment('ma.montecarlo')]),
+  (Tx('Измерване и случайност', 'Measurement and chance'), [Experiment('ma.montecarlo'), Experiment('ma.leastsquares')]),
 ];
 
 bool isExperiment(String id, int demo) => experiments.any((g) => g.$2.any((e) => e.id == id && e.demo == demo));

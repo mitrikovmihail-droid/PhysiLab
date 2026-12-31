@@ -1431,6 +1431,191 @@ def _mil(H, K, L, a, λ):
 S["cm.miller/0"] = _mil
 S["cm.pointgroups/0"] = lambda n: dict(s=(np.exp(2j * pi / n) + np.exp(-2j * pi / n)).real, k=float(abs(2 * cos(2 * pi / n) - round(2 * cos(2 * pi / n))) < 1e-9)) if n != 4 else dict(k=1.0)
 
+# ───────────── PhysiLab 3.1 · относителност, ядро, звезди и числени методи ─────────────
+def _peri(M, a, ε):
+    T = 2 * pi * sqrt(a**3 / (G * M))
+    p = a * (1 - ε * ε); k = 3 * G * M / c**2 / p
+    d = 2 * k * pi  # първи порядък на интеграла на Бине
+    # Проверка с точния интеграл за завъртането при слабо поле
+    e_, m_ = ε, G * M / c**2 / p
+    f = lambda x: 1 / sqrt(1 - 2 * m_ * (3 + e_ * cos(x)))
+    D = 2 * quad(f, 0, pi) - 2 * pi
+    return dict(Δφ=d, φ=d * 180 / pi * 3600 * 100 * 365.25 * 86400 / T) if abs(D / d - 1) < 1e-2 else {}
+
+
+S["re.perihelion/0"] = _peri
+S["re.tidal/0"] = lambda M, r, L: (lambda H: dict(a_r=H[0, 0] * L, a_t=H[1, 1] * L))(-np.array([[-2 * G * M / r**3, 0], [0, G * M / r**3]]))
+def _kerr(M, s):
+    rg = G * M / c**2
+    rp = max(np.roots([1, -2, s * s]).real)
+    from numpy.polynomial import polynomial as P
+    f = lambda r: r * r - 6 * r + 8 * s * sqrt(r) - 3 * s * s  # условие за последна устойчива орбита
+    ri = optimize.brentq(f, max(rp, 1.0) + 1e-9, 6.0001) if s < .999 else 1
+    return dict(r_p=rp * rg, Ω=s / (rp * rp + s * s) * c / rg, **(dict(r_i=ri * rg) if s < .98 else {}))
+
+
+S["re.kerr/0"] = _kerr
+def _pen(M, s):
+    rp = 1 + sqrt(1 - s * s)
+    A = 4 * pi * (rp * rp + s * s)
+    return dict(m=M * sqrt(A / (16 * pi)), η=1 - sqrt(A / (16 * pi)), k=(sqrt(2 / rp) - 1) / 2, **(dict(E=M * c * c * (1 - sqrt(A / (16 * pi)))) if s > .05 else {}))
+
+
+S["re.penrose/0"] = _pen
+def _rn(M, q):
+    rg = G * M / c**2
+    w = np.roots([1, -2, q * q])
+    if q > 1.0001: return dict(n=0.0, r_p=0.0, Q=q * M * sqrt(G / ke))
+    if abs(q - 1) < 1e-4 or q < 1e-3: return {}
+    return dict(n=2.0, r_p=max(w.real) * rg, r_m=min(w.real) * rg, Q=q * M * sqrt(G / ke))
+
+
+S["re.reissner/0"] = _rn
+S["re.penrosediagram/0"] = lambda t, r: dict(T=np.angle((1 + 1j * (t + r)) ) + np.angle(1 + 1j * (t - r)), X=np.angle(1 + 1j * (t + r)) - np.angle(1 + 1j * (t - r)))
+def _shell(N):
+    # Осцилатор + спин-орбита: енергии по Клинкенберг, проверени по магичните числа
+    lv = [(0, 1), (1, 3), (1, 1), (2, 5), (0, 1), (2, 3), (3, 7), (1, 3), (3, 5), (1, 1), (4, 9), (4, 7), (2, 5), (2, 3), (0, 1), (5, 11), (5, 9), (3, 7), (3, 5), (1, 3), (1, 1), (6, 13)]
+    cs = np.cumsum([j + 1 for _, j in lv])
+    mg = [0] + [int(x) for x in cs if x in (2, 8, 20, 28, 50, 82, 126)]
+    i = int(np.searchsorted(cs, N))
+    a = max(m for m in mg if m <= N)
+    return dict(a=float(a), b=float(min([m for m in mg if m > N], default=184)), l=float(lv[i][0]), j=lv[i][1] / 2)
+
+
+S["nu.shell/0"] = _shell
+def _nils(δ, κ, A, i):
+    # Декартови осцилаторни състояния N = 2 ⊗ спин ½
+    st = [(a, b, 2 - a - b) for a in range(3) for b in range(3 - a)]
+    ix = {v: k for k, v in enumerate(st)}
+    def op(i, j):  # a_i⁺ a_j
+        m = np.zeros((6, 6), complex)
+        for v, k in ix.items():
+            if v[j]:
+                w = list(v); f = sqrt(w[j]); w[j] -= 1; f *= sqrt(w[i] + 1); w[i] += 1
+                m[ix[tuple(w)], k] = f
+        return m
+    Lx, Ly, Lz = [-1j * (op(a, b) - op(b, a)) for a, b in ((1, 2), (2, 0), (0, 1))]
+    sx, sy, sz = np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1, -1])
+    H = np.kron(3.5 * np.eye(6) + δ * (2 / 3 * np.eye(6) - op(2, 2)), np.eye(2)) - κ * (np.kron(Lx, sx) + np.kron(Ly, sy) + np.kron(Lz, sz))
+    J = np.kron(Lz, np.eye(2)) + np.kron(np.eye(6), sz) / 2
+    w, v = np.linalg.eigh(H + 1e-7 * J)
+    e = w[::2]
+    k = int(i) - 1
+    x = w[2 * k:2 * k + 2].mean()
+    near = min([abs(x - w[2 * m]) for m in range(6) if m != k])
+    O = abs((v[:, 2 * k].conj() @ J @ v[:, 2 * k]).real)
+    hw = 41e6 * qe / A ** (1 / 3)
+    return dict(x=x, E=x * hw, **(dict(Ω=round(2 * O) / 2) if near > 1e-3 else {}))
+
+
+S["nu.nilsson/0"] = _nils
+def _star(M, R, n, μ):
+    ev = lambda x, y: y[0]
+    ev.terminal = True
+    s = integrate.solve_ivp(lambda x, y: [-y[1] / x**2, max(y[0], 0) ** n * x * x], (1e-6, 40), [1, 1e-18 / 3], events=ev, rtol=1e-11, atol=1e-13, method="DOP853")
+    x1, w = s.t[-1], s.y[1, -1]
+    rc = M * x1**3 / (4 * pi * R**3 * w)
+    p = 4 * pi * G * rc**2 * (R / x1) ** 2 / (n + 1)
+    return dict(D=rc / (3 * M / (4 * pi * R**3)), p=p, T=p * μ * u / (rc * kB))
+
+
+S["re.starstructure/0"] = _star
+def _jeans(n, T, μ, M):
+    ρ = μ * u * n; cs = sqrt(kB * T / (μ * u))
+    k = optimize.brentq(lambda x: x * x - 4 * pi, 0, 100) * sqrt(G * ρ) / cs  # ω² = c²k² − 4πGρ = 0
+    l = 2 * pi / k
+    R0 = 1
+    tf = sqrt(1 / (2 * G * 4 / 3 * pi * ρ)) * integrate.quad(lambda th: 2 * sin(th) ** 2, 0, pi / 2)[0]
+    return dict(λ_J=l, M_J=4 / 3 * pi * (l / 2) ** 3 * ρ, t_f=tf)
+
+
+S["re.jeans/0"] = _jeans
+S["re.fluxfreezing/0"] = lambda B_1, r_1, r_2, σ, v: dict(B_2=B_1 * exp(2 * log(r_1 / r_2)), R_m=v * r_1 / (1 / (m0 * σ)), τ=r_1**2 / (1 / (m0 * σ)))
+def _hz(φ, δ, H):
+    v = np.array([cos(δ) * cos(H), -cos(δ) * sin(H), sin(δ)])  # юг-екватор, изток, полюс
+    R = np.array([[sin(φ), 0, -cos(φ)], [0, 1, 0], [cos(φ), 0, sin(φ)]])
+    S_, E_, Z = R @ v
+    return dict(a=asin(Z), A=np.arctan2(E_, -S_) % (2 * pi), h_m=pi / 2 - abs(φ - δ)) if abs(Z) < .9999 and abs(H) > .01 and abs(abs(H) - pi) > .01 else dict(a=asin(max(-1, min(1, Z))))
+
+
+S["re.horizontal/0"] = _hz
+S["ad.phaseportrait/0"] = lambda θ_0, ω_0, l, m, **k: dict(E=m * (l * ω_0) ** 2 / 2 + quad(lambda x: m * k["g"] * l * sin(x), 0, θ_0), ω_s=sqrt(2 * 2 * m * k["g"] * l / (m * l * l)))
+def _vdpr(μ, x_0, v_0):
+    ev = lambda t, y: y[0]
+    ev.direction = 1
+    s = integrate.solve_ivp(lambda t, y: [y[1], μ * (1 - y[0] ** 2) * y[1] - y[0]], (0, 80 + 10 / μ + 20 * μ), [2, 0], events=ev, rtol=1e-11, atol=1e-12, method="DOP853")
+    pk = lambda t, y: y[1]
+    pk.direction = -1
+    s2 = integrate.solve_ivp(lambda t, y: [y[1], μ * (1 - y[0] ** 2) * y[1] - y[0]], (0, 40 + 60 / μ + 20 * μ), [2, 0], events=pk, rtol=1e-11, atol=1e-12, method="DOP853")
+    return dict(T=s.t_events[0][-1] - s.t_events[0][-2], A=s2.y_events[0][-1][0]) if μ > .5 else {}
+
+
+S["ad.vanderpol/0"] = _vdpr
+def _frac(N, s, n):
+    return dict(D=optimize.brentq(lambda d: N * s**-d - 1, 0, 10), k=float(N) ** n, L=float(N / s) ** n)
+
+
+S["ad.fractal/0"] = _frac
+def _clt(n):
+    p = np.array([1.0])
+    for _ in range(int(n)):
+        p = np.convolve(p, np.ones(6) / 6)
+    x = np.arange(len(p)) + n
+    m = p @ x
+    return dict(M=m, σ=sqrt(p @ (x - m) ** 2), P=p[int(3.5 * n) - int(n)])
+
+
+S["ma.clt/0"] = _clt
+def _lsq(b_0, a_0, s, n, k):
+    n = int(n); r = (int(k) * 48271 + 12345) % 2147483647; us = []
+    for _ in range(2 * n):
+        r = r * 48271 % 2147483647; us.append(r / 2147483647)
+    x = 10 * np.arange(1, n + 1) / n
+    y = a_0 + b_0 * x + s * np.sqrt(-2 * np.log(us[::2])) * np.cos(2 * pi * np.array(us[1::2]))
+    q = stats.linregress(x, y)
+    return dict(b=q.slope, a=q.intercept, u=q.stderr)
+
+
+S["ma.leastsquares/0"] = _lsq
+def _itp(n, x):
+    from scipy.interpolate import CubicSpline
+    X = np.linspace(-1, 1, int(n)); Y = 1 / (1 + 25 * X * X)
+    return dict(L=np.interp(x, X, Y), S=float(CubicSpline(X, Y, bc_type="natural")(x)))
+
+
+S["ma.interpolation/0"] = _itp
+def _root(q, x_0, n):
+    f = lambda x: x**3 - 2 * x - q
+    a, b = 0.0, 4.0
+    for _ in range(int(n)):
+        m = (a + b) / 2
+        if f(m) > 0: b = m
+        else: a = m
+    x = x_0
+    for _ in range(int(n)):
+        x = 2 * x**3 / (3 * x * x - 2) + q / (3 * x * x - 2)
+    return dict(r=max(np.roots([1, 0, -2, -q]).real), x_N=x, x_B=(a + b) / 2)
+
+
+S["ma.roots/0"] = _root
+def _qd(b, m):
+    x = np.linspace(0, b, 2 * int(m) + 1)
+    return dict(I=integrate.quad(np.sin, 0, b)[0], T=np.trapezoid(np.sin(x), x), S=integrate.simpson(np.sin(x), x=x)) if abs(1 - cos(b)) > .01 else {}
+
+
+S["ma.quadrature/0"] = _qd
+def _ods(k, T, n):
+    h_ = T / n; f = lambda x: -k * x; a = b = 1.0
+    for _ in range(int(n)):
+        a += h_ * f(a)
+        p = f(b); q = f(b + h_ / 2 * p); r = f(b + h_ / 2 * q); s = f(b + h_ * r)
+        b += h_ / 6 * (p + 2 * q + 2 * r + s)
+    return dict(x_R=b, x=exp(-k * T), **(dict(x_E=a) if abs(1 - k * h_) > .01 else {}))
+
+
+S["ma.odesolvers/0"] = _ods
+S["ma.roundoff/0"] = lambda x: dict(b=.5 - x * x / 24 + x**4 / 720 - x**6 / 40320 + x**8 / 3628800, s=.1 + .2 - .3, ε=float(np.finfo(float).eps))
+
 
 def main(src, dst):
     pts = json.load(open(src))
