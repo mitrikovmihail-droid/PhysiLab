@@ -2,10 +2,13 @@ import 'dsl.dart';
 
 export '../circuit_solver/devices.dart' show ntcResistance, ptcResistance, ldrResistance;
 export '../electronics/circuit_sim.dart' show CircuitSim, SimMode, TranSetup;
+export '../electronics/netlist.dart' show net;
 export '../electronics/schematic.dart' show Schematic;
 export '../electronics/sp_layout.dart';
+export '../circuit_solver/devices.dart' show thermalVoltage;
 export 'dsl.dart';
 
+import '../core/linalg.dart' show Complex;
 import '../electronics/circuit_sim.dart';
 import '../electronics/schematic.dart';
 import '../electronics/sp_layout.dart';
@@ -38,12 +41,13 @@ CircuitDemo tran(
   int n = 2000,
   bool fromDc = false,
   double? show,
+  bool located = false,
   Tx? note,
 }) => CircuitDemo(
   Tx(bg, en),
   b,
   mode: SimMode.transient,
-  tran: (s) => TranSetup(stop((q, k) => s.part(q).p[k]!), steps: n, fromDc: fromDc, show: show),
+  tran: (s) => TranSetup(stop((q, k) => s.part(q).p[k]!), steps: n, fromDc: fromDc, show: show, located: located),
   knobs: knobs,
   steps: steps,
   probes: probes,
@@ -53,7 +57,56 @@ CircuitDemo tran(
 /// Общ закон като стъпка на схема.
 CalcStep say(String bg, String en, [String? f, String? nbg, String? nen]) => law(bg, en, f, nbg, nen);
 
+/// Записаните сравнения „формула – симулация“ за последно построените стъпки;
+/// проверява ги тестът на каталога.
+final agreements = <({String what, double theory, double sim, double tol})>[];
+
+/// Стъпка, която поставя формулата до резултата от симулацията. [theory] се
+/// смята от формулата, [sim] – от решената схема; при началните стойности
+/// двете трябва да съвпаднат в рамките на [tol].
+CalcStep cmp(String bg, String en, String f, String unit, double theory, double sim, {double tol = .05, String nbg = '', String nen = ''}) {
+  assert(() {
+    agreements.add((what: bg, theory: theory, sim: sim, tol: tol));
+    return true;
+  }());
+  String q(double v) => v.isFinite ? (unit.isEmpty ? fmt(v, 3) : fq(v, unit, 3)) : '–';
+  return law(
+    bg,
+    en,
+    f,
+    'По формулата: ${q(theory)}. От симулацията: ${q(sim)}.${nbg.isEmpty ? '' : ' $nbg'}',
+    'Formula: ${q(theory)}. Simulation: ${q(sim)}.${nen.isEmpty ? '' : ' $nen'}',
+  );
+}
+
 extension CtxRun on CircuitCtx {
+  /// Ефективно напрежение на [part] за последните [n] периода на [src], без постоянната съставка.
+  double acRms(String part, String src, [int n = 1]) {
+    final a = end - n / this.p(src, 'f'), m = mean((t) => at(part, t).u, a, end);
+    return rmsOf((t) => at(part, t).u - m, a, end);
+  }
+
+  /// Среден период между нарастващите преминавания на [f] през [level] в [a, b].
+  double period(double Function(double t) f, double level, double a, double b, [int n = 4000]) {
+    double? first, last;
+    var k = 0, y = f(a);
+    for (var i = 1; i <= n; i++) {
+      final t = a + (b - a) * i / n, z = f(t);
+      if (y < level && z >= level) {
+        last = t - (b - a) / n * (z - level) / (z - y);
+        first == null ? first = last : k++;
+      }
+      y = z;
+    }
+    return k == 0 ? double.nan : (last! - first!) / k;
+  }
+
+  /// Комплексна амплитуда на напрежението на [part] при честота [f].
+  Complex uAt(String part, double f) {
+    final s = sim.ac(f), d = sim.devs[sim.indexOf(part)];
+    return s.v[d.n[0] + 1] - s.v[d.n[1] + 1];
+  }
+
   double get end => run!.last.t;
 
   /// Средна стойност на величина в интервала [a, b] от преходния процес.

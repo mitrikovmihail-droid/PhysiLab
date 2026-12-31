@@ -41,7 +41,7 @@ List<CalcStep> _shockley(Vals v) => v['I'] <= 1e-12
       ];
 List<Out> _shOut(String type) => [
   o('I_S', 'ток на насищане', 'saturation current', 'A', (v) => v['Is'], show: false),
-  o('R_s', '', '', 'Ω', (v) => v['Rs'], show: false),
+  o('R_s', 'серийно съпротивление', 'series resistance', 'Ω', (v) => v['Rs'], show: false),
   o('U_T', 'топлинно напрежение', 'thermal voltage', 'V', (v) => K.kB * 300 / K.e),
   o('U_j', 'напрежение върху прехода', 'junction voltage', 'V', (v) => v['U'] - v['I'] * v['Rs']),
   o('r_d', 'диференциално съпротивление', 'differential resistance', 'Ω', (v) => v['n'] * v['U_T'] / max(v['I'] + v['Is'], 1e-15) + v['Rs']),
@@ -878,7 +878,10 @@ final semi = <Entry>[
         uc: 12,
         rc: 25,
         imax: .8,
-        more: [o('U_ov', 'превишение над прага', 'overdrive', 'V', (v) => v['U_GS'] - v['Ut']), o('U_t', '', '', 'V', (v) => v['Ut'], show: false)],
+        more: [
+          o('U_ov', 'превишение над прага', 'overdrive', 'V', (v) => v['U_GS'] - v['Ut']),
+          o('U_t', 'прагово напрежение', 'threshold voltage', 'V', (v) => v['Ut'], show: false),
+        ],
         steps: _fetSteps,
       ),
     ],

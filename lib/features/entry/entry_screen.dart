@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_state.dart';
 import '../../app/theme.dart';
+import '../../calculator/spec.dart';
 import '../../catalog/entry.dart';
 import '../../catalog/sources.dart';
 import '../../core/format.dart';
@@ -13,7 +14,9 @@ import '../../shared/section_art.dart';
 import '../../visualizations/formula_view.dart';
 import '../../visualizations/looks.dart';
 import '../../visualizations/palette.dart';
+import '../calculator/choose.dart';
 import '../demo/demo_view.dart';
+import '../demo/measure.dart';
 import '../demo/panels.dart';
 import '../demo/session.dart';
 
@@ -21,14 +24,21 @@ import '../demo/session.dart';
 /// Горе – име, обяснение и величини; в средата – симулацията; долу –
 /// формулите, синхронизирани с нея.
 class EntryScreen extends StatefulWidget {
-  const EntryScreen(this.entry, {super.key});
+  const EntryScreen(this.entry, {super.key, this.demo = 0, this.params, this.measure = false});
   final Entry entry;
+
+  /// Начална демонстрация и параметри (от калкулатора или физичните опити).
+  final int demo;
+  final Map<String, double>? params;
+
+  /// Физичен опит: отчитане на измервания в таблица и CSV.
+  final bool measure;
   @override
   State<EntryScreen> createState() => _EntryScreenState();
 }
 
 class _EntryScreenState extends State<EntryScreen> {
-  int _demo = 0;
+  late int _demo = widget.demo;
   int _tab = 0;
   bool _labels = true;
   String? _selected;
@@ -54,6 +64,7 @@ class _EntryScreenState extends State<EntryScreen> {
     _s = DemoSession.create(e, e.demos[_demo])..controller.speed = app.speed;
     final saved = app.savedParams(_key);
     if (saved.isNotEmpty) _s.importParams(saved);
+    if (_demo == widget.demo && widget.params != null) _s.importParams(widget.params!);
     _selected = null;
   }
 
@@ -114,6 +125,16 @@ class _EntryScreenState extends State<EntryScreen> {
                     builder: (_) => LabScreen(initial: c.sch.copy(), title: e.name.s, tranHint: c.rt.setup?.tStop),
                   ),
                 );
+              },
+            ),
+          if (widget.measure && _s is SceneSession) MeasureButton(_s as SceneSession),
+          if (FormulaSpec.of(e.id).isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.calculate_outlined),
+              tooltip: const Tx('Калкулатор', 'Calculator').s,
+              onPressed: () {
+                _s.controller.pause();
+                chooseCalculator(context, e);
               },
             ),
           IconButton(

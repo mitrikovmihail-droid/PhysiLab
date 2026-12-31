@@ -355,7 +355,7 @@ final supply = <Entry>[
     ),
     part: 'solar',
     formula: r'I = I_{ph} - I_S (\e{\frac{U_j}{n U_T}} - 1) - \frac{U_j}{R_{sh}}',
-    tags: 'фотоволтаик панел photovoltaic MPP',
+    tags: 'соларна фотоволтаик панел photovoltaic MPP',
     src: ['sze', 'up3'],
     cond: const Tx('Едно-диоден модел при 27 °C.', 'Single-diode model at 27 °C.'),
     limits: const Tx('Влиянието на температурата не се отчита.', 'Temperature influence is ignored.'),

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:physilab/catalog/kit.dart' show agreements;
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/catalog/sources.dart';
@@ -105,7 +106,15 @@ void _scene(Entry e, SceneDemo d) {
 }
 
 void _circuit(Entry e, CircuitDemo d) {
+  agreements.clear();
   final s = CircuitSession(e, d);
+  for (final a in agreements) {
+    expect(
+      (a.sim - a.theory).abs(),
+      lessThanOrEqualTo(a.tol * a.theory.abs() + 1e-9),
+      reason: '${e.id}/${d.title.bg}: ${a.what}: формула ${a.theory}, симулация ${a.sim}',
+    );
+  }
   expect(s.rt.error, isNull, reason: '${e.id}/${d.title.bg}: ${s.rt.error?.fault} ${s.rt.error?.parts}');
   _checkSteps('${e.id}/${d.title.bg}', s.steps);
   expect(s.steps, isNotEmpty, reason: '${e.id}/${d.title.bg}');

@@ -134,6 +134,33 @@ class SettingsScreen extends StatelessWidget {
                       child: FormulaView.src(r'U = I R', color: scheme.onSurface, size: 19 * s.formulaScale),
                     ),
                   ),
+                  head(const Tx('Калкулатор', 'Calculator')),
+                  Row(
+                    children: [
+                      Expanded(child: Text(const Tx('Десетични знаци в резултата', 'Decimal places in results').s)),
+                      DropdownButton<int>(
+                        value: s.calcDecimals,
+                        items: [
+                          for (var n = -1; n <= 10; n++)
+                            DropdownMenuItem(value: n, child: Text(n < 0 ? const Tx('автоматично', 'automatic').s : '$n')),
+                        ],
+                        onChanged: (v) => s.update((s) => s.calcDecimals = v!),
+                      ),
+                    ],
+                  ),
+                  sw(
+                    const Tx('Научен запис', 'Scientific notation'),
+                    const Tx('Променя само показването, не и точността на сметката', 'Changes only the display, not the precision'),
+                    s.calcScientific,
+                    (s, v) => s.calcScientific = v,
+                  ),
+                  Text(
+                    const Tx(
+                      'Калкулаторът пази само последните 10 завършени изчисления. При единадесетото най-старото се изтрива. Те се съхраняват на устройството и влизат в локалния архив.',
+                      'The calculator keeps only the last 10 completed calculations. The eleventh removes the oldest one. They stay on the device and are included in the local backup.',
+                    ).s,
+                    style: TextStyle(color: l.dim, fontSize: 12.5),
+                  ),
                   head(const Tx('Графика', 'Graphics')),
                   Wrap(
                     spacing: 6,
@@ -214,8 +241,8 @@ class SettingsScreen extends StatelessWidget {
                   head(const Tx('Локален архив', 'Local backup')),
                   Text(
                     const Tx(
-                      'JSON файл със запазени аналогови и цифрови схеми, любими и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
-                      'JSON file with saved analogue and digital circuits, favourites and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
+                      'JSON файл със запазени аналогови и цифрови схеми, любими, изчисления и настройки. До 4 MiB. Запазете черновата си като схема преди експортиране.',
+                      'JSON file with saved analogue and digital circuits, favourites, calculations and settings. Up to 4 MiB. Save your draft as a circuit before exporting.',
                     ).s,
                   ),
                   OutlinedButton.icon(
@@ -231,15 +258,15 @@ class SettingsScreen extends StatelessWidget {
                   head(const Tx('За приложението', 'About')),
                   Text(
                     Tx(
-                      'PhysiLab 2.0 preview · ${Registry.all.length} записа в каталога. Работи изцяло офлайн, без регистрация, реклами и събиране на данни. Симулациите са образователни модели; условията и ограниченията им са описани в раздел „Теория“ на всеки запис.',
-                      'PhysiLab 2.0 preview · ${Registry.all.length} catalogue entries. Works fully offline, with no registration, ads or data collection. The simulations are educational models; their conditions and limits are described in the “Theory” tab of each entry.',
+                      'PhysiLab 3.1.0 · ${Registry.all.length} записа в каталога. Работи изцяло офлайн, без регистрация, реклами и събиране на данни. Симулациите са образователни модели; условията и ограниченията им са описани в раздел „Теория“ на всеки запис.',
+                      'PhysiLab 3.1.0 · ${Registry.all.length} catalogue entries. Works fully offline, with no registration, ads or data collection. The simulations are educational models; their conditions and limits are described in the “Theory” tab of each entry.',
                     ).s,
                     style: TextStyle(color: l.dim, height: 1.45),
                   ),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton(
-                      onPressed: () => showLicensePage(context: context, applicationName: 'PhysiLab', applicationVersion: '2.0.0-preview.1'),
+                      onPressed: () => showLicensePage(context: context, applicationName: 'PhysiLab', applicationVersion: '3.1.0'),
                       child: Text(const Tx('Лицензи', 'Licences').s),
                     ),
                   ),

@@ -1,0 +1,51 @@
+{
+ "divider": {
+  "text": "* PhysiLab\nVU1 1 VU1_r DC 9\nRVU1_r VU1_r 0 0.5\nR1 1 2 1000\nR2 2 0 2200\nIJ1 0 2 DC 0.001\n.end\n",
+  "v": {
+   "1": 8.998938,
+   "2": 6.87427
+  }
+ },
+ "diodes": {
+  "text": "* PhysiLab\nVU1 2 0 DC 12\nR1 2 1 470\nD1 1 3 M_D1\nDZ1 0 3 M_DZ1\n.model M_D1 D(IS=2.52e-9 N=1.752 RS=0.568)\n.model M_DZ1 D(IS=2.52e-9 N=1.752 RS=0.568 BV=5.1 IBV=0.005)\n.end\n",
+  "v": {
+   "1": 5.859008,
+   "2": 12.0,
+   "3": 5.150954
+  }
+ },
+ "bjt": {
+  "text": "* PhysiLab\nVU1 4 0 DC 9\nR1 4 3 220000\nR2 4 2 1000\nQ1 2 3 1 M_Q1\nR3 1 0 100\n.model M_Q1 NPN(IS=1e-14 BF=150 BR=1)\n.end\n",
+  "v": {
+   "1": 0.5332055,
+   "2": 3.703256,
+   "3": 1.231443,
+   "4": 9.0
+  }
+ },
+ "gp": {
+  "text": "* PhysiLab\nVU1 3 0 DC 9\nR1 3 2 220000\nR2 3 1 1000\nQ1 1 2 0 M_Q1\n.model M_Q1 NPN(IS=1.4e-14 BF=200 BR=4 VAF=100 IKF=0.2 ISE=1e-14 NE=1.5 TF=4e-10 CJE=2e-11 CJC=8e-12 XTB=1.5)\n.end\n",
+  "v": {
+   "1": 1.763897,
+   "2": 0.6982395,
+   "3": 9.0
+  }
+ },
+ "mos": {
+  "text": "* PhysiLab\nVU1 4 0 DC 12\nR1 4 3 100000\nR2 3 0 47000\nR3 4 2 1000\nM1 2 3 0 0 M_M1 W=1u L=1u\nJ1 4 0 1 M_J1\nR4 1 0 1000\n.model M_M1 NMOS(LEVEL=1 VTO=2 KP=0.02 LAMBDA=0.01)\n.model M_J1 NJF(VTO=-3 BETA=0.001111111111 LAMBDA=0.01)\n.end\n",
+  "v": {
+   "1": 1.790722,
+   "2": 0.3492618,
+   "3": 3.836735,
+   "4": 12.0
+  }
+ },
+ "controlled": {
+  "text": "* PhysiLab\nVU1 1 0 DC 2\nE1 3 0 1 0 3\nG1 0 2 3 0 0.002\nR1 3 0 1000\nR2 2 0 500\n.end\n",
+  "v": {
+   "1": 2.0,
+   "2": 6.0,
+   "3": 6.0
+  }
+ }
+}

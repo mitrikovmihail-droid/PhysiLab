@@ -1,10 +1,12 @@
 import 'logic.dart';
 
+part 'packages31.dart';
+
 /// Функционални модели на логически корпуси. Номерата на изводите и
 /// таблиците на действие са сверени с посочения документ на Texas Instruments.
 /// Logic nets operate on bits. Board power is implicit, not an analogue pin.
 class LogicPackage {
-  const LogicPackage(this.id, this.function, this.build, {this.doc = '', this.pins = 14, this.vcc, this.gnd, this.unused = const []});
+  const LogicPackage(this.id, this.function, this.build, {this.doc = '', this.pins = 14, this.vcc, this.gnd, this.vee, this.unused = const []});
   final String id, function;
 
   /// Номер и редакция на документа на производителя.
@@ -13,12 +15,16 @@ class LogicPackage {
 
   /// Захранващи изводи, когато не са последният и средният.
   final int? vcc, gnd;
+
+  /// Отделно отрицателно захранване за аналоговите ключове.
+  final int? vee;
   int get supply => vcc ?? pins;
   int get ground => gnd ?? pins ~/ 2;
   final List<int> unused;
   final LogicCircuit Function() build;
 
-  String get power => pins == 0 ? '' : 'V+ $supply · GND $ground${unused.isEmpty ? '' : ' · NC ${unused.join(', ')}'}';
+  String get power =>
+      pins == 0 ? '' : 'V+ $supply · GND $ground${vee == null ? '' : ' · VEE $vee'}${unused.isEmpty ? '' : ' · NC ${unused.join(', ')}'}';
   String get family => id.startsWith('CD')
       ? 'CMOS'
       : id.contains('HCT')
@@ -30,7 +36,17 @@ class LogicPackage {
 
 typedef _Port = (List<int>, int);
 
-LogicPackage _gates(String id, String doc, GateKind kind, List<_Port> groups, {List<int> unused = const [], String? label}) {
+LogicPackage _gates(
+  String id,
+  String doc,
+  GateKind kind,
+  List<_Port> groups, {
+  List<int> unused = const [],
+  String? label,
+  int pins = 14,
+  int? vcc,
+  int? gnd,
+}) {
   final count = groups.first.$1.length;
   final f = label ?? '${groups.length} × ${kind.name.toUpperCase()}${count == 1 ? '' : count}';
   return LogicPackage(
@@ -49,6 +65,9 @@ LogicPackage _gates(String id, String doc, GateKind kind, List<_Port> groups, {L
     },
     doc: doc,
     unused: unused,
+    pins: pins,
+    vcc: vcc,
+    gnd: gnd,
   );
 }
 
@@ -252,6 +271,7 @@ final packages = <LogicPackage>[
   const LogicPackage('CD4017', 'CLK ↑ · 0…9 · CO', _decade, pins: 16, doc: 'SCHS027C'),
   const LogicPackage('74HC75', '2 × 2 D latch · E', _bistable, doc: 'SCHS135F', pins: 16, vcc: 5, gnd: 12),
   const LogicPackage('Latch 2×2', 'G01 · G23', _latch, pins: 0),
+  ...packages31,
 ];
 
 /// Resolve two push-pull tri-state drivers explicitly. DATA is meaningful

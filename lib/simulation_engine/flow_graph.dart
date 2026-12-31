@@ -81,6 +81,10 @@ class FlowGraph {
   final Map<String, int> _ids = {};
   final List<FP> vertices = [];
 
+  /// Възли, в които се затваря непоказаният захранващ ток на елементи без
+  /// изводи за захранване (ОУ, компаратор). Там клонът се прекъсва.
+  late final Set<int> returns = sim.sch.parts.any((p) => p.def.paths.any((q) => q.out)) ? {for (final g in sim.topo.earth) _v(_gp(g))} : const {};
+
   static FP _gp(GP g) => (x: g.x.toDouble(), y: g.y.toDouble());
 
   static FP _place(Part p, (double, double) q) {

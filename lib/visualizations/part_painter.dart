@@ -136,6 +136,55 @@ class PartPainter {
         _l(-.7, .4, .7, .4);
         _l(-.45, .65, .45, .65);
         _l(-.2, .9, .2, .9);
+      case 'labSupply' || 'smu' || 'eLoad' || 'batteryTester' || 'megohmmeter' || 'decadeBox' || 'eFuse':
+        _leads(1.35);
+        c.drawRect(const Rect.fromLTRB(-1.35, -.85, 1.35, .85), ink);
+        final alarm = !idle && s.s.isNotEmpty && (s.type.id == 'eFuse' ? s.s[1] > 0 : const {'labSupply', 'smu'}.contains(s.type.id) && s.s[0] != 0);
+        if (alarm) _glow(Offset.zero, 1.5, C.yellow, .5);
+        _txt(s.type.id == 'decadeBox' ? '×10ⁿ' : s.type.prefix, Offset.zero, .72);
+        if (s.type.pins[0].name == '+') _txt('+', const Offset(-1.75, -.55), .6);
+      case 'vna':
+        _l(-3, -1, -2.3, -1);
+        _l(2.3, -1, 3, -1);
+        _l(0, 1.5, 0, 2);
+        c.drawRect(const Rect.fromLTRB(-2.3, -1.7, 2.3, 1.5), ink);
+        _txt('1', const Offset(-1.9, -1), .6);
+        _txt('2', const Offset(1.9, -1), .6);
+        _txt('VNA', const Offset(0, .5), .9);
+      case 'diodeQ':
+        _diode();
+        _txt('Q', const Offset(1.2, -.6), .6);
+      case 'npnGP':
+        _bjt();
+      case 'nmosX':
+        _fet();
+      case 'opampR':
+        _l(0, -3, 0, -.95);
+        _l(0, 3, 0, .95);
+        _opamp();
+      case 'satInductor':
+        _coil();
+        _poly([-1.4, .95, -.4, .95, .4, .6, 1.4, .6]);
+      case 'thermRes' || 'ratedRes':
+        _resistor();
+        if (s.type.id == 'thermRes') {
+          _txt('ϑ', Offset.zero, .75);
+        } else if (s.s.length > 2 && s.s[2] > 0) {
+          _l(-1, -.9, 1, .9);
+          _l(-1, .9, 1, -.9);
+        } else {
+          _txt('!', Offset.zero, .75);
+        }
+      case 'relayM':
+        final on = s.s.length > 5 && s.s[5] > 0, arc = s.s.length > 5 && s.s[4] != 0;
+        _l(-2, -2, -2, -.9);
+        _l(-2, .9, -2, 2);
+        c.drawRect(const Rect.fromLTRB(-2.5, -.9, -1.5, .9), ink);
+        if (on) _glow(const Offset(-2, 0), 1.3, color, .6);
+        _l(2, -2, 2, -.6);
+        _l(2, 2, 2, .9);
+        _l(2, .9, on ? 2 : 1.4, -.7);
+        if (arc) _glow(const Offset(1.6, -.8), 1.2, C.orange, .9);
       case 'resistor' || 'rheostat' || 'ntc' || 'ptc' || 'ldr' || 'varistor':
         _resistor();
       case 'pot':
@@ -277,6 +326,22 @@ class PartPainter {
         c.drawCircle(Offset(.79 * math.cos(theta), .79 * math.sin(theta)), .14, Paint()..color = color);
       case 'motor':
         _motor();
+      case 'vcvs' || 'vccs':
+        _poly([2, -1.2, 3, 0, 2, 1.2, 1, 0], close: true);
+        _l(2, -2, 2, -1.2);
+        _l(2, 1.2, 2, 2);
+        for (final y in const [-2.0, 2.0]) {
+          _l(-3, y, -2, y);
+          c.drawCircle(Offset(-1.85, y), .15, Paint()..color = color);
+          _txt(y < 0 ? '+' : '−', Offset(-1.2, y), .8);
+        }
+        if (s.type.id == 'vcvs') {
+          _txt('+', const Offset(2, -.5), .7);
+          _txt('−', const Offset(2, .45), .7);
+        } else {
+          _l(2, .7, 2, -.6);
+          _poly([1.7, -.25, 2, -.7, 2.3, -.25]);
+        }
       case 'opamp' || 'comparator':
         _opamp();
       case 'logicIO':

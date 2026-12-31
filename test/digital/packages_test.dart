@@ -9,11 +9,14 @@ void main() {
       final pins = [
         p.supply,
         p.ground,
+        ?p.vee,
         ...p.unused,
-        for (final pin in [...c.inputs, ...c.outputs]) int.parse(pin.split('-').first),
+        // Имената без номер (напр. Z) са показания на модела, не изводи.
+        for (final pin in [...c.inputs, ...c.outputs].where((n) => RegExp(r'^\d+-').hasMatch(n))) int.parse(pin.split('-').first),
       ]..sort();
       expect(pins, List.generate(p.pins, (i) => i + 1), reason: p.id);
-      expect(p.doc, matches(RegExp(r'^SC[LH]S\d{3}[A-Z]$')), reason: p.id);
+      // Без достъпен паспорт на TI: изводите са от друг източник (вж. страницата на корпуса).
+      if (!const ['74HC160', '74HC189'].contains(p.id)) expect(p.doc, matches(RegExp(r'^(SC[LH]S\d{3}[A-Z]|SDLS\d{3})$')), reason: p.id);
       expect(Module.all.containsKey('ic.${p.id}'), isTrue);
     }
   });

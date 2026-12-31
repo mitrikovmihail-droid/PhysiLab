@@ -115,6 +115,18 @@ class SectionGlyph extends CustomPainter {
         for (var i = 1; i < 8; i++) {
           l(3 + i * 5.25, 16, 3 + i * 5.25, i.isEven ? 25 : 21);
         }
+      case 'calculator':
+        canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(9, 4, 30, 40), const Radius.circular(4)), p);
+        canvas.drawRect(const Rect.fromLTWH(14, 9, 20, 8), p);
+        for (var i = 0; i < 9; i++) {
+          c(16 + (i % 3) * 8, 24.0 + (i ~/ 3) * 7, 1.6, true);
+        }
+      case 'experiments':
+        poly([19, 5, 19, 18, 8, 39, 10, 43, 38, 43, 40, 39, 29, 18, 29, 5]);
+        l(16, 5, 32, 5);
+        l(13, 31, 35, 31);
+        c(21, 37, 1.8, true);
+        c(28, 35, 1.8, true);
       case 'favorites':
         poly([
           for (var i = 0; i < 10; i++) ...[
@@ -242,8 +254,20 @@ const catColors = <Cat, Color>{
   Cat.mechanics: C.orange, Cat.em: C.blue, Cat.thermo: C.red, Cat.fluids: Color(0xFF38BDF8), Cat.waves: C.teal, //
   Cat.optics: C.yellow, Cat.quantum: C.violet, Cat.nuclear: C.green, Cat.relativity: C.pink, Cat.advanced: Color(0xFF94A3FF),
   Cat.dcCircuits: C.orange, Cat.acCircuits: C.teal, Cat.machines: C.green, Cat.analog: C.violet, Cat.power: C.red, Cat.meters: C.yellow,
-  Cat.passive: C.orange, Cat.semi: C.green, Cat.supply: C.red, Cat.electromech: C.teal, Cat.sensors: C.blue,
-  Cat.gates: C.green, Cat.sequential: C.blue, Cat.combinational: C.violet, Cat.telecom: C.teal, Cat.links: C.orange, Cat.coding: C.violet,
+  Cat.passive: C.orange,
+  Cat.semi: C.green,
+  Cat.supply: C.red,
+  Cat.electromech: C.teal,
+  Cat.sensors: C.blue,
+  Cat.tubes: C.yellow,
+  Cat.wiring: C.violet,
+  Cat.gates: C.green,
+  Cat.sequential: C.blue,
+  Cat.combinational: C.violet,
+  Cat.ics: C.orange,
+  Cat.telecom: C.teal,
+  Cat.links: C.orange,
+  Cat.coding: C.violet,
 };
 
 /// За компоненти – истинският им схемен символ; за останалите – темата.

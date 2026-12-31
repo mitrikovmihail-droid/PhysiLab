@@ -60,12 +60,14 @@ void main() {
         back += b[k].u * a[k].cur;
       }
       // Решателят има утечка 1 pS от всеки възел към земя: тя консумира точно ΣV²·1 pS.
-      double leak(num x, num y) => 1e-12 * x * y;
+      // В пробата t = 0+ утечката е 100 пъти по-малка (вж. Engine.start).
+      final la = i == 0 ? 1e-14 : 1e-12, lb = i == run.length - 1 ? 1e-14 : 1e-12;
+      double leak(double g, num x, num y) => g * x * y;
       final a1 = a[ids.indexOf('U')].u, a2 = a[ids.indexOf('C1')].u, b1 = b[ids.indexOf('U')].u, b2 = b[ids.indexOf('C1')].u;
-      expect(own + leak(a1, a1) + leak(a2, a2), closeTo(0, 2e-13));
+      expect(own + leak(la, a1, a1) + leak(la, a2, a2), closeTo(0, 2e-13));
       // Взаимната сума няма смисъл на мощност, но следва само от KVL и KCL.
-      expect(cross + leak(a1, b1) + leak(a2, b2), closeTo(0, 2e-13));
-      expect(back + leak(a1, b1) + leak(a2, b2), closeTo(0, 2e-13));
+      expect(cross + leak(lb, a1, b1) + leak(lb, a2, b2), closeTo(0, 2e-13));
+      expect(back + leak(la, a1, b1) + leak(la, a2, b2), closeTo(0, 2e-13));
       if (i > 0) energy += (sim.stateOf('C1', run[i]).power + sim.stateOf('C1', run[i - 1]).power) / 2 * (run[i].t - run[i - 1].t);
     }
     // Отделно от моментния баланс: интегралът на мощността в C е ½CU².

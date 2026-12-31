@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../core/tx.dart';
 import '../digital/board.dart';
+import '../storage/calculation.dart';
 import '../storage/store.dart';
 import '../storage/archive.dart';
 import '../visualizations/pen.dart' show RenderQuality;
@@ -80,6 +81,10 @@ class AppState extends ChangeNotifier {
   bool batterySaver = false;
   bool reducedMotion = false;
 
+  /// Калкулатор: брой десетични знаци (−1 – автоматично) и научен запис.
+  int calcDecimals = -1;
+  bool calcScientific = false;
+
   final List<String> _fav = [], _recent = [];
   List<String> get favorites => List.unmodifiable(_fav);
   List<String> get recent => List.unmodifiable(_recent);
@@ -107,12 +112,15 @@ class AppState extends ChangeNotifier {
     reducedLoad = m['reducedLoad'] == true;
     batterySaver = m['batterySaver'] == true;
     reducedMotion = m['reducedMotion'] == true;
+    calcDecimals = _num(m['calcDecimals'], -1, -1, 10).round();
+    calcScientific = m['calcScientific'] == true;
   }
 
   Map<String, Object> toJson() => {
     'lang': lang, 'dark': dark, 'textScale': textScale, 'formulaScale': formulaScale, //
     'profile': profile.name, 'speed': speed, 'maxFps': maxFps, 'particles': particles,
     'glow': glow, 'reducedLoad': reducedLoad, 'batterySaver': batterySaver, 'reducedMotion': reducedMotion,
+    'calcDecimals': calcDecimals, 'calcScientific': calcScientific,
   };
 
   void update(void Function(AppState s) f) {
@@ -212,6 +220,31 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   });
 
+  // ── История на калкулатора ──
+
+  static const calculationLimit = 10;
+  static const _calcKey = 'calc/history';
+
+  /// Последните завършени изчисления, най-новото първо.
+  List<Calculation> get calculations {
+    final v = _read(_calcKey);
+    return v is List ? [for (final e in v) ?Calculation.tryRead(e)] : const [];
+  }
+
+  Future<void> addCalculation(Calculation c) => _serialize(() async {
+    final old = calculations;
+    if (old.isNotEmpty && old.first.same(c)) return;
+    await store.write(_calcKey, [
+      for (final e in [c, ...old].take(calculationLimit)) e.json(),
+    ]);
+    notifyListeners();
+  });
+
+  Future<void> clearCalculations() => _serialize(() async {
+    await store.write(_calcKey, null);
+    notifyListeners();
+  });
+
   static const _boardsKey = 'logic/boards';
   List<Object?> get _savedBoards {
     final raw = _read(_boardsKey);
@@ -232,7 +265,7 @@ class AppState extends ChangeNotifier {
   });
 
   Future<String> exportArchive() => _serialize(() async {
-    final text = LabArchive(circuits, favorites, toJson(), boards: boards).encode();
+    final text = LabArchive(circuits, favorites, toJson(), boards: boards, calculations: calculations).encode();
     LabArchive.decode(text);
     return text;
   });
@@ -253,6 +286,14 @@ class AppState extends ChangeNotifier {
     final changes = <String, Object>{
       'circuits': merged,
       if (backup.boards.isNotEmpty) _boardsKey: [..._savedBoards, for (final b in backup.boards) b.json()],
+      if (backup.calculations.isNotEmpty)
+        _calcKey: [
+          for (final c in ([
+            ...calculations,
+            ...backup.calculations.where((c) => !calculations.any(c.same)),
+          ]..sort((a, b) => b.at.compareTo(a.at))).take(calculationLimit))
+            c.json(),
+        ],
       'favorites': fav,
       'settings': backup.settings,
     };

@@ -23,7 +23,7 @@ void main() {
       addTearDown(x.dispose);
       final s = x.rt.setup!, sim = x.rt.sim, nodes = sim.topo.nodeCount;
       final runs = [
-        for (final m in [1, 2, 4]) sim.transient(TranSetup(s.tStop, steps: s.steps * m, fromDc: s.fromDc)),
+        for (final m in [1, 2, 4]) sim.transient(TranSetup(s.tStop, steps: s.steps * m, fromDc: s.fromDc, located: s.located)),
       ];
       var top = 0.0;
       for (final q in runs.expand((r) => r)) {
@@ -57,9 +57,12 @@ void main() {
       // Най-голямото излизане извън обвивката на по-фината крива в съседство от 8 проби:
       // допуска изместен фронт, но не и друга стойност.
       var band = 0.0;
+      // Обхват на всеки възел: превключване на възел с малко напрежение (напр. изход
+      // при късо съединение) също е фронт, макар да е под 10 % от захранването.
+      final span = [for (var k = 0; k < nodes; k++) runs[2].map((q) => q.v[k]).reduce(math.max) - runs[2].map((q) => q.v[k]).reduce(math.min)];
       for (var i = 1; i <= s.steps; i++) {
         for (var k = 1; k < nodes; k++) {
-          if ((runs[2][i << 2].v[k] - runs[2][(i - 1) << 2].v[k]).abs() > .1 * top) steep = true;
+          if ((runs[2][i << 2].v[k] - runs[2][(i - 1) << 2].v[k]).abs() > math.min(.1 * top, math.max(.5 * span[k], .01 * top))) steep = true;
           var lo = double.infinity, hi = -lo;
           for (var n = math.max(0, i - 8) << 2; n <= math.min(s.steps, i + 8) << 2; n++) {
             lo = math.min(lo, runs[2][n].v[k]);
@@ -84,7 +87,8 @@ void main() {
           final miss = math.min((q - u[n] + u[n - 1]).abs(), (q - 1.5 * u[n] + 2 * u[n - 1] - .5 * u[n - 2]).abs());
           if (miss > 1e-8 * top) split++;
         }
-        expect(split, 0, reason: p.id);
+        // При локализирани превключвания стъпката със събитие е съставна.
+        expect(split, s.located ? lessThan(r.length ~/ 100) : 0, reason: p.id);
         caps++;
       }
     });

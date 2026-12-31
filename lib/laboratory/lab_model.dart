@@ -13,6 +13,7 @@ import '../electronics/topology.dart';
 import '../simulation_engine/circuit_runtime.dart';
 import 'router.dart';
 import 'acquisition.dart';
+import 'data_logger.dart';
 
 enum IssueLevel { error, warning, info }
 
@@ -209,6 +210,17 @@ class LabModel extends ChangeNotifier {
     _tag = null;
     probes.clear();
     autoScale = true;
+    selected = null;
+    selectedWire = null;
+    _structure();
+  }
+
+  /// Заменя схемата с внесена; старата се връща с „Отмени“.
+  void replace(Schematic s) {
+    power(false);
+    _push();
+    sch = s;
+    probes.clear();
     selected = null;
     selectedWire = null;
     _structure();
@@ -558,6 +570,8 @@ class LabModel extends ChangeNotifier {
   void power(bool on) {
     powered = on;
     paused = false;
+    recording = false;
+    heat.clear();
     if (on) {
       _start(keep: false);
     } else {
@@ -792,7 +806,100 @@ class LabModel extends ChangeNotifier {
     return _meters[s.id]?.read(s, _h);
   }
 
+  // ── Записвач на данни ──
+
+  DataLogger? logger;
+  List<LabProbe> _logged = const [];
+  bool recording = false;
+
+  /// Най-малкият интервал е стъпката на симулацията.
+  double get minInterval => _h;
+
+  void startLog(double interval) {
+    if (probes.isEmpty || !powered) return;
+    _logged = [...probes];
+    logger = DataLogger(
+      [for (final q in _logged) q.label(sch.part(q.part).def)],
+      [for (final q in _logged) q.unit],
+      interval: math.max(interval, _h),
+    );
+    recording = true;
+    notifyListeners();
+  }
+
+  void stopLog() {
+    recording = false;
+    notifyListeners();
+  }
+
+  void _log(CircuitRuntime rt, Snapshot s) {
+    final l = logger;
+    if (!recording || l == null) return;
+    if (l.full || _logged.any((q) => sch.parts.every((p) => p.id != q.part))) {
+      recording = false;
+      return;
+    }
+    l.offer(s.t, () => [for (final q in _logged) q.read(rt.sim.state(rt.sim.indexOf(q.part), s))]);
+  }
+
+  /// Най-големият ток през извод на всеки възел в момента (за ширината на
+  /// пистите). Празно, ако схемата не е включена.
+  Map<int, double> netCurrents() {
+    final s = snap, r = _live, out = <int, double>{};
+    if (s == null || r == null) return out;
+    final t = Topology(sch);
+    for (final (i, p) in sch.parts.indexed) {
+      for (final (k, g) in p.pinPoints.indexed) {
+        final n = t.nodeAt[g]!, a = r.sim.state(i, s).i[k].abs();
+        if (a.isFinite) out[n] = math.max(out[n] ?? 0, a);
+      }
+    }
+    return out;
+  }
+
+  // ── Топлинен изглед ──
+
+  bool thermal = false;
+  static const ambient = 25.0;
+
+  /// Приети топлинни съпротивления корпус–въздух (K/W), когато моделът няма
+  /// собствена температура. Стойностите са типични, не паспортни.
+  static const rth = {
+    'resistor': 150.0, 'rheostat': 40.0, 'pot': 80.0, 'diode': 100.0, 'schottky': 100.0, 'zener': 150.0, 'tvs': 80.0, 'led': 250.0, //
+    'npn': 200.0, 'pnp': 200.0, 'npnGP': 200.0, 'nmos': 62.0, 'pmos': 62.0, 'nmosX': 62.0, 'njfet': 250.0, 'eLoad': 1.0,
+  };
+
+  /// Усреднена мощност на компонентите за около половин екранна секунда.
+  final Map<String, double> heat = {};
+  void toggleThermal() {
+    thermal = !thermal;
+    heat.clear();
+    notifyListeners();
+  }
+
+  /// Температура в °C или null, ако за компонента няма топлинен модел.
+  double? temperature(Part p) {
+    final s = snap, r = _live;
+    if (s == null || r == null) return null;
+    // Собственото топлинно съпротивление на компонента има предимство.
+    if (rth[p.type] case final k?) return ambient + (p.p['Rθ'] ?? k) * math.max(0, heat[p.id] ?? 0);
+    final st = r.sim.stateOf(p.id, s);
+    for (final q in p.def.extras?.call(st) ?? const <Readout>[]) {
+      if ((q.sym == 'T' || q.sym == 'T_j') && (q.unit == '°C' || q.unit == 'K')) return q.unit == 'K' ? q.value - 273.15 : q.value;
+    }
+    return null;
+  }
+
   void _sample(CircuitRuntime rt, Snapshot s) {
+    _log(rt, s);
+    if (thermal) {
+      final a = math.min(1.0, _h / (.5 * timeScale));
+      for (final (i, p) in sch.parts.indexed) {
+        if (!rth.containsKey(p.type)) continue;
+        final w = rt.sim.state(i, s).power;
+        heat[p.id] = heat.containsKey(p.id) ? heat[p.id]! + a * (w - heat[p.id]!) : w;
+      }
+    }
     for (final (i, p) in sch.parts.indexed) {
       if (Acquisition.kinds.contains(p.type) && !_ohms(p)) {
         _meters.putIfAbsent(p.id, Acquisition.new).capture(rt.sim.state(i, s));

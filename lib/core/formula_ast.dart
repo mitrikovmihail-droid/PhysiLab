@@ -4,6 +4,7 @@ import 'trig.dart' as trig;
 
 import 'constants.dart';
 import 'format.dart';
+import 'numerics.dart' show erfc;
 
 /// Синтактично дърво на формула в компактен LaTeX-подобен запис.
 ///
@@ -394,6 +395,7 @@ class FormulaEvaluator {
     'ln' => math.log(x),
     'lg' => math.log(x) / math.ln10,
     'log2' => math.log(x) / math.ln2,
+    'erfc' => erfc(x),
     'sinc' => x == 0 ? 1 : math.sin(x) / x,
     _ => throw FormulaError('function $f not evaluable'),
   };

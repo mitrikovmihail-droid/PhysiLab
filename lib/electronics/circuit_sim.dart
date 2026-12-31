@@ -11,7 +11,7 @@ enum SimMode { dc, ac, transient }
 
 /// Настройки на времевия анализ.
 class TranSetup {
-  const TranSetup(this.tStop, {this.steps = 2000, this.fromDc = false, this.show});
+  const TranSetup(this.tStop, {this.steps = 2000, this.fromDc = false, this.show, this.located = false});
 
   /// Симулиран интервал в секунди.
   final double tStop;
@@ -23,6 +23,9 @@ class TranSetup {
   /// Продължителност на показването в секунди (мащаб на времето).
   final double? show;
   double get dt => tStop / steps;
+
+  /// Точно намиране на моментите на превключване вътре в стъпката.
+  final bool located;
 }
 
 /// Компилирана схема: топология + netlist + решения. Един и същ резултат
@@ -69,11 +72,11 @@ class CircuitSim {
     final out = <Snapshot>[];
     // t = 0+: много малка стъпка дава съгласувани начални токове.
     e.ctx.t = 0;
-    e.step(s.dt * 1e-6);
+    e.start(s.dt * 1e-6);
     e.ctx.first = true;
     out.add(e.snapshot());
     for (var i = 0; i < s.steps; i++) {
-      e.step(s.dt);
+      s.located ? e.stepLocated(s.dt) : e.step(s.dt);
       out.add(e.snapshot());
     }
     return out;

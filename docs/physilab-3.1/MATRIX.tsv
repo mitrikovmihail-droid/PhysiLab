@@ -1,0 +1,679 @@
+id	review	group	title	status	model	path	calc	lab	experiment	limits	next
+001	OK	Закони	Център на масите	IMPLEMENTED_VERIFIED	mech.com	lib/catalog/v31_mechanics.dart	yes	no	no		
+002	OK	Закони	Редуцирана маса на две тела	IMPLEMENTED_VERIFIED	mech.reduced	lib/catalog/v31_mechanics.dart	yes	no	no		
+003	OK	Закони	Теорема на Щайнер	IMPLEMENTED_VERIFIED	mech.steiner	lib/catalog/v31_mechanics.dart	yes	no	no		
+004	U	Закони	Физично махало	IMPLEMENTED_VERIFIED	mech.physpend	lib/catalog/v31_mechanics.dart	yes	no	yes	малки ъгли	
+005	U	Закони	Торзионно трептене	IMPLEMENTED_VERIFIED	mech.torsion	lib/catalog/v31_mechanics.dart	yes	no	no		
+006	U	Закони	Балистично махало	IMPLEMENTED_VERIFIED	mech.ballistic	lib/catalog/v31_mechanics.dart	yes	no	yes	абстрактен нееластичен удар	
+007	U	Закони	Машина на Атууд	IMPLEMENTED_VERIFIED	mech.atwood	lib/catalog/v31_mechanics.dart	yes	no	no		
+008	U	Закони	Триене при търкаляне	IMPLEMENTED_VERIFIED	mech.rolling	lib/catalog/v31_mechanics.dart	yes	no	no	емпиричен коефициент	
+009	U	Закони	Принцип на Даламбер	IMPLEMENTED_VERIFIED	mech.dalembert	lib/catalog/v31_mechanics.dart	yes	no	no		
+010	U	Закони	Лагранжева механика	IMPLEMENTED_VERIFIED	mech.lagrange	lib/catalog/v31_mechanics.dart	yes	no	yes		
+011	U	Закони	Хамилтонова механика	IMPLEMENTED_VERIFIED	mech.hamilton	lib/catalog/v31_mechanics.dart	yes	no	yes		
+012	U	Закони	Теорема на Ньотер	IMPLEMENTED_VERIFIED	mech.noether	lib/catalog/v31_mechanics.dart	yes	no	no		
+013	OK	Закони	Галилееви трансформации	IMPLEMENTED_VERIFIED	mech.galilean	lib/catalog/v31_mechanics.dart	yes	no	no		
+014	U	Закони	Центробежна сила във въртяща се система	IMPLEMENTED_VERIFIED	mech.centrifugal	lib/catalog/v31_mechanics.dart	yes	no	no		
+015	OK	Закони	Ойлерови уравнения за твърдо тяло	IMPLEMENTED_VERIFIED	mech.eulerRigid	lib/catalog/v31_mechanics.dart	yes	no	no		
+016	U	Закони	Точки на Лагранж	IMPLEMENTED_VERIFIED	mech.lagrangePoints	lib/catalog/v31_mechanics.dart	yes	no	no	L1/L2 приближение на Хил	
+017	U	Закони	Умора на материала (закон на Баскин)	IMPLEMENTED_VERIFIED	mech.fatigue	lib/catalog/v31_mechanics.dart	yes	no	no	само учебно	
+018	U	Закони	Пластично уякчаване (закон на Холомон)	IMPLEMENTED_VERIFIED	mech.hollomon	lib/catalog/v31_mechanics.dart	yes	no	no		
+019	U	Закони	Уравнение на Лаплас за потенциала	IMPLEMENTED_VERIFIED	em.laplace	lib/catalog/v31_fields.dart	yes	no	no	квадрат, три члена на реда; картата е числена релаксация	
+020	OK	Закони	Електричен дипол	IMPLEMENTED_VERIFIED	em.dipole	lib/catalog/v31_fields.dart	yes	no	no		
+021	OK	Закони	Поляризация и електрично изместване	IMPLEMENTED_VERIFIED	em.dielectric	lib/catalog/v31_fields.dart	yes	no	no	линеен диелектрик	
+022	OK	Закони	Магнитен момент на токова рамка	IMPLEMENTED_VERIFIED	em.mmoment	lib/catalog/v31_fields.dart	yes	no	no		
+023	OK	Закони	Векторен магнитен потенциал	IMPLEMENTED_VERIFIED	em.vecpot	lib/catalog/v31_fields.dart	yes	no	no		
+024	U	Закони	Магнитна верига (закон на Хопкинсон)	IMPLEMENTED_VERIFIED	em.hopkinson	lib/catalog/v31_fields.dart	yes	no	no	без насищане и разсейване	
+025	U	Закони	Диа-, пара- и феромагнетизъм	IMPLEMENTED_VERIFIED	em.magnetics	lib/catalog/v31_fields.dart	yes	no	no	линейно само за диа/пара	
+026	U	Закони	Закон на Кюри	IMPLEMENTED_VERIFIED	em.curie	lib/catalog/v31_fields.dart	yes	no	no		
+027	U	Закони	Закон на Кюри–Вайс	IMPLEMENTED_VERIFIED	em.curie	lib/catalog/v31_fields.dart	yes	no	no	T > θ	
+028	OK	Закони	Закони на Фарадей за електролизата	IMPLEMENTED_VERIFIED	em.electrolysis	lib/catalog/v31_fields.dart	yes	no	yes		
+029	U	Закони	Формула на Лармор	IMPLEMENTED_VERIFIED	em.larmor	lib/catalog/v31_fields.dart	yes	no	no		
+030	U	Закони	Уравнение на Ван дер Ваалс	IMPLEMENTED_VERIFIED	th.vdw	lib/catalog/v31_heat.dart	yes	no	no	вълнообразната част под T_c не е равновесна	
+031	U	Закони	Закон на Далтон	IMPLEMENTED_VERIFIED	th.dalton	lib/catalog/v31_heat.dart	yes	no	no		
+032	U	Закони	Закон на Греъм	IMPLEMENTED_VERIFIED	th.graham	lib/catalog/v31_heat.dart	yes	no	no		
+033	U	Закони	Закон на Хенри	IMPLEMENTED_VERIFIED	th.henry	lib/catalog/v31_heat.dart	yes	no	no		
+034	U	Закони	Закон на Раул	IMPLEMENTED_VERIFIED	th.raoult	lib/catalog/v31_heat.dart	yes	no	no	идеален разтвор	
+035	U	Закони	Ефект на Джаул–Томсън	IMPLEMENTED_VERIFIED	th.joulethomson	lib/catalog/v31_heat.dart	yes	no	no	ниско налягане, постоянен μ	
+036	OK	Закони	Разпределение на Максуел–Болцман	IMPLEMENTED_VERIFIED	th.maxwell	lib/catalog/v31_heat.dart	yes	no	no		
+037	U	Закони	Среден свободен пробег	IMPLEMENTED_VERIFIED	th.freepath	lib/catalog/v31_heat.dart	yes	no	no		
+038	U	Закони	Равномерно разпределение на енергията	IMPLEMENTED_VERIFIED	th.equipartition	lib/catalog/v31_heat.dart	yes	no	no	класическа система	
+039	OK	Закони	Енталпия	IMPLEMENTED_VERIFIED	th.enthalpy	lib/catalog/v31_heat.dart	yes	no	no		
+040	OK	Закони	Свободна енергия на Гибс и Хелмхолц	IMPLEMENTED_VERIFIED	th.gibbs	lib/catalog/v31_heat.dart	yes	no	no		
+041	U	Закони	Съотношения на Максуел	IMPLEMENTED_VERIFIED	th.maxwellrel	lib/catalog/v31_heat.dart	yes	no	no		
+042	U	Закони	Уравнение на Гибс– Хелмхолц	IMPLEMENTED_VERIFIED	th.gibbshelmholtz	lib/catalog/v31_heat.dart	yes	no	no	постоянна ΔH	
+043	U	Закони	Уравнение на Майер	IMPLEMENTED_VERIFIED	th.mayer	lib/catalog/v31_heat.dart	yes	no	no		
+044	U	Закони	Топлинно разширение	IMPLEMENTED_VERIFIED	th.expansion	lib/catalog/v31_heat.dart	yes	no	no		
+045	U	Закони	Свободно разширяване на газ	IMPLEMENTED_VERIFIED	th.freeexpansion	lib/catalog/v31_heat.dart	yes	no	no		
+046	U	Закони	Статистическа сума	IMPLEMENTED_VERIFIED	th.compressibility	lib/catalog/v31_heat.dart	yes	no	no		
+047	OK	Закони	Закон на Хес	IMPLEMENTED_VERIFIED	th.hess	lib/catalog/v31_heat.dart	yes	no	no		
+048	U	Закони	Правило на Коп	IMPLEMENTED_VERIFIED	th.kopp	lib/catalog/v31_heat.dart	yes	no	no	емпирично	
+049	P	Закони	Ефект на Лайденфрост	IMPLEMENTED_VERIFIED	th.leidenfrost	lib/catalog/v31_heat.dart	yes	no	yes	качествен опит; дебелината на слоя е зададена	
+050	U	Закони	Топлопроводност на многослойна стена	IMPLEMENTED_VERIFIED	th.wall	lib/catalog/v31_heat.dart	yes	no	no		
+051	U	Закони	Закон на Дарси	IMPLEMENTED_VERIFIED	fl.darcy	lib/catalog/v31_mechanics.dart	yes	no	no		
+052	U	Закони	Парадокс на Даламбер	IMPLEMENTED_VERIFIED	fl.dalembert	lib/catalog/v31_mechanics.dart	yes	no	no		
+053	U	Закони	Ойлерови уравнения за идеален флуид	IMPLEMENTED_VERIFIED	fl.euler	lib/catalog/v31_mechanics.dart	yes	no	no		
+054	C	Закони	Уравнение на Юнг– Лаплас	IMPLEMENTED_VERIFIED	fl.laplace	lib/catalog/v31_heat.dart	yes	no	no		
+055	C	Закони	Закон на Факсен	IMPLEMENTED_VERIFIED	fl.faxen	lib/catalog/v31_mechanics.dart	yes	no	no	първи закон; стена a/h<0,5	
+056	U	Закони	Закон на Грийн	IMPLEMENTED_VERIFIED	fl.green	lib/catalog/v31_mechanics.dart	yes	no	no		
+057	U	Закони	Импулсен поток	IMPLEMENTED_VERIFIED	fl.jet	lib/catalog/v31_mechanics.dart	yes	no	no		
+058	OK	Закони	Фазова и групова скорост	IMPLEMENTED_VERIFIED	wv.group	lib/catalog/v31_waves.dart	yes	no	no		
+059	U	Закони	Акустичен импеданс	IMPLEMENTED_VERIFIED	wv.impedance	lib/catalog/v31_waves.dart	yes	no	no		
+060	U	Закони	Резонатор на Хелмхолц	IMPLEMENTED_VERIFIED	wv.helmholtz	lib/catalog/v31_waves.dart	yes	no	no		
+061	U	Закони	Конус на Мах	IMPLEMENTED_VERIFIED	wv.mach	lib/catalog/v31_waves.dart	yes	no	no	v > c	
+062	U	Закони	Солитон (уравнение на Кортевег–де Фрис)	IMPLEMENTED_VERIFIED	wv.soliton	lib/catalog/v31_waves.dart	yes	no	no		
+063	U	Закони	Мощност, пренасяна от вълна по струна	IMPLEMENTED_VERIFIED	wv.energy	lib/catalog/v31_waves.dart	yes	no	no		
+064	U	Закони	Реверберация (формула на Сабин)	IMPLEMENTED_VERIFIED	wv.sabine	lib/catalog/v31_waves.dart	yes	no	no	малко поглъщане	
+065	C	Закони	Интерференция в тънък слой	IMPLEMENTED_VERIFIED	op.thinfilm	lib/catalog/v31_waves.dart	yes	no	no		
+066	U	Закони	Формула на оптика за леща и оптична сила	IMPLEMENTED_VERIFIED	op.lensmaker	lib/catalog/v31_waves.dart	yes	no	no	тънка леща	
+067	U	Закони	Дифракция на Френел	IMPLEMENTED_VERIFIED	op.fresnel	lib/catalog/v31_waves.dart	yes	no	no		
+068	U	Закони	Дифракция от кръгъл отвор	IMPLEMENTED_VERIFIED	op.airy	lib/catalog/v31_waves.dart	yes	no	no		
+069	C	Закони	Радиометрични величини	IMPLEMENTED_VERIFIED	op.planckball	lib/catalog/v31_waves.dart	yes	no	no		
+070	U	Закони	Закон на Ламберт за косинуса	IMPLEMENTED_VERIFIED	op.lambert	lib/catalog/v31_waves.dart	yes	no	no		
+071	U	Закони	Налягане на светлината	IMPLEMENTED_VERIFIED	op.pressure	lib/catalog/v31_waves.dart	yes	no	no		
+072	U	Закони	Лъчение на Черенков	IMPLEMENTED_VERIFIED	op.cherenkov	lib/catalog/v31_waves.dart	yes	no	no	βn > 1	
+073	U	Закони	Раманово разсейване	IMPLEMENTED_VERIFIED	op.raman	lib/catalog/v31_waves.dart	yes	no	no		
+074	U	Закони	Интерферометър на Майкелсън	IMPLEMENTED_VERIFIED	op.michelson	lib/catalog/v31_waves.dart	yes	no	yes		
+075	U	Закони	Интерферометър на Фабри–Перо	IMPLEMENTED_VERIFIED	op.fabryperot	lib/catalog/v31_waves.dart	yes	no	no		
+076	U	Закони	Френелова леща	IMPLEMENTED_VERIFIED	op.fresnellens	lib/catalog/v31_waves.dart	yes	no	no		
+077	OK	Закони	Квантов хармоничен осцилатор	IMPLEMENTED_VERIFIED	qu.oscillator	lib/catalog/v31_quantum.dart	yes	no	no		
+078	U	Закони	Ефект на Зееман	IMPLEMENTED_VERIFIED	qu.zeeman	lib/catalog/v31_quantum.dart	yes	no	no	слабо поле	
+079	U	Закони	Уравнение на Дирак	IMPLEMENTED_VERIFIED	qu.dirac	lib/catalog/v31_quantum.dart	yes	no	no		
+080	U	Закони	Теорема на Бел	IMPLEMENTED_VERIFIED	qu.bell	lib/catalog/v31_quantum.dart	yes	no	no		
+081	U	Закони	Златно правило на Ферми	IMPLEMENTED_VERIFIED	qu.goldenrule	lib/catalog/v31_quantum.dart	yes	no	no		
+082	U	Закони	Теорема на Еренфест	IMPLEMENTED_VERIFIED	qu.ehrenfest	lib/catalog/v31_quantum.dart	yes	no	no	хармонична яма	
+083	U	Закони	Плътност на състоянията	IMPLEMENTED_VERIFIED	qu.dos	lib/catalog/v31_quantum.dart	yes	no	no		
+084	U	Закони	Плътност на вероятностния поток	IMPLEMENTED_VERIFIED	qu.current	lib/catalog/v31_quantum.dart	yes	no	no		
+085	OK	Закони	Момент на импулса: квантови числа	IMPLEMENTED_VERIFIED	qu.angular	lib/catalog/v31_quantum.dart	yes	no	no		
+086	P	Закони	Опит на Франк–Херц	IMPLEMENTED_VERIFIED	qu.franckhertz	lib/catalog/v31_quantum.dart	yes	no	yes	формата на кривата е илюстративна; стъпката и λ са точни	
+087	U	Закони	Ефект на Оже	IMPLEMENTED_VERIFIED	qu.auger	lib/catalog/v31_quantum.dart	yes	no	no	енергии на свързване без релаксация	
+088	U	Закони	Опит на Дейвисън– Джермър	IMPLEMENTED_VERIFIED	qu.davisson	lib/catalog/v31_quantum.dart	yes	no	no		
+089	U	Закони	Ламбово отместване	IMPLEMENTED_VERIFIED	qu.lamb	lib/catalog/v31_quantum.dart	yes	no	no	измерена стойност, без КЕД извод	
+090	U	Закони	Преход на Джоузефсън	IMPLEMENTED_VERIFIED	qu.josephson	lib/catalog/v31_quantum.dart	yes	no	no		
+091	U	Закони	Атомен часовник	IMPLEMENTED_VERIFIED	qu.clock	lib/catalog/v31_quantum.dart	yes	no	no		
+092	U	Закони	Дозиметрия	IMPLEMENTED_VERIFIED	nu.dose	lib/catalog/v31_quantum.dart	yes	no	no	само учебно	
+093	U	Закони	Формула на Брайт– Вигнер	IMPLEMENTED_VERIFIED	nu.breitwigner	lib/catalog/v31_quantum.dart	yes	no	no	един изолиран резонанс	
+094	U	Закони	Разсейване на Мот	IMPLEMENTED_VERIFIED	nu.mott	lib/catalog/v31_quantum.dart	yes	no	no		
+095	U	Закони	Борново приближение	IMPLEMENTED_VERIFIED	qu.born	lib/catalog/v31_quantum.dart	yes	no	no	слаб потенциал	
+096	U	Закони	Фундаментални взаимодействия	IMPLEMENTED_VERIFIED	nu.forces	lib/catalog/v31_quantum.dart	yes	no	no	обхватът е оценка	
+097	U	Закони	Диаграми на Файнман	IMPLEMENTED_VERIFIED	qu.feynman	lib/catalog/v31_quantum.dart	yes	no	no	КЕД, най-нисък ред	
+098	U	Закони	Неутринни осцилации в материя	IMPLEMENTED_VERIFIED	qu.neutrino	lib/catalog/v31_quantum.dart	yes	no	no	две неутрино, постоянна плътност	
+099	U	Закони	Гравитомагнитно поле на въртящо се тяло	IMPLEMENTED_VERIFIED	re.framedrag	lib/catalog/v31_astro.dart	yes	no	no	слабо поле	
+100	U	Закони	Звездни величини	IMPLEMENTED_VERIFIED	re.magnitude	lib/catalog/v31_astro.dart	yes	no	no		
+101	U	Закони	Космологични разстояния	IMPLEMENTED_VERIFIED	re.distances	lib/catalog/v31_astro.dart	yes	no	no	плоска Вселена; калкулаторът покрива D_L и D_A	
+102	U	Закони	Цветни индекси на звездите	IMPLEMENTED_VERIFIED	re.colour	lib/catalog/v31_astro.dart	yes	no	no	емпирична калибровка	
+103	U	Закони	Граница на Чандрасекар	IMPLEMENTED_VERIFIED	re.chandrasekhar	lib/catalog/v31_astro.dart	yes	no	no		
+104	C	Закони	Правило на Тициус–Боде	IMPLEMENTED_VERIFIED	re.titius	lib/catalog/v31_astro.dart	yes	no	no	историческо правило, не закон	
+105	U	Закони	Уравнение на Саха	IMPLEMENTED_VERIFIED	re.saha	lib/catalog/v31_astro.dart	yes	no	no		
+106	C	Закони	Уравнение на Дрейк	IMPLEMENTED_VERIFIED	re.drake	lib/catalog/v31_astro.dart	yes	no	no	вероятностна оценка	
+107	U	Закони	Паралакс	IMPLEMENTED_VERIFIED	re.parallax	lib/catalog/v31_astro.dart	yes	no	no		
+108	U	Закони	Опит на Майкелсън–Морли	IMPLEMENTED_VERIFIED	re.michelsonmorley	lib/catalog/v31_astro.dart	yes	no	yes		
+109	U	Закони	Релативистки поправки в GPS	ALREADY_EXISTS_VERIFIED	re.general	lib/catalog/relativity.dart	yes	no	no	движение и гравитация, общо за денонощие	
+110	U	Закони	Уравнение на Власов	IMPLEMENTED_VERIFIED	re.vlasov	lib/catalog/v31_astro.dart	yes	no	no	1D, 400 частици, качествена картина	
+111	U	Закони	Полярно сияние	IMPLEMENTED_VERIFIED	re.aurora	lib/catalog/v31_astro.dart	yes	no	no		
+112	U	Електротехника	Метод на клоновите токове	IMPLEMENTED_VERIFIED	dc.branchcurrent	lib/catalog/v31_electro.dart	yes	no	no		
+113	U	Електротехника	Свързване на кондензатори	IMPLEMENTED_VERIFIED	dc.capacitors	lib/catalog/v31_electro.dart	yes	no	no		
+114	U	Електротехника	Свързване на бобини	IMPLEMENTED_VERIFIED	dc.inductors	lib/catalog/v31_electro.dart	yes	no	no		
+115	P	Електротехника	Сечение и токоносимост на проводник	IMPLEMENTED_VERIFIED	dc.wire	lib/catalog/v31_electro.dart	yes	no	no	Допустимият ток не се изчислява – изисква стандарт и условия на полагане	
+116	U	Електротехника	Пробивно напрежение на изолатор	IMPLEMENTED_VERIFIED	dc.breakdown	lib/catalog/v31_electro.dart	yes	no	no	Еднородно поле; E_b е входна величина	
+117	P	Електротехника	Електробезопасност	IMPLEMENTED_VERIFIED	dc.safety	lib/catalog/v31_electro.dart	no	no	no	Виртуален модел с един резистор; не определя безопасни стойности	
+118	U	Електротехника	Анализ на повреди	IMPLEMENTED_VERIFIED	dc.faults	lib/catalog/v31_electro.dart	yes	no	no		
+119	U	Електротехника	Галваничен елемент	IMPLEMENTED_VERIFIED	dc.galvanic	lib/catalog/v31_electro.dart	yes	no	no	Без поляризация и изчерпване	
+120	OK	Електротехника	Комплексни числа и векторна диаграма	IMPLEMENTED_VERIFIED	ac.complex	lib/catalog/v31_electro.dart	yes	no	no		
+121	U	Електротехника	Адмитанс и сусцептанс	IMPLEMENTED_VERIFIED	ac.admittance	lib/catalog/v31_electro.dart	yes	no	no		
+122	U	Електротехника	Повърхностен ефект	IMPLEMENTED_VERIFIED	ac.skin	lib/catalog/v31_electro.dart	yes	no	no	Без ефект на близост	
+123	U	Електротехника	Сигнали със смесени честоти	IMPLEMENTED_VERIFIED	ac.mixedfreq	lib/catalog/v31_electro.dart	yes	no	no		
+124	P	Електротехника	Мостове за променлив ток	IMPLEMENTED_VERIFIED	ac.bridges	lib/catalog/v31_electro.dart	yes	no	no	Максуел–Вин и Вин; без Шеринг, Хей и Оуен	
+125	U	Електротехника	Резонанс в смесени RLC схеми	IMPLEMENTED_VERIFIED	ac.mixedres	lib/catalog/v31_electro.dart	yes	no	no		
+126	U	Електротехника	Хармоници в трифазна мрежа	IMPLEMENTED_VERIFIED	ac.harmonics3	lib/catalog/v31_electro.dart	no	no	no		
+127	U	Електротехника	Ред на фазите	IMPLEMENTED_VERIFIED	ac.sequence	lib/catalog/v31_electro.dart	yes	no	no		
+128	U	Електротехника	Трифазен трансформатор	IMPLEMENTED_VERIFIED	ac.transf3	lib/catalog/v31_electro.dart	yes	no	no	Връзка Dy; групата е описана, не се избира	
+129	U	Електротехника	Изменение на напрежението на трансформатор	IMPLEMENTED_VERIFIED	ac.regulation	lib/catalog/v31_electro.dart	yes	no	no		
+130	U	Електротехника	Синхронен компенсатор	IMPLEMENTED_VERIFIED	mc.condenser	lib/catalog/v31_electro.dart	yes	no	no		
+131	U	Електротехника	Реактивен синхронен двигател	IMPLEMENTED_VERIFIED	mc.reluctance	lib/catalog/v31_electro.dart	yes	no	no	Без насищане	
+132	U	Електротехника	Асинхронен двигател с навит ротор	IMPLEMENTED_VERIFIED	mc.woundrotor	lib/catalog/v31_electro.dart	yes	no	no	Опростена заместваща схема	
+133	U	Електротехника	Еднофазен асинхронен двигател	IMPLEMENTED_VERIFIED	mc.singlephase	lib/catalog/v31_electro.dart	yes	no	no	Неподвижен ротор	
+134	P	Електротехника	Селсин	IMPLEMENTED_VERIFIED	mc.selsyn	lib/catalog/v31_electro.dart	yes	no	no	Само индикаторна схема	
+135	U	Електротехника	Универсален колекторен двигател	IMPLEMENTED_VERIFIED	mc.universal	lib/catalog/v31_electro.dart	yes	no	no	Без загуби в желязото	
+136	U	Електротехника	Тахогенератор	IMPLEMENTED_VERIFIED	mc.tacho	lib/catalog/v31_electro.dart	yes	no	no		
+137	U	Електротехника	Стълбовидна (ladder) схема	IMPLEMENTED_VERIFIED	mc.ladder	lib/catalog/v31_electro.dart	no	no	no		
+138	U	Електротехника	Блокировка между два контактора	IMPLEMENTED_VERIFIED	mc.interlock	lib/catalog/v31_electro.dart	no	no	no		
+139	C	Електротехника	Схема, безопасна при отказ	IMPLEMENTED_VERIFIED	mc.failsafe	lib/catalog/v31_electro.dart	yes	no	no		
+140	U	Електротехника	Програмируем логически контролер (PLC)	IMPLEMENTED_VERIFIED	mc.plc	lib/catalog/v31_electro.dart	yes	no	no		
+141	P	Електротехника	Защитни релета	IMPLEMENTED_VERIFIED	ac.protection	lib/catalog/v31_electro.dart	yes	no	no	Учебна крива, не настройки	
+142	U	Електроника	Диоден ограничител	IMPLEMENTED_VERIFIED	an.clipper	lib/catalog/v31_circuits.dart	no	yes	no		
+143	U	Електроника	Диоден фиксатор на ниво	IMPLEMENTED_VERIFIED	an.clamper	lib/catalog/v31_circuits.dart	no	yes	no		
+144	U	Електроника	Умножител на напрежение	IMPLEMENTED_VERIFIED	an.multiplier	lib/catalog/v31_circuits.dart	no	yes	no		
+145	U	Електроника	Диодни превключващи схеми	IMPLEMENTED_VERIFIED	an.diodelogic	lib/catalog/v31_circuits.dart	no	yes	no		
+146	U	Електроника	Усилвател с общ колектор	IMPLEMENTED_VERIFIED	an.cc	lib/catalog/v31_circuits.dart	no	yes	no	Без паразитни капацитети	
+147	U	Електроника	Усилвател с обща база	IMPLEMENTED_VERIFIED	an.cb	lib/catalog/v31_circuits.dart	no	yes	no	Без паразитни капацитети	
+148	U	Електроника	Каскоден усилвател	IMPLEMENTED_VERIFIED	an.cascode	lib/catalog/v31_circuits.dart	no	yes	no	Без паразитни капацитети	
+149	U	Електроника	Схеми за работна точка на BJT	IMPLEMENTED_VERIFIED	an.bias	lib/catalog/v31_circuits.dart	no	yes	no		
+150	U	Електроника	Отрицателна обратна връзка в транзисторно стъпало	IMPLEMENTED_VERIFIED	an.feedback	lib/catalog/v31_circuits.dart	no	yes	no		
+151	U	Електроника	Усилвател с общ сорс	IMPLEMENTED_VERIFIED	an.cs	lib/catalog/v31_circuits.dart	no	yes	no		
+152	U	Електроника	Усилвател с общ дрейн	IMPLEMENTED_VERIFIED	an.cd	lib/catalog/v31_circuits.dart	no	yes	no		
+153	U	Електроника	Усилвател с общ гейт	IMPLEMENTED_VERIFIED	an.cg	lib/catalog/v31_circuits.dart	no	yes	no		
+154	U	Електроника	Атенюатор	IMPLEMENTED_VERIFIED	an.attenuator	lib/catalog/v31_circuits.dart	yes	yes	no		
+155	U	Електроника	Усилвател клас D	IMPLEMENTED_VERIFIED	an.classd	lib/catalog/v31_circuits.dart	no	yes	no	Без мъртво време и комутационни загуби	
+156	U	Електроника	Инструментален усилвател	IMPLEMENTED_VERIFIED	an.instrumentation	lib/catalog/v31_circuits.dart	no	yes	no		
+157	C	Електроника	Преобразувател напрежение–ток	IMPLEMENTED_VERIFIED	an.vtoi	lib/catalog/v31_circuits.dart	no	yes	no		
+158	U	Електроника	Изчислителни схеми	IMPLEMENTED_VERIFIED	an.logamp	lib/catalog/v31_circuits.dart	no	yes	no		
+159	P	Електроника	Моностабилен мултивибратор с ОУ	IMPLEMENTED_VERIFIED	an.monostable	lib/catalog/v31_circuits.dart	no	yes	no	Конкретна топология	
+160	U	Електроника	Бистабилен мултивибратор с ОУ	IMPLEMENTED_VERIFIED	an.bistable	lib/catalog/v31_circuits.dart	no	yes	no		
+161	U	Електроника	Детектор на преминаване през нулата	IMPLEMENTED_VERIFIED	an.zerocross	lib/catalog/v31_circuits.dart	no	yes	no		
+162	P	Електроника	Тонкоректор	IMPLEMENTED_VERIFIED	an.tone	lib/catalog/v31_circuits.dart	no	yes	no	Топология на Баксандал	
+163	U	Електроника	Усилвател с програмируемо усилване	IMPLEMENTED_VERIFIED	an.pga	lib/catalog/v31_circuits.dart	no	yes	no	Без комутационни преходи	
+164	U	Електроника	Консуматор на постоянен ток	IMPLEMENTED_VERIFIED	pw.load	lib/catalog/v31_circuits2.dart	no	yes	no		
+165	U	Електроника	Индикатор за заряд на батерия	IMPLEMENTED_VERIFIED	pw.batterylevel	lib/catalog/v31_circuits2.dart	no	yes	no	Показва напрежение, а не точен заряд	
+166	U	Електроника	Генератор на триъгълно напрежение	IMPLEMENTED_VERIFIED	an.triangle	lib/catalog/v31_circuits2.dart	no	yes	no		
+167	U	Електроника	SEPIC преобразувател	IMPLEMENTED_VERIFIED	pw.sepic	lib/catalog/v31_circuits2.dart	no	yes	no	Пусковият процес затихва бавно в модела без загуби	
+168	U	Електроника	Зарядна помпа	IMPLEMENTED_VERIFIED	pw.chargepump	lib/catalog/v31_circuits2.dart	no	yes	no		
+169	U	Електроника	Защита от обратна полярност	IMPLEMENTED_VERIFIED	pw.reverse	lib/catalog/v31_circuits2.dart	no	yes	no		
+170	U	Електроника	Joule Thief	IMPLEMENTED_VERIFIED	pw.joulethief	lib/catalog/v31_circuits2.dart	no	yes	no	Насищането на сърцевината не се моделира	
+171	P	Електроника	Защита от мрежово пренапрежение	IMPLEMENTED_VERIFIED	pw.overvoltage	lib/catalog/v31_circuits2.dart	no	yes	no	Виртуален модел; не е устройство за 230 V	
+172	C	Електроника	Двуполярно регулируемо захранване	IMPLEMENTED_VERIFIED	pw.dual	lib/catalog/v31_circuits2.dart	no	yes	no		
+173	U	Електроника	Непрекъсваемо захранване (UPS)	IMPLEMENTED_VERIFIED	pw.ups	lib/catalog/v31_circuits2.dart	yes	yes	no	Модел на постояннотоковата част	
+174	U	Електроника	Зарядно устройство за батерии	IMPLEMENTED_VERIFIED	pw.charger	lib/catalog/v31_circuits2.dart	yes	no	no	Само CC/CV за опростена литиево-йонна клетка	
+175	U	Електроника	Драйвер за светодиоди	IMPLEMENTED_VERIFIED	pw.leddriver	lib/catalog/v31_circuits2.dart	no	yes	no		
+176	U	Електроника	Фазова автоматична донастройка (PLL)	IMPLEMENTED_VERIFIED	an.pll	lib/catalog/v31_circuits2.dart	yes	no	no		
+177	U	Електроника	Радиоприемник за AM	IMPLEMENTED_VERIFIED	an.amreceiver	lib/catalog/v31_circuits2.dart	no	yes	no	Детекторен приемник с настроен кръг	
+178	U	Електроника	Радиоприемник за FM	IMPLEMENTED_VERIFIED	an.fmreceiver	lib/catalog/v31_circuits2.dart	yes	no	no		
+179	U	Електроника	Режекторен филтър	IMPLEMENTED_VERIFIED	an.notch	lib/catalog/v31_circuits2.dart	no	yes	no		
+180	U	Електроника	Кварцов генератор	IMPLEMENTED_VERIFIED	an.crystalosc	lib/catalog/v31_circuits2.dart	yes	yes	no	Пускането е с линеен модел на обвивката	
+181	U	Електроника	Бягаща светлина с 555 и CD4017	IMPLEMENTED_VERIFIED	an.chaser	lib/catalog/v31_circuits2.dart	yes	no	no	Функционален модел на тактовете и брояча	
+182	P	Електроника	Сирена с 555	IMPLEMENTED_VERIFIED	an.siren	lib/catalog/v31_circuits2.dart	no	yes	no	Бавният таймер е ускорен за показване	
+183	P	Електроника	Бутон „включи–изключи“ с 555	IMPLEMENTED_VERIFIED	an.toggle555	lib/catalog/v31_circuits2.dart	no	yes	no		
+184	U	Електроника	Димер за LED с 555	IMPLEMENTED_VERIFIED	an.dimmer555	lib/catalog/v31_circuits2.dart	no	yes	no		
+185	U	Електроника	Светлинна ограда с аларма	IMPLEMENTED_VERIFIED	an.lightbarrier	lib/catalog/v31_circuits2.dart	no	yes	no		
+186	P	Електроника	Детектор на ток с 555	IMPLEMENTED_VERIFIED	an.currentdetector	lib/catalog/v31_circuits2.dart	no	yes	no		
+187	U	Електроника	Измерване на ESR с осцилоскоп	IMPLEMENTED_VERIFIED	mt.esr	lib/catalog/v31_circuits2.dart	no	yes	no		
+188	U	Електроника	Характериограф	IMPLEMENTED_VERIFIED	mt.curvetracer	lib/catalog/v31_circuits2.dart	no	yes	no		
+189	U	Електроника	Тестер за оптрони	IMPLEMENTED_VERIFIED	mt.optotester	lib/catalog/v31_circuits2.dart	no	yes	no		
+190	P	Електроника	Безконтактен детектор на напрежение	IMPLEMENTED_VERIFIED	mt.noncontact	lib/catalog/v31_circuits2.dart	no	yes	no	Не доказва липса на напрежение	
+191	U	Електроника	Автоматично поливане	IMPLEMENTED_VERIFIED	an.irrigation	lib/catalog/v31_circuits2.dart	yes	no	no	Постоянни скорости на изсъхване и поливане	
+192	P	Електроника	Пренос на звук с лазер	IMPLEMENTED_VERIFIED	an.laseraudio	lib/catalog/v31_circuits2.dart	yes	no	no	Само виртуална връзка	
+193	P	Компоненти	Тример-потенциометър	IMPLEMENTED_VERIFIED	cp.trimmer	lib/catalog/v31_parts1.dart	no	yes	no	Линейна характеристика	
+194	P	Компоненти	Филмов кондензатор	IMPLEMENTED_VERIFIED	cp.film	lib/catalog/v31_parts1.dart	yes	yes	no	Без температурна зависимост	
+195	P	Компоненти	Слюден кондензатор	IMPLEMENTED_VERIFIED	cp.mica	lib/catalog/v31_parts1.dart	yes	no	no		
+196	P	Компоненти	Танталов кондензатор	IMPLEMENTED_VERIFIED	cp.tantalum	lib/catalog/v31_parts1.dart	yes	yes	no	Само права полярност	
+197	P	Компоненти	Вакуумен кондензатор	IMPLEMENTED_VERIFIED	cp.vacuumcap	lib/catalog/v31_parts1.dart	yes	no	no		
+198	U	Компоненти	Сдвоен променлив кондензатор	IMPLEMENTED_VERIFIED	cp.dualgang	lib/catalog/v31_parts1.dart	yes	no	no		
+199	U	Компоненти	Проходен кондензатор	IMPLEMENTED_VERIFIED	cp.feedthrough	lib/catalog/v31_parts1.dart	yes	no	no		
+200	P	Компоненти	Двигателен кондензатор	IMPLEMENTED_VERIFIED	cp.motorcap	lib/catalog/v31_parts1.dart	no	yes	no	Неподвижен ротор	
+201	P	Компоненти	Защитен кондензатор X/Y	IMPLEMENTED_VERIFIED	cp.xy	lib/catalog/v31_parts1.dart	no	yes	no	Виртуална схема	
+202	U	Компоненти	Кондензаторна матрица	IMPLEMENTED_VERIFIED	cp.array	lib/catalog/v31_parts1.dart	yes	no	no		
+203	P	Компоненти	Регулируема бобина	IMPLEMENTED_VERIFIED	cp.varinductor	lib/catalog/v31_parts1.dart	yes	no	no	Линейно приближение за L(x)	
+204	U	Компоненти	Насищаща се бобина	IMPLEMENTED_VERIFIED	cp.saturable	lib/catalog/v31_parts1.dart	yes	no	no	Без хистерезис	
+205	U	Компоненти	Магнитен усилвател	IMPLEMENTED_VERIFIED	cp.magamp	lib/catalog/v31_parts1.dart	yes	no	no	Идеална правоъгълна сърцевина	
+206	U	Компоненти	Трансформатор със среден извод	IMPLEMENTED_VERIFIED	cp.centertap	lib/catalog/v31_parts1.dart	no	yes	no	Показан като два еднакви трансформатора	
+207	U	Компоненти	Токов трансформатор	IMPLEMENTED_VERIFIED	cp.ct	lib/catalog/v31_parts1.dart	no	yes	no	Линеен модел без насищане	
+208	U	Компоненти	Измервателен трансформатор за напрежение	IMPLEMENTED_VERIFIED	cp.vt	lib/catalog/v31_parts1.dart	no	yes	no		
+209	U	Компоненти	Филтър за електромагнитни смущения	IMPLEMENTED_VERIFIED	cp.emifilter	lib/catalog/v31_parts1.dart	no	yes	no		
+210	U	Компоненти	Нагревател	IMPLEMENTED_VERIFIED	cp.heater	lib/catalog/v31_parts1.dart	yes	no	no		
+211	P	Компоненти	Хумистор	IMPLEMENTED_VERIFIED	sn.humistor	lib/catalog/v31_parts1.dart	yes	no	no	Експоненциално приближение	
+212	P	Компоненти	Керамичен филтър	IMPLEMENTED_VERIFIED	cp.ceramicfilter	lib/catalog/v31_parts1.dart	no	yes	no	Един резонатор	
+213	C	Компоненти	Тунелен диод	IMPLEMENTED_VERIFIED	sd.tunnel	lib/catalog/v31_parts1.dart	yes	no	no	Чертежът отделя отрицателното диференциално съпротивление	
+214	U	Компоненти	PIN диод	IMPLEMENTED_VERIFIED	sd.pin	lib/catalog/v31_parts1.dart	yes	no	no		
+215	P	Компоненти	Лавинен фотодиод	IMPLEMENTED_VERIFIED	sd.apd	lib/catalog/v31_parts1.dart	yes	no	no		
+216	U	Компоненти	Диод за постоянен ток	IMPLEMENTED_VERIFIED	sd.currentdiode	lib/catalog/v31_parts1.dart	no	yes	no		
+217	P	Компоненти	Диод с рязко възстановяване	IMPLEMENTED_VERIFIED	sd.srd	lib/catalog/v31_parts1.dart	yes	no	no		
+218	U	Компоненти	Диод на Шокли (четирислоен)	IMPLEMENTED_VERIFIED	sd.shockley4	lib/catalog/v31_parts1.dart	no	yes	no	Еквивалентна схема с тиристор и ценеров диод	
+219	U	Компоненти	Трифазен изправителен мост	IMPLEMENTED_VERIFIED	sd.bridge3	lib/catalog/v31_parts1.dart	no	yes	no		
+220	U	Компоненти	Еднопреходен транзистор (UJT)	IMPLEMENTED_VERIFIED	sd.ujt	lib/catalog/v31_parts1.dart	yes	no	no		
+221	U	Компоненти	Програмируем UJT (PUT)	IMPLEMENTED_VERIFIED	sd.put	lib/catalog/v31_parts1.dart	yes	no	no		
+222	P	Компоненти	Тиристор със статична индукция	IMPLEMENTED_VERIFIED	sd.sith	lib/catalog/v31_parts1.dart	yes	no	no	Постоянен коефициент на запушване	
+223	P	Компоненти	Кремниев управляем ключ (SCS)	IMPLEMENTED_VERIFIED	sd.scs	lib/catalog/v31_parts1.dart	no	yes	no	Двутранзисторен модел	
+224	U	Компоненти	Оптотиристор	IMPLEMENTED_VERIFIED	sd.lascr	lib/catalog/v31_parts1.dart	no	yes	no	Функционален модел	
+225	U	Компоненти	Фототранзистор	IMPLEMENTED_VERIFIED	sd.phototransistor	lib/catalog/v31_parts1.dart	no	yes	no		
+226	U	Компоненти	Фотодарлингтон	IMPLEMENTED_VERIFIED	sd.photodarlington	lib/catalog/v31_parts1.dart	no	yes	no		
+227	U	Компоненти	Двойка на Шиклай	IMPLEMENTED_VERIFIED	sd.sziklai	lib/catalog/v31_parts1.dart	no	yes	no		
+228	U	Компоненти	MOSFET с вграден канал	IMPLEMENTED_VERIFIED	sd.depletion	lib/catalog/v31_parts1.dart	yes	no	no		
+229	P	Компоненти	Мощен латерален MOSFET (LDMOS)	IMPLEMENTED_VERIFIED	sd.ldmos	lib/catalog/v31_parts1.dart	yes	no	no	Идеален клас B	
+230	U	Компоненти	CMOS двойка	IMPLEMENTED_VERIFIED	sd.cmos	lib/catalog/v31_parts1.dart	no	yes	no		
+231	P	Компоненти	MESFET	IMPLEMENTED_VERIFIED	sd.mesfet	lib/catalog/v31_parts1.dart	yes	no	no		
+232	P	Компоненти	HEMT	IMPLEMENTED_VERIFIED	sd.hemt	lib/catalog/v31_parts1.dart	yes	no	no		
+233	P	Компоненти	Тънкослоен транзистор (TFT)	IMPLEMENTED_VERIFIED	sd.tft	lib/catalog/v31_parts1.dart	yes	no	no		
+234	P	Компоненти	FinFET	IMPLEMENTED_VERIFIED	sd.finfet	lib/catalog/v31_parts1.dart	yes	no	no	Геометрична оценка	
+235	U	Компоненти	Процепен оптичен ключ	IMPLEMENTED_VERIFIED	sn.slot	lib/catalog/v31_parts1.dart	yes	no	no		
+236	U	Компоненти	Инфрачервен и UV светодиод	IMPLEMENTED_VERIFIED	sd.irled	lib/catalog/v31_parts1.dart	yes	no	no		
+237	P	Компоненти	Вакуумен диод	IMPLEMENTED_VERIFIED	vt.diode	lib/catalog/v31_parts2.dart	yes	no	no		
+238	P	Компоненти	Вакуумен триод	IMPLEMENTED_VERIFIED	vt.triode	lib/catalog/v31_parts2.dart	yes	no	no		
+239	P	Компоненти	Тетрод	IMPLEMENTED_VERIFIED	vt.tetrode	lib/catalog/v31_parts2.dart	yes	no	no	Качествена форма на динатронното прегъване	
+240	P	Компоненти	Пентод	IMPLEMENTED_VERIFIED	vt.pentode	lib/catalog/v31_parts2.dart	yes	no	no	Качествено разпределение на тока	
+241	P	Компоненти	Фотоклетка (вакуумна)	IMPLEMENTED_VERIFIED	vt.photocell	lib/catalog/v31_parts2.dart	yes	no	no		
+242	U	Компоненти	Фотоумножител	IMPLEMENTED_VERIFIED	vt.pmt	lib/catalog/v31_parts2.dart	yes	no	no	Еднакво умножение на динодите	
+243	P	Компоненти	Електроннолъчева тръба	IMPLEMENTED_VERIFIED	vt.crt	lib/catalog/v31_parts2.dart	yes	no	no		
+244	P	Компоненти	Рентгенова тръба	IMPLEMENTED_VERIFIED	vt.xray	lib/catalog/v31_parts2.dart	yes	no	no	Качествен спектър	
+245	P	Компоненти	Магнетрон	IMPLEMENTED_VERIFIED	vt.magnetron	lib/catalog/v31_parts2.dart	yes	no	no	Концептуален модел	
+246	P	Компоненти	Отражателен клистрон	IMPLEMENTED_VERIFIED	vt.klystron	lib/catalog/v31_parts2.dart	yes	no	no	Опростена учебна сцена	
+247	P	Компоненти	Живачен изправител	IMPLEMENTED_VERIFIED	vt.mercuryarc	lib/catalog/v31_parts2.dart	yes	no	no		
+248	U	Компоненти	Газоразряден стабилитрон	IMPLEMENTED_VERIFIED	vt.gasreg	lib/catalog/v31_parts2.dart	yes	no	no		
+249	P	Компоненти	Магическо око	IMPLEMENTED_VERIFIED	vt.magiceye	lib/catalog/v31_parts2.dart	yes	no	no	Линейно приближение	
+250	C	Компоненти	Неонова лампа	IMPLEMENTED_VERIFIED	vt.neon	lib/catalog/v31_parts2.dart	yes	no	no	90 V е показано само като пример	
+251	P	Компоненти	Вакуумен флуоресцентен дисплей (VFD)	IMPLEMENTED_VERIFIED	vt.vfd	lib/catalog/v31_parts2.dart	yes	no	no		
+252	P	Компоненти	Nixie лампа	IMPLEMENTED_VERIFIED	vt.nixie	lib/catalog/v31_parts2.dart	yes	no	no		
+253	P	Компоненти	Numitron	IMPLEMENTED_VERIFIED	vt.numitron	lib/catalog/v31_parts2.dart	yes	no	no		
+254	P	Компоненти	Dekatron	IMPLEMENTED_VERIFIED	vt.dekatron	lib/catalog/v31_parts2.dart	yes	no	no		
+255	P	Компоненти	Плазмен дисплей	IMPLEMENTED_VERIFIED	vt.plasma	lib/catalog/v31_parts2.dart	yes	no	no	Концептуално адресиране	
+256	U	Компоненти	Micro-LED дисплей	IMPLEMENTED_VERIFIED	vt.microled	lib/catalog/v31_parts2.dart	yes	no	no		
+257	U	Компоненти	Дисплей с обръщащи се плочки	IMPLEMENTED_VERIFIED	vt.flipdisc	lib/catalog/v31_parts2.dart	yes	no	no		
+258	P	Компоненти	Горивен елемент	IMPLEMENTED_VERIFIED	ps.fuelcell	lib/catalog/v31_parts2.dart	yes	no	no		
+259	U	Компоненти	Термоелектричен генератор	IMPLEMENTED_VERIFIED	ps.teg	lib/catalog/v31_parts2.dart	yes	no	no		
+260	P	Компоненти	Генератор на Ван де Грааф	IMPLEMENTED_VERIFIED	ps.vandegraaff	lib/catalog/v31_parts2.dart	yes	no	no	Само виртуална сцена	
+261	OK	Компоненти	Управляем източник на напрежение	IMPLEMENTED_VERIFIED	ps.vcvs	lib/catalog/v31_parts2.dart	no	yes	no	Нов компонент vcvs в лабораторията	
+262	OK	Компоненти	Управляем източник на ток	IMPLEMENTED_VERIFIED	ps.vccs	lib/catalog/v31_parts2.dart	no	yes	no	Нов компонент vccs в лабораторията	
+263	P	Компоненти	Самовъзстановяващ се предпазител (PTC)	IMPLEMENTED_VERIFIED	ps.polyfuse	lib/catalog/v31_parts2.dart	yes	no	no	Статичен модел на прага	
+264	P	Компоненти	Искрова междина	IMPLEMENTED_VERIFIED	ps.sparkgap	lib/catalog/v31_parts2.dart	yes	no	no		
+265	P	Компоненти	Вентилен отвод	IMPLEMENTED_VERIFIED	ps.arrester	lib/catalog/v31_parts2.dart	yes	no	no		
+266	P	Компоненти	Защита от електрическа дъга (AFCI)	IMPLEMENTED_VERIFIED	ps.afci	lib/catalog/v31_parts2.dart	yes	no	no	Опростено правило за 8 полувълни	
+267	P	Компоненти	Защитен тиристор	IMPLEMENTED_VERIFIED	ps.sidactor	lib/catalog/v31_parts2.dart	no	yes	no	Еквивалентна схема	
+268	U	Компоненти	Разединител	IMPLEMENTED_VERIFIED	ps.disconnector	lib/catalog/v31_parts2.dart	no	yes	no		
+269	P	Компоненти	Автоматично повторно включване	IMPLEMENTED_VERIFIED	ps.recloser	lib/catalog/v31_parts2.dart	yes	no	no	Примерни времена	
+270	P	Компоненти	Мрежов протектор	IMPLEMENTED_VERIFIED	ps.netprotector	lib/catalog/v31_parts2.dart	yes	no	no	Опростена логика	
+271	U	Компоненти	Двуполюсен ключ (DPST)	IMPLEMENTED_VERIFIED	ps.dpst	lib/catalog/v31_parts2.dart	no	yes	no		
+272	U	Компоненти	Двуполюсен превключвател (DPDT)	IMPLEMENTED_VERIFIED	ps.dpdt	lib/catalog/v31_parts2.dart	no	yes	no		
+273	P	Компоненти	Въртящ превключвател	IMPLEMENTED_VERIFIED	ps.rotary	lib/catalog/v31_parts2.dart	yes	no	no		
+274	U	Компоненти	Плъзгащ ключ	IMPLEMENTED_VERIFIED	ps.slide	lib/catalog/v31_parts2.dart	no	yes	no		
+275	U	Компоненти	DIP ключ	IMPLEMENTED_VERIFIED	ps.dip	lib/catalog/v31_parts3.dart	yes	no	no		
+276	U	Компоненти	Клавиатура 4×4	IMPLEMENTED_VERIFIED	ps.keypad	lib/catalog/v31_parts3.dart	yes	no	no		
+277	U	Компоненти	Краен изключвател	IMPLEMENTED_VERIFIED	ps.limit	lib/catalog/v31_parts3.dart	yes	no	no		
+278	P	Компоненти	Живачен ключ	IMPLEMENTED_VERIFIED	ps.mercury	lib/catalog/v31_parts3.dart	yes	no	no	Само виртуална сцена	
+279	U	Компоненти	Центробежен ключ	IMPLEMENTED_VERIFIED	ps.centrifugal	lib/catalog/v31_parts3.dart	yes	no	no		
+280	U	Компоненти	Крачен ключ	IMPLEMENTED_VERIFIED	ps.pedal	lib/catalog/v31_parts3.dart	yes	no	no		
+281	U	Компоненти	Ножов ключ	IMPLEMENTED_VERIFIED	ps.knife	lib/catalog/v31_parts3.dart	no	yes	no		
+282	U	Компоненти	Термостат	IMPLEMENTED_VERIFIED	ps.thermostat	lib/catalog/v31_parts3.dart	yes	no	no		
+283	U	Компоненти	Хумидостат	IMPLEMENTED_VERIFIED	ps.humidistat	lib/catalog/v31_parts3.dart	yes	no	no		
+284	U	Компоненти	Реле за време	IMPLEMENTED_VERIFIED	ps.timerelay	lib/catalog/v31_parts3.dart	yes	no	no		
+285	C	Компоненти	Полупроводниково реле (SSR)	IMPLEMENTED_VERIFIED	ps.ssr	lib/catalog/v31_parts3.dart	no	yes	no	Отделни схеми за AC (триак) и DC (MOSFET); оптичната изолация не се симулира	
+286	P	Компоненти	Превключвател на захранването (ATS)	IMPLEMENTED_VERIFIED	ps.ats	lib/catalog/v31_parts3.dart	yes	no	no	Примерни времена	
+287	U	Компоненти	Магнитен пускател	IMPLEMENTED_VERIFIED	ps.starter	lib/catalog/v31_parts3.dart	yes	no	no	Обобщена крива на нагряване	
+288	U	Компоненти	Програматор с гърбици	IMPLEMENTED_VERIFIED	ps.camtimer	lib/catalog/v31_parts3.dart	yes	no	no		
+289	U	Компоненти	Активен зумер	IMPLEMENTED_VERIFIED	me.buzzer	lib/catalog/v31_parts3.dart	yes	no	no		
+290	P	Компоненти	Ултразвуков двигател	IMPLEMENTED_VERIFIED	me.ultrasonicmotor	lib/catalog/v31_parts3.dart	yes	no	no	Без приплъзване	
+291	P	Компоненти	Вентилатор	IMPLEMENTED_VERIFIED	me.fan	lib/catalog/v31_parts3.dart	yes	no	no	Приближени криви	
+292	U	Компоненти	Радиатор	IMPLEMENTED_VERIFIED	cp.heatsink	lib/catalog/v31_parts3.dart	yes	no	no		
+293	P	Компоненти	Топлинна тръба	IMPLEMENTED_VERIFIED	cp.heatpipe	lib/catalog/v31_parts3.dart	yes	no	no	Само капилярна граница за вода	
+294	U	Компоненти	Модул на Пелтие	IMPLEMENTED_VERIFIED	me.peltier	lib/catalog/v31_parts3.dart	yes	no	no		
+295	U	Компоненти	Линеен диференциален трансформатор (LVDT)	IMPLEMENTED_VERIFIED	sn.lvdt	lib/catalog/v31_parts3.dart	yes	no	no		
+296	U	Компоненти	Въртящ енкодер	IMPLEMENTED_VERIFIED	sn.encoder	lib/catalog/v31_parts3.dart	yes	no	no		
+297	U	Компоненти	Инклинометър	IMPLEMENTED_VERIFIED	sn.inclinometer	lib/catalog/v31_parts3.dart	yes	no	no		
+298	P	Компоненти	Датчик за вибрации	IMPLEMENTED_VERIFIED	sn.vibration	lib/catalog/v31_parts3.dart	yes	no	no		
+299	P	Компоненти	Дебитомер	IMPLEMENTED_VERIFIED	sn.flow	lib/catalog/v31_parts3.dart	yes	no	no		
+300	U	Компоненти	Тензорезистор	IMPLEMENTED_VERIFIED	sn.strain	lib/catalog/v31_parts3.dart	yes	yes	no		
+301	U	Компоненти	Датчик за сила (тензоклетка)	IMPLEMENTED_VERIFIED	sn.loadcell	lib/catalog/v31_parts3.dart	yes	no	no		
+302	U	Компоненти	Болометър	IMPLEMENTED_VERIFIED	sn.bolometer	lib/catalog/v31_parts3.dart	yes	no	no		
+303	U	Компоненти	Магнитометър	IMPLEMENTED_VERIFIED	sn.magnetometer	lib/catalog/v31_parts3.dart	yes	no	no		
+304	P	Компоненти	Датчик за изображение	IMPLEMENTED_VERIFIED	sn.image	lib/catalog/v31_parts3.dart	yes	no	no		
+305	P	Компоненти	Датчик за близост	IMPLEMENTED_VERIFIED	sn.proximity	lib/catalog/v31_parts3.dart	yes	no	no	Качествени множители на материала	
+306	P	Компоненти	Датчик за ниво	IMPLEMENTED_VERIFIED	sn.level	lib/catalog/v31_parts3.dart	yes	no	no		
+307	P	Компоненти	Датчик за ток	IMPLEMENTED_VERIFIED	sn.current	lib/catalog/v31_parts3.dart	yes	no	no		
+308	U	Компоненти	Датчик за pH	IMPLEMENTED_VERIFIED	sn.ph	lib/catalog/v31_parts3.dart	yes	no	no		
+309	P	Компоненти	Биометричен датчик	IMPLEMENTED_VERIFIED	sn.pulse	lib/catalog/v31_parts3.dart	yes	no	no	Само принцип на PPG, без медицинска точност	
+310	U	Компоненти	Клеморед	IMPLEMENTED_VERIFIED	cn.terminal	lib/catalog/v31_parts3.dart	no	yes	no		
+311	P	Компоненти	USB съединител	IMPLEMENTED_VERIFIED	cn.usb	lib/catalog/v31_parts3.dart	no	yes	no		
+312	C	Компоненти	D-Sub съединител	IMPLEMENTED_VERIFIED	cn.dsub	lib/catalog/v31_parts3.dart	yes	no	no	DE-9 е отделен от общото име D-Sub	
+313	U	Компоненти	Аудио жак TS/TRS	IMPLEMENTED_VERIFIED	cn.trs	lib/catalog/v31_parts3.dart	yes	no	no		
+314	U	Компоненти	Коаксиален ВЧ съединител	IMPLEMENTED_VERIFIED	cn.rfcoax	lib/catalog/v31_parts3.dart	yes	no	no		
+315	U	Компоненти	Щифтова рейка	IMPLEMENTED_VERIFIED	cn.pinheader	lib/catalog/v31_parts3.dart	yes	no	no		
+316	U	Компоненти	Захранващ жак	IMPLEMENTED_VERIFIED	cn.barrel	lib/catalog/v31_parts3.dart	no	yes	no		
+317	C	Компоненти	Модулен съединител (RJ45)	IMPLEMENTED_VERIFIED	cn.modular	lib/catalog/v31_parts3.dart	yes	no	no	Обяснено 8P8C и разговорното RJ45	
+318	U	Компоненти	Цокъл за интегрална схема	IMPLEMENTED_VERIFIED	cn.socket	lib/catalog/v31_parts3.dart	yes	no	no		
+319	U	Компоненти	Екраниран кабел	IMPLEMENTED_VERIFIED	cn.shield	lib/catalog/v31_parts3.dart	no	yes	no		
+320	U	Компоненти	Плосък лентов кабел	IMPLEMENTED_VERIFIED	cn.ribbon	lib/catalog/v31_parts3.dart	yes	no	no		
+321	P	Компоненти	Цифров потенциометър	IMPLEMENTED_VERIFIED	cp.digipot	lib/catalog/v31_parts3.dart	yes	no	no		
+322	C	Компоненти	TDA2050	IMPLEMENTED_VERIFIED	an.tda2050	lib/catalog/v31_parts3.dart	yes	no	no	32 W само при 8 ома, ±22 V и THD 10 %	
+323	P	Компоненти	Драйвер за двигател	IMPLEMENTED_VERIFIED	pw.motordriver	lib/catalog/v31_parts3.dart	no	yes	no		
+324	P	Компоненти	Активен филтър в корпус	IMPLEMENTED_VERIFIED	an.switchedcap	lib/catalog/v31_parts3.dart	yes	no	no		
+325	P	Компоненти	Цифров изолатор	IMPLEMENTED_VERIFIED	cp.isolator	lib/catalog/v31_parts3.dart	yes	no	no		
+326	D	Цифрова електроника	74HC03	IMPLEMENTED_VERIFIED	ics.74hc03	lib/catalog/v31_ics.dart	no	no	no		
+327	D	Цифрова електроника	74HC05	IMPLEMENTED_VERIFIED	ics.74hc05	lib/catalog/v31_ics.dart	no	no	no		
+328	D	Цифрова електроника	74HC11	IMPLEMENTED_VERIFIED	ics.74hc11	lib/catalog/v31_ics.dart	no	no	no		
+329	D	Цифрова електроника	74HC21	IMPLEMENTED_VERIFIED	ics.74hc21	lib/catalog/v31_ics.dart	no	no	no		
+330	D	Цифрова електроника	74HC27	IMPLEMENTED_VERIFIED	ics.74hc27	lib/catalog/v31_ics.dart	no	no	no		
+331	P	Цифрова електроника	74HC47	PARTIAL	ics.74ls47	lib/catalog/v31_ics.dart	no	no	no	Описан е SN74LS47; за точно 74HC47 няма намерен паспорт	Паспорт на 74HC47, ако съществува
+332	D	Цифрова електроника	74HC73	IMPLEMENTED_VERIFIED	ics.74hc73	lib/catalog/v31_ics.dart	no	no	no		
+333	D	Цифрова електроника	74HC85	IMPLEMENTED_VERIFIED	ics.74hc85	lib/catalog/v31_ics.dart	no	no	no		
+334	P	Цифрова електроника	74HC121	PARTIAL	ics.74121	lib/catalog/v31_ics.dart	yes	no	no	Описан е SN74121; за точно 74HC121 няма намерен паспорт	Паспорт на 74HC121, ако съществува
+335	D	Цифрова електроника	74HC123	IMPLEMENTED_VERIFIED	ics.74hc123	lib/catalog/v31_ics.dart	yes	no	no		
+336	D	Цифрова електроника	74HC125	IMPLEMENTED_VERIFIED	ics.74hc125	lib/catalog/v31_ics.dart	no	no	no		
+337	D	Цифрова електроника	74HC132	IMPLEMENTED_VERIFIED	ics.74hc132	lib/catalog/v31_ics.dart	yes	no	no		
+338	D	Цифрова електроника	74HC138	IMPLEMENTED_VERIFIED	ics.74hc138	lib/catalog/v31_ics.dart	no	no	no		
+339	D	Цифрова електроника	74HC139	IMPLEMENTED_VERIFIED	ics.74hc139	lib/catalog/v31_ics.dart	no	no	no		
+340	D	Цифрова електроника	74HC147	IMPLEMENTED_VERIFIED	ics.74hc147	lib/catalog/v31_ics.dart	no	no	no		
+341	D	Цифрова електроника	74HC148	IMPLEMENTED_VERIFIED	ics.74hc148	lib/catalog/v31_ics.dart	no	no	no		
+342	D	Цифрова електроника	74HC151	IMPLEMENTED_VERIFIED	ics.74hc151	lib/catalog/v31_ics.dart	no	no	no		
+343	D	Цифрова електроника	74HC153	IMPLEMENTED_VERIFIED	ics.74hc153	lib/catalog/v31_ics.dart	no	no	no		
+344	D	Цифрова електроника	74HC157	IMPLEMENTED_VERIFIED	ics.74hc157	lib/catalog/v31_ics.dart	no	no	no		
+345	D	Цифрова електроника	74HC160	PARTIAL	ics.74hc160	lib/catalog/v31_ics.dart	no	no	no	Функция по фамилията 160/161/163; изводи по KiCad, без достъпен паспорт	Сверка с паспорт на 74HC160
+346	D	Цифрова електроника	74HC161	IMPLEMENTED_VERIFIED	ics.74hc161	lib/catalog/v31_ics.dart	no	no	no		
+347	D	Цифрова електроника	74HC163	IMPLEMENTED_VERIFIED	ics.74hc163	lib/catalog/v31_ics.dart	no	no	no		
+348	D	Цифрова електроника	74HC164	IMPLEMENTED_VERIFIED	ics.74hc164	lib/catalog/v31_ics.dart	no	no	no		
+349	D	Цифрова електроника	74HC165	IMPLEMENTED_VERIFIED	ics.74hc165	lib/catalog/v31_ics.dart	no	no	no		
+350	D	Цифрова електроника	74HC173	IMPLEMENTED_VERIFIED	ics.74hc173	lib/catalog/v31_ics.dart	no	no	no		
+351	D	Цифрова електроника	74HC174	IMPLEMENTED_VERIFIED	ics.74hc174	lib/catalog/v31_ics.dart	no	no	no		
+352	D	Цифрова електроника	74HC181	IMPLEMENTED_VERIFIED	ics.74hc181	lib/catalog/v31_ics.dart	no	no	no	Паспорт SN74LS181 (SDLS136); HC версията е архивна	
+353	D	Цифрова електроника	74HC189	PARTIAL	ics.74hc189	lib/catalog/v31_ics.dart	no	no	no	Изводите не са потвърдени с паспорт	Паспорт на 74HC189
+354	D	Цифрова електроника	74HC190	IMPLEMENTED_VERIFIED	ics.74hc190	lib/catalog/v31_ics.dart	no	no	no		
+355	D	Цифрова електроника	74HC193	IMPLEMENTED_VERIFIED	ics.74hc193	lib/catalog/v31_ics.dart	no	no	no		
+356	D	Цифрова електроника	74HC194	IMPLEMENTED_VERIFIED	ics.74hc194	lib/catalog/v31_ics.dart	no	no	no		
+357	D	Цифрова електроника	74HC221	IMPLEMENTED_VERIFIED	ics.74hc221	lib/catalog/v31_ics.dart	yes	no	no		
+358	D	Цифрова електроника	74HC240	IMPLEMENTED_VERIFIED	ics.74hc240	lib/catalog/v31_ics.dart	no	no	no		
+359	D	Цифрова електроника	74HC244	IMPLEMENTED_VERIFIED	ics.74hc244	lib/catalog/v31_ics.dart	no	no	no		
+360	D	Цифрова електроника	74HC245	IMPLEMENTED_VERIFIED	ics.74hc245	lib/catalog/v31_ics.dart	no	no	no		
+361	D	Цифрова електроника	74HC257	IMPLEMENTED_VERIFIED	ics.74hc257	lib/catalog/v31_ics.dart	no	no	no		
+362	D	Цифрова електроника	74HC259	IMPLEMENTED_VERIFIED	ics.74hc259	lib/catalog/v31_ics.dart	no	no	no		
+363	D	Цифрова електроника	74HC273	IMPLEMENTED_VERIFIED	ics.74hc273	lib/catalog/v31_ics.dart	no	no	no		
+364	D	Цифрова електроника	74HC283	IMPLEMENTED_VERIFIED	ics.74hc283	lib/catalog/v31_ics.dart	no	no	no		
+365	D	Цифрова електроника	74HC373	IMPLEMENTED_VERIFIED	ics.74hc373	lib/catalog/v31_ics.dart	no	no	no		
+366	D	Цифрова електроника	74HC374	IMPLEMENTED_VERIFIED	ics.74hc374	lib/catalog/v31_ics.dart	no	no	no		
+367	D	Цифрова електроника	74HC390	IMPLEMENTED_VERIFIED	ics.74hc390	lib/catalog/v31_ics.dart	no	no	no		
+368	D	Цифрова електроника	74HC393	IMPLEMENTED_VERIFIED	ics.74hc393	lib/catalog/v31_ics.dart	no	no	no		
+369	D	Цифрова електроника	74HC573	IMPLEMENTED_VERIFIED	ics.74hc573	lib/catalog/v31_ics.dart	no	no	no		
+370	D	Цифрова електроника	74HC574	IMPLEMENTED_VERIFIED	ics.74hc574	lib/catalog/v31_ics.dart	no	no	no		
+371	D	Цифрова електроника	74HC595	IMPLEMENTED_VERIFIED	ics.74hc595	lib/catalog/v31_ics.dart	no	no	no		
+372	D	Цифрова електроника	CD4002	IMPLEMENTED_VERIFIED	ics.cd4002	lib/catalog/v31_ics.dart	no	no	no		
+373	D	Цифрова електроника	CD4012	IMPLEMENTED_VERIFIED	ics.cd4012	lib/catalog/v31_ics.dart	no	no	no		
+374	D	Цифрова електроника	CD4014	IMPLEMENTED_VERIFIED	ics.cd4014	lib/catalog/v31_ics.dart	no	no	no		
+375	D	Цифрова електроника	CD4015	IMPLEMENTED_VERIFIED	ics.cd4015	lib/catalog/v31_ics.dart	no	no	no		
+376	D	Цифрова електроника	CD4016	IMPLEMENTED_VERIFIED	ics.cd4016	lib/catalog/v31_ics.dart	yes	no	no		
+377	D	Цифрова електроника	CD4020	IMPLEMENTED_VERIFIED	ics.cd4020	lib/catalog/v31_ics.dart	no	no	no		
+378	D	Цифрова електроника	CD4021	IMPLEMENTED_VERIFIED	ics.cd4021	lib/catalog/v31_ics.dart	no	no	no		
+379	D	Цифрова електроника	CD4022	IMPLEMENTED_VERIFIED	ics.cd4022	lib/catalog/v31_ics.dart	no	no	no		
+380	D	Цифрова електроника	CD4023	IMPLEMENTED_VERIFIED	ics.cd4023	lib/catalog/v31_ics.dart	no	no	no		
+381	D	Цифрова електроника	CD4024	IMPLEMENTED_VERIFIED	ics.cd4024	lib/catalog/v31_ics.dart	no	no	no		
+382	D	Цифрова електроника	CD4025	IMPLEMENTED_VERIFIED	ics.cd4025	lib/catalog/v31_ics.dart	no	no	no		
+383	D	Цифрова електроника	CD4026	IMPLEMENTED_VERIFIED	ics.cd4026	lib/catalog/v31_ics.dart	no	no	no		
+384	D	Цифрова електроника	CD4027	IMPLEMENTED_VERIFIED	ics.cd4027	lib/catalog/v31_ics.dart	no	no	no		
+385	D	Цифрова електроника	CD4028	IMPLEMENTED_VERIFIED	ics.cd4028	lib/catalog/v31_ics.dart	no	no	no		
+386	D	Цифрова електроника	CD4029	IMPLEMENTED_VERIFIED	ics.cd4029	lib/catalog/v31_ics.dart	no	no	no		
+387	D	Цифрова електроника	CD4040	IMPLEMENTED_VERIFIED	ics.cd4040	lib/catalog/v31_ics.dart	no	no	no		
+388	D	Цифрова електроника	CD4043	IMPLEMENTED_VERIFIED	ics.cd4043	lib/catalog/v31_ics.dart	no	no	no		
+389	D	Цифрова електроника	CD4046	IMPLEMENTED_VERIFIED	ics.cd4046	lib/catalog/v31_ics.dart	yes	no	no		
+390	D	Цифрова електроника	CD4047	IMPLEMENTED_VERIFIED	ics.cd4047	lib/catalog/v31_ics.dart	yes	no	no		
+391	D	Цифрова електроника	CD4049	IMPLEMENTED_VERIFIED	ics.cd4049	lib/catalog/v31_ics.dart	no	no	no		
+392	D	Цифрова електроника	CD4050	IMPLEMENTED_VERIFIED	ics.cd4050	lib/catalog/v31_ics.dart	no	no	no		
+393	D	Цифрова електроника	CD4051	IMPLEMENTED_VERIFIED	ics.cd4051	lib/catalog/v31_ics.dart	yes	no	no		
+394	D	Цифрова електроника	CD4052	IMPLEMENTED_VERIFIED	ics.cd4052	lib/catalog/v31_ics.dart	yes	no	no		
+395	D	Цифрова електроника	CD4053	IMPLEMENTED_VERIFIED	ics.cd4053	lib/catalog/v31_ics.dart	yes	no	no		
+396	D	Цифрова електроника	CD4060	IMPLEMENTED_VERIFIED	ics.cd4060	lib/catalog/v31_ics.dart	yes	no	no		
+397	D	Цифрова електроника	CD4066	IMPLEMENTED_VERIFIED	ics.cd4066	lib/catalog/v31_ics.dart	yes	no	no		
+398	D	Цифрова електроника	CD4070	IMPLEMENTED_VERIFIED	ics.cd4070	lib/catalog/v31_ics.dart	no	no	no		
+399	D	Цифрова електроника	CD4071	IMPLEMENTED_VERIFIED	ics.cd4071	lib/catalog/v31_ics.dart	no	no	no		
+400	D	Цифрова електроника	CD4072	IMPLEMENTED_VERIFIED	ics.cd4072	lib/catalog/v31_ics.dart	no	no	no		
+401	D	Цифрова електроника	CD4073	IMPLEMENTED_VERIFIED	ics.cd4073	lib/catalog/v31_ics.dart	no	no	no		
+402	D	Цифрова електроника	CD4081	IMPLEMENTED_VERIFIED	ics.cd4081	lib/catalog/v31_ics.dart	no	no	no		
+403	D	Цифрова електроника	CD4082	IMPLEMENTED_VERIFIED	ics.cd4082	lib/catalog/v31_ics.dart	no	no	no		
+404	D	Цифрова електроника	CD4093	IMPLEMENTED_VERIFIED	ics.cd4093	lib/catalog/v31_ics.dart	yes	no	no		
+405	D	Цифрова електроника	CD4094	IMPLEMENTED_VERIFIED	ics.cd4094	lib/catalog/v31_ics.dart	no	no	no		
+406	D	Цифрова електроника	CD4098	IMPLEMENTED_VERIFIED	ics.cd4098	lib/catalog/v31_ics.dart	yes	no	no		
+407	D	Цифрова електроника	CD4511	IMPLEMENTED_VERIFIED	ics.cd4511	lib/catalog/v31_ics.dart	no	no	no		
+408	D	Цифрова електроника	CD4518	IMPLEMENTED_VERIFIED	ics.cd4518	lib/catalog/v31_ics.dart	no	no	no		
+409	D	Цифрова електроника	CD4520	IMPLEMENTED_VERIFIED	ics.cd4520	lib/catalog/v31_ics.dart	no	no	no		
+410	P	Цифрова електроника	CD4538	IMPLEMENTED_VERIFIED	ics.cd4538	lib/catalog/v31_ics.dart	yes	no	no	Данни по CD14538B, който според TI заменя CD4538B и е съвместим по изводи	
+411	D	Цифрова електроника	CD4541	IMPLEMENTED_VERIFIED	ics.cd4541	lib/catalog/v31_ics.dart	yes	no	no		
+412	D	Цифрова електроника	CD4543	IMPLEMENTED_VERIFIED	ics.cd4543	lib/catalog/v31_ics.dart	no	no	no		
+413	OK	Цифрова електроника	Булева алгебра	IMPLEMENTED_VERIFIED	gt.boolean	lib/catalog/v31_digital.dart	no	no	no		
+414	U	Цифрова електроника	Карта на Карно	IMPLEMENTED_VERIFIED	gt.karnaugh	lib/catalog/v31_digital.dart	yes	no	no	До 4 променливи	
+415	U	Цифрова електроника	Диаграми на Вен	IMPLEMENTED_VERIFIED	gt.venn	lib/catalog/v31_digital.dart	yes	no	no		
+416	OK	Цифрова електроника	Сума от произведения и произведение от суми	IMPLEMENTED_VERIFIED	gt.sop	lib/catalog/v31_digital.dart	no	no	no		
+417	P	Цифрова електроника	Вътрешна схема на TTL елемент	IMPLEMENTED_VERIFIED	gt.ttl	lib/catalog/v31_digital.dart	no	no	no	Класическа серия 74	
+418	OK	Цифрова електроника	Вътрешна схема на CMOS И-НЕ	IMPLEMENTED_VERIFIED	gt.cmosnand	lib/catalog/v31_digital.dart	no	no	no		
+419	P	Цифрова електроника	Изключващо ИЛИ с транзистори	IMPLEMENTED_VERIFIED	gt.xortrans	lib/catalog/v31_digital.dart	no	no	no	Избрана 12-транзисторна CMOS схема	
+420	U	Цифрова електроника	Отворен колектор и жично И	IMPLEMENTED_VERIFIED	gt.wiredand	lib/catalog/v31_digital.dart	no	no	no		
+421	U	Цифрова електроника	Логически нива и запас от шум	IMPLEMENTED_VERIFIED	gt.noisemargin	lib/catalog/v31_digital.dart	yes	no	no		
+422	U	Цифрова електроника	RS защелка с разрешение	IMPLEMENTED_VERIFIED	sq.gatedrs	lib/catalog/v31_digital.dart	no	no	no		
+423	U	Цифрова електроника	Брояч с произволен модул	IMPLEMENTED_VERIFIED	sq.modn	lib/catalog/v31_digital.dart	yes	no	no		
+424	U	Цифрова електроника	Пръстенов брояч	IMPLEMENTED_VERIFIED	sq.ring	lib/catalog/v31_digital.dart	no	no	no		
+425	U	Цифрова електроника	Краен автомат	IMPLEMENTED_VERIFIED	sq.fsm	lib/catalog/v31_digital.dart	no	no	no		
+426	OK	Цифрова електроника	АЦП с паралелно преобразуване (flash)	IMPLEMENTED_VERIFIED	an.flashadc	lib/catalog/v31_digital.dart	yes	no	no		
+427	U	Цифрова електроника	АЦП с цифров наклон	IMPLEMENTED_VERIFIED	an.rampadc	lib/catalog/v31_digital.dart	yes	no	no		
+428	U	Цифрова електроника	Следящ АЦП	IMPLEMENTED_VERIFIED	an.trackadc	lib/catalog/v31_digital.dart	yes	no	no		
+429	U	Цифрова електроника	Интегриращ АЦП	IMPLEMENTED_VERIFIED	an.dualslope	lib/catalog/v31_digital.dart	yes	no	no		
+430	U	Цифрова електроника	Делта-сигма АЦП	IMPLEMENTED_VERIFIED	an.deltasigma	lib/catalog/v31_digital.dart	yes	no	no	Първи ред, еднобитов	
+431	U	Цифрова електроника	ЦАП с тегловни резистори	IMPLEMENTED_VERIFIED	an.weighteddac	lib/catalog/v31_digital.dart	no	no	no		
+432	OK	Цифрова електроника	Постоянна памет (ROM) като таблица	IMPLEMENTED_VERIFIED	cb.rom	lib/catalog/v31_digital.dart	no	no	no		
+433	U	Цифрова електроника	EEPROM	IMPLEMENTED_VERIFIED	sq.eeprom	lib/catalog/v31_digital.dart	yes	no	no		
+434	U	Цифрова електроника	Флаш памет	IMPLEMENTED_VERIFIED	sq.flash	lib/catalog/v31_digital.dart	yes	no	no		
+435	U	Цифрова електроника	Динамична памет (DRAM)	IMPLEMENTED_VERIFIED	sq.dram	lib/catalog/v31_digital.dart	yes	no	no		
+436	U	Цифрова електроника	FIFO буфер	IMPLEMENTED_VERIFIED	sq.fifo	lib/catalog/v31_digital.dart	yes	no	no	Без закъснението на синхронизаторите	
+437	U	Цифрова електроника	CPLD	IMPLEMENTED_VERIFIED	cb.cpld	lib/catalog/v31_digital.dart	no	no	no		
+438	U	Цифрова електроника	FPGA	IMPLEMENTED_VERIFIED	cb.fpga	lib/catalog/v31_digital.dart	no	no	no		
+439	U	Цифрова електроника	Сигнален процесор (DSP)	IMPLEMENTED_VERIFIED	cb.dsp	lib/catalog/v31_digital.dart	yes	no	no		
+440	P	Цифрова електроника	Часовник за реално време (RTC)	IMPLEMENTED_VERIFIED	sq.rtc	lib/catalog/v31_digital.dart	yes	no	no	Обобщен модел с камертонен кварц	
+441	P	Цифрова електроника	ESP32	PARTIAL	cb.esp32	lib/catalog/v31_digital.dart	yes	no	no	Учебен модел АЦП→ШИМ; числата не са сверени с паспорта в тази сесия	Сверка с паспорта на Espressif
+442	P	Цифрова електроника	ESP8266	PARTIAL	cb.esp8266	lib/catalog/v31_digital.dart	yes	no	no	Учебен модел АЦП и UDP; числата не са сверени с паспорта в тази сесия	Сверка с паспорта на Espressif
+443	P	Цифрова електроника	Raspberry Pi Pico	PARTIAL	cb.pico	lib/catalog/v31_digital.dart	yes	no	no	Учебен модел на RP2040; числата не са сверени с паспорта в тази сесия	Сверка с паспорта на RP2040
+444	OK	Цифрова електроника	Закон на Амдал	IMPLEMENTED_VERIFIED	cb.amdahl	lib/catalog/v31_digital.dart	yes	no	no		
+445	U	Цифрова електроника	Закон на Густафсон	IMPLEMENTED_VERIFIED	cb.gustafson	lib/catalog/v31_digital.dart	yes	no	no		
+446	C	Цифрова електроника	Закон на Мур	IMPLEMENTED_VERIFIED	cb.moore	lib/catalog/v31_digital.dart	yes	no	no		
+447	U	Телекомуникации	DSB-SC	IMPLEMENTED_VERIFIED	tc.dsbsc	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+448	U	Телекомуникации	Еднолентова модулация (SSB)	IMPLEMENTED_VERIFIED	tc.ssb	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+449	U	Телекомуникации	VSB	IMPLEMENTED_VERIFIED	tc.vsb	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+450	U	Телекомуникации	DPSK	IMPLEMENTED_VERIFIED	tc.dpsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+451	C	Телекомуникации	OQPSK	IMPLEMENTED_VERIFIED	tc.oqpsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+452	U	Телекомуникации	π/4-QPSK	IMPLEMENTED_VERIFIED	tc.pi4qpsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+453	U	Телекомуникации	GMSK	IMPLEMENTED_VERIFIED	tc.gmsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+454	U	Телекомуникации	Полярна модулация	IMPLEMENTED_VERIFIED	tc.polar	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+455	OK	Телекомуникации	Импулсно-амплитудна модулация (PAM)	IMPLEMENTED_VERIFIED	tc.pam	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+456	U	Телекомуникации	Импулсно-позиционна модулация (PPM)	IMPLEMENTED_VERIFIED	tc.ppm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+457	U	Телекомуникации	Импулсно-честотна модулация (PFM)	IMPLEMENTED_VERIFIED	tc.pfm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+458	U	Телекомуникации	Диференциална ИКМ (DPCM)	IMPLEMENTED_VERIFIED	tc.dpcm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+459	U	Телекомуникации	Адаптивна DPCM (ADPCM)	IMPLEMENTED_VERIFIED	tc.adpcm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+460	U	Телекомуникации	Делта модулация	IMPLEMENTED_VERIFIED	tc.delta	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+461	U	Телекомуникации	Адаптивна делта модулация (CVSD)	IMPLEMENTED_VERIFIED	tc.cvsd	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+462	U	Телекомуникации	DSSS	IMPLEMENTED_VERIFIED	tc.dsss	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+463	U	Телекомуникации	FHSS	IMPLEMENTED_VERIFIED	tc.fhss	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+464	U	Телекомуникации	Чирп модулация (CSS)	IMPLEMENTED_VERIFIED	tc.css	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+465	U	Телекомуникации	DTMF	IMPLEMENTED_VERIFIED	tc.dtmf	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+466	U	Телекомуникации	DMT	IMPLEMENTED_VERIFIED	tc.dmt	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+467	U	Телекомуникации	Кодирана модулация (TCM)	IMPLEMENTED_VERIFIED	tc.tcm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+468	U	Телекомуникации	Адаптивна модулация	IMPLEMENTED_VERIFIED	tc.amc	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+469	U	Телекомуникации	NRZ	IMPLEMENTED_VERIFIED	lc.nrz	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+470	C	Телекомуникации	NRZI	IMPLEMENTED_VERIFIED	lc.nrzi	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+471	U	Телекомуникации	RZ	IMPLEMENTED_VERIFIED	lc.rz	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+472	U	Телекомуникации	Манчестърски код	IMPLEMENTED_VERIFIED	lc.manchester	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+473	U	Телекомуникации	Диференциален манчестърски код	IMPLEMENTED_VERIFIED	lc.diffmanchester	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+474	OK	Телекомуникации	AMI	IMPLEMENTED_VERIFIED	lc.ami	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+475	U	Телекомуникации	HDB3	IMPLEMENTED_VERIFIED	lc.hdb3	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+476	U	Телекомуникации	B8ZS	IMPLEMENTED_VERIFIED	lc.b8zs	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+477	C	Телекомуникации	CMI	IMPLEMENTED_VERIFIED	lc.cmi	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+478	U	Телекомуникации	Код на Милър	IMPLEMENTED_VERIFIED	lc.miller	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+479	U	Телекомуникации	MLT-3	IMPLEMENTED_VERIFIED	lc.mlt3	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+480	U	Телекомуникации	4B5B	IMPLEMENTED_VERIFIED	lc.4b5b	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+481	C	Телекомуникации	8b/10b	IMPLEMENTED_VERIFIED	lc.8b10b	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+482	U	Телекомуникации	64b/66b	IMPLEMENTED_VERIFIED	lc.64b66b	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+483	OK	Телекомуникации	2B1Q	IMPLEMENTED_VERIFIED	lc.2b1q	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+484	U	Телекомуникации	4B3T	IMPLEMENTED_VERIFIED	lc.4b3t	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+485	U	Телекомуникации	Двумерна проверка по четност	IMPLEMENTED_VERIFIED	cd.parity2d	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+486	OK	Телекомуникации	Код на Голей	IMPLEMENTED_VERIFIED	cd.golay	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+487	U	Телекомуникации	Рийд–Мюлер	IMPLEMENTED_VERIFIED	cd.reedmuller	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+488	C	Телекомуникации	Рийд–Соломон	IMPLEMENTED_VERIFIED	cd.reedsolomon	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+489	U	Телекомуникации	Код на Адамар (Уолш)	IMPLEMENTED_VERIFIED	cd.hadamard	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+490	U	Телекомуникации	Конволюционен код и декодер на Витерби	IMPLEMENTED_VERIFIED	cd.viterbi	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+491	U	Телекомуникации	Турбо код	IMPLEMENTED_VERIFIED	cd.turbo	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+492	U	Телекомуникации	LDPC код	IMPLEMENTED_VERIFIED	cd.ldpc	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+493	U	Телекомуникации	Полярен код	IMPLEMENTED_VERIFIED	cd.polar	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+494	U	Телекомуникации	Фонтанни кодове (LT, Raptor)	IMPLEMENTED_VERIFIED	cd.fountain	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+495	U	Телекомуникации	Каскадно кодиране	IMPLEMENTED_VERIFIED	cd.concat	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+496	U	Телекомуникации	Код на Баркер	IMPLEMENTED_VERIFIED	cd.barker	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+497	U	Телекомуникации	Пренареждане на битове срещу пакетни грешки	IMPLEMENTED_VERIFIED	cd.interleave	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+498	U	Телекомуникации	ARQ	IMPLEMENTED_VERIFIED	cd.arq	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+499	U	Телекомуникации	Хибридно ARQ (HARQ)	IMPLEMENTED_VERIFIED	cd.harq	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+500	OK	Телекомуникации	FDM	IMPLEMENTED_VERIFIED	tc.fdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+501	U	Телекомуникации	CDM	IMPLEMENTED_VERIFIED	tc.cdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+502	U	Телекомуникации	Статистическо мултиплексиране	IMPLEMENTED_VERIFIED	tc.statmux	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+503	U	Телекомуникации	Пространствено мултиплексиране	IMPLEMENTED_VERIFIED	tc.sdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+504	U	Телекомуникации	Поляризационно мултиплексиране	IMPLEMENTED_VERIFIED	tc.pdm	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+505	P	Телекомуникации	Мултиплексиране с орбитален момент	IMPLEMENTED_VERIFIED	tc.oam	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+506	OK	Телекомуникации	FDMA	IMPLEMENTED_VERIFIED	tc.fdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+507	OK	Телекомуникации	TDMA	IMPLEMENTED_VERIFIED	tc.tdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+508	U	Телекомуникации	CDMA	IMPLEMENTED_VERIFIED	tc.cdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+509	U	Телекомуникации	OFDMA	IMPLEMENTED_VERIFIED	tc.ofdma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+510	U	Телекомуникации	CSMA	IMPLEMENTED_VERIFIED	tc.csma	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+511	U	Телекомуникации	Четвъртвълнов монопол	IMPLEMENTED_VERIFIED	ln.monopole	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+512	U	Телекомуникации	Сгънат дипол	IMPLEMENTED_VERIFIED	ln.foldeddipole	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+513	P	Телекомуникации	Рамкова антена	IMPLEMENTED_VERIFIED	ln.loop	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+514	P	Телекомуникации	Феритна антена	IMPLEMENTED_VERIFIED	ln.ferriterod	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+515	P	Телекомуникации	Антена Яги–Уда	IMPLEMENTED_VERIFIED	ln.yagi	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+516	P	Телекомуникации	Логопериодична антена	IMPLEMENTED_VERIFIED	ln.logperiodic	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+517	U	Телекомуникации	Микролентова антена	IMPLEMENTED_VERIFIED	ln.patch	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+518	P	Телекомуникации	Инвертирана F антена	IMPLEMENTED_VERIFIED	ln.ifa	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+519	P	Телекомуникации	Рупорна антена	IMPLEMENTED_VERIFIED	ln.horn	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+520	U	Телекомуникации	Параболична антена	IMPLEMENTED_VERIFIED	ln.parabolic	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+521	P	Телекомуникации	Лещова антена	IMPLEMENTED_VERIFIED	ln.lens	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+522	P	Телекомуникации	Процепна антена	IMPLEMENTED_VERIFIED	ln.slot	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+523	C	Телекомуникации	Спирална антена	IMPLEMENTED_VERIFIED	ln.helical	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+524	U	Телекомуникации	Турникетна антена	IMPLEMENTED_VERIFIED	ln.turnstile	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+525	P	Телекомуникации	Биконична антена	IMPLEMENTED_VERIFIED	ln.biconical	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+526	U	Телекомуникации	Дискоконусна антена	IMPLEMENTED_VERIFIED	ln.discone	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+527	P	Телекомуникации	Ромбична антена	IMPLEMENTED_VERIFIED	ln.rhombic	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+528	U	Телекомуникации	Фазирана антенна решетка	IMPLEMENTED_VERIFIED	ln.phasedarray	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+529	U	Телекомуникации	Вълновод	IMPLEMENTED_VERIFIED	ln.waveguide	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+530	U	Телекомуникации	Балун	IMPLEMENTED_VERIFIED	ln.balun	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+531	U	Телекомуникации	Насочен отклонител	IMPLEMENTED_VERIFIED	ln.coupler	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+532	U	Телекомуникации	Циркулатор	IMPLEMENTED_VERIFIED	ln.circulator	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+533	U	Телекомуникации	Малошумящ усилвател	IMPLEMENTED_VERIFIED	ln.lna	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+534	P	Телекомуникации	Оптичен приемо- предавател	IMPLEMENTED_VERIFIED	ln.transceiver	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+535	C	Телекомуникации	RFID и NFC	IMPLEMENTED_VERIFIED	ln.rfidnfc	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+536	U	Телекомуникации	Мрежови топологии	IMPLEMENTED_VERIFIED	tc.topology	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+537	U	Телекомуникации	Мрежови протоколи	IMPLEMENTED_VERIFIED	tc.protocols	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+538	U	Телекомуникации	Поасонов поток от повиквания	IMPLEMENTED_VERIFIED	tc.poisson	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+539	OK	Телекомуникации	Предложен трафик в ерланги	IMPLEMENTED_VERIFIED	tc.erlang	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+540	U	Телекомуникации	Формула на Ерланг B	IMPLEMENTED_VERIFIED	tc.erlangb	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+541	P	Телекомуникации	Разширена формула на Ерланг B	IMPLEMENTED_VERIFIED	tc.erlangext	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+542	U	Телекомуникации	Формула на Ерланг C	IMPLEMENTED_VERIFIED	tc.erlangc	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+543	U	Телекомуникации	Формула на Енгсет	IMPLEMENTED_VERIFIED	tc.engset	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+544	U	Телекомуникации	Закон на Литъл	IMPLEMENTED_VERIFIED	tc.little	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+545	U	Виртуална лаборатория	Лабораторно захранване	IMPLEMENTED_VERIFIED	mt.labsupply	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+546	U	Виртуална лаборатория	Електронен товар	IMPLEMENTED_VERIFIED	mt.eload	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+547	P	Виртуална лаборатория	Тестер за компоненти	IMPLEMENTED_VERIFIED	mt.tester	lib/catalog/v31_lab2.dart	yes	yes	no	тиристори, варистори и прагове над 6 V не се разпознават	
+548	U	Виртуална лаборатория	Декадна кутия	IMPLEMENTED_VERIFIED	mt.decade	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+549	P	Виртуална лаборатория	Мегаомметър	IMPLEMENTED_VERIFIED	mt.megohm	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	няма абсорбционен ток	
+550	P	Виртуална лаборатория	Тестер за батерии	IMPLEMENTED_VERIFIED	mt.battery	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+551	U	Виртуална лаборатория	Регистратор на данни	IMPLEMENTED_VERIFIED	mt.logger	lib/catalog/v31_lab2.dart	yes	yes	no	времето е симулирано; до 2000 реда	
+552	U	Виртуална лаборатория	Източник–измервател (SMU)	IMPLEMENTED_VERIFIED	mt.smu	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+553	P	Виртуална лаборатория	Термокамера	IMPLEMENTED_VERIFIED	mt.thermocam	lib/catalog/v31_lab2.dart	yes	yes	no	лабораторният изглед ползва приети Rθ и не е образ от камера	
+554	U	Виртуална лаборатория	Векторен анализатор за ВЧ вериги	IMPLEMENTED_VERIFIED	mt.vna	lib/catalog/v31_lab2.dart	yes	yes	no	идеални портове, без кабели и калибриране	
+555	U	Виртуална лаборатория	Измервател на оптична мощност	IMPLEMENTED_VERIFIED	mt.optpower	lib/catalog/v31_lab2.dart	yes	no	no	еднаква квантова ефективност за всички дължини на вълната	
+556	P	Виртуална лаборатория	Капацитет и време за възстановяване на p-n преход	IMPLEMENTED_VERIFIED	sm.recovery	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+557	P	Виртуална лаборатория	Ефект на Ърли и модел на Гумел–Пун	IMPLEMENTED_VERIFIED	sm.gummelpoon	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без съпротивления на изводите и пробив	
+558	P	Виртуална лаборатория	MOSFET от по-високо ниво	IMPLEMENTED_VERIFIED	sm.mosfetx	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	CGD е постоянен	
+559	P	Виртуална лаборатория	Неидеален общ операционен усилвател	IMPLEMENTED_VERIFIED	an.realopamp	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	един полюс, без ограничение на изходния ток	
+560	P	Виртуална лаборатория	Насищане на ядрото в преходен процес	IMPLEMENTED_VERIFIED	ps.saturation	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без хистерезис	
+561	P	Виртуална лаборатория	Температурна обратна връзка	IMPLEMENTED_VERIFIED	ps.selfheating	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+562	P	Виртуална лаборатория	Токова и топлинна защита на стабилизатора	IMPLEMENTED_VERIFIED	pr.efuse	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+563	P	Виртуална лаборатория	Механично закъснение и дъга в контакти	IMPLEMENTED_VERIFIED	em.relaybounce	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без повторно запалване на дъгата	
+564	P	Виртуална лаборатория	Разрушаване на претоварен компонент	IMPLEMENTED_VERIFIED	ps.failure	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	учебни прагове	
+565	U	Виртуална лаборатория	AC анализ с няколко честоти	IMPLEMENTED_VERIFIED	ac.multitone	lib/catalog/v31_lab2.dart	yes	yes	no	само линейни вериги	
+566	U	Виртуална лаборатория	Точен момент на превключване	IMPLEMENTED_VERIFIED	mt.event	lib/catalog/v31_lab2.dart	yes	yes	no	двойно пресичане в една стъпка може да се пропусне	
+567	U	Виртуална лаборатория	Чертане на цифрови проводници	IMPLEMENTED_VERIFIED	dg.xstate	lib/laboratory/logic_canvas.dart	yes	yes	no	мястото на проводниците е автоматично; местят се блоковете	
+568	U	Виртуална лаборатория	Разпространение на състояние X	IMPLEMENTED_VERIFIED	dg.xstate	lib/catalog/v31_lab2.dart	yes	yes	no	песимистично разпространение елемент по елемент	
+569	P	Виртуална лаборатория	Символи по IEC 60617	PARTIAL	wr.boards	lib/laboratory/lab_tools.dart	no	no	no	собствени символи в стила на IEC; текстът на стандарта е лицензиран	сверка на символите с лицензирано копие на IEC 60617
+570	U	Виртуална лаборатория	Изглед на макетна платка	IMPLEMENTED_VERIFIED	wr.boards	lib/catalog/v31_lab2.dart	yes	yes	no	условни корпуси; една платка с 63 реда	
+571	P	Виртуална лаборатория	SPICE файл	IMPLEMENTED_VERIFIED	wr.boards	lib/electronics/spice.dart	yes	yes	no	подмножество: R C L V I D Q M J E G .model; без подсхеми и библиотеки	
+572	P	Виртуална лаборатория	Четене на сензорите на телефона	PARTIAL	wr.boards	lib/laboratory/phone_sensors.dart	no	no	no	проверено само със симулирани събития	проверка на истински телефон и калибриране
+573	U	Виртуална лаборатория	Изнасяне на измервания в CSV	IMPLEMENTED_VERIFIED	mt.logger	lib/catalog/v31_lab2.dart	yes	yes	no	износ на каналите на осцилоскопа чрез системния диалог	
+574	U	Закони	Определение на π	IMPLEMENTED_VERIFIED	ma.pi	lib/catalog/v31_mechanics2.dart	yes	no	no		
+575	U	Закони	Оценка на π по Монте Карло	IMPLEMENTED_VERIFIED	ma.montecarlo	lib/catalog/v31_mechanics2.dart	yes	no	yes		
+576	OK	Закони	Точно π срещу 3,14	IMPLEMENTED_VERIFIED	ma.piapprox	lib/catalog/v31_mechanics2.dart	yes	no	no		
+577	U	Закони	Изкълчване на прът (формула на Ойлер)	IMPLEMENTED_VERIFIED	mech.buckling	lib/catalog/v31_mechanics2.dart	yes	no	no	Стройна идеална колона; не е за оразмеряване	
+578	C	Закони	Принцип на най- малкото действие	IMPLEMENTED_VERIFIED	mech.action	lib/catalog/v31_mechanics2.dart	yes	no	no	Стационарно, не винаги минимално	
+579	U	Закони	Малки трептения и нормални честоти	IMPLEMENTED_VERIFIED	mech.normalmodes	lib/catalog/v31_mechanics2.dart	yes	no	yes		
+580	U	Закони	Тежък пумпал с нутация	IMPLEMENTED_VERIFIED	mech.heavytop	lib/catalog/v31_mechanics2.dart	yes	no	no		
+581	U	Закони	Теорема на Лиувил	IMPLEMENTED_VERIFIED	mech.liouville	lib/catalog/v31_mechanics2.dart	yes	no	no		
+582	C	Закони	Скоби на Поасон	IMPLEMENTED_VERIFIED	mech.poisson	lib/catalog/v31_mechanics2.dart	yes	no	no		
+583	U	Закони	Адиабатни инварианти	IMPLEMENTED_VERIFIED	mech.adiabatic	lib/catalog/v31_mechanics2.dart	yes	no	no		
+584	U	Закони	Огъване на греда	IMPLEMENTED_VERIFIED	mech.beam	lib/catalog/v31_mechanics2.dart	yes	no	no	Ойлер–Бернули, малки деформации	
+585	C	Закони	Разсейване на Релей и Томсън	IMPLEMENTED_VERIFIED	op.scattering	lib/catalog/v31_mechanics2.dart	yes	no	no		
+586	U	Закони	Поле на движещ се заряд	IMPLEMENTED_VERIFIED	em.lienard	lib/catalog/v31_mechanics2.dart	yes	no	no	Равномерно движение; излъченото поле е описано, не се смята	
+587	U	Закони	Синхротронно лъчение	IMPLEMENTED_VERIFIED	em.synchrotron	lib/catalog/v31_mechanics2.dart	yes	no	no		
+588	U	Закони	Уравнения на Френел	IMPLEMENTED_VERIFIED	op.fresneleq	lib/catalog/v31_mechanics2.dart	yes	no	no		
+589	U	Закони	Дисперсия в среда	IMPLEMENTED_VERIFIED	op.lorentzmodel	lib/catalog/v31_mechanics2.dart	yes	no	no		
+590	U	Закони	Съотношения на Крамерс–Крониг	IMPLEMENTED_VERIFIED	op.kramerskronig	lib/catalog/v31_mechanics2.dart	yes	no	no		
+591	U	Закони	Преобразуване на E и B	IMPLEMENTED_VERIFIED	em.fieldtransform	lib/catalog/v31_mechanics2.dart	yes	no	no		
+592	OK	Закони	Калибровъчна инвариантност	IMPLEMENTED_VERIFIED	em.gauge	lib/catalog/v31_mechanics2.dart	yes	no	no		
+593	U	Закони	Магнитен монопол	IMPLEMENTED_VERIFIED	em.monopole	lib/catalog/v31_mechanics2.dart	yes	no	no	Хипотеза	
+594	U	Закони	Статистически ансамбли	IMPLEMENTED_VERIFIED	st.ensembles	lib/catalog/v31_statphys.dart	yes	no	no		
+595	U	Закони	Двунивова система	IMPLEMENTED_VERIFIED	st.partition	lib/catalog/v31_statphys.dart	yes	no	no		
+596	U	Закони	Двуатомен газ	IMPLEMENTED_VERIFIED	st.gasheat	lib/catalog/v31_statphys.dart	yes	no	no	Без ядрен спин (орто/пара)	
+597	U	Закони	Модел на Дебай при всички температури	IMPLEMENTED_VERIFIED	st.debye	lib/catalog/v31_statphys.dart	yes	no	no		
+598	U	Закони	Химичен потенциал	IMPLEMENTED_VERIFIED	st.chempot	lib/catalog/v31_statphys.dart	yes	no	no		
+599	U	Закони	Бозе–Айнщайнова кондензация	IMPLEMENTED_VERIFIED	st.bec	lib/catalog/v31_statphys.dart	yes	no	no	Идеален еднороден газ	
+600	U	Закони	Парамагнетизъм на Паули и диамагнетизъм на Ландау	IMPLEMENTED_VERIFIED	st.paulilandau	lib/catalog/v31_statphys.dart	yes	no	no		
+601	U	Закони	Уравнение на Клаузиус– Клапейрон	IMPLEMENTED_VERIFIED	th.clapeyron	lib/catalog/v31_statphys.dart	yes	no	no		
+602	U	Закони	Критична точка и правило на Максуел	IMPLEMENTED_VERIFIED	th.vdwmaxwell	lib/catalog/v31_statphys.dart	yes	no	no		
+603	U	Закони	Модел на Изинг	IMPLEMENTED_VERIFIED	st.ising	lib/catalog/v31_statphys.dart	yes	no	no	Анимация върху 40×40; точното решение е за безкрайна решетка	
+604	U	Закони	Теория на Ландау за фазовите преходи	IMPLEMENTED_VERIFIED	st.landau	lib/catalog/v31_statphys.dart	yes	no	no		
+605	U	Закони	Уравнение на Болцман и H-теорема	IMPLEMENTED_VERIFIED	st.boltzmanneq	lib/catalog/v31_statphys.dart	yes	no	no	Приближение на времето за релаксация	
+606	U	Закони	Уравнение на Ланжевен	IMPLEMENTED_VERIFIED	st.langevin	lib/catalog/v31_statphys.dart	yes	no	no		
+607	U	Закони	Уравнение на Фокер– Планк	IMPLEMENTED_VERIFIED	st.fokkerplanck	lib/catalog/v31_statphys.dart	yes	no	no		
+608	U	Закони	Флуктуационно- дисипационна теорема	IMPLEMENTED_VERIFIED	st.johnson	lib/catalog/v31_statphys.dart	yes	no	no		
+609	U	Закони	Потенциално течение	IMPLEMENTED_VERIFIED	fl.potential	lib/catalog/v31_statphys.dart	yes	no	no		
+610	U	Закони	Циркулация и вихри	IMPLEMENTED_VERIFIED	fl.kelvincirc	lib/catalog/v31_statphys.dart	yes	no	no		
+611	U	Закони	Ефект на Магнус	IMPLEMENTED_VERIFIED	fl.magnus	lib/catalog/v31_statphys.dart	yes	no	no	Двумерен идеален модел	
+612	OK	Закони	Течение на Кует	IMPLEMENTED_VERIFIED	fl.couette	lib/catalog/v31_statphys.dart	yes	no	no		
+613	U	Закони	Граничен слой	IMPLEMENTED_VERIFIED	fl.blasius	lib/catalog/v31_statphys.dart	yes	no	no		
+614	U	Закони	Течение на Хеле–Шоу	IMPLEMENTED_VERIFIED	fl.heleshaw	lib/catalog/v31_statphys.dart	yes	no	no		
+615	U	Закони	Гравитационни и капилярни вълни	IMPLEMENTED_VERIFIED	fl.surfacewaves	lib/catalog/v31_statphys.dart	yes	no	no		
+616	U	Закони	Вълни на Росби	IMPLEMENTED_VERIFIED	fl.rossby	lib/catalog/v31_statphys.dart	yes	no	no		
+617	U	Закони	Уравнение на Бюргерс	IMPLEMENTED_VERIFIED	fl.burgers	lib/catalog/v31_statphys.dart	yes	no	no		
+618	U	Закони	Ударна вълна	IMPLEMENTED_VERIFIED	fl.shock	lib/catalog/v31_statphys.dart	yes	no	no		
+619	U	Закони	Неустойчивост на Келвин– Хелмхолц	IMPLEMENTED_VERIFIED	fl.kelvinhelmholtz	lib/catalog/v31_statphys.dart	yes	no	no	Линеен стадий; навиването е качествено	
+620	U	Закони	Неустойчивост на Релей– Тейлър	IMPLEMENTED_VERIFIED	fl.rayleightaylor	lib/catalog/v31_statphys.dart	yes	no	no	Линеен стадий; формата е качествена	
+621	U	Закони	Конвекция на Релей–Бенар	IMPLEMENTED_VERIFIED	fl.benard	lib/catalog/v31_statphys.dart	yes	no	no		
+622	U	Закони	Турбулентност на Колмогоров	IMPLEMENTED_VERIFIED	fl.kolmogorov	lib/catalog/v31_statphys.dart	yes	no	no		
+623	U	Закони	Вариационен метод	IMPLEMENTED_VERIFIED	qu.variational	lib/catalog/v31_quantum2.dart	yes	no	no		
+624	U	Закони	Приближение WKB	IMPLEMENTED_VERIFIED	qu.wkb	lib/catalog/v31_quantum2.dart	yes	no	no	Показател без предекспоненциален множител	
+625	U	Закони	Атом на хелия	IMPLEMENTED_VERIFIED	qu.helium	lib/catalog/v31_quantum2.dart	yes	no	no	Без корелация (−77,5 спрямо −79,0 eV)	
+626	U	Закони	Метод на Хартри–Фок	IMPLEMENTED_VERIFIED	qu.hartreefock	lib/catalog/v31_quantum2.dart	yes	no	no	1s² с четири гаусови функции	
+627	U	Закони	Фина и свръхфина структура	IMPLEMENTED_VERIFIED	qu.finestructure	lib/catalog/v31_quantum2.dart	yes	no	no		
+628	U	Закони	Ефект на Щарк	IMPLEMENTED_VERIFIED	qu.stark	lib/catalog/v31_quantum2.dart	yes	no	no		
+629	U	Закони	Осцилации на Раби	IMPLEMENTED_VERIFIED	qu.rabi	lib/catalog/v31_quantum2.dart	yes	no	no		
+630	U	Закони	Спонтанно излъчване и подборни правила	IMPLEMENTED_VERIFIED	qu.selection	lib/catalog/v31_quantum2.dart	yes	no	no	Електрични диполни преходи без спин	
+631	U	Закони	Модел на Джейнс– Къмингс	IMPLEMENTED_VERIFIED	qu.jaynescummings	lib/catalog/v31_quantum2.dart	yes	no	no		
+632	U	Закони	Приближение на Борн– Опенхаймер	IMPLEMENTED_VERIFIED	qu.bornoppenheimer	lib/catalog/v31_quantum2.dart	yes	no	no		
+633	U	Закони	Фаза на Бери	IMPLEMENTED_VERIFIED	qu.berry	lib/catalog/v31_quantum2.dart	yes	no	no		
+634	U	Закони	Парциални вълни и оптична теорема	IMPLEMENTED_VERIFIED	qu.opticaltheorem	lib/catalog/v31_quantum2.dart	yes	no	no	Твърда сфера	
+635	U	Закони	Матрица на плътността и декохеренция	IMPLEMENTED_VERIFIED	qu.densitymatrix	lib/catalog/v31_quantum2.dart	yes	no	no		
+636	U	Закони	Квантова схема с CNOT	IMPLEMENTED_VERIFIED	qu.cnot	lib/catalog/v31_quantum2.dart	yes	no	no		
+637	U	Закони	Квантова телепортация	IMPLEMENTED_VERIFIED	qu.teleportation	lib/catalog/v31_quantum2.dart	yes	no	no		
+638	U	Закони	Алгоритъм на Гроувър	IMPLEMENTED_VERIFIED	qu.grover	lib/catalog/v31_quantum2.dart	yes	no	no		
+639	U	Закони	Кохерентни и свити състояния на светлината	IMPLEMENTED_VERIFIED	qu.squeezed	lib/catalog/v31_quantum2.dart	yes	no	no		
+640	U	Закони	Теорема на Блох и енергийни зони	IMPLEMENTED_VERIFIED	cm.bloch	lib/catalog/v31_quantum2.dart	yes	no	no	Крониг–Пени	
+641	U	Закони	Модел на силната връзка	IMPLEMENTED_VERIFIED	cm.tightbinding	lib/catalog/v31_quantum2.dart	yes	no	no		
+642	U	Закони	Обратна решетка и зона на Брилюен	IMPLEMENTED_VERIFIED	cm.reciprocal	lib/catalog/v31_quantum2.dart	yes	no	no		
+643	U	Закони	Повърхнина на Ферми	IMPLEMENTED_VERIFIED	cm.fermisurface	lib/catalog/v31_quantum2.dart	yes	no	no	Двумерна квадратна решетка	
+644	U	Закони	Ефективна маса	IMPLEMENTED_VERIFIED	cm.effectivemass	lib/catalog/v31_quantum2.dart	yes	no	no		
+645	U	Закони	Блохови осцилации	IMPLEMENTED_VERIFIED	cm.blochosc	lib/catalog/v31_quantum2.dart	yes	no	no		
+646	C	Закони	Фонони	IMPLEMENTED_VERIFIED	cm.phonons	lib/catalog/v31_quantum2.dart	yes	no	no	Едномерна верига	
+647	U	Закони	Нива на Ландау	IMPLEMENTED_VERIFIED	cm.landaulevels	lib/catalog/v31_quantum2.dart	yes	no	no		
+648	U	Закони	Ефект на Ахаронов– Бом	IMPLEMENTED_VERIFIED	qu.aharonovbohm	lib/catalog/v31_quantum2.dart	yes	no	no		
+649	U	Закони	Осцилации на де Хаас– ван Алфен	IMPLEMENTED_VERIFIED	cm.dehaas	lib/catalog/v31_quantum2.dart	yes	no	no	Сферична повърхнина; осцилациите са рисувани по-редки	
+650	U	Закони	Графен	IMPLEMENTED_VERIFIED	cm.graphene	lib/catalog/v31_quantum2.dart	yes	no	no	Линейна област	
+651	U	Закони	Неустойчивост на Пайерлс	IMPLEMENTED_VERIFIED	cm.peierls	lib/catalog/v31_quantum2.dart	yes	no	no		
+652	U	Закони	Индекси на Милър	IMPLEMENTED_VERIFIED	cm.miller	lib/catalog/v31_quantum2.dart	yes	no	no	Кубична решетка	
+653	U	Закони	Точкова симетрия на молекули и кристали	IMPLEMENTED_VERIFIED	cm.pointgroups	lib/catalog/v31_quantum2.dart	yes	no	no		
+654	U	Закони	Прецесия на перихелия	IMPLEMENTED_VERIFIED	re.perihelion	lib/catalog/v31_numeric.dart	yes	no	no		
+655	U	Закони	Геодезично отклонение	IMPLEMENTED_VERIFIED	re.tidal	lib/catalog/v31_numeric.dart	yes	no	no		
+656	U	Закони	Въртяща се черна дупка (Кер)	IMPLEMENTED_VERIFIED	re.kerr	lib/catalog/v31_numeric.dart	yes	no	no		
+657	U	Закони	Процес на Пенроуз	IMPLEMENTED_VERIFIED	re.penrose	lib/catalog/v31_numeric.dart	yes	no	no	Теоретична граница	
+658	C	Закони	Заредена черна дупка (Райснер–Нордстрьом)	IMPLEMENTED_VERIFIED	re.reissner	lib/catalog/v31_numeric.dart	yes	no	no		
+659	U	Закони	Диаграма на Пенроуз	IMPLEMENTED_VERIFIED	re.penrosediagram	lib/catalog/v31_numeric.dart	yes	no	no	Само плоско пространство-време	
+660	U	Закони	Слоест модел на ядрото	IMPLEMENTED_VERIFIED	nu.shell	lib/catalog/v31_numeric.dart	yes	no	no		
+661	P	Закони	Деформирани ядра	IMPLEMENTED_VERIFIED	nu.nilsson	lib/catalog/v31_numeric.dart	yes	no	no	Само слой N = 2 с κ = 0,08 и μ = 0	
+662	U	Закони	Строеж на звезда	IMPLEMENTED_VERIFIED	re.starstructure	lib/catalog/v31_numeric.dart	yes	no	no	Политропа; без пренос на енергия	
+663	U	Закони	Критерий на Джийнс	IMPLEMENTED_VERIFIED	re.jeans	lib/catalog/v31_numeric.dart	yes	no	no		
+664	U	Закони	Плазма в космоса	IMPLEMENTED_VERIFIED	re.fluxfreezing	lib/catalog/v31_numeric.dart	yes	no	no		
+665	U	Закони	Хоризонтални координати и алмукантарат	IMPLEMENTED_VERIFIED	re.horizontal	lib/catalog/v31_numeric.dart	yes	no	no	Без атмосферна рефракция	
+666	U	Закони	Фазов портрет	IMPLEMENTED_VERIFIED	ad.phaseportrait	lib/catalog/v31_numeric.dart	yes	no	no		
+667	U	Закони	Осцилатор на Ван дер Пол	IMPLEMENTED_VERIFIED	ad.vanderpol	lib/catalog/v31_numeric.dart	yes	no	no		
+668	U	Закони	Фрактална размерност	IMPLEMENTED_VERIFIED	ad.fractal	lib/catalog/v31_numeric.dart	yes	no	no		
+669	U	Закони	Централна гранична теорема	IMPLEMENTED_VERIFIED	ma.clt	lib/catalog/v31_numeric.dart	yes	no	no		
+670	U	Закони	Метод на най-малките квадрати	IMPLEMENTED_VERIFIED	ma.leastsquares	lib/catalog/v31_numeric.dart	yes	no	yes		
+671	U	Закони	Интерполация	IMPLEMENTED_VERIFIED	ma.interpolation	lib/catalog/v31_numeric.dart	yes	no	no		
+672	U	Закони	Числено търсене на корен	IMPLEMENTED_VERIFIED	ma.roots	lib/catalog/v31_numeric.dart	yes	no	no		
+673	U	Закони	Числено интегриране	IMPLEMENTED_VERIFIED	ma.quadrature	lib/catalog/v31_numeric.dart	yes	no	no		
+674	U	Закони	Числено решаване на диференциални уравнения	IMPLEMENTED_VERIFIED	ma.odesolvers	lib/catalog/v31_numeric.dart	yes	no	no		
+675	U	Закони	Грешки от закръгляване	IMPLEMENTED_VERIFIED	ma.roundoff	lib/catalog/v31_numeric.dart	yes	no	no		
+676	U	Телекомуникации	Конволюция и импулсна характеристика	IMPLEMENTED_VERIFIED	tc.convolution	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+677	U	Телекомуникации	Z-преобразуване	IMPLEMENTED_VERIFIED	tc.ztransform	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
+678	P	Виртуална лаборатория	Печатна платка	IMPLEMENTED_VERIFIED	wr.boards	lib/electronics/boards.dart	yes	yes	no	условни корпуси, без гаранция за производство	

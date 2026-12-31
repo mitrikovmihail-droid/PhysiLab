@@ -337,7 +337,14 @@ class Pen {
   void caption(String s, [Color c = C.dim]) => text(s, const Offset(w / 2, 288), c: c, align: 0, size: 10.5);
 
   Plot plot(Rect r, double x0, double x1, double y0, double y1, {String x = '', String y = '', bool frame = true}) =>
-      Plot(this, r, x0, x1, y0 == y1 ? y0 - 1 : y0, y0 == y1 ? y1 + 1 : y1, x, y, frame);
+      Plot(this, r, x0, x1, y0 - _flat(y0, y1), y1 + _flat(y0, y1), x, y, frame);
+
+  /// Разширение за постоянна величина: само грешка от закръгляне не е обхват.
+  static double _flat(double a, double b) {
+    if (a == b) return 1;
+    final m = math.max(a.abs(), b.abs());
+    return (b - a).abs() < 1e-9 * m ? .1 * m : 0;
+  }
 
   // ── Проста ортографска 3D проекция ──
 
@@ -470,7 +477,10 @@ class Plot {
     final e = math.pow(10.0, (math.log(raw) / math.ln10).floorToDouble()).toDouble();
     final step = [1.0, 2.0, 5.0, 10.0].firstWhere((k) => k * e >= raw * .999) * e;
     final lo = math.min(a, b), hi = math.max(a, b);
-    for (var v = (lo / step).ceilToDouble() * step; v <= hi + step * 1e-6; v += step) {
+    final first = (lo / step).ceilToDouble();
+    for (var i = 0; i < 100; i++) {
+      final v = (first + i) * step;
+      if (v > hi + step * 1e-6) break;
       final t = v.abs() < step * 1e-6 ? 0.0 : v;
       if (horizontal) {
         final o = Offset(at(t, 0).dx, r.bottom);

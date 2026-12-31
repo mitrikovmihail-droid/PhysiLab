@@ -1,3 +1,4 @@
+import '../circuit_solver/bench_devices.dart';
 import '../circuit_solver/chips.dart';
 import '../digital/coupler.dart';
 import '../circuit_solver/stm32.dart';
@@ -25,6 +26,7 @@ part 'stm32_part.dart';
 part 'mcu8_part.dart';
 part 'coupler_part.dart';
 part 'protection_parts.dart';
+part 'bench_parts.dart';
 part 'drive_parts.dart';
 part 'transducer_parts.dart';
 part 'sensor_parts.dart';
@@ -235,6 +237,16 @@ const _opPins = [
 const _opPaths = [
   InnerPath(2, [(0, 0), (3, 0)], out: true),
 ];
+const _ctlPins = [
+  PinDef('C+', GP(-3, -2), Tx('управляващ вход +', 'control input +')),
+  PinDef('C−', GP(-3, 2), Tx('управляващ вход −', 'control input −')),
+  PinDef('O+', GP(2, -2), Tx('изход +', 'output +')),
+  PinDef('O−', GP(2, 2), Tx('изход −', 'output −')),
+];
+const _ctlPaths = [
+  InnerPath(3, [(2, 2), (2, -2)]),
+];
+const _ctlBody = [GP(-3, -2), GP(3, 2)];
 const _opBody = [GP(-3, -2), GP(3, 2)];
 const _scrPins = [
   PinDef('A', GP(-2, 0), Tx('анод', 'anode')),
@@ -287,6 +299,7 @@ class PartLib {
     ..._sensorParts,
     ..._transducers,
     ..._driveParts,
+    ..._bench,
     const PartType(
       id: 'gnd',
       prefix: 'GND',
@@ -1054,6 +1067,34 @@ class PartLib {
     ),
     // ── Аналогови ──
     const PartType(
+      id: 'vcvs',
+      prefix: 'E',
+      name: Tx('Управляем източник на напрежение', 'Voltage-controlled voltage source'),
+      group: PartGroup.analog,
+      model: ControlledSource(true),
+      color: 0xFF55EFC4,
+      params: [PSpec('k', Tx('коефициент k', 'gain k'), '', 2, -1000, 1000)],
+      pins: _ctlPins,
+      body: _ctlBody,
+      paths: _ctlPaths,
+      source: true,
+      isLoad: false,
+    ),
+    const PartType(
+      id: 'vccs',
+      prefix: 'G',
+      name: Tx('Управляем източник на ток', 'Voltage-controlled current source'),
+      group: PartGroup.analog,
+      model: ControlledSource(false),
+      color: 0xFFFAB1A0,
+      params: [PSpec('k', Tx('стръмност g', 'transconductance g'), 'mS', 1, -1000, 1000, scale: 1e-3)],
+      pins: _ctlPins,
+      body: _ctlBody,
+      paths: _ctlPaths,
+      source: true,
+      isLoad: false,
+    ),
+    const PartType(
       id: 'opamp',
       prefix: 'DA',
       name: Tx('Операционен усилвател', 'Operational amplifier'),
@@ -1198,9 +1239,10 @@ Tx bjtMode(PartState s) {
 Tx fetMode(PartState s) {
   final j = s.type.id == 'njfet';
   final pol = s.type.id == 'pmos' ? -1 : 1;
-  final ov = pol * (s.v[1] - s.v[2]) - FetModel.vtOf(s.p, j);
+  // Каналът е симетричен: при обратен ток сорсът и дрейнът си сменят ролите.
+  final ov = math.max(pol * (s.v[1] - s.v[2]), pol * (s.v[1] - s.v[0])) - FetModel.vtOf(s.p, j);
   if (ov <= 0) return const Tx('запушен', 'cut-off');
-  return pol * (s.v[0] - s.v[2]) < ov ? const Tx('линеен (омичен)', 'triode (ohmic)') : const Tx('насищане на канала', 'saturation');
+  return (s.v[0] - s.v[2]).abs() < ov ? const Tx('линеен (омичен)', 'triode (ohmic)') : const Tx('насищане на канала', 'saturation');
 }
 
 /// Текстово състояние на компонента за надписа под символа.
@@ -1251,7 +1293,7 @@ Tx? partMode(PartState s) => switch (s.type.id) {
         : (s.u > s.p['Umax']! ? const Tx('превишено напрежение!', 'overvoltage!') : null),
   'opamp' => s.s.isNotEmpty && s.s[0] != 0 ? const Tx('насищане', 'saturated') : null,
   'motor' => s.x.length > 1 && s.x[1].abs() < 1e-6 && s.cur.abs() > 1e-6 ? const Tx('спрян ротор', 'stalled') : null,
-  _ => null,
+  _ => _benchMode(s),
 };
 
 List<Readout> _bjtX(PartState s) => [

@@ -12,7 +12,8 @@ class Module {
   final Tx title;
   final LogicCircuit Function() create;
   static final all = <String, Module>{
-    for (final e in Registry.all)
+    // Корпусите се добавят по-долу направо, без да се повтарят от справочника.
+    for (final e in Registry.all.where((e) => e.cat != Cat.ics))
       for (final (i, d) in e.demos.indexed)
         if (d is LogicDemo) '${e.id}/$i': Module(Tx('${e.name.bg} · ${d.title.bg}', '${e.name.en} · ${d.title.en}'), d.build),
     for (final p in packages)
@@ -21,6 +22,10 @@ class Module {
         p.build,
       ),
     'bus2': Module(const Tx('Тристабилна шина · два драйвера', 'Tri-state bus · two drivers'), sharedBus),
+    // Блокове за режима с четири нива; в двоичния режим не се допускат.
+    'tri': Module(const Tx('Буфер с три състояния', 'Tri-state buffer'), () => _four(['A', 'EN'])),
+    'line2': Module(const Tx('Обща линия · 2 изхода', 'Shared line · 2 outputs'), () => _four(['A', 'B'])),
+    'line4': Module(const Tx('Обща линия · 4 изхода', 'Shared line · 4 outputs'), () => _four(['A', 'B', 'C', 'D'])),
     for (final panel in Panel.values) 'display.${panel.name}': Module(panelNames[panel]!, panel.circuit),
     for (final kind in [GateKind.and, GateKind.or, GateKind.nand, GateKind.nor, GateKind.xor])
       '${kind.name}4': Module(Tx('${kind.name.toUpperCase()} × 4', '${kind.name.toUpperCase()} × 4'), () {
@@ -53,6 +58,14 @@ class Module {
   };
 }
 
+LogicCircuit _four(List<String> ins) => LogicCircuit(
+  ins,
+  [
+    LGate('1', GateKind.or, ins, ['Y'], 1, 0),
+  ],
+  ['Y'],
+);
+
 class Block {
   Block(this.id, this.type, Map<String, String> links) : links = Map.unmodifiable(links);
   final int id;
@@ -67,7 +80,12 @@ class Block {
 }
 
 class Board {
-  Board([List<Block> blocks = const []]) : blocks = List.unmodifiable(blocks) {
+  Board([List<Block> blocks = const [], Map<int, (int, int)> at = const {}])
+    : blocks = List.unmodifiable(blocks),
+      at = Map.unmodifiable({
+        for (final e in at.entries)
+          if (blocks.any((b) => b.id == e.key)) e.key: e.value,
+      }) {
     if (blocks.length > 64 || blocks.map((b) => b.id).toSet().length != blocks.length) throw const FormatException('blocks');
     for (final b in blocks) {
       if (b.id < 1 || b.id > 2147483647 || !Module.all.containsKey(b.type) || b.links.keys.any((pin) => !b.model.inputs.contains(pin))) {
@@ -79,20 +97,27 @@ class Board {
   }
   static const inputs = ['0', '1', 'CLK', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
   final List<Block> blocks;
+
+  /// Места на блоковете в изгледа с проводници; без запис важи подредба по ред.
+  final Map<int, (int, int)> at;
+  Board move(int id, int x, int y) => Board(blocks, {...at, id: (x.clamp(-500, 500), y.clamp(-500, 500))});
   List<String> get signals => [...inputs, for (final b in blocks) ...b.outputs];
   Board add(String type) {
     final id = blocks.fold(0, (n, b) => n > b.id ? n : b.id) + 1;
-    return Board([...blocks, Block(id, type, {})]);
+    return Board([...blocks, Block(id, type, {})], at);
   }
 
-  Board connect(int id, String pin, String net) => Board([for (final b in blocks) b.id == id ? b.wired(pin, net) : b]);
+  Board connect(int id, String pin, String net) => Board([for (final b in blocks) b.id == id ? b.wired(pin, net) : b], at);
   Board remove(int id) {
     final lost = blocks.singleWhere((b) => b.id == id).outputs;
     return Board([
       for (final b in blocks)
         if (b.id != id) Block(b.id, b.type, Map.of(b.links)..removeWhere((_, s) => lost.contains(s))),
-    ]);
+    ], at);
   }
+
+  /// Има ли блокове, които работят само с нива 0, 1, X и Z.
+  bool get fourState => blocks.any((b) => const {'tri', 'line2', 'line4'}.contains(b.type));
 
   String? get floating {
     for (final b in blocks) {
@@ -137,15 +162,28 @@ class Board {
     return LogicCircuit(inputs, gates, [for (final b in blocks) ...b.outputs], initial: initial);
   }
 
-  Map<String, Object> json() => {'version': 1, 'blocks': blocks.map((b) => b.json()).toList()};
+  Map<String, Object> json() => {
+    'version': 1,
+    'blocks': blocks.map((b) => b.json()).toList(),
+    if (at.isNotEmpty)
+      'at': {
+        for (final e in at.entries) '${e.key}': [e.value.$1, e.value.$2],
+      },
+  };
   factory Board.read(Object? raw) {
     if (raw is! Map || raw['version'] != 1 || raw['blocks'] is! List || (raw['blocks'] as List).length > 64) throw const FormatException('schema');
     try {
-      return Board([
-        for (final b in raw['blocks'] as List) Block((b as Map)['id'] as int, b['type'] as String, Map<String, String>.from(b['links'] as Map)),
-      ]);
+      return Board(
+        [for (final b in raw['blocks'] as List) Block((b as Map)['id'] as int, b['type'] as String, Map<String, String>.from(b['links'] as Map))],
+        {
+          for (final e in (raw['at'] as Map? ?? const {}).entries)
+            int.parse(e.key as String): ((e.value as List)[0] as int, (e.value as List)[1] as int),
+        },
+      );
     } on TypeError {
       throw const FormatException('block data');
+    } on RangeError {
+      throw const FormatException('block place');
     }
   }
 }

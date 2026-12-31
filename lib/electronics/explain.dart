@@ -677,7 +677,7 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
       ];
     case 'nmos' || 'pmos' || 'njfet':
       final j = s.type.id == 'njfet', pol = s.type.id == 'pmos' ? -1 : 1;
-      final vgs = pol * (s.v[1] - s.v[2]), vds = pol * (s.v[0] - s.v[2]);
+      final back = pol * (s.v[0] - s.v[2]) < 0, vds = (s.v[0] - s.v[2]).abs(), vgs = pol * (s.v[1] - s.v[back ? 0 : 2]);
       final v = {
         'I_D': s.i[0].abs(), 'U_GS': vgs, 'U_DS': vds, 'U_t': FetModel.vtOf(s.p, j), 'K': FetModel.kOf(s.p, j), 'λ': s.p['λ'] ?? 0, //
       };
@@ -695,10 +695,15 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
           unit: 'A',
           focus: f,
           tol: 1e-3,
-          note: const Tx(
-            'Токът се управлява от напрежението на гейта; през гейта не тече постоянен ток.',
-            'The current is controlled by the gate voltage; no DC flows into the gate.',
-          ),
+          note: back
+              ? const Tx(
+                  'Токът тече обратно през канала; сорсът и дрейнът са с разменени роли във формулата.',
+                  'Current flows backwards through the channel; source and drain swap roles in the formula.',
+                )
+              : const Tx(
+                  'Токът се управлява от напрежението на гейта; през гейта не тече постоянен ток.',
+                  'The current is controlled by the gate voltage; no DC flows into the gate.',
+                ),
         ),
       ];
     case 'lamp':
@@ -729,6 +734,18 @@ List<CalcStep> deviceSteps(PartState s, Map<String, double> env) {
           focus: f,
           tol: 1e-4,
           note: Tx('Обратното ЕДН kω расте с оборотите и ограничава тока.', 'The back EMF kω grows with speed and limits the current.'),
+        ),
+      ];
+    case 'vcvs' || 'vccs':
+      final e = s.type.id == 'vcvs';
+      return [
+        CalcStep(
+          Tx('$id: зависим източник', '$id: dependent source'),
+          formula: e ? 'U_o = k U_c' : 'I_o = g U_c',
+          vars: {'U_c': s.v[0] - s.v[1], if (e) 'k': s.p['k']! else 'g': s.p['k']!},
+          unit: e ? 'V' : 'A',
+          focus: f,
+          note: const Tx('Идеален източник: входът не консумира ток.', 'Ideal source: the input draws no current.'),
         ),
       ];
     case 'opamp':

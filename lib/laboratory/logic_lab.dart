@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../app/app_state.dart';
 import '../core/tx.dart';
 import '../digital/board.dart';
+import '../digital/four_state.dart';
 import '../digital/logic.dart';
 import '../visualizations/palette.dart';
+import 'logic_canvas.dart';
 
 class LogicLab extends StatefulWidget {
   const LogicLab({super.key});
@@ -20,8 +22,13 @@ class LogicLab extends StatefulWidget {
 class _LogicLabState extends State<LogicLab> {
   Board board = Board();
   final undo = <Board>[], redo = <Board>[];
-  final traces = <Map<String, bool>>[];
+  final traces = <Map<String, String>>[];
   LogicCircuit? circuit;
+
+  /// Симулация с нива 0, 1, X и Z; null в двоичния режим.
+  FourState? four;
+  bool _four = false, _drawing = false;
+  bool get _multi => _four || board.fourState;
   Timer? clock;
   bool saving = false;
   late final app = AppState.read(context);
@@ -40,18 +47,25 @@ class _LogicLabState extends State<LogicLab> {
   void reset() {
     pause();
     traces.clear();
-    circuit = board.floating == null ? board.compile() : null;
+    four = _multi && board.blocks.isNotEmpty ? FourState(board) : null;
+    circuit = !_multi && board.floating == null ? board.compile() : null;
     sample();
   }
 
   void sample() {
+    final f = four;
+    if (f != null) {
+      traces.add({for (final e in f.nets.entries) e.key: e.value.text});
+      if (traces.length > 16) traces.removeAt(0);
+      return;
+    }
     final c = circuit;
     if (c == null) return;
     if (c.oscillates) {
       pause();
       return;
     }
-    traces.add(Map.of(c.nets));
+    traces.add({for (final e in c.nets.entries) e.key: e.value ? '1' : '0'});
     if (traces.length > 16) traces.removeAt(0);
   }
 
@@ -65,7 +79,15 @@ class _LogicLabState extends State<LogicLab> {
     reset();
   });
   void flip(String net) => setState(() {
-    final c = circuit!;
+    final f = four;
+    if (f != null) {
+      // Тактът е двоичен; останалите входове обхождат 0 → 1 → X → Z.
+      f.apply({net: net == 'CLK' ? L4.of(f[net] != L4.one) : nextLevel(f[net])});
+      sample();
+      return;
+    }
+    final c = circuit;
+    if (c == null) return;
     c.apply({net: !c[net]});
     sample();
   });
@@ -122,7 +144,9 @@ class _LogicLabState extends State<LogicLab> {
     }
   }
 
-  String value(String n) => circuit == null || circuit!.oscillates
+  String value(String n) => four != null
+      ? four![n].text
+      : circuit == null || circuit!.oscillates
       ? '?'
       : circuit![n]
       ? '1'
@@ -201,11 +225,13 @@ class _LogicLabState extends State<LogicLab> {
                   height: 22,
                   decoration: BoxDecoration(
                     border: Border(
-                      top: v[n] == true ? const BorderSide(color: C.yellow, width: 2) : BorderSide.none,
-                      bottom: v[n] == true ? BorderSide.none : const BorderSide(color: C.yellow, width: 2),
+                      top: v[n] == '1' || v[n] == 'X' ? const BorderSide(color: C.yellow, width: 2) : BorderSide.none,
+                      bottom: v[n] == '1' || v[n] == 'Z' ? BorderSide.none : const BorderSide(color: C.yellow, width: 2),
                       left: index > 0 && traces[index - 1][n] != v[n] ? const BorderSide(color: C.yellow) : BorderSide.none,
                     ),
                   ),
+                  alignment: Alignment.center,
+                  child: v[n] == 'X' || v[n] == 'Z' ? Text(v[n]!, style: TextStyle(fontSize: 9, color: levelColor(v[n]!))) : null,
                 ),
             ],
           ),
@@ -214,11 +240,16 @@ class _LogicLabState extends State<LogicLab> {
   );
   @override
   Widget build(BuildContext context) {
-    final ready = circuit != null && !circuit!.oscillates;
+    final ready = four != null || circuit != null && !circuit!.oscillates;
     return Scaffold(
       appBar: AppBar(
         title: Text(t('Цифрова схема', 'Logic circuit')),
         actions: [
+          IconButton(
+            tooltip: _drawing ? t('Списък', 'List') : t('Чертеж', 'Drawing'),
+            onPressed: board.blocks.isEmpty ? null : () => setState(() => _drawing = !_drawing),
+            icon: Icon(_drawing ? Icons.view_list_rounded : Icons.schema_outlined),
+          ),
           IconButton(
             tooltip: t('Запази копие', 'Save copy'),
             onPressed: saving || board.blocks.isEmpty ? null : save,
@@ -279,72 +310,110 @@ class _LogicLabState extends State<LogicLab> {
                 IconButton(tooltip: t('Нулирай', 'Reset'), onPressed: () => setState(reset), icon: const Icon(Icons.replay_rounded)),
               ],
             ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.all(14),
-                children: [
-                  Text(
-                    t(
-                      'Изберете източник за всеки вход. Една стъпка обръща CLK. Всеки от последните 16 отчета е след установяване. Редакцията нулира състоянието.',
-                      'Choose a source per pin. A step toggles CLK. Each of the last 16 samples follows settling. Edits reset state.',
-                    ),
-                  ),
-                  if (board.blocks.isEmpty) FilledButton(onPressed: add, child: Text(t('Изберете логически блок', 'Choose a logic block'))),
-                  if (board.floating != null)
-                    Text('${t('Свободен вход', 'Floating input')} ${board.floating}', style: const TextStyle(color: C.orange)),
-                  if (circuit?.oscillates == true)
-                    Text(
-                      t('Няма установяване за 60 закъснения. Проверете обратните връзки.', 'No settling within 60 delays. Check feedback.'),
-                      style: const TextStyle(color: C.red),
-                    ),
-                  if (ready) ...[
-                    Wrap(
-                      spacing: 6,
-                      children: [for (final n in Board.inputs.skip(3)) FilterChip(label: Text(n), selected: circuit![n], onSelected: (_) => flip(n))],
-                    ),
-                    probe('CLK'),
-                    Text('${t('Последно закъснение', 'Last delay')} = ${circuit!.depth} Δt'),
-                  ],
-                  for (final b in board.blocks)
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(child: Text('B${b.id} · ${b.module.title.s}')),
-                                IconButton(
-                                  tooltip: t('Премахни', 'Remove'),
-                                  onPressed: () => change(board.remove(b.id)),
-                                  icon: const Icon(Icons.delete_outline_rounded),
-                                ),
-                              ],
-                            ),
-                            Wrap(
-                              children: [
-                                for (final pin in b.model.inputs)
-                                  TextButton(onPressed: () => wire(b, pin), child: Text('$pin ← ${b.links[pin] ?? '…'}')),
-                              ],
-                            ),
-                            if (b.type.startsWith('ic.')) packageNote(b),
-                            if (b.type == 'bus2')
-                              Text(
-                                t(
-                                  'Четете DATA само при VALID=1. Z означава свободна шина, X означава конфликт.',
-                                  'Use DATA only when VALID=1. Z indicates a floating bus and X a conflict.',
-                                ),
-                              ),
-                            if (ready && b.type.startsWith('display.')) display(b),
-                            for (final n in b.outputs) probe(n),
-                          ],
+            if (_drawing && board.blocks.isNotEmpty)
+              Expanded(
+                child: LogicCanvas(
+                  board,
+                  value: value,
+                  onWire: (id, pin, net) => change(board.connect(id, pin, net)),
+                  onInput: (n) => const {'0', '1'}.contains(n) ? null : flip(n),
+                  onMove: (id, x, y) => setState(() {
+                    // Мястото не влияе на симулацията и не я нулира.
+                    undo.add(board);
+                    redo.clear();
+                    if (undo.length > 64) undo.removeAt(0);
+                    board = board.move(id, x, y);
+                  }),
+                ),
+              )
+            else
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(14),
+                  children: [
+                    if (board.blocks.isNotEmpty)
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(t('Четири нива: 0, 1, X, Z', 'Four levels: 0, 1, X, Z')),
+                        subtitle: Text(
+                          t(
+                            'X е неизвестно ниво, Z е изключен изход или свободен вход.',
+                            'X is an unknown level, Z a disabled output or an open input.',
+                          ),
                         ),
+                        value: _multi,
+                        onChanged: board.fourState
+                            ? null
+                            : (v) => setState(() {
+                                _four = v;
+                                reset();
+                              }),
+                      ),
+                    Text(
+                      t(
+                        'Изберете източник за всеки вход. Една стъпка обръща CLK. Всеки от последните 16 отчета е след установяване. Редакцията нулира състоянието.',
+                        'Choose a source per pin. A step toggles CLK. Each of the last 16 samples follows settling. Edits reset state.',
                       ),
                     ),
-                ],
+                    if (board.blocks.isEmpty) FilledButton(onPressed: add, child: Text(t('Изберете логически блок', 'Choose a logic block'))),
+                    if (board.floating != null && !_multi)
+                      Text('${t('Свободен вход', 'Floating input')} ${board.floating}', style: const TextStyle(color: C.orange)),
+                    if (circuit?.oscillates == true)
+                      Text(
+                        t('Няма установяване за 60 закъснения. Проверете обратните връзки.', 'No settling within 60 delays. Check feedback.'),
+                        style: const TextStyle(color: C.red),
+                      ),
+                    if (ready) ...[
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final n in Board.inputs.skip(3))
+                            FilterChip(label: Text(four == null ? n : '$n = ${value(n)}'), selected: value(n) == '1', onSelected: (_) => flip(n)),
+                        ],
+                      ),
+                      probe('CLK'),
+                      if (circuit != null) Text('${t('Последно закъснение', 'Last delay')} = ${circuit!.depth} Δt'),
+                    ],
+                    for (final b in board.blocks)
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(child: Text('B${b.id} · ${b.module.title.s}')),
+                                  IconButton(
+                                    tooltip: t('Премахни', 'Remove'),
+                                    onPressed: () => change(board.remove(b.id)),
+                                    icon: const Icon(Icons.delete_outline_rounded),
+                                  ),
+                                ],
+                              ),
+                              Wrap(
+                                children: [
+                                  for (final pin in b.model.inputs)
+                                    TextButton(onPressed: () => wire(b, pin), child: Text('$pin ← ${b.links[pin] ?? '…'}')),
+                                ],
+                              ),
+                              if (b.type.startsWith('ic.')) packageNote(b),
+                              if (b.type == 'bus2')
+                                Text(
+                                  t(
+                                    'Четете DATA само при VALID=1. Z означава свободна шина, X означава конфликт.',
+                                    'Use DATA only when VALID=1. Z indicates a floating bus and X a conflict.',
+                                  ),
+                                ),
+                              if (circuit != null && ready && b.type.startsWith('display.')) display(b),
+                              for (final n in b.outputs) probe(n),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
           ],
         ),
       ),

@@ -380,6 +380,7 @@ class _LabPainter extends CustomPainter {
           if (i.level == IssueLevel.error) ...i.parts,
       },
     ).paint(c, size);
+    if (m.thermal) _heat(c, tr);
     // Изводи: празен кръг – свободен, плътен – свързан.
     final loose = <GP>{};
     final seen = <GP, int>{};
@@ -420,6 +421,37 @@ class _LabPainter extends CustomPainter {
     }
   }
 
+  /// Топлинен изглед: цветно петно и температура върху всеки компонент.
+  void _heat(Canvas c, SchematicTransform tr) {
+    final m = s.m;
+    for (final p in m.sch.parts) {
+      final t = m.temperature(p);
+      if (t == null || !t.isFinite) continue;
+      final o = tr.of(p.at.x.toDouble(), p.at.y.toDouble()), r = tr.scale * 2.2, col = heatColor(t);
+      c.drawCircle(
+        o,
+        r,
+        Paint()
+          ..shader = RadialGradient(colors: [col.withValues(alpha: .85), col.withValues(alpha: .35), col.withValues(alpha: 0)])
+              .createShader(Rect.fromCircle(center: o, radius: r)),
+      );
+      final text = TextPainter(
+        text: TextSpan(
+          text: '${t.round()} °C',
+          style: TextStyle(
+            fontFamily: 'Manrope',
+            color: C.text,
+            fontSize: math.max(10, tr.scale * .6),
+            fontWeight: FontWeight.w700,
+            backgroundColor: C.bg.withValues(alpha: .7),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(c, o - Offset(text.width / 2, text.height / 2));
+    }
+  }
+
   static void _line(Canvas c, SchematicTransform tr, List<GP> l, Color col, double w) {
     final p = Path()..moveTo(tr.of(l[0].x.toDouble(), l[0].y.toDouble()).dx, tr.of(l[0].x.toDouble(), l[0].y.toDouble()).dy);
     for (final g in l.skip(1)) {
@@ -439,4 +471,11 @@ class _LabPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_LabPainter old) => true;
+}
+
+/// Условен цвят за температура от 20 до 150 °C.
+Color heatColor(double t) {
+  const stops = [Color(0xFF1B2A8A), Color(0xFF7A2AA8), Color(0xFFE0402F), Color(0xFFFF9D1E), Color(0xFFFFF3B0)];
+  final x = ((t - 20) / 130).clamp(0.0, 1.0) * (stops.length - 1), i = math.min(x.floor(), stops.length - 2);
+  return Color.lerp(stops[i], stops[i + 1], x - i)!;
 }

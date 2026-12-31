@@ -4,18 +4,21 @@ import '../catalog/registry.dart';
 import '../electronics/parts.dart';
 import '../digital/board.dart';
 import '../laboratory/lab_model.dart';
+import 'calculation.dart';
 
 /// Собствен формат. Не подава произволни ключове към хранилището.
 class LabArchive {
-  const LabArchive(this.circuits, this.favorites, this.settings, {this.boards = const []});
+  const LabArchive(this.circuits, this.favorites, this.settings, {this.boards = const [], this.calculations = const []});
+  final List<Calculation> calculations;
   final List<Board> boards;
   final List<Map<String, dynamic>> circuits;
   final List<String> favorites;
   final Map<String, dynamic> settings;
   String encode() => jsonEncode({
     'format': 'PhysiLab',
-    'version': boards.isEmpty ? 1 : 2,
-    if (boards.isNotEmpty) 'boards': [for (final b in boards) b.json()],
+    'version': calculations.isNotEmpty ? 3 : (boards.isEmpty ? 1 : 2),
+    if (calculations.isNotEmpty) 'calculations': [for (final c in calculations) c.json()],
+    if (boards.isNotEmpty || calculations.isNotEmpty) 'boards': [for (final b in boards) b.json()],
     'circuits': circuits,
     'favorites': favorites,
     'settings': settings,
@@ -28,7 +31,7 @@ class LabArchive {
   static LabArchive decode(String text) {
     _check(utf8.encode(text).length <= 4194304);
     final j = jsonDecode(text) as Map<String, dynamic>;
-    _check(j['format'] == 'PhysiLab' && j['version'] is int && (j['version'] == 1 || j['version'] == 2));
+    _check(j['format'] == 'PhysiLab' && j['version'] is int && j['version'] >= 1 && j['version'] <= 3);
     final boards = <Board>[];
     if (j['version'] == 1) {
       _check(!j.containsKey('boards'));
@@ -38,6 +41,18 @@ class LabArchive {
       for (final record in raw as List) {
         boards.add(Board.read(record));
       }
+    }
+    final calculations = <Calculation>[];
+    if (j['version'] == 3) {
+      final raw = j['calculations'];
+      _check(raw is List && raw.isNotEmpty && raw.length <= 1000);
+      for (final record in raw as List) {
+        final c = Calculation.tryRead(record);
+        _check(c != null);
+        calculations.add(c!);
+      }
+    } else {
+      _check(!j.containsKey('calculations'));
     }
     final favorites = (j['favorites'] as List).cast<String>().toList();
     _check(favorites.every((id) => Registry.byId(id) != null) && favorites.toSet().length == favorites.length);
@@ -85,6 +100,6 @@ class LabArchive {
     }
     final settings = j['settings'] as Map<String, dynamic>;
     _check(const ['bg', 'en'].contains(settings['lang']) && settings.values.every((v) => v is String || v is bool || v is num && v.isFinite));
-    return LabArchive(circuits, favorites, settings, boards: boards);
+    return LabArchive(circuits, favorites, settings, boards: boards, calculations: calculations);
   }
 }

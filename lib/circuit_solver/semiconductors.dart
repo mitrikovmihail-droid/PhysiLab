@@ -423,6 +423,58 @@ class OpAmpModel extends DeviceModel {
   }
 }
 
+/// Зависим източник. Изводи: C+, C−, O+, O−. [volt] – напрежение k·Uc,
+/// иначе ток g·Uc, който излиза от O+ към товара.
+class ControlledSource extends DeviceModel {
+  const ControlledSource(this.volt);
+  final bool volt;
+  @override
+  int get pins => 4;
+  @override
+  int extra(Dev d) => volt ? 1 : 0;
+  @override
+  void stamp(Ctx c, Dev d) {
+    final n = d.n;
+    if (!volt) return c.vccs(n[3], n[2], n[0], n[1], d['k']);
+    c.branch(n[2], n[3], d.br);
+    c.m(d.br, n[2], 1);
+    c.m(d.br, n[3], -1);
+    c.m(d.br, n[0], -d['k']);
+    c.m(d.br, n[1], d['k']);
+  }
+
+  @override
+  void stampAc(AcCtx c, Dev d) {
+    final n = d.n, k = Complex(d['k']);
+    if (volt) {
+      c.branch(n[2], n[3], d.br);
+      c.m(d.br, n[2], const Complex(1));
+      c.m(d.br, n[3], const Complex(-1));
+      c.m(d.br, n[0], -k);
+      c.m(d.br, n[1], k);
+    } else {
+      c.m(n[3], n[0], k);
+      c.m(n[3], n[1], -k);
+      c.m(n[2], n[0], -k);
+      c.m(n[2], n[1], k);
+    }
+  }
+
+  @override
+  List<Complex> acCurrents(AcCtx c, Dev d, List<Complex> x) {
+    Complex v(int n) => n < 0 ? Complex.zero : x[n];
+    final i = volt ? x[d.br] : (v(d.n[0]) - v(d.n[1])) * Complex(-d['k']);
+    return [Complex.zero, Complex.zero, i, -i];
+  }
+
+  @override
+  void currents(Ctx c, Dev d, List<double> out) {
+    out[0] = out[1] = 0;
+    out[2] = volt ? c.x[d.br] : -d['k'] * (c.v(d.n[0]) - c.v(d.n[1]));
+    out[3] = -out[2];
+  }
+}
+
 /// Компаратор с хистерезис Uh и краен изход: високо ниво Uoh, ниско Uol.
 /// Превключва в края на стъпката, т.е. със закъснение от една стъпка.
 class ComparatorModel extends DeviceModel {
