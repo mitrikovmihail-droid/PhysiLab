@@ -74,8 +74,8 @@ final _sensorParts = [
         PinDef('OUT', GP(2, 0), Tx('изход', 'output')),
       ],
       paths: const [
-        InnerPath(0, [(-2, -2), (0, -2), (0, 0)]),
-        InnerPath(1, [(0, 0), (0, 2), (-2, 2)], out: true),
+        InnerPath(0, [(-2, -2), (-1.4, -1.3), (0, 0)]),
+        InnerPath(1, [(0, 0), (-1.4, 1.3), (-2, 2)], out: true),
         InnerPath(2, [(0, 0), (2, 0)], out: true),
       ],
       params: [

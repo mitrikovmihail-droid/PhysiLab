@@ -119,8 +119,8 @@ class CircuitPainter extends CustomPainter {
     for (var k = 0; k < sch.parts.length; k++) {
       _partLabel(canvas, tr, sch.parts[k], shown[k], plan.slots[k]);
     }
-    // Надписите върху корпусите (317, 5 V, 555…) остават открити.
-    _occupied.addAll(plan.packages);
+    // Символите и надписите върху корпусите (317, 5 V, 555…) остават открити.
+    _occupied.addAll(plan.symbols);
     _badges.clear();
     if (snap != null) {
       if (liveSnap == null && rt!.sequential(t)) {

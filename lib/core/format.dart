@@ -10,7 +10,7 @@ const _sup = {
 
 String superscript(int n) => '$n'.split('').map((c) => _sup[c]!).join();
 
-String _dec(String s) => Lang.bg ? s.replaceAll('.', ',') : s;
+String localDecimal(String s) => Lang.bg ? s.replaceAll('.', ',') : s;
 
 String _trim(String s) {
   if (!s.contains('.')) return s;
@@ -37,7 +37,7 @@ String fmt(double v, [int sig = 4]) {
   if (v.isNaN) return '—';
   if (v.isInfinite) return v > 0 ? '∞' : '−∞';
   final (m, e) = _parts(v, sig);
-  final s = _dec(m).replaceFirst('-', '−');
+  final s = localDecimal(m).replaceFirst('-', '−');
   return e == 0 ? s : '$s×10${superscript(e)}';
 }
 

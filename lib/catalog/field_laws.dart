@@ -9,6 +9,15 @@ const _local = Tx(
   'Local analytic fields with cylindrical or spherical symmetry. No general 3D boundary problem is solved.',
 );
 
+/// Посока на полето в точка [r] от екрана (y надолу) при положителна
+/// дивергенция или ротация. Оста z сочи към нас, затова положителната ротация
+/// е обратно на часовниковата стрелка.
+Offset localFieldDirection(int mode, Offset r) => switch (mode) {
+  0 => r,
+  1 => Offset(r.dx, -r.dy),
+  _ => Offset(r.dy, -r.dx),
+};
+
 void _vectors(Pen s, int mode, double strength, String label) {
   const center = Offset(200, 148);
   s.circle(center, 93, C.steel);
@@ -16,17 +25,14 @@ void _vectors(Pen s, int mode, double strength, String label) {
     for (int k = -2; k <= 2; k++) {
       final r = Offset(j * 40, k * 40);
       if (r.distance > 94 || r.distance == 0) continue;
-      final direction = switch (mode) {
-        0 => r,
-        1 => Offset(r.dx, -r.dy),
-        _ => Offset(-r.dy, r.dx),
-      };
+      final direction = localFieldDirection(mode, r);
       final a = center + r;
       if (strength.abs() > 1e-10) s.arrow(a, a + direction * strength * .32, mode.isEven ? C.yellow : C.teal, w: 1.6);
     }
   }
   s.mid(label, const Offset(200, 22), size: 15, bold: true);
   s.mid('r = ${fq(s['r'], 'm', 3)}', const Offset(200, 267));
+  if (mode >= 2) s.mid(const Tx('⊙ z към нас', '⊙ z towards us').s, const Offset(340, 60));
 }
 
 final fieldLaws = [

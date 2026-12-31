@@ -137,6 +137,8 @@ flutter test test/solver     # само една група
 | `test/simulation/motion_in_time_test.dart` | път на маркера = интеграл на тока |
 | `test/simulation/wire_current_test.dart` | ток по всеки проводник = ток през изводите, всички схеми |
 | `test/visual/labels_test.dart` | имената не се застъпват, всички схеми |
+| `test/visual/paths_test.dart` | маркерът минава по начертания символ, всички видове |
+| `test/catalog/field_direction_test.dart` | посоки на полетата по правилото на дясната ръка |
 | `test/visual/light_test.dart` | измерена светлина в пикселите |
 | `test/laboratory/every_part_test.dart` | всеки тип: баланс, завъртане, архив, отмяна |
 | `test/catalog/completion_test.dart` | §34, §36, §42, §43, §45, §46 |

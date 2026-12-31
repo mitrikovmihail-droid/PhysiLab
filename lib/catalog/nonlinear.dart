@@ -211,8 +211,8 @@ final nonlinear = [
           for (var k = 0; k < 4; k++) {
             final y = 65 + 39.0 * k;
             s.mid('${2 * k + 1}', Offset(76, y));
-            s.mid(k < r.coeff.length ? r.coeff[k].toStringAsFixed(7) : '—', Offset(162, y), c: C.teal);
-            s.mid(r.ref[k].toStringAsFixed(7), Offset(292, y), c: C.orange);
+            s.mid(k < r.coeff.length ? localDecimal(r.coeff[k].toStringAsFixed(7)) : '—', Offset(162, y), c: C.teal);
+            s.mid(localDecimal(r.ref[k].toStringAsFixed(7)), Offset(292, y), c: C.orange);
           }
           s.mid('DC = 0 V    RMS Δ = ${fq(r.rms, 'V', 3)}', const Offset(200, 232));
           s.mid('N = ${r.iterations}     δ = ${fq(r.residual, 'V', 3)}', const Offset(200, 265), c: r.residual < 1e-11 ? C.green : C.red);

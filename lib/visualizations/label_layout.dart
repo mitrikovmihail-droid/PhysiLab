@@ -60,9 +60,9 @@ class LabelLayout {
       if (p.def.pins.length == 2) seg(p.pin(0), p.pin(1));
     }
     slots = List.filled(s.parts.length, null);
-    packages = [
+    symbols = [
       for (final (k, p) in s.parts.indexed)
-        if (p.def.pins.length > 2) bodies[k],
+        if (p.type != 'gnd') p.def.pins.length > 2 ? bodies[k] : bodies[k].deflate(scale * .35),
     ];
 
     double cost(int k, LabelSlot c) {
@@ -124,8 +124,8 @@ class LabelLayout {
 
   late final List<LabelSlot?> slots;
 
-  /// Тела на компонентите с три и повече извода.
-  late final List<Rect> packages;
+  /// Местата на символите, които движещите се стойности не бива да закриват.
+  late final List<Rect> symbols;
 
   static Iterable<LabelSlot> _candidates(Offset o, Rect b, Size n, double fs, double scale, Part p, int lines) sync* {
     final g = scale * .22,
@@ -149,6 +149,12 @@ class LabelLayout {
       yield side(false, o.dy - scale);
       yield side(false, o.dy + scale);
     } else {
+      // При изправен потенциометър проводниците са отгоре и отдолу.
+      if (p.rot.isOdd && p.def.pins.length == 3) {
+        yield side(false, o.dy);
+        yield side(false, b.top);
+        yield side(false, b.bottom);
+      }
       if (has && pin2) yield LabelSlot(c(up - n.height, n), c(dn, one), oneLine: true, align: 0);
       if (has) {
         yield LabelSlot(c(up - n.height, n), c(dn, two), align: 0);

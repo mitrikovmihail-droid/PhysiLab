@@ -182,7 +182,7 @@ final multiplex = [
             sum += p;
             final color = e.key > cut ? C.teal : C.orange;
             s.line(plot.at(e.key, 0), plot.at(e.key, p.toDouble()), color, 4);
-            s.mid('${(e.key / 1e12).toStringAsFixed(2)} THz', Offset(plot.at(e.key, 0).dx, 108), c: color);
+            s.mid('${localDecimal((e.key / 1e12).toStringAsFixed(2))} THz', Offset(plot.at(e.key, 0).dx, 108), c: color);
           }
           s.mid('P = $sum mW', const Offset(200, 259), c: C.yellow);
         },
