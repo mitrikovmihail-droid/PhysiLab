@@ -26,10 +26,10 @@
 | `pic16` | Microchip, PIC16F84A Data Sheet (DS35007B) | 1 записа |
 | `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
 | `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
-| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 75 записа |
+| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 85 записа |
 | `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 103 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 49 записа |
-| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 9 записа |
+| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 27 записа |
 | `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 1 записа |
 | `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 2 записа |
 | `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 6 записа |
@@ -39,7 +39,7 @@
 | `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 10 записа |
 | `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 9 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 7 записа |
-| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 10 записа |
+| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 11 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
 | `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 25 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
@@ -63,7 +63,7 @@
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
-| `white` | F. M. White, Fluid Mechanics | 13 записа |
+| `white` | F. M. White, Fluid Mechanics | 14 записа |
 | `hecht` | E. Hecht, Optics, 5th ed. | 14 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 13 записа |
 | `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 7 записа |

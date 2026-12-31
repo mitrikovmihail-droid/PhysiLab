@@ -790,6 +790,48 @@ S["em.curie/1"] = lambda C, θ, ΔT: dict(χ=C / ΔT, χ_0=C / (θ + ΔT))
 S["em.electrolysis/0"] = lambda I, t, M, z, η: dict(m=I * t * η / (z * 1.602176634e-19 * 6.02214076e23) * M)
 S["em.larmor/0"] = lambda q, a, θ, r: dict(P=2 / 3 * q * q * a * a / (4 * pi * e0 * c**3), S=q * q * a * a * sin(θ) ** 2 / (16 * pi**2 * e0 * c**3 * r * r))
 
+# ───────────── PhysiLab 3.1 · топлина ─────────────
+S["th.vdw/0"] = lambda a, b, T, v: dict(p=optimize.brentq(lambda p: ((p + a / v**2) * (v - b) - Rg * T) / (Rg * T), -1e12, 1e12, xtol=1e-6, rtol=1e-14), T_c=optimize.brentq(lambda t: Rg * t / (2 * b) ** 2 - 2 * a / (3 * b) ** 3, 1, 1e6), p_c=Rg * (8 * a / (27 * Rg * b)) / (2 * b) - a / (9 * b * b))
+S["th.dalton/0"] = lambda n_1, n_2, V, T: dict(p=(n_1 + n_2) * NA * kB * T / V, p_2=n_2 * NA * kB * T / V, x_2=n_2 / (n_1 + n_2))
+def _meanspeed(M, T):
+    return stats.maxwell.mean(scale=sqrt(kB * T / (M / NA)))
+
+
+S["th.graham/0"] = lambda M_1, M_2, T: dict(k=_meanspeed(M_1, T) / _meanspeed(M_2, T), v_1=_meanspeed(M_1, T), v_2=_meanspeed(M_2, T))
+S["th.henry/0"] = lambda H, p, V, T: dict(c=H * p, V_g=H * p * V * Rg * T / 1e5)
+S["th.raoult/0"] = lambda x, p_a, p_b: dict(p=float(np.dot([x, 1 - x], [p_a, p_b])), y=1 / (1 + (1 - x) * p_b / (x * p_a)) if x else 0)
+S["th.joulethomson/0"] = lambda a, b, C_p, T, Δp: dict(μ=(2 * a / (Rg * T) - b) / C_p, T_i=optimize.brentq(lambda t: 2 * a / (Rg * t) - b, 1e-3, 1e8, xtol=1e-9))
+S["th.maxwell/0"] = lambda M, T, v: (lambda d: dict(v_m=d.mean(), v_q=sqrt(d.mean() ** 2 + d.var()), f=d.pdf(v), v_p=sqrt(2) * d.kwds["scale"]))(stats.maxwell(scale=sqrt(kB * T / (M / NA))))
+S["th.freepath/0"] = lambda d, p, T, M: dict(λ=kB * T / (sqrt(2) * pi * d * d * p), f=_meanspeed(M, T) * sqrt(2) * pi * d * d * p / (kB * T))
+S["th.equipartition/0"] = lambda f, T, n: dict(E=stats.gamma(f / 2, scale=kB * T).mean(), U=n * NA * stats.gamma(f / 2, scale=kB * T).mean(), γ=1 + 2 / f)
+S["th.enthalpy/0"] = lambda ΔU, p, ΔV: dict(ΔH=ΔU + quad(lambda v: p, 0, 1) * ΔV)
+S["th.gibbs/0"] = lambda ΔH, ΔS, T: dict(ΔG=T * (ΔH / T - ΔS))
+S["th.gibbs/1"] = lambda n, T, k: dict(ΔF=-quad(lambda x: n * Rg * T / x, 1, k) if k != 1 else 0, ΔS=quad(lambda x: n * Rg / x, 1, k) if k != 1 else 0)
+S["th.maxwellrel/0"] = lambda n, T, V, ΔV, ΔT: dict(A=quad(lambda v: n * Rg / v, V, V + ΔV) / ΔV, B=n * Rg / V)
+S["th.gibbshelmholtz/0"] = lambda ΔH, g_1, T_1, T_2: dict(g_2=T_2 * (g_1 / T_1 - ΔH * (1 / T_1 - 1 / T_2)), ΔS=(ΔH - g_1) / T_1, k=-(g_1 / T_1 - ΔH * (1 / T_1 - 1 / T_2)) / Rg)
+S["th.mayer/0"] = lambda C_V, n, ΔT: dict(W=n * NA * kB * ΔT, γ=1 + Rg / C_V)
+S["th.expansion/0"] = lambda α, l, ΔT: dict(Δl=quad(lambda t: α * l, 0, 1) * ΔT)
+S["th.expansion/1"] = lambda α_1, α_2, h, l, ΔT: dict(k=6 * (α_1 - α_2) * ΔT * 4 / (h * (3 * 4 + 2 * (1 + 1))), δ=6 * (α_1 - α_2) * ΔT * 4 / (h * 16) * l * l / 2)
+S["th.freeexpansion/0"] = lambda n, T, V_1, V_2: dict(ΔS=quad(lambda v: n * Rg / v, V_1, V_2) if V_1 != V_2 else 0, p_2=n * NA * kB * T / V_2)
+S["th.compressibility/0"] = lambda T_r, v_r: (lambda p: dict(p_r=p, Z=3 / 8 * p * v_r / T_r))(8 * T_r / (3 * v_r - 1) - 3 / v_r**2)
+S["th.hess/0"] = lambda H_1, H_2, n: dict(ΔH=float(np.sum([H_1, H_2])), Q=-n * (H_1 + H_2))
+S["th.kopp/0"] = lambda n_1, c_1, n_2, c_2, C_e: dict(C=float(np.dot([n_1, n_2], [c_1, c_2])), D=3 * NA * kB * (n_1 + n_2))
+S["th.leidenfrost/0"] = lambda T_p, T_L, h, k, m: dict(q=k * (T_p - 373) / h, d=2 * (3 * m / 997 / (4 * pi)) ** (1 / 3)) if T_p > 373 else dict(q=0)
+def _wall(T_1, T_2, d_1, k_1, d_2, k_2, A):
+    r = [.13, d_1 / k_1, d_2 / k_2, .04]
+    M, b = np.zeros((3, 3)), np.zeros(3)
+    for i in range(3):
+        M[i, i] = 1 / r[i] + 1 / r[i + 1]
+        if i: M[i, i - 1] = -1 / r[i]
+        if i < 2: M[i, i + 1] = -1 / r[i + 1]
+    b[0], b[2] = T_1 / r[0], T_2 / r[3]
+    t = np.linalg.solve(M, b)
+    return dict(T_m=t[1], q=(T_1 - t[0]) / r[0], P=A * (T_1 - t[0]) / r[0]) if abs(T_1 - T_2) > 1 else dict(T_m=t[1])
+
+
+S["th.wall/0"] = _wall
+S["fl.laplace/0"] = lambda σ, R_1, R_2: dict(Δp=σ * (R_1 + R_2) / (R_1 * R_2), p_1=σ * 8 * pi * R_1 / (4 * pi * R_1**2), p_2=2 * σ * 8 * pi * R_1 / (4 * pi * R_1**2))
+
 
 def main(src, dst):
     pts = json.load(open(src))

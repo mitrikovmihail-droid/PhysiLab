@@ -34,6 +34,7 @@ import 'supply.dart';
 import 'telecom.dart';
 import 'thermo.dart';
 import 'v31_fields.dart';
+import 'v31_heat.dart';
 import 'v31_mechanics.dart';
 import 'waves.dart';
 
@@ -80,6 +81,7 @@ class Registry {
     ...controllers,
     mixed,
     ...v31Mechanics,
+    ...v31Heat,
     ...v31Fields,
   ];
 

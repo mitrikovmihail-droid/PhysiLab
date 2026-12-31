@@ -28,31 +28,31 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 027	U	Закони	Закон на Кюри–Вайс	IMPLEMENTED_VERIFIED	em.curie	lib/catalog/v31_fields.dart	yes	no	no	T > θ	
 028	OK	Закони	Закони на Фарадей за електролизата	IMPLEMENTED_VERIFIED	em.electrolysis	lib/catalog/v31_fields.dart	yes	no	yes		
 029	U	Закони	Формула на Лармор	IMPLEMENTED_VERIFIED	em.larmor	lib/catalog/v31_fields.dart	yes	no	no		
-030	U	Закони	Уравнение на Ван дер Ваалс	NOT_STARTED			todo	todo	todo		
-031	U	Закони	Закон на Далтон	NOT_STARTED			todo	todo	todo		
-032	U	Закони	Закон на Греъм	NOT_STARTED			todo	todo	todo		
-033	U	Закони	Закон на Хенри	NOT_STARTED			todo	todo	todo		
-034	U	Закони	Закон на Раул	NOT_STARTED			todo	todo	todo		
-035	U	Закони	Ефект на Джаул–Томсън	NOT_STARTED			todo	todo	todo		
-036	OK	Закони	Разпределение на Максуел–Болцман	NOT_STARTED			todo	todo	todo		
-037	U	Закони	Среден свободен пробег	NOT_STARTED			todo	todo	todo		
-038	U	Закони	Равномерно разпределение на енергията	NOT_STARTED			todo	todo	todo		
-039	OK	Закони	Енталпия	NOT_STARTED			todo	todo	todo		
-040	OK	Закони	Свободна енергия на Гибс и Хелмхолц	NOT_STARTED			todo	todo	todo		
-041	U	Закони	Съотношения на Максуел	NOT_STARTED			todo	todo	todo		
-042	U	Закони	Уравнение на Гибс– Хелмхолц	NOT_STARTED			todo	todo	todo		
-043	U	Закони	Уравнение на Майер	NOT_STARTED			todo	todo	todo		
-044	U	Закони	Топлинно разширение	NOT_STARTED			todo	todo	todo		
-045	U	Закони	Свободно разширяване на газ	NOT_STARTED			todo	todo	todo		
-046	U	Закони	Статистическа сума	NOT_STARTED			todo	todo	todo		
-047	OK	Закони	Закон на Хес	NOT_STARTED			todo	todo	todo		
-048	U	Закони	Правило на Коп	NOT_STARTED			todo	todo	todo		
-049	P	Закони	Ефект на Лайденфрост	NOT_STARTED			todo	todo	todo		
-050	U	Закони	Топлопроводност на многослойна стена	NOT_STARTED			todo	todo	todo		
+030	U	Закони	Уравнение на Ван дер Ваалс	IMPLEMENTED_VERIFIED	th.vdw	lib/catalog/v31_heat.dart	yes	no	no	вълнообразната част под T_c не е равновесна	
+031	U	Закони	Закон на Далтон	IMPLEMENTED_VERIFIED	th.dalton	lib/catalog/v31_heat.dart	yes	no	no		
+032	U	Закони	Закон на Греъм	IMPLEMENTED_VERIFIED	th.graham	lib/catalog/v31_heat.dart	yes	no	no		
+033	U	Закони	Закон на Хенри	IMPLEMENTED_VERIFIED	th.henry	lib/catalog/v31_heat.dart	yes	no	no		
+034	U	Закони	Закон на Раул	IMPLEMENTED_VERIFIED	th.raoult	lib/catalog/v31_heat.dart	yes	no	no	идеален разтвор	
+035	U	Закони	Ефект на Джаул–Томсън	IMPLEMENTED_VERIFIED	th.joulethomson	lib/catalog/v31_heat.dart	yes	no	no	ниско налягане, постоянен μ	
+036	OK	Закони	Разпределение на Максуел–Болцман	IMPLEMENTED_VERIFIED	th.maxwell	lib/catalog/v31_heat.dart	yes	no	no		
+037	U	Закони	Среден свободен пробег	IMPLEMENTED_VERIFIED	th.freepath	lib/catalog/v31_heat.dart	yes	no	no		
+038	U	Закони	Равномерно разпределение на енергията	IMPLEMENTED_VERIFIED	th.equipartition	lib/catalog/v31_heat.dart	yes	no	no	класическа система	
+039	OK	Закони	Енталпия	IMPLEMENTED_VERIFIED	th.enthalpy	lib/catalog/v31_heat.dart	yes	no	no		
+040	OK	Закони	Свободна енергия на Гибс и Хелмхолц	IMPLEMENTED_VERIFIED	th.gibbs	lib/catalog/v31_heat.dart	yes	no	no		
+041	U	Закони	Съотношения на Максуел	IMPLEMENTED_VERIFIED	th.maxwellrel	lib/catalog/v31_heat.dart	yes	no	no		
+042	U	Закони	Уравнение на Гибс– Хелмхолц	IMPLEMENTED_VERIFIED	th.gibbshelmholtz	lib/catalog/v31_heat.dart	yes	no	no	постоянна ΔH	
+043	U	Закони	Уравнение на Майер	IMPLEMENTED_VERIFIED	th.mayer	lib/catalog/v31_heat.dart	yes	no	no		
+044	U	Закони	Топлинно разширение	IMPLEMENTED_VERIFIED	th.expansion	lib/catalog/v31_heat.dart	yes	no	no		
+045	U	Закони	Свободно разширяване на газ	IMPLEMENTED_VERIFIED	th.freeexpansion	lib/catalog/v31_heat.dart	yes	no	no		
+046	U	Закони	Статистическа сума	IMPLEMENTED_VERIFIED	th.compressibility	lib/catalog/v31_heat.dart	yes	no	no		
+047	OK	Закони	Закон на Хес	IMPLEMENTED_VERIFIED	th.hess	lib/catalog/v31_heat.dart	yes	no	no		
+048	U	Закони	Правило на Коп	IMPLEMENTED_VERIFIED	th.kopp	lib/catalog/v31_heat.dart	yes	no	no	емпирично	
+049	P	Закони	Ефект на Лайденфрост	IMPLEMENTED_VERIFIED	th.leidenfrost	lib/catalog/v31_heat.dart	yes	no	yes	качествен опит; дебелината на слоя е зададена	
+050	U	Закони	Топлопроводност на многослойна стена	IMPLEMENTED_VERIFIED	th.wall	lib/catalog/v31_heat.dart	yes	no	no		
 051	U	Закони	Закон на Дарси	IMPLEMENTED_VERIFIED	fl.darcy	lib/catalog/v31_mechanics.dart	yes	no	no		
 052	U	Закони	Парадокс на Даламбер	IMPLEMENTED_VERIFIED	fl.dalembert	lib/catalog/v31_mechanics.dart	yes	no	no		
 053	U	Закони	Ойлерови уравнения за идеален флуид	IMPLEMENTED_VERIFIED	fl.euler	lib/catalog/v31_mechanics.dart	yes	no	no		
-054	C	Закони	Уравнение на Юнг– Лаплас	NOT_STARTED			todo	todo	todo		
+054	C	Закони	Уравнение на Юнг– Лаплас	IMPLEMENTED_VERIFIED	fl.laplace	lib/catalog/v31_heat.dart	yes	no	no		
 055	C	Закони	Закон на Факсен	IMPLEMENTED_VERIFIED	fl.faxen	lib/catalog/v31_mechanics.dart	yes	no	no	първи закон; стена a/h<0,5	
 056	U	Закони	Закон на Грийн	IMPLEMENTED_VERIFIED	fl.green	lib/catalog/v31_mechanics.dart	yes	no	no		
 057	U	Закони	Импулсен поток	IMPLEMENTED_VERIFIED	fl.jet	lib/catalog/v31_mechanics.dart	yes	no	no		

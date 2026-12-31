@@ -23,7 +23,7 @@ const experiments = <(Tx, List<Experiment>)>[
       Experiment('mech.hamilton'),
     ],
   ),
-  (Tx('Топлина', 'Heat'), [Experiment('th.zeroth'), Experiment('th.convection')]),
+  (Tx('Топлина', 'Heat'), [Experiment('th.zeroth'), Experiment('th.convection'), Experiment('th.leidenfrost')]),
   (Tx('Вълни и оптика', 'Waves and optics'), [Experiment('wv.interference'), Experiment('wv.doppler'), Experiment('op.converging')]),
   (
     Tx('Електричество и магнетизъм', 'Electricity and magnetism'),
