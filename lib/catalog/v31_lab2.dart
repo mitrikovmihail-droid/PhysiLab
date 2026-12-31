@@ -33,7 +33,8 @@ final v31Lab2 = <Entry>[
         ),
         knobs: const ['P1.I', 'D1.Is', 'D1.n', 'D1.Rs'],
         steps: (c) {
-          final p = c.sim.sch.part('D1').p, i = c.p('P1', 'I'), r = ComponentTester.run(c.sim.sch.part('D1')).text.replaceAll('\n', ' · ');
+          final p = c.sim.sch.part('D1').p, i = c.p('P1', 'I'), r = ComponentTester.run(c.sim.sch.part('D1'));
+          final v = [for (final (k, x, u) in r.values) '$k = ${fq(x, u, 3)}'].join(' · ');
           return [
             if (i > 0 && i < .02)
               cmp(
@@ -45,7 +46,7 @@ final v31Lab2 = <Entry>[
                 c.dcAt('D1').u,
                 tol: .005,
               ),
-            say('Показание на тестера', 'Tester reading', null, r, r),
+            say('Показание на тестера', 'Tester reading', null, '${r.title.bg} · $v', '${r.title.en} · $v'),
           ];
         },
       ),

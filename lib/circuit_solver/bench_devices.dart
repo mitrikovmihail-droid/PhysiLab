@@ -767,7 +767,10 @@ class MechanicalRelay extends DeviceModel {
   int extra(Dev d) => 1;
   @override
   int get stateSize => 8;
-  static double _arcV(Dev d) => d['Ua'] * (1 + d.s[7] / d['tg']);
+
+  /// Напрежението на дъгата в края на стъпката; s7 – време от разделянето до
+  /// последната приета проба, [dt] – текущата стъпка преди приемането ѝ.
+  static double _arcV(Dev d, double dt) => d['Ua'] * (1 + (d.s[7] + dt) / d['tg']);
 
   /// k-ият отскок трае tb/2^k; през първите 35 % контактът се допира.
   static bool touching(double t, double td, double tb) {
@@ -780,10 +783,10 @@ class MechanicalRelay extends DeviceModel {
     return true;
   }
 
-  double _contact(Ctx c, Dev d) {
+  double _contact(Ctx c, Dev d, double dt) {
     final v = c.v(d.n[2]) - c.v(d.n[3]);
     if (d.s[5] > 0) return v / _rc;
-    return d.s[4] == 0 ? 0 : (v - _arcV(d) * d.s[4]) / d['ra'];
+    return d.s[4] == 0 ? 0 : (v - _arcV(d, dt) * d.s[4]) / d['ra'];
   }
 
   @override
@@ -793,7 +796,7 @@ class MechanicalRelay extends DeviceModel {
       c.g(d.n[2], d.n[3], 1 / _rc);
     } else if (d.s[4] != 0) {
       c.g(d.n[2], d.n[3], 1 / d['ra']);
-      c.current(d.n[2], d.n[3], -_arcV(d) * d.s[4] / d['ra']);
+      c.current(d.n[2], d.n[3], -_arcV(d, c.dc ? 0 : c.h) * d.s[4] / d['ra']);
     }
   }
 
@@ -801,17 +804,16 @@ class MechanicalRelay extends DeviceModel {
   void currents(Ctx c, Dev d, List<double> out) {
     out[0] = c.x[d.br];
     out[1] = -out[0];
-    out[2] = _contact(c, d);
+    out[2] = _contact(c, d, 0);
     out[3] = -out[2];
   }
 
   @override
   bool transition(Ctx c, Dev d) {
-    final coil = c.x[d.br].abs(), was = d.s[2] > 0, i = _contact(c, d), closed = d.s[5] > 0, arc = d.s[4];
+    final coil = c.x[d.br].abs(), was = d.s[2] > 0, i = _contact(c, d, c.dc ? 0 : c.h), closed = d.s[5] > 0, arc = d.s[4];
     final on = was ? coil > math.min(d['Ioff'], d['Ion'] * .999) : coil >= d['Ion'];
     d.s[3] = on == was ? d.s[3] + c.h : 0;
     d.s[2] = on ? 1 : 0;
-    d.s[7] = closed ? 0 : d.s[7] + c.h;
     final now = c.dc ? on : (on ? touching(d.s[3], d['td'], d['tb']) : closed && d.s[3] < d['tr']);
     d.s[5] = now ? 1 : 0;
     if (now) {
@@ -826,7 +828,8 @@ class MechanicalRelay extends DeviceModel {
 
   @override
   bool accept(Ctx c, Dev d) {
-    if (!c.dc && d.s[4] != 0) d.s[6] += (c.v(d.n[2]) - c.v(d.n[3])) * _contact(c, d) * c.h;
+    if (!c.dc && d.s[4] != 0) d.s[6] += (c.v(d.n[2]) - c.v(d.n[3])) * _contact(c, d, c.h) * c.h;
+    d.s[7] = d.s[5] > 0 ? 0 : d.s[7] + (c.dc ? 0 : c.h);
     return const InductorModel().accept(c, d);
   }
 }

@@ -78,7 +78,31 @@ String _key(String sym) => (FormulaParser.parse(sym) as FSym).key;
 /// (mm/s, kJ/mol …) би дала резултат, сгрешен с множител – затова е грешка.
 String _coherent(String unit) {
   const ok = {
-    'm', 'kg', 's', 'A', 'K', 'mol', 'cd', 'N', 'Pa', 'J', 'W', 'C', 'V', 'F', 'Ω', 'S', 'Wb', 'T', 'H', 'Hz', 'Bq', 'Gy', 'Sv', 'rad', 'sr', //
+    'm',
+    'kg',
+    's',
+    'A',
+    'K',
+    'mol',
+    'cd',
+    'N',
+    'Pa',
+    'J',
+    'W',
+    'C',
+    'V',
+    'F',
+    'Ω',
+    'S',
+    'Wb',
+    'T',
+    'H',
+    'Hz',
+    'Bq',
+    'Gy',
+    'Sv',
+    'rad',
+    'sr', //
     'J²', 'bit', 'lm', 'lx', '1', 'VA', 'var', 'Bd', 'Er',
   };
   const whole = {'', '°', '°C', '%', 'dB', 'dBm', 'dBi', 'dBV', 'mag', '″', 'dpt', 'bit/s/Hz', 'Np', 'dBW', 'dBi/K', 'phon', 'sone'};

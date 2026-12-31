@@ -181,9 +181,9 @@ class PartPainter {
         _l(-2, .9, -2, 2);
         c.drawRect(const Rect.fromLTRB(-2.5, -.9, -1.5, .9), ink);
         if (on) _glow(const Offset(-2, 0), 1.3, color, .6);
-        _l(2, -2, 2, -.9);
+        _l(2, -2, 2, -.6);
         _l(2, 2, 2, .9);
-        _l(2, .9, on ? 2 : 1.1, -.9);
+        _l(2, .9, on ? 2 : 1.4, -.7);
         if (arc) _glow(const Offset(1.6, -.8), 1.2, C.orange, .9);
       case 'resistor' || 'rheostat' || 'ntc' || 'ptc' || 'ldr' || 'varistor':
         _resistor();

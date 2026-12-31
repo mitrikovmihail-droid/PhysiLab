@@ -72,7 +72,7 @@ class CircuitSim {
     final out = <Snapshot>[];
     // t = 0+: много малка стъпка дава съгласувани начални токове.
     e.ctx.t = 0;
-    e.step(s.dt * 1e-6);
+    e.start(s.dt * 1e-6);
     e.ctx.first = true;
     out.add(e.snapshot());
     for (var i = 0; i < s.steps; i++) {

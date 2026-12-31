@@ -12,6 +12,12 @@ const _known = {
   'an.pushpull U4.U=400.0', 'an.pushpull U5.U=400.0', // 400 V право през p-n преходи
   'an.ceamp C3.C=100000000.0', // 100 F при стъпка под 1 ps: C/h надхвърля точността на double
   'an.oscillator R3.R=1.0', // усилване ≈ 20 000 в моста на Вин
+  // Без устойчиво постояннотоково състояние:
+  'an.monostable R3.R=1.0', // 7 A през защитния диод: компараторът се превключва непрекъснато
+  'an.monostable R2.R=1.0', 'an.monostable R4.R=1.0',
+  'an.monostable R1.R=1000000.0', // β·U < U_D: няма изход, който се задържа
+  'sd.lascr VS1.Ih=100.0', // токът на задържане е над тока на товара
+  'sm.gummelpoon UB.U=400.0', // 400 V право през прехода база–емитер
   'pw.acdc C2.U0=-20.0', // стабилизатор без токова защита срещу обратно зареден C
 };
 
@@ -97,6 +103,8 @@ void _kcl(CircuitSession x, Snapshot s, String what) {
     if (p.length < 2 || const {'opamp', 'comparator'}.contains(x.sch.parts[k].type)) continue;
     final sum = p.fold(0.0, (double a, b) => a + b), m = p.fold(1e-9, (double a, b) => math.max(a, b.abs()));
     expect(sum.isFinite, isTrue, reason: what);
-    expect(sum.abs() / m, lessThan(1e-6), reason: '$what: ${x.sch.parts[k].id} $p');
+    // Вътрешните възли на съставните части имат същия числен шунт 1 pS към маса.
+    final leak = 2e-12 * s.v.fold<double>(0, (a, b) => math.max(a, b.abs()));
+    expect((sum.abs() - leak) / m, lessThan(1e-6), reason: '$what: ${x.sch.parts[k].id} $p');
   }
 }

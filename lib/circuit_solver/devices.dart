@@ -306,13 +306,15 @@ class VSourceModel extends TwoTerminal {
   @override
   double current(Ctx c, Dev d) => c.x[d.br];
 
-  /// Скок на източника (фронт на импулс) рестартира интегратора.
+  /// Скок на източника (фронт на импулс) рестартира интегратора за стъпката
+  /// през фронта и за следващата: при BDF2 след краткия токов импулс
+  /// напрежението на кондензатора би продължило по инерция с още 1/3.
   @override
   bool accept(Ctx c, Dev d) {
     if (c.dc) return false;
-    final next = wave(d.p, c.t + c.h), now = wave(d.p, c.t);
+    final next = wave(d.p, c.t + c.h), now = wave(d.p, c.t), past = wave(d.p, c.t - c.h);
     final amp = (d.p['U'] ?? 1).abs() + 1e-9;
-    return (next - now).abs() > 0.3 * amp;
+    return math.max((next - now).abs(), (now - past).abs()) > 0.3 * amp;
   }
 
   @override
@@ -612,8 +614,10 @@ class MotorModel extends TwoTerminal {
 
   @override
   bool region(Ctx c, Dev d) {
-    final torque = coupling(d) * c.x[d.br];
     if (d.s[3] > 0.5) {
+      // Моментът, нужен да се задържи ω = 0, включва и инерцията: иначе при
+      // смяна на посоката нито „спрян“, нито „въртящ се“ е вярно решение.
+      final torque = coupling(d) * c.x[d.br] - (c.dc ? 0 : d['J'] * c.history(d.s[4], d.s[6]));
       if (torque.abs() > d['M'] * (1 + 1e-9) && torque.abs() > 1e-15) {
         d.s[3] = 0;
         d.s[5] = torque.sign;

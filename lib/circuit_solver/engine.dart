@@ -260,13 +260,17 @@ class CircuitEngine {
   /// 1 pS е с порядъци под реалната утечка на печатна платка.
   static const _leak = 1e-12;
 
+  /// Дял от шунта при началната стъпка: при h → 0 импедансът L/h на бобините
+  /// става сравним с шунта и би изкривил делението на напрежението.
+  double _leakScale = 1;
+
   void _assemble() {
     ctx.clear();
     for (final d in devs) {
       d.model.stamp(ctx, d);
     }
     for (var i = 0; i < nodeCount - 1; i++) {
-      ctx.a[i][i] += _leak;
+      ctx.a[i][i] += _leak * _leakScale;
     }
     for (final t in ties) {
       ctx.a[t][t] += 1;
@@ -289,7 +293,7 @@ class CircuitEngine {
     return true;
   }
 
-  bool _newton(int maxIt) {
+  bool _newton(int maxIt, [double gain = 0]) {
     final c = ctx;
     final a = List.generate(c.size, (_) => Float64List(0));
     for (var it = 0; it < maxIt; it++) {
@@ -319,11 +323,19 @@ class CircuitEngine {
       // Демпфиране: при бавна сходимост на нелинейна верига стъпката е 40 %.
       // Линейната верига се решава точно, затова междинна точка там не е
       // решение и не бива да се приема при редуващи се области на работа.
-      final damp = _nonlinear && it > 60 ? 0.4 : 1.0;
+      // Последната крачка е цяла, иначе остава 60 % от последната поправка.
+      final damp = ok ? 1.0 : (gain > 0 ? gain : (_nonlinear && it > 60 ? 0.4 : 1.0));
       for (var i = 0; i < c.size; i++) {
         c.x[i] += damp * (sol[i] - c.x[i]);
       }
       if (exact || !_nonlinear) ok = true;
+      // Втори опит: областта (насищане на ОУ) се преглежда и преди сходимостта,
+      // иначе ненаситен ОУ гони напрежение от милиони волта.
+      if (!ok && gain > 0 && it % 20 == 19) {
+        for (final d in devs) {
+          d.model.region(c, d);
+        }
+      }
       if (ok) {
         var changed = false;
         for (final d in devs) {
@@ -346,7 +358,7 @@ class CircuitEngine {
     ctx.dc = true;
     ctx.h = 0;
     for (var pass = 0; pass < 25; pass++) {
-      if (!_newton(200)) _continuation();
+      if (!_newton(200) && !_calm()) _continuation();
       var changed = false;
       for (final d in devs) {
         if (d.model.transition(ctx, d)) changed = true;
@@ -355,6 +367,14 @@ class CircuitEngine {
       if (!changed) return snapshot();
     }
     throw CircuitError(CircuitFault.noConvergence);
+  }
+
+  /// Втори опит отначало с четвърт стъпка на Нютон: спира люлеенето между
+  /// два режима при голямо усилване в обратната връзка.
+  bool _calm() {
+    if (!_nonlinear) return false; // линейната верига се решава точно или никак
+    ctx.x.fillRange(0, ctx.size, 0);
+    return _newton(400, .25);
   }
 
   /// Хомотопия: източниците се увеличават плавно от 0 до 100 %.
@@ -381,28 +401,60 @@ class CircuitEngine {
     ctx.sourceScale = 1;
   }
 
+  /// Началната много малка стъпка (t = 0+), със 100 пъти по-малък шунт.
+  void start(double h) {
+    final from = _save();
+    _leakScale = 1e-2;
+    try {
+      step(h);
+      return;
+    } on CircuitError catch (e) {
+      if (e.fault != CircuitFault.noConvergence) rethrow;
+      _restore(from);
+    } finally {
+      _leakScale = 1;
+    }
+    step(h);
+  }
+
   /// Една стъпка от времевия анализ.
   void step(double h) => _step(h, 0);
 
-  /// При несходимост стъпката се дели на четири по-малки (до 4 нива).
+  static const _maxDepth = 8;
+
+  /// При несходимост стъпката се дели на четири по-малки (до [_maxDepth] нива).
   void _step(double h, int depth) {
     ctx.dc = false;
     ctx.h = h;
     ctx.t += h;
-    final save = Float64List.fromList(ctx.x);
-    if (!_newton(120)) {
+    // Паметта на ограничителите в елементите се връща заедно с възлите:
+    // иначе новият опит тръгва от вече разбягалата се точка.
+    final save = Float64List.fromList(ctx.x), mem = [for (final d in devs) Float64List.fromList(d.s)];
+    void back() {
       ctx.x.setAll(0, save);
+      for (final (i, d) in devs.indexed) {
+        d.s.setAll(0, mem[i]);
+      }
+    }
+
+    if (!_newton(120)) {
+      back();
       ctx.first = true;
       if (!_newton(200)) {
-        if (depth >= 4) throw CircuitError(CircuitFault.noConvergence);
-        ctx.t -= h;
-        ctx.x.setAll(0, save);
-        for (var i = 0; i < 4; i++) {
+        // Преди деленето: същата стъпка отначало със силно демпфиране.
+        back();
+        final calm = _nonlinear && _newton(400, .25);
+        if (!calm) {
+          if (depth >= _maxDepth) throw CircuitError(CircuitFault.noConvergence);
+          ctx.t -= h;
+          back();
+          for (var i = 0; i < 4; i++) {
+            ctx.first = true;
+            _step(h / 4, depth + 1);
+          }
           ctx.first = true;
-          _step(h / 4, depth + 1);
+          return;
         }
-        ctx.first = true;
-        return;
       }
     }
     // Пробата определя събитията на тази времева мрежа. Фиксираме
@@ -415,7 +467,7 @@ class CircuitEngine {
     if (jump) {
       _jumped = true;
       ctx.first = true;
-      if (!_newton(200)) throw CircuitError(CircuitFault.noConvergence);
+      if (!_newton(200) && !(_nonlinear && _newton(400, .25))) throw CircuitError(CircuitFault.noConvergence);
     }
     // C, L, температура и механика се приемат само от крайното решение.
     for (final d in devs) {

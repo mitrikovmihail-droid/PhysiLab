@@ -30,7 +30,7 @@ class ContinuousFlow {
           final last = forward ? chain.last : chain.first;
           final v = forward == last.rev ? last.edge.from : last.edge.to;
           final next = deg[v]!.where((e) => !used.contains(e.id)).toList();
-          if (deg[v]!.length != 2 || next.length != 1) return;
+          if (graph.returns.contains(v) || deg[v]!.length != 2 || next.length != 1) return;
           final e = next.first;
           used.add(e.id);
           final rev = forward ? e.to == v : e.from == v;

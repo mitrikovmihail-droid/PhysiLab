@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
@@ -95,4 +97,18 @@ void main() {
     final x = double.parse(RegExp(r'^X([\d.]+)Y').firstMatch(d.firstWhere((l) => l.startsWith('X')))![1]!);
     expect(x % Pcb.pitch, anyOf(closeTo(0, 1e-3), closeTo(Pcb.pitch, 1e-3)));
   });
+
+  // GERBER_OUT=/папка: файлове за проверка с независим четец (gerbonara).
+  final out = Platform.environment['GERBER_OUT'];
+  if (out != null) {
+    test('износ за независима проверка', () {
+      final p = Pcb(amp);
+      File('$out/b-F_Cu.gbr').writeAsStringSync(p.gerber(0));
+      File('$out/b-B_Cu.gbr').writeAsStringSync(p.gerber(1));
+      File('$out/b-Edge.gbr').writeAsStringSync(p.gerber(2));
+      File('$out/b.drl').writeAsStringSync(p.drillFile());
+      File('$out/size.txt')
+          .writeAsStringSync('${p.widthMm} ${p.heightMm} ${p.tracks.length} ${p.vias.length} ${NetList(amp).pins.values.expand((e) => e).length}');
+    });
+  }
 }

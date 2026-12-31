@@ -734,13 +734,25 @@ class PartPalette extends StatefulWidget {
 
 class _PartPaletteState extends State<PartPalette> {
   static PartGroup _group = PartGroup.supply;
+
+  /// Най-използваните части стоят първи във всяка група.
+  static const _basic = {
+    ...{'gnd', 'vdc', 'battery', 'vac', 'pulse', 'idc', 'solar'},
+    ...{'resistor', 'rheostat', 'pot', 'capacitor', 'elcap', 'inductor', 'transformer', 'ntc', 'ptc', 'ldr'},
+    ...{'diode', 'schottky', 'zener', 'led', 'photodiode', 'npn', 'pnp', 'nmos', 'pmos', 'scr', 'triac'},
+    ...{'switch', 'button', 'tswitch', 'spdt', 'pwm', 'fuse', 'breaker', 'relay'},
+    ...{'lamp', 'motor', 'emagnet', 'speaker'},
+    ...{'opamp', 'comparator', 'ne555', 'regulator'},
+    ...{'ammeter', 'voltmeter', 'multimeter', 'scope', 'signalGen'},
+  };
   @override
   Widget build(BuildContext context) {
     final l = Lab.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
     final list = [
-      for (final t in PartLib.all.values)
-        if (t.group == _group) t,
+      for (final basic in const [true, false])
+        for (final t in PartLib.all.values)
+          if (t.group == _group && _basic.contains(t.id) == basic) t,
     ];
     return FractionallySizedBox(
       heightFactor: .72,

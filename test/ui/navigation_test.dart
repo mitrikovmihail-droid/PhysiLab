@@ -17,7 +17,9 @@ void main() {
 
   const tiles = [
     ('Физични закони', 'Laws of physics'), ('Електротехника', 'Electrical engineering'), ('Електроника', 'Electronics'), //
-    ('Електрически компоненти', 'Electrical components'), ('Цифрова електроника', 'Digital electronics'), ('Телекомуникации', 'Telecommunications'),
+    ('Електрически компоненти', 'Electrical components'),
+    ('Цифрова електроника', 'Digital electronics'),
+    ('Телекомуникации', 'Telecommunications'),
     ('Виртуална лаборатория', 'Virtual laboratory'), ('Физични константи', 'Physical constants'), ('Мерни единици', 'Units of measurement'),
     ('Любими', 'Favourites'),
   ];

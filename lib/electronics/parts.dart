@@ -244,7 +244,7 @@ const _ctlPins = [
   PinDef('O−', GP(2, 2), Tx('изход −', 'output −')),
 ];
 const _ctlPaths = [
-  InnerPath(3, [(2, 2), (2, -2)], out: true),
+  InnerPath(3, [(2, 2), (2, -2)]),
 ];
 const _ctlBody = [GP(-3, -2), GP(3, 2)];
 const _opBody = [GP(-3, -2), GP(3, 2)];

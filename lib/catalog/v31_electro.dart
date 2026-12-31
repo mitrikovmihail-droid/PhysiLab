@@ -567,16 +567,17 @@ final v31Electro = <Entry>[
             c.st('Сусцептанс на кондензатора', 'Capacitor susceptance', r'B_C = ω C_1', 'S', v),
             c.st('Сусцептанс на бобината', 'Inductor susceptance', r'B_L = -\frac{1}{ω L_1}', 'S', v),
             c.st('Общ сусцептанс', 'Total susceptance', r'B = B_C + B_L', 'S', v),
-            c.st(
-              'Модул на адмитанса',
-              'Magnitude of admittance',
-              r'Y = \sqrt{G^2 + B^2}',
-              'S',
-              v,
-              'Сравнено с I/U от решението на схемата.',
-              'Compared with I/U from the circuit solution.',
-              1e-3,
-            ),
+            if (v['Y']!.isFinite)
+              c.st(
+                'Модул на адмитанса',
+                'Magnitude of admittance',
+                r'Y = \sqrt{G^2 + B^2}',
+                'S',
+                v,
+                'Сравнено с I/U от решението на схемата.',
+                'Compared with I/U from the circuit solution.',
+                1e-3,
+              ),
             say(
               v['B']! > 0 ? 'Токът изпреварва напрежението' : 'Токът изостава от напрежението',
               v['B']! > 0 ? 'The current leads the voltage' : 'The current lags the voltage',
@@ -841,7 +842,7 @@ final v31Electro = <Entry>[
             final y = par ? 1 / (l * k) - sq(x / l) : 1 / (l * k) - sq(1 / (x * k));
             final v = {'f_i': 1 / (2 * pi * sqrt(l * k)), 'f_0': sqrt(max(0, y)) / (2 * pi), 'Z': c.p('U', 'U') / c.ac!.irms('U'), 'f': f};
             // Импедансът на резонанс се сравнява със схемата само когато f ≈ f₀.
-            final at = y > 0 && (f / v['f_0']! - 1).abs() < 2e-3;
+            final at = y > 0 && v['Z']!.isFinite && (f / v['f_0']! - 1).abs() < 2e-3;
             return [
               c.st('Идеален резонанс без загуби', 'Ideal lossless resonance', r'f_i = \frac{1}{2 π \sqrt{L_1 C_1}}', 'Hz', v),
               if (y > 0)

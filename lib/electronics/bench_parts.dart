@@ -329,7 +329,7 @@ final _bench = <PartType>[
       [2, 3],
     ],
     paths: const [
-      InnerPath(0, [(-2, -2), (-2, 2)]),
+      InnerPath(0, [(-2, -2), (-2, -.9), (-1.5, -.9), (-1.5, .9), (-2, .9), (-2, 2)]),
       InnerPath(2, [(2, -2), (2, 2)]),
     ],
     params: const [

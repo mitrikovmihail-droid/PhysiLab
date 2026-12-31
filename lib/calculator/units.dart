@@ -5,7 +5,16 @@ const _pre = {'f': 1e-15, 'p': 1e-12, 'n': 1e-9, 'µ': 1e-6, 'm': 1e-3, '': 1.0,
 
 const _prefixed = {
   'V': 'nµmkM', 'A': 'pnµmk', 'T': 'nµm', 'Ω': 'µmkMG', 'F': 'fpnµm', 'H': 'nµm', 'S': 'nµm', 'W': 'fpnµmkMG', 'VA': 'mkM', 'var': 'mkM', //
-  'Wb': 'µm', 'N·m': 'µmk', 'V/m': 'µmkM', 'A/m': 'mk', 'W/m²': 'pnµmkMG', 'bit/s': 'kMGT', 'Bq': 'kMGT', 'Gy': 'µm', 'Sv': 'µm', 'N/m': 'mk', //
+  'Wb': 'µm',
+  'N·m': 'µmk',
+  'V/m': 'µmkM',
+  'A/m': 'mk',
+  'W/m²': 'pnµmkMG',
+  'bit/s': 'kMGT',
+  'Bq': 'kMGT',
+  'Gy': 'µm',
+  'Sv': 'µm',
+  'N/m': 'mk', //
   'Pa·s': 'm', 'mol': 'nµmk', 'J/K': 'mk', 'eV': 'mkMG', 'Bd': 'kMG', 'Hz': 'mkMGT', 'J': 'npµmkMG', 'lm': 'k', 'lx': 'k', 'cd': 'm', //
 };
 

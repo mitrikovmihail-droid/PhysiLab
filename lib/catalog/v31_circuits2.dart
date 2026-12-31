@@ -1037,6 +1037,7 @@ final v31Circuits2 = <Entry>[
           ];
         },
         n: 9000,
+        located: true,
         knobs: const ['R4.R', 'R5.R'],
         probes: const [
           Probe.u('R6'),
@@ -1128,9 +1129,23 @@ final v31Circuits2 = <Entry>[
           final e = c.end,
               T = c.period((t) => c.at('LED1', t).cur, .005, e * .2, e),
               a = c.p('R1', 'R') + c.p('R2', 'R'),
-              n = (e * .7 / T).floor(),
-              i = c.mean((t) => c.at('LED1', t).cur, e - n * T, e, 4000);
+              // При липса на трептене (късо или прекъснато рамо) се усреднява целият запис.
+              n = T.isFinite && T > 0
+                  ? (e * .7 / T).floor()
+                  : 0,
+              i = c.mean((t) => c.at('LED1', t).cur, n > 0 ? e - n * T : e * .3, e, 4000);
           final (_, ip) = c.range((t) => c.at('LED1', t).cur, e * .3, e, 2000);
+          if (n == 0) {
+            return [
+              say(
+                'Няма трептене',
+                'No oscillation',
+                null,
+                'Таймерът не се превключва при тези стойности.',
+                'The timer does not switch with these values.',
+              ),
+            ];
+          }
           return [
             cmp('Коефициент на запълване', 'Duty cycle', r'D = \frac{R_1 + R_2}{R_1 + R_2 + R_3}', '', a / (a + c.p('R3', 'R')), i / ip, tol: .06),
             _q('Честота', 'Frequency', r'f ≈ \frac{1}{\ln 2 (R_1 + R_2 + R_3) C_1}', 1 / T, 'Hz'),

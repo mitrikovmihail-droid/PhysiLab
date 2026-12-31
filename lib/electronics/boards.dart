@@ -508,7 +508,7 @@ class Pcb {
   String drillFile() {
     String xy(int x, int y) => 'X${(x * pitch).toStringAsFixed(3)}Y${((h - y) * pitch).toStringAsFixed(3)}';
     return [
-      'M48', 'METRIC,TZ', 'T1C$drill', 'T2C$viaDrill', '%', 'G90', 'T1', //
+      'M48', 'METRIC,TZ', 'G90', 'T1C$drill', 'T2C$viaDrill', '%', 'T1', //
       for (final e in list.pins.entries)
         for (var k = 0; k < e.value.length; k++) xy(padAt(e.key, k).$1, padAt(e.key, k).$2),
       'T2',
