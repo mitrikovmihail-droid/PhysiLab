@@ -255,6 +255,10 @@ class CircuitPainter extends CustomPainter {
     'fuse',
     'breaker',
     'opamp',
+    'lm317',
+    'lm358',
+    'lm386',
+    'ne556',
     'diac',
   };
 

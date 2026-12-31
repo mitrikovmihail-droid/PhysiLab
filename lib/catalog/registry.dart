@@ -1,3 +1,4 @@
+import 'ics.dart';
 import 'mixed.dart';
 import 'microcontrollers.dart';
 import 'panels.dart';
@@ -56,6 +57,7 @@ class Registry {
     ...electromech,
     ...machines,
     ...analog,
+    ...ics,
     ...sensors,
     ...meters,
     ...gates,

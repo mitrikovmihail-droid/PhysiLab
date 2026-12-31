@@ -291,6 +291,17 @@ class PartPainter {
         _chip(const Rect.fromLTRB(-3, -3, 3, 3), 'F103');
       case 'ne555':
         _chip(const Rect.fromLTRB(-3, -3, 3, 3), '555');
+      case 'lm317':
+        _chip(const Rect.fromLTRB(-3, -2, 3, 2), '317');
+      case 'lm358':
+        _chip(const Rect.fromLTRB(-3, -4, 3, 4), '358');
+      case 'lm386':
+        _chip(const Rect.fromLTRB(-3, -3, 3, 3), '386');
+      case 'ne556':
+        _chip(const Rect.fromLTRB(-3, -7, 3, 7), '556');
+        for (var i = 0; !idle && i < 2 && s.s.isNotEmpty; i++) {
+          if (s.s[i] > .5) _glow(Offset(2.6, i == 0 ? -2 : 6), 1.2, C.green, .8);
+        }
       case 'regulator':
         _heatP(const Offset(0, -.2), 1.8);
         _chip(const Rect.fromLTRB(-2, -1.3, 2, 1.1), '${_n(s.p['Un']!)} V');

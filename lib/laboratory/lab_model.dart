@@ -421,7 +421,7 @@ class LabModel extends ChangeNotifier {
     }
     final loose = [
       for (final (p, k) in t.danglingPins())
-        if (p.type != 'gnd') (p, k),
+        if (p.type != 'gnd' && !p.def.optional.contains(k)) (p, k),
     ];
     if (loose.isNotEmpty) {
       final names = [for (final (p, k) in loose.take(6)) '${p.id}(${p.def.pins[k].name})'].join(', ');

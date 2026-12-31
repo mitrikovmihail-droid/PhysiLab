@@ -37,11 +37,15 @@
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 7 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 9 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 27 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 28 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
 | `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 84 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 1 записа |
-| `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 1 записа |
+| `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 2 записа |
+| `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 1 записа |
+| `lm358` | Texas Instruments, Industry-Standard Dual Operational Amplifiers datasheet (SLOS068AB, 2024) | 1 записа |
+| `lm386` | Texas Instruments, LM386 Low Voltage Audio Power Amplifier datasheet (SNAS545D, 2023) | 1 записа |
+| `ne556` | Texas Instruments, xx556 Dual Precision Timers datasheet (SLFS023I, 2025) | 1 записа |
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | константи и единици |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 11 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 14 записа |

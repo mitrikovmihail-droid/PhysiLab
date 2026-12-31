@@ -1,3 +1,4 @@
+import '../circuit_solver/chips.dart';
 import '../digital/coupler.dart';
 import '../circuit_solver/stm32.dart';
 import '../circuit_solver/mcu8.dart';
@@ -29,6 +30,7 @@ part 'transducer_parts.dart';
 part 'sensor_parts.dart';
 part 'power_parts.dart';
 part 'junction_parts.dart';
+part 'ic_parts.dart';
 
 /// Описание на променлив параметър.
 class PSpec {
@@ -157,6 +159,7 @@ class PartType {
     this.islands,
     this.extras,
     this.isLoad = true,
+    this.optional = const {},
   });
   final String id, prefix;
   final Tx name;
@@ -177,6 +180,9 @@ class PartType {
   final List<List<int>>? islands;
   final List<Readout> Function(PartState s)? extras;
   final bool isLoad;
+
+  /// Изводи, които по документ може да останат свободни.
+  final Set<int> optional;
 
   Map<String, double> get defaults => {for (final q in params) q.key: q.si};
 }
@@ -270,6 +276,7 @@ class PartLib {
     _stm32,
     for (final chip in Mcu8.values) _micro8(chip),
     _coupler,
+    ..._integrated,
     ..._safety,
     ..._junctions,
     ..._powerParts,
@@ -1194,6 +1201,7 @@ Tx fetMode(PartState s) {
 
 /// Текстово състояние на компонента за надписа под символа.
 Tx? partMode(PartState s) => switch (s.type.id) {
+  'lm317' || 'lm358' || 'lm386' || 'ne556' => _chipMode(s),
   'logicIO' =>
     s.s.isEmpty || s.s[0] == 0
         ? const Tx('! Изисква 3…5,5 V', '! Requires 3…5.5 V')
@@ -1201,9 +1209,7 @@ Tx? partMode(PartState s) => switch (s.type.id) {
         ? const Tx('! Ограничен вход', '! Input clipped')
         : null,
   'pic16f84a' || 'pic18f452' || 'atmega328p' =>
-    s.s.isEmpty || s.s[0] == 0
-        ? const Tx('! Изисква 4,5…5,5 V', '! Requires 4.5…5.5 V')
-        : const Tx('учебен · непотвърдени изводи', 'teaching · unverified pins'),
+    s.s.isEmpty || s.s[0] == 0 ? const Tx('! Изисква 4,5…5,5 V', '! Requires 4.5…5.5 V') : const Tx('учебна програма', 'teaching program'),
   'stm32f103c8t6' =>
     s.s.isEmpty || s.s.first == 0
         ? const Tx('! Изисква 3…3,6 V', '! Requires 3…3.6 V')
