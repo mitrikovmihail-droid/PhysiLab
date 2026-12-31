@@ -171,7 +171,7 @@ class _EntryScreenState extends State<EntryScreen> {
     final s = _s;
     final hasScope = _hasStrip(s);
     final h = (box.maxWidth * (hasScope ? 1.0 : .75)).clamp(180.0, math.max(180.0, box.maxHeight * (hasScope ? .56 : .46))).toDouble();
-    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+    final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.2);
     final controls = 98 + 26 * (scale - 1);
     return CustomScrollView(
       slivers: [
@@ -291,14 +291,16 @@ class _EntryScreenState extends State<EntryScreen> {
                 for (var i = 0; i < e.demos.length; i++)
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width.clamp(210.0, 320.0) - 44),
-                      child: ChoiceChip(
-                        key: ValueKey('demo-$i'),
-                        label: Text(e.demos[i].title.s, softWrap: true),
-                        selected: i == _demo,
-                        onSelected: (_) => _switch(i),
+                    child: ChoiceChip(
+                      key: ValueKey('demo-$i'),
+                      // Ограничава се самият надпис: чипът мери височината му при
+                      // свободна ширина и иначе отрязва втория ред.
+                      label: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width.clamp(210.0, 320.0) - 80),
+                        child: Text(e.demos[i].title.s, softWrap: true, maxLines: 6, overflow: TextOverflow.visible),
                       ),
+                      selected: i == _demo,
+                      onSelected: (_) => _switch(i),
                     ),
                   ),
               ],

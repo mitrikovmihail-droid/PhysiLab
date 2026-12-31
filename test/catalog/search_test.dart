@@ -27,6 +27,23 @@ void main() {
     'BCH': 'cd.bch',
     'converging lenses': 'op.converging',
     'F = m a': 'mech.newton2',
+    'LM317': 'an.lm317',
+    'регулируем стабилизатор': 'an.lm317',
+    'adjustable regulator': 'an.lm317',
+    'lm358': 'an.lm358',
+    'двоен операционен усилвател': 'an.lm358',
+    'LM386': 'an.lm386',
+    'audio amplifier': 'an.lm386',
+    'NE556': 'an.ne556',
+    'двоен таймер': 'an.ne556',
+    'супервъзел': 'dc.nodal',
+    'supernode': 'dc.nodal',
+    'преслушване': 'tc.wdm',
+    'crosstalk': 'tc.wdm',
+    'STM32F103C8T6': 'cb.stm32f103',
+    'ATmega328P': 'cb.atmega328p',
+    'PIC16F84A': 'cb.pic16f84a',
+    'PIC18F452': 'cb.pic18f452',
   };
   for (final q in queries.entries) {
     test('търсене „${q.key}“', () {

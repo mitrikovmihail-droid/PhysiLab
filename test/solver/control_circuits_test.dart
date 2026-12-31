@@ -68,6 +68,25 @@ void main() {
     expect([i['R3']!, i['R4']!, i['R5']!, i['R6']!].map((e) => e.toStringAsFixed(2)), ['1.09', '0.73', '0.55', '0.44']);
   });
 
+  test('Мощност и падове: A = 400/3 W, B = 2500/(10 + 600/77) W', () {
+    for (final (build, power) in [(controlA, 400 / 3), (controlB, 2500 / (10 + 600 / 77))]) {
+      final sim = CircuitSim(build()), snap = sim.dc();
+      var loads = 0.0;
+      for (final p in sim.sch.parts.where((p) => p.type == 'resistor')) {
+        final s = sim.stateOf(p.id, snap);
+        expect(s.power, closeTo(s.cur * s.cur * p.p['R']!, 1e-9));
+        loads += s.power;
+      }
+      expect(loads, closeTo(power, 1e-7));
+      expect(-sim.stateOf('U', snap).power, closeTo(power, 1e-7));
+    }
+    final a = CircuitSim(controlA()), s = a.dc();
+    // 20 V = 10 V върху R1 + 10/3 V + 20/3 V.
+    expect(a.stateOf('R1', s).u, closeTo(10, 1e-9));
+    expect(a.stateOf('R2', s).u, closeTo(10 / 3, 1e-9));
+    expect(a.stateOf('R5', s).u, closeTo(20 / 3, 1e-9));
+  });
+
   for (final (name, build) in [('A', controlA), ('B', controlB)]) {
     test('Схема $name: маркери, разделяне и обединяване', () {
       final sim = CircuitSim(build());

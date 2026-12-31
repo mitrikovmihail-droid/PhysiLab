@@ -324,6 +324,25 @@ class _StepsPanelState extends State<StepsPanel> {
     return null;
   }
 
+  /// Докъде е превъртяно при последната стъпка.
+  double? _followed;
+
+  /// Показва новата стъпка, освен ако читателят се е върнал нагоре – тогава
+  /// екранът не се движи под пръста му, докато не слезе пак при стъпките.
+  Future<void> _follow(bool instant) async {
+    final c = _lastKey.currentContext;
+    if (!mounted || c == null || !c.mounted) return;
+    final pos = Scrollable.maybeOf(c)?.position;
+    if (pos != null && pos.pixels < (_followed ?? pos.pixels) - 24) return;
+    await Scrollable.ensureVisible(
+      c,
+      alignment: 1,
+      duration: Duration(milliseconds: instant ? 1 : 350),
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+    if (mounted && pos != null && pos.hasPixels) _followed = pos.pixels;
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.session;
@@ -336,19 +355,10 @@ class _StepsPanelState extends State<StepsPanel> {
         final n = _all ? steps.length : k;
         if (k != _shown) {
           final follow = _shown >= 0 && !_all && s.controller.playing;
+          if (k < _shown) _followed = null;
           _shown = k;
           if (follow) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              final c = _lastKey.currentContext;
-              if (c != null && c.mounted) {
-                Scrollable.ensureVisible(
-                  c,
-                  alignment: 1,
-                  duration: Duration(milliseconds: app.reducedMotion ? 1 : 350),
-                  alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-                );
-              }
-            });
+            WidgetsBinding.instance.addPostFrameCallback((_) => _follow(app.reducedMotion));
           }
         }
         return Column(
