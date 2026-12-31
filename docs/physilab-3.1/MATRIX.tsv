@@ -543,26 +543,26 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 542	U	Телекомуникации	Формула на Ерланг C	IMPLEMENTED_VERIFIED	tc.erlangc	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
 543	U	Телекомуникации	Формула на Енгсет	IMPLEMENTED_VERIFIED	tc.engset	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
 544	U	Телекомуникации	Закон на Литъл	IMPLEMENTED_VERIFIED	tc.little	lib/catalog/v31_networks.dart,lib/catalog/v31_antennas.dart	yes	no	no		
-545	U	Виртуална лаборатория	Лабораторно захранване	NOT_STARTED			todo	todo	todo		
-546	U	Виртуална лаборатория	Електронен товар	NOT_STARTED			todo	todo	todo		
+545	U	Виртуална лаборатория	Лабораторно захранване	IMPLEMENTED_VERIFIED	mt.labsupply	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+546	U	Виртуална лаборатория	Електронен товар	IMPLEMENTED_VERIFIED	mt.eload	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 547	P	Виртуална лаборатория	Тестер за компоненти	NOT_STARTED			todo	todo	todo		
-548	U	Виртуална лаборатория	Декадна кутия	NOT_STARTED			todo	todo	todo		
-549	P	Виртуална лаборатория	Мегаомметър	NOT_STARTED			todo	todo	todo		
-550	P	Виртуална лаборатория	Тестер за батерии	NOT_STARTED			todo	todo	todo		
+548	U	Виртуална лаборатория	Декадна кутия	IMPLEMENTED_VERIFIED	mt.decade	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+549	P	Виртуална лаборатория	Мегаомметър	IMPLEMENTED_VERIFIED	mt.megohm	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	няма абсорбционен ток	
+550	P	Виртуална лаборатория	Тестер за батерии	IMPLEMENTED_VERIFIED	mt.battery	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 551	U	Виртуална лаборатория	Регистратор на данни	NOT_STARTED			todo	todo	todo		
-552	U	Виртуална лаборатория	Източник–измервател (SMU)	NOT_STARTED			todo	todo	todo		
+552	U	Виртуална лаборатория	Източник–измервател (SMU)	IMPLEMENTED_VERIFIED	mt.smu	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
 553	P	Виртуална лаборатория	Термокамера	NOT_STARTED			todo	todo	todo		
 554	U	Виртуална лаборатория	Векторен анализатор за ВЧ вериги	NOT_STARTED			todo	todo	todo		
 555	U	Виртуална лаборатория	Измервател на оптична мощност	NOT_STARTED			todo	todo	todo		
-556	P	Виртуална лаборатория	Капацитет и време за възстановяване на p-n преход	NOT_STARTED			todo	todo	todo		
-557	P	Виртуална лаборатория	Ефект на Ърли и модел на Гумел–Пун	NOT_STARTED			todo	todo	todo		
-558	P	Виртуална лаборатория	MOSFET от по-високо ниво	NOT_STARTED			todo	todo	todo		
-559	P	Виртуална лаборатория	Неидеален общ операционен усилвател	NOT_STARTED			todo	todo	todo		
-560	P	Виртуална лаборатория	Насищане на ядрото в преходен процес	NOT_STARTED			todo	todo	todo		
-561	P	Виртуална лаборатория	Температурна обратна връзка	NOT_STARTED			todo	todo	todo		
-562	P	Виртуална лаборатория	Токова и топлинна защита на стабилизатора	NOT_STARTED			todo	todo	todo		
-563	P	Виртуална лаборатория	Механично закъснение и дъга в контакти	NOT_STARTED			todo	todo	todo		
-564	P	Виртуална лаборатория	Разрушаване на претоварен компонент	NOT_STARTED			todo	todo	todo		
+556	P	Виртуална лаборатория	Капацитет и време за възстановяване на p-n преход	IMPLEMENTED_VERIFIED	sm.recovery	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+557	P	Виртуална лаборатория	Ефект на Ърли и модел на Гумел–Пун	IMPLEMENTED_VERIFIED	sm.gummelpoon	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без съпротивления на изводите и пробив	
+558	P	Виртуална лаборатория	MOSFET от по-високо ниво	IMPLEMENTED_VERIFIED	sm.mosfetx	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	CGD е постоянен	
+559	P	Виртуална лаборатория	Неидеален общ операционен усилвател	IMPLEMENTED_VERIFIED	an.realopamp	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	един полюс, без ограничение на изходния ток	
+560	P	Виртуална лаборатория	Насищане на ядрото в преходен процес	IMPLEMENTED_VERIFIED	ps.saturation	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без хистерезис	
+561	P	Виртуална лаборатория	Температурна обратна връзка	IMPLEMENTED_VERIFIED	ps.selfheating	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+562	P	Виртуална лаборатория	Токова и топлинна защита на стабилизатора	IMPLEMENTED_VERIFIED	pr.efuse	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no		
+563	P	Виртуална лаборатория	Механично закъснение и дъга в контакти	IMPLEMENTED_VERIFIED	em.relaybounce	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	без повторно запалване на дъгата	
+564	P	Виртуална лаборатория	Разрушаване на претоварен компонент	IMPLEMENTED_VERIFIED	ps.failure	lib/circuit_solver/bench_devices.dart,lib/electronics/bench_parts.dart,lib/catalog/v31_lab.dart	yes	yes	no	учебни прагове	
 565	U	Виртуална лаборатория	AC анализ с няколко честоти	NOT_STARTED			todo	todo	todo		
 566	U	Виртуална лаборатория	Точен момент на превключване	NOT_STARTED			todo	todo	todo		
 567	U	Виртуална лаборатория	Чертане на цифрови проводници	NOT_STARTED			todo	todo	todo		

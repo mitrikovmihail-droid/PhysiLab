@@ -40,10 +40,10 @@
 | `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 23 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 36 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 36 записа |
-| `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 31 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 61 записа |
+| `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 34 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 65 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 57 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 274 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 285 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 3 записа |
 | `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 7 записа |
 | `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 2 записа |
@@ -52,7 +52,7 @@
 | `ne556` | Texas Instruments, xx556 Dual Precision Timers datasheet (SLFS023I, 2025) | 2 записа |
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | 3 записа |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
-| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 30 записа |
+| `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 31 записа |
 | `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 132 записа |
 | `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 39 записа |
 | `haykin` | S. Haykin, Communication Systems, 4th ed. | 55 записа |
@@ -82,7 +82,7 @@
 | `iec60479` | IEC 60479-1, Effects of current on human beings and livestock | 2 записа |
 | `spangenberg` | K. R. Spangenberg, Vacuum Tubes, McGraw-Hill, 1948 | 11 записа |
 | `larminie` | J. Larminie, A. Dicks, Fuel Cell Systems Explained, 2nd ed. | 1 записа |
-| `incropera` | T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer (Incropera), 7th ed. | 5 записа |
+| `incropera` | T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer (Incropera), 7th ed. | 7 записа |
 | `ul1699` | UL 1699, Arc-Fault Circuit-Interrupters | 1 записа |
 | `usbc` | USB-IF, USB Type-C Cable and Connector Specification | 1 записа |
 | `tia568` | ANSI/TIA-568, Balanced Twisted-Pair Telecommunications Cabling | 1 записа |

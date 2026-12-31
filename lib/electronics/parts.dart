@@ -1,3 +1,4 @@
+import '../circuit_solver/bench_devices.dart';
 import '../circuit_solver/chips.dart';
 import '../digital/coupler.dart';
 import '../circuit_solver/stm32.dart';
@@ -25,6 +26,7 @@ part 'stm32_part.dart';
 part 'mcu8_part.dart';
 part 'coupler_part.dart';
 part 'protection_parts.dart';
+part 'bench_parts.dart';
 part 'drive_parts.dart';
 part 'transducer_parts.dart';
 part 'sensor_parts.dart';
@@ -297,6 +299,7 @@ class PartLib {
     ..._sensorParts,
     ..._transducers,
     ..._driveParts,
+    ..._bench,
     const PartType(
       id: 'gnd',
       prefix: 'GND',
@@ -1290,7 +1293,7 @@ Tx? partMode(PartState s) => switch (s.type.id) {
         : (s.u > s.p['Umax']! ? const Tx('превишено напрежение!', 'overvoltage!') : null),
   'opamp' => s.s.isNotEmpty && s.s[0] != 0 ? const Tx('насищане', 'saturated') : null,
   'motor' => s.x.length > 1 && s.x[1].abs() < 1e-6 && s.cur.abs() > 1e-6 ? const Tx('спрян ротор', 'stalled') : null,
-  _ => null,
+  _ => _benchMode(s),
 };
 
 List<Readout> _bjtX(PartState s) => [

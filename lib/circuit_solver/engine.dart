@@ -413,6 +413,7 @@ class CircuitEngine {
       if (d.model.transition(ctx, d)) jump = true;
     }
     if (jump) {
+      _jumped = true;
       ctx.first = true;
       if (!_newton(200)) throw CircuitError(CircuitFault.noConvergence);
     }
@@ -421,6 +422,56 @@ class CircuitEngine {
       if (d.model.accept(ctx, d)) jump = true;
     }
     ctx.first = jump;
+  }
+
+  /// Стъпка с локализиране на превключванията: ако елемент смени състоянието
+  /// си, решението се връща назад и моментът се стеснява чрез деление до
+  /// [tol] от стъпката. Преди и след събитието интеграторът тръгва отначало.
+  void stepLocated(double h, {double tol = 1e-4, int limit = 8}) {
+    var left = h;
+    for (var k = 0; k < limit && left > h * 1e-9; k++) {
+      final from = _save();
+      if (!_probe(left)) return;
+      var lo = 0.0, hi = left;
+      while (hi - lo > tol * h) {
+        _restore(from);
+        final mid = (lo + hi) / 2;
+        _probe(mid, 8) ? hi = mid : lo = mid;
+      }
+      _restore(from);
+      if (lo > 0) _probe(lo, 8);
+      ctx.first = true;
+      if (_probe(hi - lo)) events.add(ctx.t);
+      ctx.first = true;
+      left -= hi;
+    }
+    if (left > h * 1e-9) step(left);
+    ctx.first = true;
+  }
+
+  /// Моменти на намерените превключвания.
+  final List<double> events = [];
+  bool _jumped = false;
+
+  /// Осем подстъпки след нулиране на историята, за да не остане грешката на Ойлер.
+  bool _probe(double h, [int n = 1]) {
+    _jumped = false;
+    if (n > 1) ctx.first = true;
+    for (var i = 0; i < n; i++) {
+      step(h / n);
+    }
+    return _jumped;
+  }
+
+  (double, bool, Float64List, List<Float64List>) _save() =>
+      (ctx.t, ctx.first, Float64List.fromList(ctx.x), [for (final d in devs) Float64List.fromList(d.s)]);
+  void _restore((double, bool, Float64List, List<Float64List>) q) {
+    ctx.t = q.$1;
+    ctx.first = q.$2;
+    ctx.x.setAll(0, q.$3);
+    for (final (i, d) in devs.indexed) {
+      d.s.setAll(0, q.$4[i]);
+    }
   }
 
   Snapshot snapshot() {

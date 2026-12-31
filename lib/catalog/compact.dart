@@ -278,6 +278,7 @@ Entry en(
   String? formula,
   String? uses,
   String tags = '',
+  String? part,
 }) {
   Tx two(String s) {
     final i = s.indexOf('|');
@@ -290,6 +291,7 @@ Entry en(
     level,
     two(name),
     two(desc),
+    part: part,
     cond: two(cond),
     limits: limits == null ? null : two(limits),
     uses: uses == null ? null : two(uses),

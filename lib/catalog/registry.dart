@@ -38,6 +38,7 @@ import 'thermo.dart';
 import 'v31_astro.dart';
 import 'v31_fields.dart';
 import 'v31_heat.dart';
+import 'v31_lab.dart';
 import 'v31_mechanics.dart';
 import 'v31_mechanics2.dart';
 import 'v31_circuits.dart';
@@ -120,6 +121,7 @@ class Registry {
     ...v31Coding,
     ...v31Networks,
     ...v31Antennas,
+    ...v31Lab,
     ...v31Astro,
     ...v31Quantum,
     ...v31Waves,
