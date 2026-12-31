@@ -191,50 +191,50 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 190	P	Електроника	Безконтактен детектор на напрежение	IMPLEMENTED_VERIFIED	mt.noncontact	lib/catalog/v31_circuits2.dart	no	yes	no	Не доказва липса на напрежение	
 191	U	Електроника	Автоматично поливане	IMPLEMENTED_VERIFIED	an.irrigation	lib/catalog/v31_circuits2.dart	yes	no	no	Постоянни скорости на изсъхване и поливане	
 192	P	Електроника	Пренос на звук с лазер	IMPLEMENTED_VERIFIED	an.laseraudio	lib/catalog/v31_circuits2.dart	yes	no	no	Само виртуална връзка	
-193	P	Компоненти	Тример-потенциометър	NOT_STARTED			todo	todo	todo		
-194	P	Компоненти	Филмов кондензатор	NOT_STARTED			todo	todo	todo		
-195	P	Компоненти	Слюден кондензатор	NOT_STARTED			todo	todo	todo		
-196	P	Компоненти	Танталов кондензатор	NOT_STARTED			todo	todo	todo		
-197	P	Компоненти	Вакуумен кондензатор	NOT_STARTED			todo	todo	todo		
-198	U	Компоненти	Сдвоен променлив кондензатор	NOT_STARTED			todo	todo	todo		
-199	U	Компоненти	Проходен кондензатор	NOT_STARTED			todo	todo	todo		
-200	P	Компоненти	Двигателен кондензатор	NOT_STARTED			todo	todo	todo		
-201	P	Компоненти	Защитен кондензатор X/Y	NOT_STARTED			todo	todo	todo		
-202	U	Компоненти	Кондензаторна матрица	NOT_STARTED			todo	todo	todo		
-203	P	Компоненти	Регулируема бобина	NOT_STARTED			todo	todo	todo		
-204	U	Компоненти	Насищаща се бобина	NOT_STARTED			todo	todo	todo		
-205	U	Компоненти	Магнитен усилвател	NOT_STARTED			todo	todo	todo		
-206	U	Компоненти	Трансформатор със среден извод	NOT_STARTED			todo	todo	todo		
-207	U	Компоненти	Токов трансформатор	NOT_STARTED			todo	todo	todo		
-208	U	Компоненти	Измервателен трансформатор за напрежение	NOT_STARTED			todo	todo	todo		
-209	U	Компоненти	Филтър за електромагнитни смущения	NOT_STARTED			todo	todo	todo		
-210	U	Компоненти	Нагревател	NOT_STARTED			todo	todo	todo		
-211	P	Компоненти	Хумистор	NOT_STARTED			todo	todo	todo		
-212	P	Компоненти	Керамичен филтър	NOT_STARTED			todo	todo	todo		
-213	C	Компоненти	Тунелен диод	NOT_STARTED			todo	todo	todo		
-214	U	Компоненти	PIN диод	NOT_STARTED			todo	todo	todo		
-215	P	Компоненти	Лавинен фотодиод	NOT_STARTED			todo	todo	todo		
-216	U	Компоненти	Диод за постоянен ток	NOT_STARTED			todo	todo	todo		
-217	P	Компоненти	Диод с рязко възстановяване	NOT_STARTED			todo	todo	todo		
-218	U	Компоненти	Диод на Шокли (четирислоен)	NOT_STARTED			todo	todo	todo		
-219	U	Компоненти	Трифазен изправителен мост	NOT_STARTED			todo	todo	todo		
-220	U	Компоненти	Еднопреходен транзистор (UJT)	NOT_STARTED			todo	todo	todo		
-221	U	Компоненти	Програмируем UJT (PUT)	NOT_STARTED			todo	todo	todo		
-222	P	Компоненти	Тиристор със статична индукция	NOT_STARTED			todo	todo	todo		
-223	P	Компоненти	Кремниев управляем ключ (SCS)	NOT_STARTED			todo	todo	todo		
-224	U	Компоненти	Оптотиристор	NOT_STARTED			todo	todo	todo		
-225	U	Компоненти	Фототранзистор	NOT_STARTED			todo	todo	todo		
-226	U	Компоненти	Фотодарлингтон	NOT_STARTED			todo	todo	todo		
-227	U	Компоненти	Двойка на Шиклай	NOT_STARTED			todo	todo	todo		
-228	U	Компоненти	MOSFET с вграден канал	NOT_STARTED			todo	todo	todo		
-229	P	Компоненти	Мощен латерален MOSFET (LDMOS)	NOT_STARTED			todo	todo	todo		
-230	U	Компоненти	CMOS двойка	NOT_STARTED			todo	todo	todo		
-231	P	Компоненти	MESFET	NOT_STARTED			todo	todo	todo		
-232	P	Компоненти	HEMT	NOT_STARTED			todo	todo	todo		
-233	P	Компоненти	Тънкослоен транзистор (TFT)	NOT_STARTED			todo	todo	todo		
-234	P	Компоненти	FinFET	NOT_STARTED			todo	todo	todo		
-235	U	Компоненти	Процепен оптичен ключ	NOT_STARTED			todo	todo	todo		
-236	U	Компоненти	Инфрачервен и UV светодиод	NOT_STARTED			todo	todo	todo		
+193	P	Компоненти	Тример-потенциометър	IMPLEMENTED_VERIFIED	cp.trimmer	lib/catalog/v31_parts1.dart	no	yes	no	Линейна характеристика	
+194	P	Компоненти	Филмов кондензатор	IMPLEMENTED_VERIFIED	cp.film	lib/catalog/v31_parts1.dart	yes	yes	no	Без температурна зависимост	
+195	P	Компоненти	Слюден кондензатор	IMPLEMENTED_VERIFIED	cp.mica	lib/catalog/v31_parts1.dart	yes	no	no		
+196	P	Компоненти	Танталов кондензатор	IMPLEMENTED_VERIFIED	cp.tantalum	lib/catalog/v31_parts1.dart	yes	yes	no	Само права полярност	
+197	P	Компоненти	Вакуумен кондензатор	IMPLEMENTED_VERIFIED	cp.vacuumcap	lib/catalog/v31_parts1.dart	yes	no	no		
+198	U	Компоненти	Сдвоен променлив кондензатор	IMPLEMENTED_VERIFIED	cp.dualgang	lib/catalog/v31_parts1.dart	yes	no	no		
+199	U	Компоненти	Проходен кондензатор	IMPLEMENTED_VERIFIED	cp.feedthrough	lib/catalog/v31_parts1.dart	yes	no	no		
+200	P	Компоненти	Двигателен кондензатор	IMPLEMENTED_VERIFIED	cp.motorcap	lib/catalog/v31_parts1.dart	no	yes	no	Неподвижен ротор	
+201	P	Компоненти	Защитен кондензатор X/Y	IMPLEMENTED_VERIFIED	cp.xy	lib/catalog/v31_parts1.dart	no	yes	no	Виртуална схема	
+202	U	Компоненти	Кондензаторна матрица	IMPLEMENTED_VERIFIED	cp.array	lib/catalog/v31_parts1.dart	yes	no	no		
+203	P	Компоненти	Регулируема бобина	IMPLEMENTED_VERIFIED	cp.varinductor	lib/catalog/v31_parts1.dart	yes	no	no	Линейно приближение за L(x)	
+204	U	Компоненти	Насищаща се бобина	IMPLEMENTED_VERIFIED	cp.saturable	lib/catalog/v31_parts1.dart	yes	no	no	Без хистерезис	
+205	U	Компоненти	Магнитен усилвател	IMPLEMENTED_VERIFIED	cp.magamp	lib/catalog/v31_parts1.dart	yes	no	no	Идеална правоъгълна сърцевина	
+206	U	Компоненти	Трансформатор със среден извод	IMPLEMENTED_VERIFIED	cp.centertap	lib/catalog/v31_parts1.dart	no	yes	no	Показан като два еднакви трансформатора	
+207	U	Компоненти	Токов трансформатор	IMPLEMENTED_VERIFIED	cp.ct	lib/catalog/v31_parts1.dart	no	yes	no	Линеен модел без насищане	
+208	U	Компоненти	Измервателен трансформатор за напрежение	IMPLEMENTED_VERIFIED	cp.vt	lib/catalog/v31_parts1.dart	no	yes	no		
+209	U	Компоненти	Филтър за електромагнитни смущения	IMPLEMENTED_VERIFIED	cp.emifilter	lib/catalog/v31_parts1.dart	no	yes	no		
+210	U	Компоненти	Нагревател	IMPLEMENTED_VERIFIED	cp.heater	lib/catalog/v31_parts1.dart	yes	no	no		
+211	P	Компоненти	Хумистор	IMPLEMENTED_VERIFIED	sn.humistor	lib/catalog/v31_parts1.dart	yes	no	no	Експоненциално приближение	
+212	P	Компоненти	Керамичен филтър	IMPLEMENTED_VERIFIED	cp.ceramicfilter	lib/catalog/v31_parts1.dart	no	yes	no	Един резонатор	
+213	C	Компоненти	Тунелен диод	IMPLEMENTED_VERIFIED	sd.tunnel	lib/catalog/v31_parts1.dart	yes	no	no	Чертежът отделя отрицателното диференциално съпротивление	
+214	U	Компоненти	PIN диод	IMPLEMENTED_VERIFIED	sd.pin	lib/catalog/v31_parts1.dart	yes	no	no		
+215	P	Компоненти	Лавинен фотодиод	IMPLEMENTED_VERIFIED	sd.apd	lib/catalog/v31_parts1.dart	yes	no	no		
+216	U	Компоненти	Диод за постоянен ток	IMPLEMENTED_VERIFIED	sd.currentdiode	lib/catalog/v31_parts1.dart	no	yes	no		
+217	P	Компоненти	Диод с рязко възстановяване	IMPLEMENTED_VERIFIED	sd.srd	lib/catalog/v31_parts1.dart	yes	no	no		
+218	U	Компоненти	Диод на Шокли (четирислоен)	IMPLEMENTED_VERIFIED	sd.shockley4	lib/catalog/v31_parts1.dart	no	yes	no	Еквивалентна схема с тиристор и ценеров диод	
+219	U	Компоненти	Трифазен изправителен мост	IMPLEMENTED_VERIFIED	sd.bridge3	lib/catalog/v31_parts1.dart	no	yes	no		
+220	U	Компоненти	Еднопреходен транзистор (UJT)	IMPLEMENTED_VERIFIED	sd.ujt	lib/catalog/v31_parts1.dart	yes	no	no		
+221	U	Компоненти	Програмируем UJT (PUT)	IMPLEMENTED_VERIFIED	sd.put	lib/catalog/v31_parts1.dart	yes	no	no		
+222	P	Компоненти	Тиристор със статична индукция	IMPLEMENTED_VERIFIED	sd.sith	lib/catalog/v31_parts1.dart	yes	no	no	Постоянен коефициент на запушване	
+223	P	Компоненти	Кремниев управляем ключ (SCS)	IMPLEMENTED_VERIFIED	sd.scs	lib/catalog/v31_parts1.dart	no	yes	no	Двутранзисторен модел	
+224	U	Компоненти	Оптотиристор	IMPLEMENTED_VERIFIED	sd.lascr	lib/catalog/v31_parts1.dart	no	yes	no	Функционален модел	
+225	U	Компоненти	Фототранзистор	IMPLEMENTED_VERIFIED	sd.phototransistor	lib/catalog/v31_parts1.dart	no	yes	no		
+226	U	Компоненти	Фотодарлингтон	IMPLEMENTED_VERIFIED	sd.photodarlington	lib/catalog/v31_parts1.dart	no	yes	no		
+227	U	Компоненти	Двойка на Шиклай	IMPLEMENTED_VERIFIED	sd.sziklai	lib/catalog/v31_parts1.dart	no	yes	no		
+228	U	Компоненти	MOSFET с вграден канал	IMPLEMENTED_VERIFIED	sd.depletion	lib/catalog/v31_parts1.dart	yes	no	no		
+229	P	Компоненти	Мощен латерален MOSFET (LDMOS)	IMPLEMENTED_VERIFIED	sd.ldmos	lib/catalog/v31_parts1.dart	yes	no	no	Идеален клас B	
+230	U	Компоненти	CMOS двойка	IMPLEMENTED_VERIFIED	sd.cmos	lib/catalog/v31_parts1.dart	no	yes	no		
+231	P	Компоненти	MESFET	IMPLEMENTED_VERIFIED	sd.mesfet	lib/catalog/v31_parts1.dart	yes	no	no		
+232	P	Компоненти	HEMT	IMPLEMENTED_VERIFIED	sd.hemt	lib/catalog/v31_parts1.dart	yes	no	no		
+233	P	Компоненти	Тънкослоен транзистор (TFT)	IMPLEMENTED_VERIFIED	sd.tft	lib/catalog/v31_parts1.dart	yes	no	no		
+234	P	Компоненти	FinFET	IMPLEMENTED_VERIFIED	sd.finfet	lib/catalog/v31_parts1.dart	yes	no	no	Геометрична оценка	
+235	U	Компоненти	Процепен оптичен ключ	IMPLEMENTED_VERIFIED	sn.slot	lib/catalog/v31_parts1.dart	yes	no	no		
+236	U	Компоненти	Инфрачервен и UV светодиод	IMPLEMENTED_VERIFIED	sd.irled	lib/catalog/v31_parts1.dart	yes	no	no		
 237	P	Компоненти	Вакуумен диод	NOT_STARTED			todo	todo	todo		
 238	P	Компоненти	Вакуумен триод	NOT_STARTED			todo	todo	todo		
 239	P	Компоненти	Тетрод	NOT_STARTED			todo	todo	todo		

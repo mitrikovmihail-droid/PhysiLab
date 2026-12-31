@@ -1719,6 +1719,39 @@ S["an.crystalosc/1"] = lambda f, L, R, R_n, k: dict(τ=1 / np.roots([L, R - R_n,
 S["an.chaser/0"] = lambda R_1, R_2, C, U, U_D, R: (lambda T: dict(f=1 / T, T=10 * T, I=(U - U_D) / R))((R_1 + R_2) * C * log(2) + R_2 * C * log(2))
 S["an.irrigation/0"] = lambda W_1, d, a, b: dict(W_2=W_1 + d, D=a / b, n=24 / (d / a + d / (b - a)))
 S["an.laseraudio/0"] = lambda I_0, I_m, I_t, η, k, S, R: dict(P_m=η * I_m, U_m=R * S * k * η * I_m, m=I_m / (I_0 - I_t))
+S["cp.film/0"] = lambda C, f, U, D: (lambda w: dict(X=1 / (w * C), I=U * w * C, r=D / (w * C), P=U * U * w * C * D))(2 * pi * f)
+S["cp.mica/0"] = lambda C, f, R_s, L_s: dict(X=1 / (2 * pi * f * C), Q=1 / (2 * pi * f * C * R_s), f_r=(L_s * C) ** -0.5 / (2 * pi))
+S["cp.tantalum/1"] = lambda I_r, R_s, θ, C, U: dict(P=I_r**2 * R_s, ΔT=I_r**2 * R_s * θ, I_L=0.01 * C * U)
+S["cp.vacuumcap/0"] = lambda A, d, E, f: dict(C=sc.epsilon_0 * A / d, U_m=E * d, I=2 * pi * f * sc.epsilon_0 * A * E / sqrt(2))
+S["cp.dualgang/0"] = lambda θ, L_1, L_2, C_a, C_b, C_s: (lambda c: dict(C_1=c, f_1=1 / (2 * pi * sqrt(L_1 * c)), f_2=sqrt((1 / c + 1 / C_s) / L_2) / (2 * pi)))(np.interp(θ, [0, pi], [C_a, C_b]))
+
+
+def _ins(Z, z):
+    return -20 * log10(abs((z * Z / (z + Z)) / (z * Z / (z + Z) + Z) * 2))
+
+
+S["cp.feedthrough/0"] = lambda C, L_s, f, Z_0: dict(A_1=_ins(Z_0, 1 / (2j * pi * f * C)), A_2=_ins(Z_0, 2j * pi * f * L_s + 1 / (2j * pi * f * C)))
+S["cp.array/0"] = lambda n, C, C_x, f, R: dict(C_p=n * C, C_s=1 / sum([1 / C] * int(n)), k=abs(R / (R + 1 / (2j * pi * f * C_x))))
+S["cp.varinductor/0"] = lambda L_0, k, x, C: (lambda L: dict(L=L, f=1 / (2 * pi * sqrt(L * C))))(np.interp(x, [0, 1], [L_0, k * L_0]))
+S["cp.saturable/0"] = lambda L_0, L_s, I_s, I: dict(Ψ=integrate.quad(lambda i: L_s + (L_0 - L_s) / (1 + (i / I_s) ** 2), 0, I)[0])
+S["cp.magamp/0"] = lambda U, k, c, R: (lambda a: dict(α=a, U_L=sqrt(integrate.quad(lambda x: 2 * U * U * sin(x) ** 2, a, pi)[0] / pi), P=integrate.quad(lambda x: 2 * U * U * sin(x) ** 2, a, pi)[0] / pi / R))(optimize.brentq(lambda a: (1 - cos(a)) - 2 * k * (1 - c), 0, pi))
+S["cp.heater/0"] = lambda U, R_0, a, θ: (lambda T: dict(ΔT=T, R=R_0 * (1 + a * T), P=T / θ))(optimize.brentq(lambda T: U * U / (R_0 * (1 + a * T)) * θ - T, 0, U * U / R_0 * θ + 1, xtol=1e-10))
+S["sn.humistor/0"] = lambda φ, R_5, a, R_1, U: (lambda R: dict(R=R, U_1=U * R_1 / (R + R_1)))(R_5 * 10 ** (-a * (φ - 50) * log10(e)))
+S["sd.tunnel/0"] = lambda U, I_p, U_p, I_s: (lambda i: dict(I=i(U), g=(i(U + 1e-6) - i(U - 1e-6)) / 2e-6))(lambda u: I_p * u / U_p * exp(1 - u / U_p) + I_s * exp(u / 0.03878))
+S["sd.pin/0"] = lambda I, W, τ, μ, f: (lambda R: dict(Q=I * τ, R=R, A=-20 * log10(100 / (100 + R)), f_m=5 / (pi * τ)))(W * W / (2 * μ * τ * I))
+S["sd.apd/0"] = lambda U, U_B, n, P, S, k: (lambda M: dict(M=M, I=M * S * P, F=M * (1 - (1 - k) * ((M - 1) / M) ** 2)))(U_B**n / (U_B**n - U**n))
+S["sd.srd/0"] = lambda I_F, I_R, τ, t_r: dict(Q=I_F * τ, t_s=optimize.brentq(lambda t: (I_F + I_R) * τ * exp(-t / τ) - I_R * τ, 0, 100 * τ, xtol=1e-18), f_m=0.35 / t_r)
+S["sd.ujt/0"] = lambda U, η, R, C, U_v: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), U_v, p)[0]))(η * U + 0.6)
+S["sd.put/0"] = lambda U, R_1, R_2, R, C: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), 1, p)[0]))(U * R_1 / (R_1 + R_2) + 0.6)
+S["sd.sith/0"] = lambda U_G, μ, U_D, Q, I_G: dict(U_m=μ * U_G, k=μ * U_G / U_D, t_s=Q / I_G)
+S["sd.depletion/0"] = lambda U_G, U_t, K, U_D: dict(I_0=K / 2 * U_t**2, I=integrate.quad(lambda v: K * max(0, U_G - U_t - v), 0, U_D, points=[min(U_D, max(0, U_G - U_t))] if U_D else None)[0])
+S["sd.ldmos/0"] = lambda U, U_k, R_L, G, θ, T_c: (lambda I: (lambda po, dc, pi_: dict(P_o=po, P_0=dc, η=(po - pi_) / dc, T_j=T_c + θ * (dc + pi_ - po)))(I * (U - U_k) / 2, 2 * I / pi * U, I * (U - U_k) / 2 * 10 ** (-G / 10)))((U - U_k) / R_L)
+S["sd.mesfet/0"] = lambda N, a, U_b, U_G: (lambda ε: dict(U_P=sc.e * N * a * a / 2 / ε, U_t=U_b - sc.e * N * a * a / 2 / ε, w=sqrt(2 * ε * (U_b - U_G) / sc.e / N)))(12.9 * sc.epsilon_0)
+S["sd.hemt/0"] = lambda U, d, v, L, W: (lambda c: dict(n=c * U / sc.e, I=c * U * v * W, g=c * v * W, f_T=c * v * W / (2 * pi * c * W * L)))(8.9 * sc.epsilon_0 / d)
+S["sd.tft/0"] = lambda μ, k, C_i, U, C, n, f, I_L: (lambda R: dict(R=R, q=1 - exp(-1 / (n * f * R * C)), ΔU=I_L / f / C))(1 / (μ * C_i * k * U))
+S["sd.finfet/0"] = lambda H, W, p, n, j: dict(W_e=n * (H + W + H), I=j * n * (H + W + H), k=n * (H + W + H) / (n * p))
+S["sn.slot/0"] = lambda n, N, I_F, k, R: dict(f=n * N, I_C=k * I_F, U=k * I_F * R, γ=2 * pi / N)
+S["sd.irled/0"] = lambda λ, I, η: dict(E=sc.h * sc.c / λ, U=sc.h * sc.c / λ / sc.e, n=η * I / sc.e, P=η * I * sc.h * sc.c / λ / sc.e)
 
 
 def main(src, dst):

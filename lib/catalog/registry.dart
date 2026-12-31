@@ -42,6 +42,7 @@ import 'v31_mechanics.dart';
 import 'v31_mechanics2.dart';
 import 'v31_circuits.dart';
 import 'v31_circuits2.dart';
+import 'v31_parts1.dart';
 import 'v31_electro.dart';
 import 'v31_numeric.dart';
 import 'v31_quantum.dart';
@@ -100,6 +101,7 @@ class Registry {
     ...v31Electro,
     ...v31Circuits,
     ...v31Circuits2,
+    ...v31Parts1,
     ...v31Astro,
     ...v31Quantum,
     ...v31Waves,
