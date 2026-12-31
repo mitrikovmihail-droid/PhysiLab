@@ -1,3 +1,4 @@
+import 'packages.dart';
 import 'display.dart';
 import '../catalog/panels.dart';
 import '../catalog/entry.dart';
@@ -14,6 +15,8 @@ class Module {
     for (final e in Registry.all)
       for (final (i, d) in e.demos.indexed)
         if (d is LogicDemo) '${e.id}/$i': Module(Tx('${e.name.bg} · ${d.title.bg}', '${e.name.en} · ${d.title.en}'), d.build),
+    for (final p in packages) 'ic.${p.id}': Module(Tx('${p.id} · ${p.function} · учебен', '${p.id} · ${p.function} · teaching'), p.build),
+    'bus2': Module(const Tx('Тристабилна шина · два драйвера', 'Tri-state bus · two drivers'), sharedBus),
     for (final panel in Panel.values) 'display.${panel.name}': Module(panelNames[panel]!, panel.circuit),
     for (final kind in [GateKind.and, GateKind.or, GateKind.nand, GateKind.nor, GateKind.xor])
       '${kind.name}4': Module(Tx('${kind.name.toUpperCase()} × 4', '${kind.name.toUpperCase()} × 4'), () {

@@ -1,4 +1,5 @@
 import '../digital/display.dart';
+import '../digital/packages.dart';
 
 import 'dart:async';
 
@@ -126,6 +127,35 @@ class _LogicLabState extends State<LogicLab> {
       : circuit![n]
       ? '1'
       : '0';
+  Widget packageNote(Block b) {
+    final ic = packages.singleWhere((p) => b.type == 'ic.${p.id}');
+    final level = switch (ic.family) {
+      'HCT' => 'HCT · 0,8 / 2 V',
+      'HC' => 'HC · 0,3 / 0,7 VCC',
+      'CMOS' => 'CMOS · 0,3 / 0,7 VDD',
+      _ => '',
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (ic.pins > 0) Text('${ic.power} · 5 V · $level'),
+        Text(
+          t(
+            'Учебна логика 0/1. Изводите и примерните нива не са потвърдени по паспорт. Без аналогови прагове или реални времена.',
+            'Teaching logic 0/1. Pins and example levels are unverified. No analogue thresholds or physical delays.',
+          ),
+        ),
+        if (ic.id == 'CD4013' || ic.id == '74HC74')
+          Text(
+            t(
+              'S и R заедно са забранени. След тях приложете еднозначно нулиране.',
+              'Simultaneous set and reset are forbidden. Apply a valid reset afterwards.',
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget display(Block b) {
     final panel = Panel.values.byName(b.type.split('.').last);
     final state = circuit!.gates.singleWhere((g) => g.id == b.out('screen')).state;
@@ -285,6 +315,14 @@ class _LogicLabState extends State<LogicLab> {
                                   TextButton(onPressed: () => wire(b, pin), child: Text('$pin ← ${b.links[pin] ?? '…'}')),
                               ],
                             ),
+                            if (b.type.startsWith('ic.')) packageNote(b),
+                            if (b.type == 'bus2')
+                              Text(
+                                t(
+                                  'Четете DATA само при VALID=1. Z означава свободна шина, X означава конфликт.',
+                                  'Use DATA only when VALID=1. Z indicates a floating bus and X a conflict.',
+                                ),
+                              ),
                             if (ready && b.type.startsWith('display.')) display(b),
                             for (final n in b.outputs) probe(n),
                           ],

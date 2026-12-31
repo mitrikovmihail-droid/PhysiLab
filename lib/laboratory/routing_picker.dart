@@ -38,12 +38,13 @@ class RoutingPicker extends StatelessWidget {
       final outs = board.blocks.expand((b) => b.outputs).toList();
       lab.setRouting(part.id, Routing(board, [for (var i = 0; i < 4; i++) i < outs.length ? outs[i] : '0']));
     } on Object {
-      if (context.mounted)
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(const Tx('Проверете записа, свободните входове и обратните връзки.', 'Check saved data, floating inputs and feedback.').s),
           ),
         );
+      }
     }
   }
 
