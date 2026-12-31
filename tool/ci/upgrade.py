@@ -115,22 +115,22 @@ def main(old, new):
     back()
     tap("Search a law, component, formula…")
     adb("shell", "input", "text", "series")
-    find("Series connection")
-    tap("Add to favourites")
-    find("Remove from favourites")
     tap("Series connection")
+    tap("Favourites")
     tap("Open a copy in the laboratory")
     tap("Menu")
     tap("Save")
     find("Save the circuit")
     tap("Save")
-    find("The circuit is saved on this device.")
+    end = time.time() + 30 * SLOW
+    while "flutter.circuits" not in prefs() and time.time() < end:
+        time.sleep(1)
     shot("1_old")
     stop()
     saved = prefs()
     settings, favorites, circuits = (json.loads(saved["flutter." + k]) for k in ("settings", "favorites", "circuits"))
     assert settings["lang"] == "en" and settings["dark"] is False, settings
-    assert len(favorites) == 1 and len(circuits) == 1 and circuits[0]["data"]["parts"], saved
+    assert favorites == ["dc.series"] and len(circuits) == 1 and len(circuits[0]["data"]["sch"]["parts"]) == 4, saved
     print(f"Записано: {len(saved)} ключа, любим {favorites[0]}, схема „{circuits[0]['name']}“")
 
     print("Обновяване:", adb("install", "-r", new).strip().splitlines()[-1])
@@ -154,7 +154,7 @@ def main(old, new):
     tap("Virtual laboratory")
     tap("Menu")
     tap("Open")
-    tap(re.escape(circuits[0]["name"]))
+    tap(r"\d\d\.\d\d\.\d{4}, \d\d:\d\d")  # ред от списъка: име и дата на записа
     find(re.escape(circuits[0]["name"]))
     shot("4_new_circuit")
     stop()
