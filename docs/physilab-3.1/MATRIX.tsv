@@ -592,35 +592,35 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 591	U	Закони	Преобразуване на E и B	IMPLEMENTED_VERIFIED	em.fieldtransform	lib/catalog/v31_mechanics2.dart	yes	no	no		
 592	OK	Закони	Калибровъчна инвариантност	IMPLEMENTED_VERIFIED	em.gauge	lib/catalog/v31_mechanics2.dart	yes	no	no		
 593	U	Закони	Магнитен монопол	IMPLEMENTED_VERIFIED	em.monopole	lib/catalog/v31_mechanics2.dart	yes	no	no	Хипотеза	
-594	U	Закони	Статистически ансамбли	NOT_STARTED			todo	todo	todo		
-595	U	Закони	Двунивова система	NOT_STARTED			todo	todo	todo		
-596	U	Закони	Двуатомен газ	NOT_STARTED			todo	todo	todo		
-597	U	Закони	Модел на Дебай при всички температури	NOT_STARTED			todo	todo	todo		
-598	U	Закони	Химичен потенциал	NOT_STARTED			todo	todo	todo		
-599	U	Закони	Бозе–Айнщайнова кондензация	NOT_STARTED			todo	todo	todo		
-600	U	Закони	Парамагнетизъм на Паули и диамагнетизъм на Ландау	NOT_STARTED			todo	todo	todo		
-601	U	Закони	Уравнение на Клаузиус– Клапейрон	NOT_STARTED			todo	todo	todo		
-602	U	Закони	Критична точка и правило на Максуел	NOT_STARTED			todo	todo	todo		
-603	U	Закони	Модел на Изинг	NOT_STARTED			todo	todo	todo		
-604	U	Закони	Теория на Ландау за фазовите преходи	NOT_STARTED			todo	todo	todo		
-605	U	Закони	Уравнение на Болцман и H-теорема	NOT_STARTED			todo	todo	todo		
-606	U	Закони	Уравнение на Ланжевен	NOT_STARTED			todo	todo	todo		
-607	U	Закони	Уравнение на Фокер– Планк	NOT_STARTED			todo	todo	todo		
-608	U	Закони	Флуктуационно- дисипационна теорема	NOT_STARTED			todo	todo	todo		
-609	U	Закони	Потенциално течение	NOT_STARTED			todo	todo	todo		
-610	U	Закони	Циркулация и вихри	NOT_STARTED			todo	todo	todo		
-611	U	Закони	Ефект на Магнус	NOT_STARTED			todo	todo	todo		
-612	OK	Закони	Течение на Кует	NOT_STARTED			todo	todo	todo		
-613	U	Закони	Граничен слой	NOT_STARTED			todo	todo	todo		
-614	U	Закони	Течение на Хеле–Шоу	NOT_STARTED			todo	todo	todo		
-615	U	Закони	Гравитационни и капилярни вълни	NOT_STARTED			todo	todo	todo		
-616	U	Закони	Вълни на Росби	NOT_STARTED			todo	todo	todo		
-617	U	Закони	Уравнение на Бюргерс	NOT_STARTED			todo	todo	todo		
-618	U	Закони	Ударна вълна	NOT_STARTED			todo	todo	todo		
-619	U	Закони	Неустойчивост на Келвин– Хелмхолц	NOT_STARTED			todo	todo	todo		
-620	U	Закони	Неустойчивост на Релей– Тейлър	NOT_STARTED			todo	todo	todo		
-621	U	Закони	Конвекция на Релей–Бенар	NOT_STARTED			todo	todo	todo		
-622	U	Закони	Турбулентност на Колмогоров	NOT_STARTED			todo	todo	todo		
+594	U	Закони	Статистически ансамбли	IMPLEMENTED_VERIFIED	st.ensembles	lib/catalog/v31_statphys.dart	yes	no	no		
+595	U	Закони	Двунивова система	IMPLEMENTED_VERIFIED	st.partition	lib/catalog/v31_statphys.dart	yes	no	no		
+596	U	Закони	Двуатомен газ	IMPLEMENTED_VERIFIED	st.gasheat	lib/catalog/v31_statphys.dart	yes	no	no	Без ядрен спин (орто/пара)	
+597	U	Закони	Модел на Дебай при всички температури	IMPLEMENTED_VERIFIED	st.debye	lib/catalog/v31_statphys.dart	yes	no	no		
+598	U	Закони	Химичен потенциал	IMPLEMENTED_VERIFIED	st.chempot	lib/catalog/v31_statphys.dart	yes	no	no		
+599	U	Закони	Бозе–Айнщайнова кондензация	IMPLEMENTED_VERIFIED	st.bec	lib/catalog/v31_statphys.dart	yes	no	no	Идеален еднороден газ	
+600	U	Закони	Парамагнетизъм на Паули и диамагнетизъм на Ландау	IMPLEMENTED_VERIFIED	st.paulilandau	lib/catalog/v31_statphys.dart	yes	no	no		
+601	U	Закони	Уравнение на Клаузиус– Клапейрон	IMPLEMENTED_VERIFIED	th.clapeyron	lib/catalog/v31_statphys.dart	yes	no	no		
+602	U	Закони	Критична точка и правило на Максуел	IMPLEMENTED_VERIFIED	th.vdwmaxwell	lib/catalog/v31_statphys.dart	yes	no	no		
+603	U	Закони	Модел на Изинг	IMPLEMENTED_VERIFIED	st.ising	lib/catalog/v31_statphys.dart	yes	no	no	Анимация върху 40×40; точното решение е за безкрайна решетка	
+604	U	Закони	Теория на Ландау за фазовите преходи	IMPLEMENTED_VERIFIED	st.landau	lib/catalog/v31_statphys.dart	yes	no	no		
+605	U	Закони	Уравнение на Болцман и H-теорема	IMPLEMENTED_VERIFIED	st.boltzmanneq	lib/catalog/v31_statphys.dart	yes	no	no	Приближение на времето за релаксация	
+606	U	Закони	Уравнение на Ланжевен	IMPLEMENTED_VERIFIED	st.langevin	lib/catalog/v31_statphys.dart	yes	no	no		
+607	U	Закони	Уравнение на Фокер– Планк	IMPLEMENTED_VERIFIED	st.fokkerplanck	lib/catalog/v31_statphys.dart	yes	no	no		
+608	U	Закони	Флуктуационно- дисипационна теорема	IMPLEMENTED_VERIFIED	st.johnson	lib/catalog/v31_statphys.dart	yes	no	no		
+609	U	Закони	Потенциално течение	IMPLEMENTED_VERIFIED	fl.potential	lib/catalog/v31_statphys.dart	yes	no	no		
+610	U	Закони	Циркулация и вихри	IMPLEMENTED_VERIFIED	fl.kelvincirc	lib/catalog/v31_statphys.dart	yes	no	no		
+611	U	Закони	Ефект на Магнус	IMPLEMENTED_VERIFIED	fl.magnus	lib/catalog/v31_statphys.dart	yes	no	no	Двумерен идеален модел	
+612	OK	Закони	Течение на Кует	IMPLEMENTED_VERIFIED	fl.couette	lib/catalog/v31_statphys.dart	yes	no	no		
+613	U	Закони	Граничен слой	IMPLEMENTED_VERIFIED	fl.blasius	lib/catalog/v31_statphys.dart	yes	no	no		
+614	U	Закони	Течение на Хеле–Шоу	IMPLEMENTED_VERIFIED	fl.heleshaw	lib/catalog/v31_statphys.dart	yes	no	no		
+615	U	Закони	Гравитационни и капилярни вълни	IMPLEMENTED_VERIFIED	fl.surfacewaves	lib/catalog/v31_statphys.dart	yes	no	no		
+616	U	Закони	Вълни на Росби	IMPLEMENTED_VERIFIED	fl.rossby	lib/catalog/v31_statphys.dart	yes	no	no		
+617	U	Закони	Уравнение на Бюргерс	IMPLEMENTED_VERIFIED	fl.burgers	lib/catalog/v31_statphys.dart	yes	no	no		
+618	U	Закони	Ударна вълна	IMPLEMENTED_VERIFIED	fl.shock	lib/catalog/v31_statphys.dart	yes	no	no		
+619	U	Закони	Неустойчивост на Келвин– Хелмхолц	IMPLEMENTED_VERIFIED	fl.kelvinhelmholtz	lib/catalog/v31_statphys.dart	yes	no	no	Линеен стадий; навиването е качествено	
+620	U	Закони	Неустойчивост на Релей– Тейлър	IMPLEMENTED_VERIFIED	fl.rayleightaylor	lib/catalog/v31_statphys.dart	yes	no	no	Линеен стадий; формата е качествена	
+621	U	Закони	Конвекция на Релей–Бенар	IMPLEMENTED_VERIFIED	fl.benard	lib/catalog/v31_statphys.dart	yes	no	no		
+622	U	Закони	Турбулентност на Колмогоров	IMPLEMENTED_VERIFIED	fl.kolmogorov	lib/catalog/v31_statphys.dart	yes	no	no		
 623	U	Закони	Вариационен метод	NOT_STARTED			todo	todo	todo		
 624	U	Закони	Приближение WKB	NOT_STARTED			todo	todo	todo		
 625	U	Закони	Атом на хелия	NOT_STARTED			todo	todo	todo		

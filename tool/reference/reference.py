@@ -1051,6 +1051,162 @@ S["em.fieldtransform/0"] = _boost
 S["em.gauge/0"] = lambda B, λ, x, y: dict(B_n=B, A_x=-B * y / 2 + λ * B * y, A_y=B * x / 2 + λ * B * x)
 S["em.monopole/0"] = lambda n, k, r: dict(Φ=2 * n / k * sc.value("mag. flux quantum"), η=2 * n / k)
 
+# ───────────── PhysiLab 3.1 · статистическа физика и флуиди ─────────────
+R8 = sc.R
+S["st.ensembles/0"] = lambda T, N: dict(E=N * kB * T * stats.gamma(1.5).mean(), σ=sqrt(N * stats.gamma(1.5).var()) * kB * T)
+def _two(Δ, T, g_0, g_1):
+    F = lambda b: log(g_0 + g_1 * exp(-b * Δ))
+    b, h_ = 1 / (kB * T), 1e-3 / (kB * T)
+    return dict(Z=g_0 + g_1 * exp(-b * Δ), U=-(F(b + h_) - F(b - h_)) / (2 * h_), C=kB * b * b * (F(b + h_) - 2 * F(b) + F(b - h_)) / h_**2) if .05 < b * Δ < 12 else dict(Z=g_0 + g_1 * exp(-b * Δ))
+
+
+S["st.partition/0"] = _two
+def _gas2(T, θ_r, θ_v):
+    lz = lambda t: log(sum((2 * j + 1) * exp(-j * (j + 1) * θ_r / t) for j in range(int(8 * sqrt(t / θ_r)) + 12)))
+    U = lambda t: t * t * (lz(t * 1.0005) - lz(t * .9995)) / (.001 * t)
+    Cr = R8 * (U(T * 1.003) - U(T * .997)) / (.006 * T)
+    x = θ_v / T
+    return dict(C_t=1.5 * R8, C_v=R8 * x * x * exp(-x) / expm1(-x) ** 2, **(dict(C_r=Cr) if Cr > .05 else {}))
+
+
+S["st.gasheat/0"] = _gas2
+S["st.debye/0"] = lambda T, Θ: (lambda u: dict(C=3 * R8 * (4 * 3 / u**3 * integrate.quad(lambda x: x**3 / expm1(x) if x else 0, 0, u, epsabs=1e-13, limit=300)[0] - 3 * u / expm1(u) if u < 600 else 4 * pi**4 / 5 / u**3), C_3=12 * pi**4 / 5 * R8 / u**3))(Θ / T)
+def _chem(n_1, n_2, T, A):
+    m = A / NA
+    q = (2 * pi * m * kB * T) ** 1.5 / h**3
+    return dict(μ_1=-kB * T * log(q / n_1), Δμ=kB * T * log(n_1 / n_2), λ=q ** (-1 / 3))
+
+
+S["st.chempot/0"] = _chem
+def _bec(A, n, T):
+    from scipy.special import zeta
+    m = A / NA
+    Tc = h * h / (2 * pi * m * kB) * (n / zeta(1.5)) ** (2 / 3)
+    return dict(T_c=Tc, f=max(0, 1 - (T / Tc) ** 1.5))
+
+
+S["st.bec/0"] = _bec
+def _pl(n, B):
+    EF = hb**2 / (2 * me) * (3 * pi**2 * n) ** (2 / 3)
+    gEF = 1.5 * n / EF
+    mb = sc.value("Bohr magneton")
+    return dict(χ_P=m0 * mb**2 * gEF, χ_L=-m0 * mb**2 * gEF / 3, χ=m0 * mb**2 * n / EF, E_F=EF)
+
+
+S["st.paulilandau/0"] = _pl
+def _clap(L, T_1, p_1, T):
+    y = integrate.solve_ivp(lambda t, y: [L / (R8 * t * t)], (T_1, T), [log(p_1)], rtol=1e-11, atol=1e-12).y[0, -1]
+    return dict(p=exp(y), k=L * exp(y) / (R8 * T * T))
+
+
+S["th.clapeyron/0"] = _clap
+def _mx(t):
+    p = lambda v: 8 * t / (3 * v - 1) - 3 / v**2
+    dp = lambda v: -24 * t / (3 * v - 1) ** 2 + 6 / v**3
+    a, b = optimize.brentq(dp, .335, 1), optimize.brentq(dp, 1, 50)
+    def F(P):
+        l, g_ = optimize.brentq(lambda v: p(v) - P, .3334, a), optimize.brentq(lambda v: p(v) - P, b, 1e4)
+        return integrate.quad(p, l, g_, limit=400)[0] - P * (g_ - l), l, g_
+    P = optimize.brentq(lambda q: F(q)[0], max(1e-3, p(a) + 1e-9), p(b) - 1e-9, xtol=1e-13)
+    return dict(p_s=P, v_l=F(P)[1], v_g=F(P)[2])
+
+
+S["th.vdwmaxwell/0"] = _mx
+S["st.ising/0"] = lambda τ: dict(τ_c=optimize.brentq(lambda t: np.sinh(2 / t) - 1, 1, 5), m=max(0, 1 - np.sinh(2 / τ) ** -4) ** .125, m_1=(exp(1 / τ) - exp(-1 / τ)) / (exp(1 / τ) + exp(-1 / τ)))
+def _lan(t, α, b):
+    r = optimize.minimize_scalar(lambda q: α * t * q + b * q * q, bounds=(0, 60), method="bounded", options=dict(xatol=1e-11))
+    return dict(η=sqrt(r.x), F_m=r.fun) if t < -.02 else {}
+
+
+S["st.landau/0"] = _lan
+S["st.boltzmanneq/0"] = lambda τ, t, A, T: dict(k=exp(-t / τ), D=kB * T / (A / NA) * τ, l=sqrt(3 * R8 * T / A) * τ)
+def _lang(r, ρ, η, T, t):
+    m, γ = 4 / 3 * pi * r**3 * ρ, 6 * pi * η * r
+    w = min(t, 60 * m / γ)
+    v = 2 * kB * T / m * (integrate.quad(lambda s: (t - s) * exp(-s * γ / m), 0, w, limit=300)[0])
+    return dict(D=kB * T / γ, τ=m / γ, x=sqrt(v))
+
+
+S["st.langevin/0"] = _lang
+S["st.fokkerplanck/0"] = lambda x_0, k, D, t: (lambda y: dict(a=y[0], σ=sqrt(max(0, y[1]))))(integrate.solve_ivp(lambda _, y: [-k * y[0], (2 * D - 2 * k * y[1])], (0, t), [x_0, 0], rtol=1e-11, atol=1e-24, method="DOP853").y[:, -1]) if t > 0 else {}
+S["st.johnson/0"] = lambda R, T, B: dict(V_n=sqrt(integrate.quad(lambda x: 4 * kB * T * R * B, 0, 1)[0]), P=kB * T * B, I_n=sqrt(4 * kB * T * B / R))
+def _cyl(U, a, θ, ρ):
+    z = a * np.exp(1j * θ)
+    w = U * (1 - a * a / z**2)
+    return dict(v=abs(w), Δp=ρ / 2 * (U * U - abs(w) ** 2), C_p=1 - abs(w) ** 2 / U**2)
+
+
+S["fl.potential/0"] = _cyl
+S["fl.kelvincirc/0"] = lambda r_1, v_1, r_2: dict(v_2=v_1 * r_1 / r_2, Γ=integrate.quad(lambda _: v_1 * r_1, 0, 2 * pi)[0])
+def _mag(ρ, U, a, ω):
+    v = lambda t: -2 * U * sin(t) - ω * a
+    return dict(f=quad(lambda t: ρ / 2 * v(t) ** 2 * sin(t) * a, 0, 2 * pi)) if abs(ω) > 1 else {}
+
+
+S["fl.magnus/0"] = _mag
+S["fl.couette/0"] = lambda U, h, η, A, ρ: dict(F=η * U * A / h, P=η * U * U * A / h)
+_bl = optimize.brentq(lambda s: integrate.solve_ivp(lambda _, y: [y[1], y[2], -y[0] * y[2] / 2], (0, 10), [0, 0, s], rtol=1e-10, atol=1e-12).y[1, -1] - 1, .2, .5)
+S["fl.blasius/0"] = lambda U, x, ν, ρ: (lambda q: dict(R_x=U * x / ν, δ=5 * sqrt(ν * x / U), **(dict(c_f=round(2 * q, 3) / sqrt(U * x / ν)))))(_bl)
+S["fl.heleshaw/0"] = lambda b, η, G, γ: (lambda v: dict(v=v, λ=2 * pi / optimize.minimize_scalar(lambda q: -(v * q - b * b * γ * q**3 / (12 * η)), bounds=(0, sqrt(12 * η * v / γ) / b), method="bounded", options=dict(xatol=1e-9 / b)).x))(quad(lambda z: G / (2 * η) * z * (b - z), 0, b) / b)
+S["fl.surfacewaves/0"] = lambda λ, h, σ, ρ, **k: (lambda q: dict(ω=sqrt(k["g"] * q * tanh(q * h) * (1 + σ * q * q / (ρ * k["g"]))), v=sqrt((k["g"] / q + σ * q / ρ) * tanh(q * h))))(2 * pi / λ)
+def _ros(φ, λ_x, λ_y, L):
+    f = lambda y: 2 * 7.2921e-5 * sin(φ + y / 6.371e6)
+    b = (f(1e3) - f(-1e3)) / 2e3
+    kx, ky = 2 * pi / λ_x, 2 * pi / λ_y
+    return dict(β=b, c_x=-b / (kx * kx + ky * ky + 1 / L**2))
+
+
+S["fl.rossby/0"] = _ros
+def _bur(u_1, u_2, ν, λ):
+    v, du = (u_1 + u_2) / 2, u_1 - u_2
+    U = lambda z: v - du / 2 * tanh(du * z / (4 * ν))
+    e = 1e-3 * ν / du
+    return dict(s=v, d=du / abs((U(e) - U(-e)) / (2 * e)) / 2, t_s=1 / (du / 2 * 2 * pi / λ))
+
+
+S["fl.burgers/0"] = _bur
+def _sh(M_1, γ, p_1, T_1):
+    if M_1 < 1.02: return {}
+    r1 = p_1 / (R8 / .029 * T_1); v1 = M_1 * sqrt(γ * p_1 / r1)
+    def eq(k):
+        v2 = v1 / k; p2 = p_1 + r1 * v1 * (v1 - v2)
+        return γ / (γ - 1) * p2 / (r1 * k) + v2 * v2 / 2 - γ / (γ - 1) * p_1 / r1 - v1 * v1 / 2
+    lim = (γ + 1) / (γ - 1)
+    lo = 1 + 1e-4 * (M_1 - 1)
+    k = optimize.brentq(eq, lo, lim * 1.5, xtol=1e-13)
+    v2 = v1 / k; p2 = p_1 + r1 * v1 * (v1 - v2)
+    return dict(p_2=p2, k=k, T_2=T_1 * p2 / p_1 / k, M_2=v2 / sqrt(γ * p2 / (r1 * k)))
+
+
+S["fl.shock/0"] = _sh
+def _kh(U, λ, ρ_1, ρ_2, σ):
+    k = 2 * pi / λ  # ρ₁(ω)² + ρ₂(ω−kU)² = gk(ρ₁−ρ₂)+σk³
+    w = np.roots([ρ_1 + ρ_2, -2 * ρ_2 * k * U, ρ_2 * k * k * U * U - (9.81 * k * (ρ_1 - ρ_2) + σ * k**3)])
+    return dict(Γ=max(w.imag)) if max(w.imag) > 1e-3 * max(abs(w)) else {}
+
+
+S["fl.kelvinhelmholtz/0"] = _kh
+def _rt(ρ_1, ρ_2, λ, σ, **g_):
+    k = 2 * pi / λ
+    w = np.roots([ρ_1 + ρ_2, 0, -(-g_["g"] * k * (ρ_1 - ρ_2) + σ * k**3)])
+    return dict(Γ=max(w.imag)) if max(w.imag) > 1e-6 else {}
+
+
+S["fl.rayleightaylor/0"] = _rt
+def _rac():
+    # Твърди стени, a = 3.117: (D²−a²)³W = −a²Ra W, W = W′ = (D²−a²)²W = 0
+    a = 3.117
+    def det(Ra):
+        q = (Ra / a**4) ** (1 / 3)
+        rs = [np.sqrt(complex(a * a * (1 + q * np.exp(1j * f)))) for f in (pi, pi / 3, -pi / 3)]
+        return np.linalg.det(np.array([[np.cosh(r / 2) for r in rs], [r * np.sinh(r / 2) for r in rs], [(r * r - a * a) ** 2 * np.cosh(r / 2) for r in rs]])).imag
+    return optimize.brentq(det, 1500, 1900)
+
+
+_RAC = _rac()
+S["fl.benard/0"] = lambda ΔT, d, β, ν, α, **g_: dict(R_a=g_["g"] * β * ΔT * d**3 / (ν * α), ΔT_c=round(_RAC) * ν * α / (sc.g * β * d**3), λ=round(2 * pi / 3.117, 3) * d)
+S["fl.kolmogorov/0"] = lambda u, L, ν: dict(ε=u**3 / L, η=L * (u * L / ν) ** -.75, τ=L / u * (u * L / ν) ** -.5, n=(u * L / ν) ** .75)
+
 
 def main(src, dst):
     pts = json.load(open(src))

@@ -27,23 +27,23 @@
 | `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
 | `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
 | `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 97 записа |
-| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 106 записа |
+| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 110 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 59 записа |
-| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 27 записа |
+| `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 28 записа |
 | `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 4 записа |
 | `ch` | OpenStax, Chemistry 2e (Flowers et al., 2019) | 2 записа |
 | `codata` | NIST, CODATA Recommended Values of the Fundamental Physical Constants: 2022 | 6 записа |
 | `si` | BIPM, The International System of Units (SI Brochure), 9th ed., 2019 | 1 записа |
 | `nistasd` | NIST Atomic Spectra Database | 3 записа |
 | `ame` | AME2020 Atomic Mass Evaluation (Wang et al., Chin. Phys. C 45, 030003, 2021) | 5 записа |
-| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 16 записа |
+| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 29 записа |
 | `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 19 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 17 записа |
-| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 14 записа |
+| `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 21 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 25 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 26 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 42 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 84 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 85 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 1 записа |
 | `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 2 записа |
 | `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 1 записа |
@@ -63,14 +63,14 @@
 | `itu525` | ITU-R Recommendation P.525, Calculation of free-space attenuation | 2 записа |
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
-| `white` | F. M. White, Fluid Mechanics | 14 записа |
+| `white` | F. M. White, Fluid Mechanics | 27 записа |
 | `hecht` | E. Hecht, Optics, 5th ed. | 19 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 24 записа |
 | `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 10 записа |
 | `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 4 записа |
-| `chen` | F. F. Chen, Introduction to Plasma Physics and Controlled Fusion | 5 записа |
+| `chen` | F. F. Chen, Introduction to Plasma Physics and Controlled Fusion | 6 записа |
 | `tinkham` | M. Tinkham, Introduction to Superconductivity | 2 записа |
-| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 7 записа |
+| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 10 записа |
 | `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 8 записа |
 | `pdg` | Particle Data Group, Review of Particle Physics | 13 записа |
 | `usstd` | U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF) | 2 записа |
