@@ -1,0 +1,679 @@
+id	review	group	title	status	model	path	calc	lab	experiment	limits	next
+001	OK	Закони	Център на масите	NOT_STARTED			todo	todo	todo		
+002	OK	Закони	Редуцирана маса на две тела	NOT_STARTED			todo	todo	todo		
+003	OK	Закони	Теорема на Щайнер	NOT_STARTED			todo	todo	todo		
+004	U	Закони	Физично махало	NOT_STARTED			todo	todo	todo		
+005	U	Закони	Торзионно трептене	NOT_STARTED			todo	todo	todo		
+006	U	Закони	Балистично махало	NOT_STARTED			todo	todo	todo		
+007	U	Закони	Машина на Атууд	NOT_STARTED			todo	todo	todo		
+008	U	Закони	Триене при търкаляне	NOT_STARTED			todo	todo	todo		
+009	U	Закони	Принцип на Даламбер	NOT_STARTED			todo	todo	todo		
+010	U	Закони	Лагранжева механика	NOT_STARTED			todo	todo	todo		
+011	U	Закони	Хамилтонова механика	NOT_STARTED			todo	todo	todo		
+012	U	Закони	Теорема на Ньотер	NOT_STARTED			todo	todo	todo		
+013	OK	Закони	Галилееви трансформации	NOT_STARTED			todo	todo	todo		
+014	U	Закони	Центробежна сила във въртяща се система	NOT_STARTED			todo	todo	todo		
+015	OK	Закони	Ойлерови уравнения за твърдо тяло	NOT_STARTED			todo	todo	todo		
+016	U	Закони	Точки на Лагранж	NOT_STARTED			todo	todo	todo		
+017	U	Закони	Умора на материала (закон на Баскин)	NOT_STARTED			todo	todo	todo		
+018	U	Закони	Пластично уякчаване (закон на Холомон)	NOT_STARTED			todo	todo	todo		
+019	U	Закони	Уравнение на Лаплас за потенциала	NOT_STARTED			todo	todo	todo		
+020	OK	Закони	Електричен дипол	NOT_STARTED			todo	todo	todo		
+021	OK	Закони	Поляризация и електрично изместване	NOT_STARTED			todo	todo	todo		
+022	OK	Закони	Магнитен момент на токова рамка	NOT_STARTED			todo	todo	todo		
+023	OK	Закони	Векторен магнитен потенциал	NOT_STARTED			todo	todo	todo		
+024	U	Закони	Магнитна верига (закон на Хопкинсон)	NOT_STARTED			todo	todo	todo		
+025	U	Закони	Диа-, пара- и феромагнетизъм	NOT_STARTED			todo	todo	todo		
+026	U	Закони	Закон на Кюри	NOT_STARTED			todo	todo	todo		
+027	U	Закони	Закон на Кюри–Вайс	NOT_STARTED			todo	todo	todo		
+028	OK	Закони	Закони на Фарадей за електролизата	NOT_STARTED			todo	todo	todo		
+029	U	Закони	Формула на Лармор	NOT_STARTED			todo	todo	todo		
+030	U	Закони	Уравнение на Ван дер Ваалс	NOT_STARTED			todo	todo	todo		
+031	U	Закони	Закон на Далтон	NOT_STARTED			todo	todo	todo		
+032	U	Закони	Закон на Греъм	NOT_STARTED			todo	todo	todo		
+033	U	Закони	Закон на Хенри	NOT_STARTED			todo	todo	todo		
+034	U	Закони	Закон на Раул	NOT_STARTED			todo	todo	todo		
+035	U	Закони	Ефект на Джаул–Томсън	NOT_STARTED			todo	todo	todo		
+036	OK	Закони	Разпределение на Максуел–Болцман	NOT_STARTED			todo	todo	todo		
+037	U	Закони	Среден свободен пробег	NOT_STARTED			todo	todo	todo		
+038	U	Закони	Равномерно разпределение на енергията	NOT_STARTED			todo	todo	todo		
+039	OK	Закони	Енталпия	NOT_STARTED			todo	todo	todo		
+040	OK	Закони	Свободна енергия на Гибс и Хелмхолц	NOT_STARTED			todo	todo	todo		
+041	U	Закони	Съотношения на Максуел	NOT_STARTED			todo	todo	todo		
+042	U	Закони	Уравнение на Гибс– Хелмхолц	NOT_STARTED			todo	todo	todo		
+043	U	Закони	Уравнение на Майер	NOT_STARTED			todo	todo	todo		
+044	U	Закони	Топлинно разширение	NOT_STARTED			todo	todo	todo		
+045	U	Закони	Свободно разширяване на газ	NOT_STARTED			todo	todo	todo		
+046	U	Закони	Статистическа сума	NOT_STARTED			todo	todo	todo		
+047	OK	Закони	Закон на Хес	NOT_STARTED			todo	todo	todo		
+048	U	Закони	Правило на Коп	NOT_STARTED			todo	todo	todo		
+049	P	Закони	Ефект на Лайденфрост	NOT_STARTED			todo	todo	todo		
+050	U	Закони	Топлопроводност на многослойна стена	NOT_STARTED			todo	todo	todo		
+051	U	Закони	Закон на Дарси	NOT_STARTED			todo	todo	todo		
+052	U	Закони	Парадокс на Даламбер	NOT_STARTED			todo	todo	todo		
+053	U	Закони	Ойлерови уравнения за идеален флуид	NOT_STARTED			todo	todo	todo		
+054	C	Закони	Уравнение на Юнг– Лаплас	NOT_STARTED			todo	todo	todo		
+055	C	Закони	Закон на Факсен	NOT_STARTED			todo	todo	todo		
+056	U	Закони	Закон на Грийн	NOT_STARTED			todo	todo	todo		
+057	U	Закони	Импулсен поток	NOT_STARTED			todo	todo	todo		
+058	OK	Закони	Фазова и групова скорост	NOT_STARTED			todo	todo	todo		
+059	U	Закони	Акустичен импеданс	NOT_STARTED			todo	todo	todo		
+060	U	Закони	Резонатор на Хелмхолц	NOT_STARTED			todo	todo	todo		
+061	U	Закони	Конус на Мах	NOT_STARTED			todo	todo	todo		
+062	U	Закони	Солитон (уравнение на Кортевег–де Фрис)	NOT_STARTED			todo	todo	todo		
+063	U	Закони	Мощност, пренасяна от вълна по струна	NOT_STARTED			todo	todo	todo		
+064	U	Закони	Реверберация (формула на Сабин)	NOT_STARTED			todo	todo	todo		
+065	C	Закони	Интерференция в тънък слой	NOT_STARTED			todo	todo	todo		
+066	U	Закони	Формула на оптика за леща и оптична сила	NOT_STARTED			todo	todo	todo		
+067	U	Закони	Дифракция на Френел	NOT_STARTED			todo	todo	todo		
+068	U	Закони	Дифракция от кръгъл отвор	NOT_STARTED			todo	todo	todo		
+069	C	Закони	Радиометрични величини	NOT_STARTED			todo	todo	todo		
+070	U	Закони	Закон на Ламберт за косинуса	NOT_STARTED			todo	todo	todo		
+071	U	Закони	Налягане на светлината	NOT_STARTED			todo	todo	todo		
+072	U	Закони	Лъчение на Черенков	NOT_STARTED			todo	todo	todo		
+073	U	Закони	Раманово разсейване	NOT_STARTED			todo	todo	todo		
+074	U	Закони	Интерферометър на Майкелсън	NOT_STARTED			todo	todo	todo		
+075	U	Закони	Интерферометър на Фабри–Перо	NOT_STARTED			todo	todo	todo		
+076	U	Закони	Френелова леща	NOT_STARTED			todo	todo	todo		
+077	OK	Закони	Квантов хармоничен осцилатор	NOT_STARTED			todo	todo	todo		
+078	U	Закони	Ефект на Зееман	NOT_STARTED			todo	todo	todo		
+079	U	Закони	Уравнение на Дирак	NOT_STARTED			todo	todo	todo		
+080	U	Закони	Теорема на Бел	NOT_STARTED			todo	todo	todo		
+081	U	Закони	Златно правило на Ферми	NOT_STARTED			todo	todo	todo		
+082	U	Закони	Теорема на Еренфест	NOT_STARTED			todo	todo	todo		
+083	U	Закони	Плътност на състоянията	NOT_STARTED			todo	todo	todo		
+084	U	Закони	Плътност на вероятностния поток	NOT_STARTED			todo	todo	todo		
+085	OK	Закони	Момент на импулса: квантови числа	NOT_STARTED			todo	todo	todo		
+086	P	Закони	Опит на Франк–Херц	NOT_STARTED			todo	todo	todo		
+087	U	Закони	Ефект на Оже	NOT_STARTED			todo	todo	todo		
+088	U	Закони	Опит на Дейвисън– Джермър	NOT_STARTED			todo	todo	todo		
+089	U	Закони	Ламбово отместване	NOT_STARTED			todo	todo	todo		
+090	U	Закони	Преход на Джоузефсън	NOT_STARTED			todo	todo	todo		
+091	U	Закони	Атомен часовник	NOT_STARTED			todo	todo	todo		
+092	U	Закони	Дозиметрия	NOT_STARTED			todo	todo	todo		
+093	U	Закони	Формула на Брайт– Вигнер	NOT_STARTED			todo	todo	todo		
+094	U	Закони	Разсейване на Мот	NOT_STARTED			todo	todo	todo		
+095	U	Закони	Борново приближение	NOT_STARTED			todo	todo	todo		
+096	U	Закони	Фундаментални взаимодействия	NOT_STARTED			todo	todo	todo		
+097	U	Закони	Диаграми на Файнман	NOT_STARTED			todo	todo	todo		
+098	U	Закони	Неутринни осцилации в материя	NOT_STARTED			todo	todo	todo		
+099	U	Закони	Гравитомагнитно поле на въртящо се тяло	NOT_STARTED			todo	todo	todo		
+100	U	Закони	Звездни величини	NOT_STARTED			todo	todo	todo		
+101	U	Закони	Космологични разстояния	NOT_STARTED			todo	todo	todo		
+102	U	Закони	Цветни индекси на звездите	NOT_STARTED			todo	todo	todo		
+103	U	Закони	Граница на Чандрасекар	NOT_STARTED			todo	todo	todo		
+104	C	Закони	Правило на Тициус–Боде	NOT_STARTED			todo	todo	todo		
+105	U	Закони	Уравнение на Саха	NOT_STARTED			todo	todo	todo		
+106	C	Закони	Уравнение на Дрейк	NOT_STARTED			todo	todo	todo		
+107	U	Закони	Паралакс	NOT_STARTED			todo	todo	todo		
+108	U	Закони	Опит на Майкелсън–Морли	NOT_STARTED			todo	todo	todo		
+109	U	Закони	Релативистки поправки в GPS	NOT_STARTED			todo	todo	todo		
+110	U	Закони	Уравнение на Власов	NOT_STARTED			todo	todo	todo		
+111	U	Закони	Полярно сияние	NOT_STARTED			todo	todo	todo		
+112	U	Електротехника	Метод на клоновите токове	NOT_STARTED			todo	todo	todo		
+113	U	Електротехника	Свързване на кондензатори	NOT_STARTED			todo	todo	todo		
+114	U	Електротехника	Свързване на бобини	NOT_STARTED			todo	todo	todo		
+115	P	Електротехника	Сечение и токоносимост на проводник	NOT_STARTED			todo	todo	todo		
+116	U	Електротехника	Пробивно напрежение на изолатор	NOT_STARTED			todo	todo	todo		
+117	P	Електротехника	Електробезопасност	NOT_STARTED			todo	todo	todo		
+118	U	Електротехника	Анализ на повреди	NOT_STARTED			todo	todo	todo		
+119	U	Електротехника	Галваничен елемент	NOT_STARTED			todo	todo	todo		
+120	OK	Електротехника	Комплексни числа и векторна диаграма	NOT_STARTED			todo	todo	todo		
+121	U	Електротехника	Адмитанс и сусцептанс	NOT_STARTED			todo	todo	todo		
+122	U	Електротехника	Повърхностен ефект	NOT_STARTED			todo	todo	todo		
+123	U	Електротехника	Сигнали със смесени честоти	NOT_STARTED			todo	todo	todo		
+124	P	Електротехника	Мостове за променлив ток	NOT_STARTED			todo	todo	todo		
+125	U	Електротехника	Резонанс в смесени RLC схеми	NOT_STARTED			todo	todo	todo		
+126	U	Електротехника	Хармоници в трифазна мрежа	NOT_STARTED			todo	todo	todo		
+127	U	Електротехника	Ред на фазите	NOT_STARTED			todo	todo	todo		
+128	U	Електротехника	Трифазен трансформатор	NOT_STARTED			todo	todo	todo		
+129	U	Електротехника	Изменение на напрежението на трансформатор	NOT_STARTED			todo	todo	todo		
+130	U	Електротехника	Синхронен компенсатор	NOT_STARTED			todo	todo	todo		
+131	U	Електротехника	Реактивен синхронен двигател	NOT_STARTED			todo	todo	todo		
+132	U	Електротехника	Асинхронен двигател с навит ротор	NOT_STARTED			todo	todo	todo		
+133	U	Електротехника	Еднофазен асинхронен двигател	NOT_STARTED			todo	todo	todo		
+134	P	Електротехника	Селсин	NOT_STARTED			todo	todo	todo		
+135	U	Електротехника	Универсален колекторен двигател	NOT_STARTED			todo	todo	todo		
+136	U	Електротехника	Тахогенератор	NOT_STARTED			todo	todo	todo		
+137	U	Електротехника	Стълбовидна (ladder) схема	NOT_STARTED			todo	todo	todo		
+138	U	Електротехника	Блокировка между два контактора	NOT_STARTED			todo	todo	todo		
+139	C	Електротехника	Схема, безопасна при отказ	NOT_STARTED			todo	todo	todo		
+140	U	Електротехника	Програмируем логически контролер (PLC)	NOT_STARTED			todo	todo	todo		
+141	P	Електротехника	Защитни релета	NOT_STARTED			todo	todo	todo		
+142	U	Електроника	Диоден ограничител	NOT_STARTED			todo	todo	todo		
+143	U	Електроника	Диоден фиксатор на ниво	NOT_STARTED			todo	todo	todo		
+144	U	Електроника	Умножител на напрежение	NOT_STARTED			todo	todo	todo		
+145	U	Електроника	Диодни превключващи схеми	NOT_STARTED			todo	todo	todo		
+146	U	Електроника	Усилвател с общ колектор	NOT_STARTED			todo	todo	todo		
+147	U	Електроника	Усилвател с обща база	NOT_STARTED			todo	todo	todo		
+148	U	Електроника	Каскоден усилвател	NOT_STARTED			todo	todo	todo		
+149	U	Електроника	Схеми за работна точка на BJT	NOT_STARTED			todo	todo	todo		
+150	U	Електроника	Отрицателна обратна връзка в транзисторно стъпало	NOT_STARTED			todo	todo	todo		
+151	U	Електроника	Усилвател с общ сорс	NOT_STARTED			todo	todo	todo		
+152	U	Електроника	Усилвател с общ дрейн	NOT_STARTED			todo	todo	todo		
+153	U	Електроника	Усилвател с общ гейт	NOT_STARTED			todo	todo	todo		
+154	U	Електроника	Атенюатор	NOT_STARTED			todo	todo	todo		
+155	U	Електроника	Усилвател клас D	NOT_STARTED			todo	todo	todo		
+156	U	Електроника	Инструментален усилвател	NOT_STARTED			todo	todo	todo		
+157	C	Електроника	Преобразувател напрежение–ток	NOT_STARTED			todo	todo	todo		
+158	U	Електроника	Изчислителни схеми	NOT_STARTED			todo	todo	todo		
+159	P	Електроника	Моностабилен мултивибратор с ОУ	NOT_STARTED			todo	todo	todo		
+160	U	Електроника	Бистабилен мултивибратор с ОУ	NOT_STARTED			todo	todo	todo		
+161	U	Електроника	Детектор на преминаване през нулата	NOT_STARTED			todo	todo	todo		
+162	P	Електроника	Тонкоректор	NOT_STARTED			todo	todo	todo		
+163	U	Електроника	Усилвател с програмируемо усилване	NOT_STARTED			todo	todo	todo		
+164	U	Електроника	Консуматор на постоянен ток	NOT_STARTED			todo	todo	todo		
+165	U	Електроника	Индикатор за заряд на батерия	NOT_STARTED			todo	todo	todo		
+166	U	Електроника	Генератор на триъгълно напрежение	NOT_STARTED			todo	todo	todo		
+167	U	Електроника	SEPIC преобразувател	NOT_STARTED			todo	todo	todo		
+168	U	Електроника	Зарядна помпа	NOT_STARTED			todo	todo	todo		
+169	U	Електроника	Защита от обратна полярност	NOT_STARTED			todo	todo	todo		
+170	U	Електроника	Joule Thief	NOT_STARTED			todo	todo	todo		
+171	P	Електроника	Защита от мрежово пренапрежение	NOT_STARTED			todo	todo	todo		
+172	C	Електроника	Двуполярно регулируемо захранване	NOT_STARTED			todo	todo	todo		
+173	U	Електроника	Непрекъсваемо захранване (UPS)	NOT_STARTED			todo	todo	todo		
+174	U	Електроника	Зарядно устройство за батерии	NOT_STARTED			todo	todo	todo		
+175	U	Електроника	Драйвер за светодиоди	NOT_STARTED			todo	todo	todo		
+176	U	Електроника	Фазова автоматична донастройка (PLL)	NOT_STARTED			todo	todo	todo		
+177	U	Електроника	Радиоприемник за AM	NOT_STARTED			todo	todo	todo		
+178	U	Електроника	Радиоприемник за FM	NOT_STARTED			todo	todo	todo		
+179	U	Електроника	Режекторен филтър	NOT_STARTED			todo	todo	todo		
+180	U	Електроника	Кварцов генератор	NOT_STARTED			todo	todo	todo		
+181	U	Електроника	Бягаща светлина с 555 и CD4017	NOT_STARTED			todo	todo	todo		
+182	P	Електроника	Сирена с 555	NOT_STARTED			todo	todo	todo		
+183	P	Електроника	Бутон „включи–изключи“ с 555	NOT_STARTED			todo	todo	todo		
+184	U	Електроника	Димер за LED с 555	NOT_STARTED			todo	todo	todo		
+185	U	Електроника	Светлинна ограда с аларма	NOT_STARTED			todo	todo	todo		
+186	P	Електроника	Детектор на ток с 555	NOT_STARTED			todo	todo	todo		
+187	U	Електроника	Измерване на ESR с осцилоскоп	NOT_STARTED			todo	todo	todo		
+188	U	Електроника	Характериограф	NOT_STARTED			todo	todo	todo		
+189	U	Електроника	Тестер за оптрони	NOT_STARTED			todo	todo	todo		
+190	P	Електроника	Безконтактен детектор на напрежение	NOT_STARTED			todo	todo	todo		
+191	U	Електроника	Автоматично поливане	NOT_STARTED			todo	todo	todo		
+192	P	Електроника	Пренос на звук с лазер	NOT_STARTED			todo	todo	todo		
+193	P	Компоненти	Тример-потенциометър	NOT_STARTED			todo	todo	todo		
+194	P	Компоненти	Филмов кондензатор	NOT_STARTED			todo	todo	todo		
+195	P	Компоненти	Слюден кондензатор	NOT_STARTED			todo	todo	todo		
+196	P	Компоненти	Танталов кондензатор	NOT_STARTED			todo	todo	todo		
+197	P	Компоненти	Вакуумен кондензатор	NOT_STARTED			todo	todo	todo		
+198	U	Компоненти	Сдвоен променлив кондензатор	NOT_STARTED			todo	todo	todo		
+199	U	Компоненти	Проходен кондензатор	NOT_STARTED			todo	todo	todo		
+200	P	Компоненти	Двигателен кондензатор	NOT_STARTED			todo	todo	todo		
+201	P	Компоненти	Защитен кондензатор X/Y	NOT_STARTED			todo	todo	todo		
+202	U	Компоненти	Кондензаторна матрица	NOT_STARTED			todo	todo	todo		
+203	P	Компоненти	Регулируема бобина	NOT_STARTED			todo	todo	todo		
+204	U	Компоненти	Насищаща се бобина	NOT_STARTED			todo	todo	todo		
+205	U	Компоненти	Магнитен усилвател	NOT_STARTED			todo	todo	todo		
+206	U	Компоненти	Трансформатор със среден извод	NOT_STARTED			todo	todo	todo		
+207	U	Компоненти	Токов трансформатор	NOT_STARTED			todo	todo	todo		
+208	U	Компоненти	Измервателен трансформатор за напрежение	NOT_STARTED			todo	todo	todo		
+209	U	Компоненти	Филтър за електромагнитни смущения	NOT_STARTED			todo	todo	todo		
+210	U	Компоненти	Нагревател	NOT_STARTED			todo	todo	todo		
+211	P	Компоненти	Хумистор	NOT_STARTED			todo	todo	todo		
+212	P	Компоненти	Керамичен филтър	NOT_STARTED			todo	todo	todo		
+213	C	Компоненти	Тунелен диод	NOT_STARTED			todo	todo	todo		
+214	U	Компоненти	PIN диод	NOT_STARTED			todo	todo	todo		
+215	P	Компоненти	Лавинен фотодиод	NOT_STARTED			todo	todo	todo		
+216	U	Компоненти	Диод за постоянен ток	NOT_STARTED			todo	todo	todo		
+217	P	Компоненти	Диод с рязко възстановяване	NOT_STARTED			todo	todo	todo		
+218	U	Компоненти	Диод на Шокли (четирислоен)	NOT_STARTED			todo	todo	todo		
+219	U	Компоненти	Трифазен изправителен мост	NOT_STARTED			todo	todo	todo		
+220	U	Компоненти	Еднопреходен транзистор (UJT)	NOT_STARTED			todo	todo	todo		
+221	U	Компоненти	Програмируем UJT (PUT)	NOT_STARTED			todo	todo	todo		
+222	P	Компоненти	Тиристор със статична индукция	NOT_STARTED			todo	todo	todo		
+223	P	Компоненти	Кремниев управляем ключ (SCS)	NOT_STARTED			todo	todo	todo		
+224	U	Компоненти	Оптотиристор	NOT_STARTED			todo	todo	todo		
+225	U	Компоненти	Фототранзистор	NOT_STARTED			todo	todo	todo		
+226	U	Компоненти	Фотодарлингтон	NOT_STARTED			todo	todo	todo		
+227	U	Компоненти	Двойка на Шиклай	NOT_STARTED			todo	todo	todo		
+228	U	Компоненти	MOSFET с вграден канал	NOT_STARTED			todo	todo	todo		
+229	P	Компоненти	Мощен латерален MOSFET (LDMOS)	NOT_STARTED			todo	todo	todo		
+230	U	Компоненти	CMOS двойка	NOT_STARTED			todo	todo	todo		
+231	P	Компоненти	MESFET	NOT_STARTED			todo	todo	todo		
+232	P	Компоненти	HEMT	NOT_STARTED			todo	todo	todo		
+233	P	Компоненти	Тънкослоен транзистор (TFT)	NOT_STARTED			todo	todo	todo		
+234	P	Компоненти	FinFET	NOT_STARTED			todo	todo	todo		
+235	U	Компоненти	Процепен оптичен ключ	NOT_STARTED			todo	todo	todo		
+236	U	Компоненти	Инфрачервен и UV светодиод	NOT_STARTED			todo	todo	todo		
+237	P	Компоненти	Вакуумен диод	NOT_STARTED			todo	todo	todo		
+238	P	Компоненти	Вакуумен триод	NOT_STARTED			todo	todo	todo		
+239	P	Компоненти	Тетрод	NOT_STARTED			todo	todo	todo		
+240	P	Компоненти	Пентод	NOT_STARTED			todo	todo	todo		
+241	P	Компоненти	Фотоклетка (вакуумна)	NOT_STARTED			todo	todo	todo		
+242	U	Компоненти	Фотоумножител	NOT_STARTED			todo	todo	todo		
+243	P	Компоненти	Електроннолъчева тръба	NOT_STARTED			todo	todo	todo		
+244	P	Компоненти	Рентгенова тръба	NOT_STARTED			todo	todo	todo		
+245	P	Компоненти	Магнетрон	NOT_STARTED			todo	todo	todo		
+246	P	Компоненти	Отражателен клистрон	NOT_STARTED			todo	todo	todo		
+247	P	Компоненти	Живачен изправител	NOT_STARTED			todo	todo	todo		
+248	U	Компоненти	Газоразряден стабилитрон	NOT_STARTED			todo	todo	todo		
+249	P	Компоненти	Магическо око	NOT_STARTED			todo	todo	todo		
+250	C	Компоненти	Неонова лампа	NOT_STARTED			todo	todo	todo		
+251	P	Компоненти	Вакуумен флуоресцентен дисплей (VFD)	NOT_STARTED			todo	todo	todo		
+252	P	Компоненти	Nixie лампа	NOT_STARTED			todo	todo	todo		
+253	P	Компоненти	Numitron	NOT_STARTED			todo	todo	todo		
+254	P	Компоненти	Dekatron	NOT_STARTED			todo	todo	todo		
+255	P	Компоненти	Плазмен дисплей	NOT_STARTED			todo	todo	todo		
+256	U	Компоненти	Micro-LED дисплей	NOT_STARTED			todo	todo	todo		
+257	U	Компоненти	Дисплей с обръщащи се плочки	NOT_STARTED			todo	todo	todo		
+258	P	Компоненти	Горивен елемент	NOT_STARTED			todo	todo	todo		
+259	U	Компоненти	Термоелектричен генератор	NOT_STARTED			todo	todo	todo		
+260	P	Компоненти	Генератор на Ван де Грааф	NOT_STARTED			todo	todo	todo		
+261	OK	Компоненти	Управляем източник на напрежение	NOT_STARTED			todo	todo	todo		
+262	OK	Компоненти	Управляем източник на ток	NOT_STARTED			todo	todo	todo		
+263	P	Компоненти	Самовъзстановяващ се предпазител (PTC)	NOT_STARTED			todo	todo	todo		
+264	P	Компоненти	Искрова междина	NOT_STARTED			todo	todo	todo		
+265	P	Компоненти	Вентилен отвод	NOT_STARTED			todo	todo	todo		
+266	P	Компоненти	Защита от електрическа дъга (AFCI)	NOT_STARTED			todo	todo	todo		
+267	P	Компоненти	Защитен тиристор	NOT_STARTED			todo	todo	todo		
+268	U	Компоненти	Разединител	NOT_STARTED			todo	todo	todo		
+269	P	Компоненти	Автоматично повторно включване	NOT_STARTED			todo	todo	todo		
+270	P	Компоненти	Мрежов протектор	NOT_STARTED			todo	todo	todo		
+271	U	Компоненти	Двуполюсен ключ (DPST)	NOT_STARTED			todo	todo	todo		
+272	U	Компоненти	Двуполюсен превключвател (DPDT)	NOT_STARTED			todo	todo	todo		
+273	P	Компоненти	Въртящ превключвател	NOT_STARTED			todo	todo	todo		
+274	U	Компоненти	Плъзгащ ключ	NOT_STARTED			todo	todo	todo		
+275	U	Компоненти	DIP ключ	NOT_STARTED			todo	todo	todo		
+276	U	Компоненти	Клавиатура 4×4	NOT_STARTED			todo	todo	todo		
+277	U	Компоненти	Краен изключвател	NOT_STARTED			todo	todo	todo		
+278	P	Компоненти	Живачен ключ	NOT_STARTED			todo	todo	todo		
+279	U	Компоненти	Центробежен ключ	NOT_STARTED			todo	todo	todo		
+280	U	Компоненти	Крачен ключ	NOT_STARTED			todo	todo	todo		
+281	U	Компоненти	Ножов ключ	NOT_STARTED			todo	todo	todo		
+282	U	Компоненти	Термостат	NOT_STARTED			todo	todo	todo		
+283	U	Компоненти	Хумидостат	NOT_STARTED			todo	todo	todo		
+284	U	Компоненти	Реле за време	NOT_STARTED			todo	todo	todo		
+285	C	Компоненти	Полупроводниково реле (SSR)	NOT_STARTED			todo	todo	todo		
+286	P	Компоненти	Превключвател на захранването (ATS)	NOT_STARTED			todo	todo	todo		
+287	U	Компоненти	Магнитен пускател	NOT_STARTED			todo	todo	todo		
+288	U	Компоненти	Програматор с гърбици	NOT_STARTED			todo	todo	todo		
+289	U	Компоненти	Активен зумер	NOT_STARTED			todo	todo	todo		
+290	P	Компоненти	Ултразвуков двигател	NOT_STARTED			todo	todo	todo		
+291	P	Компоненти	Вентилатор	NOT_STARTED			todo	todo	todo		
+292	U	Компоненти	Радиатор	NOT_STARTED			todo	todo	todo		
+293	P	Компоненти	Топлинна тръба	NOT_STARTED			todo	todo	todo		
+294	U	Компоненти	Модул на Пелтие	NOT_STARTED			todo	todo	todo		
+295	U	Компоненти	Линеен диференциален трансформатор (LVDT)	NOT_STARTED			todo	todo	todo		
+296	U	Компоненти	Въртящ енкодер	NOT_STARTED			todo	todo	todo		
+297	U	Компоненти	Инклинометър	NOT_STARTED			todo	todo	todo		
+298	P	Компоненти	Датчик за вибрации	NOT_STARTED			todo	todo	todo		
+299	P	Компоненти	Дебитомер	NOT_STARTED			todo	todo	todo		
+300	U	Компоненти	Тензорезистор	NOT_STARTED			todo	todo	todo		
+301	U	Компоненти	Датчик за сила (тензоклетка)	NOT_STARTED			todo	todo	todo		
+302	U	Компоненти	Болометър	NOT_STARTED			todo	todo	todo		
+303	U	Компоненти	Магнитометър	NOT_STARTED			todo	todo	todo		
+304	P	Компоненти	Датчик за изображение	NOT_STARTED			todo	todo	todo		
+305	P	Компоненти	Датчик за близост	NOT_STARTED			todo	todo	todo		
+306	P	Компоненти	Датчик за ниво	NOT_STARTED			todo	todo	todo		
+307	P	Компоненти	Датчик за ток	NOT_STARTED			todo	todo	todo		
+308	U	Компоненти	Датчик за pH	NOT_STARTED			todo	todo	todo		
+309	P	Компоненти	Биометричен датчик	NOT_STARTED			todo	todo	todo		
+310	U	Компоненти	Клеморед	NOT_STARTED			todo	todo	todo		
+311	P	Компоненти	USB съединител	NOT_STARTED			todo	todo	todo		
+312	C	Компоненти	D-Sub съединител	NOT_STARTED			todo	todo	todo		
+313	U	Компоненти	Аудио жак TS/TRS	NOT_STARTED			todo	todo	todo		
+314	U	Компоненти	Коаксиален ВЧ съединител	NOT_STARTED			todo	todo	todo		
+315	U	Компоненти	Щифтова рейка	NOT_STARTED			todo	todo	todo		
+316	U	Компоненти	Захранващ жак	NOT_STARTED			todo	todo	todo		
+317	C	Компоненти	Модулен съединител (RJ45)	NOT_STARTED			todo	todo	todo		
+318	U	Компоненти	Цокъл за интегрална схема	NOT_STARTED			todo	todo	todo		
+319	U	Компоненти	Екраниран кабел	NOT_STARTED			todo	todo	todo		
+320	U	Компоненти	Плосък лентов кабел	NOT_STARTED			todo	todo	todo		
+321	P	Компоненти	Цифров потенциометър	NOT_STARTED			todo	todo	todo		
+322	C	Компоненти	TDA2050	NOT_STARTED			todo	todo	todo		
+323	P	Компоненти	Драйвер за двигател	NOT_STARTED			todo	todo	todo		
+324	P	Компоненти	Активен филтър в корпус	NOT_STARTED			todo	todo	todo		
+325	P	Компоненти	Цифров изолатор	NOT_STARTED			todo	todo	todo		
+326	D	Цифрова електроника	74HC03	NOT_STARTED			todo	todo	todo		
+327	D	Цифрова електроника	74HC05	NOT_STARTED			todo	todo	todo		
+328	D	Цифрова електроника	74HC11	NOT_STARTED			todo	todo	todo		
+329	D	Цифрова електроника	74HC21	NOT_STARTED			todo	todo	todo		
+330	D	Цифрова електроника	74HC27	NOT_STARTED			todo	todo	todo		
+331	P	Цифрова електроника	74HC47	NOT_STARTED			todo	todo	todo		
+332	D	Цифрова електроника	74HC73	NOT_STARTED			todo	todo	todo		
+333	D	Цифрова електроника	74HC85	NOT_STARTED			todo	todo	todo		
+334	P	Цифрова електроника	74HC121	NOT_STARTED			todo	todo	todo		
+335	D	Цифрова електроника	74HC123	NOT_STARTED			todo	todo	todo		
+336	D	Цифрова електроника	74HC125	NOT_STARTED			todo	todo	todo		
+337	D	Цифрова електроника	74HC132	NOT_STARTED			todo	todo	todo		
+338	D	Цифрова електроника	74HC138	NOT_STARTED			todo	todo	todo		
+339	D	Цифрова електроника	74HC139	NOT_STARTED			todo	todo	todo		
+340	D	Цифрова електроника	74HC147	NOT_STARTED			todo	todo	todo		
+341	D	Цифрова електроника	74HC148	NOT_STARTED			todo	todo	todo		
+342	D	Цифрова електроника	74HC151	NOT_STARTED			todo	todo	todo		
+343	D	Цифрова електроника	74HC153	NOT_STARTED			todo	todo	todo		
+344	D	Цифрова електроника	74HC157	NOT_STARTED			todo	todo	todo		
+345	D	Цифрова електроника	74HC160	NOT_STARTED			todo	todo	todo		
+346	D	Цифрова електроника	74HC161	NOT_STARTED			todo	todo	todo		
+347	D	Цифрова електроника	74HC163	NOT_STARTED			todo	todo	todo		
+348	D	Цифрова електроника	74HC164	NOT_STARTED			todo	todo	todo		
+349	D	Цифрова електроника	74HC165	NOT_STARTED			todo	todo	todo		
+350	D	Цифрова електроника	74HC173	NOT_STARTED			todo	todo	todo		
+351	D	Цифрова електроника	74HC174	NOT_STARTED			todo	todo	todo		
+352	D	Цифрова електроника	74HC181	NOT_STARTED			todo	todo	todo		
+353	D	Цифрова електроника	74HC189	NOT_STARTED			todo	todo	todo		
+354	D	Цифрова електроника	74HC190	NOT_STARTED			todo	todo	todo		
+355	D	Цифрова електроника	74HC193	NOT_STARTED			todo	todo	todo		
+356	D	Цифрова електроника	74HC194	NOT_STARTED			todo	todo	todo		
+357	D	Цифрова електроника	74HC221	NOT_STARTED			todo	todo	todo		
+358	D	Цифрова електроника	74HC240	NOT_STARTED			todo	todo	todo		
+359	D	Цифрова електроника	74HC244	NOT_STARTED			todo	todo	todo		
+360	D	Цифрова електроника	74HC245	NOT_STARTED			todo	todo	todo		
+361	D	Цифрова електроника	74HC257	NOT_STARTED			todo	todo	todo		
+362	D	Цифрова електроника	74HC259	NOT_STARTED			todo	todo	todo		
+363	D	Цифрова електроника	74HC273	NOT_STARTED			todo	todo	todo		
+364	D	Цифрова електроника	74HC283	NOT_STARTED			todo	todo	todo		
+365	D	Цифрова електроника	74HC373	NOT_STARTED			todo	todo	todo		
+366	D	Цифрова електроника	74HC374	NOT_STARTED			todo	todo	todo		
+367	D	Цифрова електроника	74HC390	NOT_STARTED			todo	todo	todo		
+368	D	Цифрова електроника	74HC393	NOT_STARTED			todo	todo	todo		
+369	D	Цифрова електроника	74HC573	NOT_STARTED			todo	todo	todo		
+370	D	Цифрова електроника	74HC574	NOT_STARTED			todo	todo	todo		
+371	D	Цифрова електроника	74HC595	NOT_STARTED			todo	todo	todo		
+372	D	Цифрова електроника	CD4002	NOT_STARTED			todo	todo	todo		
+373	D	Цифрова електроника	CD4012	NOT_STARTED			todo	todo	todo		
+374	D	Цифрова електроника	CD4014	NOT_STARTED			todo	todo	todo		
+375	D	Цифрова електроника	CD4015	NOT_STARTED			todo	todo	todo		
+376	D	Цифрова електроника	CD4016	NOT_STARTED			todo	todo	todo		
+377	D	Цифрова електроника	CD4020	NOT_STARTED			todo	todo	todo		
+378	D	Цифрова електроника	CD4021	NOT_STARTED			todo	todo	todo		
+379	D	Цифрова електроника	CD4022	NOT_STARTED			todo	todo	todo		
+380	D	Цифрова електроника	CD4023	NOT_STARTED			todo	todo	todo		
+381	D	Цифрова електроника	CD4024	NOT_STARTED			todo	todo	todo		
+382	D	Цифрова електроника	CD4025	NOT_STARTED			todo	todo	todo		
+383	D	Цифрова електроника	CD4026	NOT_STARTED			todo	todo	todo		
+384	D	Цифрова електроника	CD4027	NOT_STARTED			todo	todo	todo		
+385	D	Цифрова електроника	CD4028	NOT_STARTED			todo	todo	todo		
+386	D	Цифрова електроника	CD4029	NOT_STARTED			todo	todo	todo		
+387	D	Цифрова електроника	CD4040	NOT_STARTED			todo	todo	todo		
+388	D	Цифрова електроника	CD4043	NOT_STARTED			todo	todo	todo		
+389	D	Цифрова електроника	CD4046	NOT_STARTED			todo	todo	todo		
+390	D	Цифрова електроника	CD4047	NOT_STARTED			todo	todo	todo		
+391	D	Цифрова електроника	CD4049	NOT_STARTED			todo	todo	todo		
+392	D	Цифрова електроника	CD4050	NOT_STARTED			todo	todo	todo		
+393	D	Цифрова електроника	CD4051	NOT_STARTED			todo	todo	todo		
+394	D	Цифрова електроника	CD4052	NOT_STARTED			todo	todo	todo		
+395	D	Цифрова електроника	CD4053	NOT_STARTED			todo	todo	todo		
+396	D	Цифрова електроника	CD4060	NOT_STARTED			todo	todo	todo		
+397	D	Цифрова електроника	CD4066	NOT_STARTED			todo	todo	todo		
+398	D	Цифрова електроника	CD4070	NOT_STARTED			todo	todo	todo		
+399	D	Цифрова електроника	CD4071	NOT_STARTED			todo	todo	todo		
+400	D	Цифрова електроника	CD4072	NOT_STARTED			todo	todo	todo		
+401	D	Цифрова електроника	CD4073	NOT_STARTED			todo	todo	todo		
+402	D	Цифрова електроника	CD4081	NOT_STARTED			todo	todo	todo		
+403	D	Цифрова електроника	CD4082	NOT_STARTED			todo	todo	todo		
+404	D	Цифрова електроника	CD4093	NOT_STARTED			todo	todo	todo		
+405	D	Цифрова електроника	CD4094	NOT_STARTED			todo	todo	todo		
+406	D	Цифрова електроника	CD4098	NOT_STARTED			todo	todo	todo		
+407	D	Цифрова електроника	CD4511	NOT_STARTED			todo	todo	todo		
+408	D	Цифрова електроника	CD4518	NOT_STARTED			todo	todo	todo		
+409	D	Цифрова електроника	CD4520	NOT_STARTED			todo	todo	todo		
+410	P	Цифрова електроника	CD4538	NOT_STARTED			todo	todo	todo		
+411	D	Цифрова електроника	CD4541	NOT_STARTED			todo	todo	todo		
+412	D	Цифрова електроника	CD4543	NOT_STARTED			todo	todo	todo		
+413	OK	Цифрова електроника	Булева алгебра	NOT_STARTED			todo	todo	todo		
+414	U	Цифрова електроника	Карта на Карно	NOT_STARTED			todo	todo	todo		
+415	U	Цифрова електроника	Диаграми на Вен	NOT_STARTED			todo	todo	todo		
+416	OK	Цифрова електроника	Сума от произведения и произведение от суми	NOT_STARTED			todo	todo	todo		
+417	P	Цифрова електроника	Вътрешна схема на TTL елемент	NOT_STARTED			todo	todo	todo		
+418	OK	Цифрова електроника	Вътрешна схема на CMOS И-НЕ	NOT_STARTED			todo	todo	todo		
+419	P	Цифрова електроника	Изключващо ИЛИ с транзистори	NOT_STARTED			todo	todo	todo		
+420	U	Цифрова електроника	Отворен колектор и жично И	NOT_STARTED			todo	todo	todo		
+421	U	Цифрова електроника	Логически нива и запас от шум	NOT_STARTED			todo	todo	todo		
+422	U	Цифрова електроника	RS защелка с разрешение	NOT_STARTED			todo	todo	todo		
+423	U	Цифрова електроника	Брояч с произволен модул	NOT_STARTED			todo	todo	todo		
+424	U	Цифрова електроника	Пръстенов брояч	NOT_STARTED			todo	todo	todo		
+425	U	Цифрова електроника	Краен автомат	NOT_STARTED			todo	todo	todo		
+426	OK	Цифрова електроника	АЦП с паралелно преобразуване (flash)	NOT_STARTED			todo	todo	todo		
+427	U	Цифрова електроника	АЦП с цифров наклон	NOT_STARTED			todo	todo	todo		
+428	U	Цифрова електроника	Следящ АЦП	NOT_STARTED			todo	todo	todo		
+429	U	Цифрова електроника	Интегриращ АЦП	NOT_STARTED			todo	todo	todo		
+430	U	Цифрова електроника	Делта-сигма АЦП	NOT_STARTED			todo	todo	todo		
+431	U	Цифрова електроника	ЦАП с тегловни резистори	NOT_STARTED			todo	todo	todo		
+432	OK	Цифрова електроника	Постоянна памет (ROM) като таблица	NOT_STARTED			todo	todo	todo		
+433	U	Цифрова електроника	EEPROM	NOT_STARTED			todo	todo	todo		
+434	U	Цифрова електроника	Флаш памет	NOT_STARTED			todo	todo	todo		
+435	U	Цифрова електроника	Динамична памет (DRAM)	NOT_STARTED			todo	todo	todo		
+436	U	Цифрова електроника	FIFO буфер	NOT_STARTED			todo	todo	todo		
+437	U	Цифрова електроника	CPLD	NOT_STARTED			todo	todo	todo		
+438	U	Цифрова електроника	FPGA	NOT_STARTED			todo	todo	todo		
+439	U	Цифрова електроника	Сигнален процесор (DSP)	NOT_STARTED			todo	todo	todo		
+440	P	Цифрова електроника	Часовник за реално време (RTC)	NOT_STARTED			todo	todo	todo		
+441	P	Цифрова електроника	ESP32	NOT_STARTED			todo	todo	todo		
+442	P	Цифрова електроника	ESP8266	NOT_STARTED			todo	todo	todo		
+443	P	Цифрова електроника	Raspberry Pi Pico	NOT_STARTED			todo	todo	todo		
+444	OK	Цифрова електроника	Закон на Амдал	NOT_STARTED			todo	todo	todo		
+445	U	Цифрова електроника	Закон на Густафсон	NOT_STARTED			todo	todo	todo		
+446	C	Цифрова електроника	Закон на Мур	NOT_STARTED			todo	todo	todo		
+447	U	Телекомуникации	DSB-SC	NOT_STARTED			todo	todo	todo		
+448	U	Телекомуникации	Еднолентова модулация (SSB)	NOT_STARTED			todo	todo	todo		
+449	U	Телекомуникации	VSB	NOT_STARTED			todo	todo	todo		
+450	U	Телекомуникации	DPSK	NOT_STARTED			todo	todo	todo		
+451	C	Телекомуникации	OQPSK	NOT_STARTED			todo	todo	todo		
+452	U	Телекомуникации	π/4-QPSK	NOT_STARTED			todo	todo	todo		
+453	U	Телекомуникации	GMSK	NOT_STARTED			todo	todo	todo		
+454	U	Телекомуникации	Полярна модулация	NOT_STARTED			todo	todo	todo		
+455	OK	Телекомуникации	Импулсно-амплитудна модулация (PAM)	NOT_STARTED			todo	todo	todo		
+456	U	Телекомуникации	Импулсно-позиционна модулация (PPM)	NOT_STARTED			todo	todo	todo		
+457	U	Телекомуникации	Импулсно-честотна модулация (PFM)	NOT_STARTED			todo	todo	todo		
+458	U	Телекомуникации	Диференциална ИКМ (DPCM)	NOT_STARTED			todo	todo	todo		
+459	U	Телекомуникации	Адаптивна DPCM (ADPCM)	NOT_STARTED			todo	todo	todo		
+460	U	Телекомуникации	Делта модулация	NOT_STARTED			todo	todo	todo		
+461	U	Телекомуникации	Адаптивна делта модулация (CVSD)	NOT_STARTED			todo	todo	todo		
+462	U	Телекомуникации	DSSS	NOT_STARTED			todo	todo	todo		
+463	U	Телекомуникации	FHSS	NOT_STARTED			todo	todo	todo		
+464	U	Телекомуникации	Чирп модулация (CSS)	NOT_STARTED			todo	todo	todo		
+465	U	Телекомуникации	DTMF	NOT_STARTED			todo	todo	todo		
+466	U	Телекомуникации	DMT	NOT_STARTED			todo	todo	todo		
+467	U	Телекомуникации	Кодирана модулация (TCM)	NOT_STARTED			todo	todo	todo		
+468	U	Телекомуникации	Адаптивна модулация	NOT_STARTED			todo	todo	todo		
+469	U	Телекомуникации	NRZ	NOT_STARTED			todo	todo	todo		
+470	C	Телекомуникации	NRZI	NOT_STARTED			todo	todo	todo		
+471	U	Телекомуникации	RZ	NOT_STARTED			todo	todo	todo		
+472	U	Телекомуникации	Манчестърски код	NOT_STARTED			todo	todo	todo		
+473	U	Телекомуникации	Диференциален манчестърски код	NOT_STARTED			todo	todo	todo		
+474	OK	Телекомуникации	AMI	NOT_STARTED			todo	todo	todo		
+475	U	Телекомуникации	HDB3	NOT_STARTED			todo	todo	todo		
+476	U	Телекомуникации	B8ZS	NOT_STARTED			todo	todo	todo		
+477	C	Телекомуникации	CMI	NOT_STARTED			todo	todo	todo		
+478	U	Телекомуникации	Код на Милър	NOT_STARTED			todo	todo	todo		
+479	U	Телекомуникации	MLT-3	NOT_STARTED			todo	todo	todo		
+480	U	Телекомуникации	4B5B	NOT_STARTED			todo	todo	todo		
+481	C	Телекомуникации	8b/10b	NOT_STARTED			todo	todo	todo		
+482	U	Телекомуникации	64b/66b	NOT_STARTED			todo	todo	todo		
+483	OK	Телекомуникации	2B1Q	NOT_STARTED			todo	todo	todo		
+484	U	Телекомуникации	4B3T	NOT_STARTED			todo	todo	todo		
+485	U	Телекомуникации	Двумерна проверка по четност	NOT_STARTED			todo	todo	todo		
+486	OK	Телекомуникации	Код на Голей	NOT_STARTED			todo	todo	todo		
+487	U	Телекомуникации	Рийд–Мюлер	NOT_STARTED			todo	todo	todo		
+488	C	Телекомуникации	Рийд–Соломон	NOT_STARTED			todo	todo	todo		
+489	U	Телекомуникации	Код на Адамар (Уолш)	NOT_STARTED			todo	todo	todo		
+490	U	Телекомуникации	Конволюционен код и декодер на Витерби	NOT_STARTED			todo	todo	todo		
+491	U	Телекомуникации	Турбо код	NOT_STARTED			todo	todo	todo		
+492	U	Телекомуникации	LDPC код	NOT_STARTED			todo	todo	todo		
+493	U	Телекомуникации	Полярен код	NOT_STARTED			todo	todo	todo		
+494	U	Телекомуникации	Фонтанни кодове (LT, Raptor)	NOT_STARTED			todo	todo	todo		
+495	U	Телекомуникации	Каскадно кодиране	NOT_STARTED			todo	todo	todo		
+496	U	Телекомуникации	Код на Баркер	NOT_STARTED			todo	todo	todo		
+497	U	Телекомуникации	Пренареждане на битове срещу пакетни грешки	NOT_STARTED			todo	todo	todo		
+498	U	Телекомуникации	ARQ	NOT_STARTED			todo	todo	todo		
+499	U	Телекомуникации	Хибридно ARQ (HARQ)	NOT_STARTED			todo	todo	todo		
+500	OK	Телекомуникации	FDM	NOT_STARTED			todo	todo	todo		
+501	U	Телекомуникации	CDM	NOT_STARTED			todo	todo	todo		
+502	U	Телекомуникации	Статистическо мултиплексиране	NOT_STARTED			todo	todo	todo		
+503	U	Телекомуникации	Пространствено мултиплексиране	NOT_STARTED			todo	todo	todo		
+504	U	Телекомуникации	Поляризационно мултиплексиране	NOT_STARTED			todo	todo	todo		
+505	P	Телекомуникации	Мултиплексиране с орбитален момент	NOT_STARTED			todo	todo	todo		
+506	OK	Телекомуникации	FDMA	NOT_STARTED			todo	todo	todo		
+507	OK	Телекомуникации	TDMA	NOT_STARTED			todo	todo	todo		
+508	U	Телекомуникации	CDMA	NOT_STARTED			todo	todo	todo		
+509	U	Телекомуникации	OFDMA	NOT_STARTED			todo	todo	todo		
+510	U	Телекомуникации	CSMA	NOT_STARTED			todo	todo	todo		
+511	U	Телекомуникации	Четвъртвълнов монопол	NOT_STARTED			todo	todo	todo		
+512	U	Телекомуникации	Сгънат дипол	NOT_STARTED			todo	todo	todo		
+513	P	Телекомуникации	Рамкова антена	NOT_STARTED			todo	todo	todo		
+514	P	Телекомуникации	Феритна антена	NOT_STARTED			todo	todo	todo		
+515	P	Телекомуникации	Антена Яги–Уда	NOT_STARTED			todo	todo	todo		
+516	P	Телекомуникации	Логопериодична антена	NOT_STARTED			todo	todo	todo		
+517	U	Телекомуникации	Микролентова антена	NOT_STARTED			todo	todo	todo		
+518	P	Телекомуникации	Инвертирана F антена	NOT_STARTED			todo	todo	todo		
+519	P	Телекомуникации	Рупорна антена	NOT_STARTED			todo	todo	todo		
+520	U	Телекомуникации	Параболична антена	NOT_STARTED			todo	todo	todo		
+521	P	Телекомуникации	Лещова антена	NOT_STARTED			todo	todo	todo		
+522	P	Телекомуникации	Процепна антена	NOT_STARTED			todo	todo	todo		
+523	C	Телекомуникации	Спирална антена	NOT_STARTED			todo	todo	todo		
+524	U	Телекомуникации	Турникетна антена	NOT_STARTED			todo	todo	todo		
+525	P	Телекомуникации	Биконична антена	NOT_STARTED			todo	todo	todo		
+526	U	Телекомуникации	Дискоконусна антена	NOT_STARTED			todo	todo	todo		
+527	P	Телекомуникации	Ромбична антена	NOT_STARTED			todo	todo	todo		
+528	U	Телекомуникации	Фазирана антенна решетка	NOT_STARTED			todo	todo	todo		
+529	U	Телекомуникации	Вълновод	NOT_STARTED			todo	todo	todo		
+530	U	Телекомуникации	Балун	NOT_STARTED			todo	todo	todo		
+531	U	Телекомуникации	Насочен отклонител	NOT_STARTED			todo	todo	todo		
+532	U	Телекомуникации	Циркулатор	NOT_STARTED			todo	todo	todo		
+533	U	Телекомуникации	Малошумящ усилвател	NOT_STARTED			todo	todo	todo		
+534	P	Телекомуникации	Оптичен приемо- предавател	NOT_STARTED			todo	todo	todo		
+535	C	Телекомуникации	RFID и NFC	NOT_STARTED			todo	todo	todo		
+536	U	Телекомуникации	Мрежови топологии	NOT_STARTED			todo	todo	todo		
+537	U	Телекомуникации	Мрежови протоколи	NOT_STARTED			todo	todo	todo		
+538	U	Телекомуникации	Поасонов поток от повиквания	NOT_STARTED			todo	todo	todo		
+539	OK	Телекомуникации	Предложен трафик в ерланги	NOT_STARTED			todo	todo	todo		
+540	U	Телекомуникации	Формула на Ерланг B	NOT_STARTED			todo	todo	todo		
+541	P	Телекомуникации	Разширена формула на Ерланг B	NOT_STARTED			todo	todo	todo		
+542	U	Телекомуникации	Формула на Ерланг C	NOT_STARTED			todo	todo	todo		
+543	U	Телекомуникации	Формула на Енгсет	NOT_STARTED			todo	todo	todo		
+544	U	Телекомуникации	Закон на Литъл	NOT_STARTED			todo	todo	todo		
+545	U	Виртуална лаборатория	Лабораторно захранване	NOT_STARTED			todo	todo	todo		
+546	U	Виртуална лаборатория	Електронен товар	NOT_STARTED			todo	todo	todo		
+547	P	Виртуална лаборатория	Тестер за компоненти	NOT_STARTED			todo	todo	todo		
+548	U	Виртуална лаборатория	Декадна кутия	NOT_STARTED			todo	todo	todo		
+549	P	Виртуална лаборатория	Мегаомметър	NOT_STARTED			todo	todo	todo		
+550	P	Виртуална лаборатория	Тестер за батерии	NOT_STARTED			todo	todo	todo		
+551	U	Виртуална лаборатория	Регистратор на данни	NOT_STARTED			todo	todo	todo		
+552	U	Виртуална лаборатория	Източник–измервател (SMU)	NOT_STARTED			todo	todo	todo		
+553	P	Виртуална лаборатория	Термокамера	NOT_STARTED			todo	todo	todo		
+554	U	Виртуална лаборатория	Векторен анализатор за ВЧ вериги	NOT_STARTED			todo	todo	todo		
+555	U	Виртуална лаборатория	Измервател на оптична мощност	NOT_STARTED			todo	todo	todo		
+556	P	Виртуална лаборатория	Капацитет и време за възстановяване на p-n преход	NOT_STARTED			todo	todo	todo		
+557	P	Виртуална лаборатория	Ефект на Ърли и модел на Гумел–Пун	NOT_STARTED			todo	todo	todo		
+558	P	Виртуална лаборатория	MOSFET от по-високо ниво	NOT_STARTED			todo	todo	todo		
+559	P	Виртуална лаборатория	Неидеален общ операционен усилвател	NOT_STARTED			todo	todo	todo		
+560	P	Виртуална лаборатория	Насищане на ядрото в преходен процес	NOT_STARTED			todo	todo	todo		
+561	P	Виртуална лаборатория	Температурна обратна връзка	NOT_STARTED			todo	todo	todo		
+562	P	Виртуална лаборатория	Токова и топлинна защита на стабилизатора	NOT_STARTED			todo	todo	todo		
+563	P	Виртуална лаборатория	Механично закъснение и дъга в контакти	NOT_STARTED			todo	todo	todo		
+564	P	Виртуална лаборатория	Разрушаване на претоварен компонент	NOT_STARTED			todo	todo	todo		
+565	U	Виртуална лаборатория	AC анализ с няколко честоти	NOT_STARTED			todo	todo	todo		
+566	U	Виртуална лаборатория	Точен момент на превключване	NOT_STARTED			todo	todo	todo		
+567	U	Виртуална лаборатория	Чертане на цифрови проводници	NOT_STARTED			todo	todo	todo		
+568	U	Виртуална лаборатория	Разпространение на състояние X	NOT_STARTED			todo	todo	todo		
+569	P	Виртуална лаборатория	Символи по IEC 60617	NOT_STARTED			todo	todo	todo		
+570	U	Виртуална лаборатория	Изглед на макетна платка	NOT_STARTED			todo	todo	todo		
+571	P	Виртуална лаборатория	SPICE файл	NOT_STARTED			todo	todo	todo		
+572	P	Виртуална лаборатория	Четене на сензорите на телефона	NOT_STARTED			todo	todo	todo		
+573	U	Виртуална лаборатория	Изнасяне на измервания в CSV	NOT_STARTED			todo	todo	todo		
+574	U	Закони	Определение на π	NOT_STARTED			todo	todo	todo		
+575	U	Закони	Оценка на π по Монте Карло	NOT_STARTED			todo	todo	todo		
+576	OK	Закони	Точно π срещу 3,14	NOT_STARTED			todo	todo	todo		
+577	U	Закони	Изкълчване на прът (формула на Ойлер)	NOT_STARTED			todo	todo	todo		
+578	C	Закони	Принцип на най- малкото действие	NOT_STARTED			todo	todo	todo		
+579	U	Закони	Малки трептения и нормални честоти	NOT_STARTED			todo	todo	todo		
+580	U	Закони	Тежък пумпал с нутация	NOT_STARTED			todo	todo	todo		
+581	U	Закони	Теорема на Лиувил	NOT_STARTED			todo	todo	todo		
+582	C	Закони	Скоби на Поасон	NOT_STARTED			todo	todo	todo		
+583	U	Закони	Адиабатни инварианти	NOT_STARTED			todo	todo	todo		
+584	U	Закони	Огъване на греда	NOT_STARTED			todo	todo	todo		
+585	C	Закони	Разсейване на Релей и Томсън	NOT_STARTED			todo	todo	todo		
+586	U	Закони	Поле на движещ се заряд	NOT_STARTED			todo	todo	todo		
+587	U	Закони	Синхротронно лъчение	NOT_STARTED			todo	todo	todo		
+588	U	Закони	Уравнения на Френел	NOT_STARTED			todo	todo	todo		
+589	U	Закони	Дисперсия в среда	NOT_STARTED			todo	todo	todo		
+590	U	Закони	Съотношения на Крамерс–Крониг	NOT_STARTED			todo	todo	todo		
+591	U	Закони	Преобразуване на E и B	NOT_STARTED			todo	todo	todo		
+592	OK	Закони	Калибровъчна инвариантност	NOT_STARTED			todo	todo	todo		
+593	U	Закони	Магнитен монопол	NOT_STARTED			todo	todo	todo		
+594	U	Закони	Статистически ансамбли	NOT_STARTED			todo	todo	todo		
+595	U	Закони	Двунивова система	NOT_STARTED			todo	todo	todo		
+596	U	Закони	Двуатомен газ	NOT_STARTED			todo	todo	todo		
+597	U	Закони	Модел на Дебай при всички температури	NOT_STARTED			todo	todo	todo		
+598	U	Закони	Химичен потенциал	NOT_STARTED			todo	todo	todo		
+599	U	Закони	Бозе–Айнщайнова кондензация	NOT_STARTED			todo	todo	todo		
+600	U	Закони	Парамагнетизъм на Паули и диамагнетизъм на Ландау	NOT_STARTED			todo	todo	todo		
+601	U	Закони	Уравнение на Клаузиус– Клапейрон	NOT_STARTED			todo	todo	todo		
+602	U	Закони	Критична точка и правило на Максуел	NOT_STARTED			todo	todo	todo		
+603	U	Закони	Модел на Изинг	NOT_STARTED			todo	todo	todo		
+604	U	Закони	Теория на Ландау за фазовите преходи	NOT_STARTED			todo	todo	todo		
+605	U	Закони	Уравнение на Болцман и H-теорема	NOT_STARTED			todo	todo	todo		
+606	U	Закони	Уравнение на Ланжевен	NOT_STARTED			todo	todo	todo		
+607	U	Закони	Уравнение на Фокер– Планк	NOT_STARTED			todo	todo	todo		
+608	U	Закони	Флуктуационно- дисипационна теорема	NOT_STARTED			todo	todo	todo		
+609	U	Закони	Потенциално течение	NOT_STARTED			todo	todo	todo		
+610	U	Закони	Циркулация и вихри	NOT_STARTED			todo	todo	todo		
+611	U	Закони	Ефект на Магнус	NOT_STARTED			todo	todo	todo		
+612	OK	Закони	Течение на Кует	NOT_STARTED			todo	todo	todo		
+613	U	Закони	Граничен слой	NOT_STARTED			todo	todo	todo		
+614	U	Закони	Течение на Хеле–Шоу	NOT_STARTED			todo	todo	todo		
+615	U	Закони	Гравитационни и капилярни вълни	NOT_STARTED			todo	todo	todo		
+616	U	Закони	Вълни на Росби	NOT_STARTED			todo	todo	todo		
+617	U	Закони	Уравнение на Бюргерс	NOT_STARTED			todo	todo	todo		
+618	U	Закони	Ударна вълна	NOT_STARTED			todo	todo	todo		
+619	U	Закони	Неустойчивост на Келвин– Хелмхолц	NOT_STARTED			todo	todo	todo		
+620	U	Закони	Неустойчивост на Релей– Тейлър	NOT_STARTED			todo	todo	todo		
+621	U	Закони	Конвекция на Релей–Бенар	NOT_STARTED			todo	todo	todo		
+622	U	Закони	Турбулентност на Колмогоров	NOT_STARTED			todo	todo	todo		
+623	U	Закони	Вариационен метод	NOT_STARTED			todo	todo	todo		
+624	U	Закони	Приближение WKB	NOT_STARTED			todo	todo	todo		
+625	U	Закони	Атом на хелия	NOT_STARTED			todo	todo	todo		
+626	U	Закони	Метод на Хартри–Фок	NOT_STARTED			todo	todo	todo		
+627	U	Закони	Фина и свръхфина структура	NOT_STARTED			todo	todo	todo		
+628	U	Закони	Ефект на Щарк	NOT_STARTED			todo	todo	todo		
+629	U	Закони	Осцилации на Раби	NOT_STARTED			todo	todo	todo		
+630	U	Закони	Спонтанно излъчване и подборни правила	NOT_STARTED			todo	todo	todo		
+631	U	Закони	Модел на Джейнс– Къмингс	NOT_STARTED			todo	todo	todo		
+632	U	Закони	Приближение на Борн– Опенхаймер	NOT_STARTED			todo	todo	todo		
+633	U	Закони	Фаза на Бери	NOT_STARTED			todo	todo	todo		
+634	U	Закони	Парциални вълни и оптична теорема	NOT_STARTED			todo	todo	todo		
+635	U	Закони	Матрица на плътността и декохеренция	NOT_STARTED			todo	todo	todo		
+636	U	Закони	Квантова схема с CNOT	NOT_STARTED			todo	todo	todo		
+637	U	Закони	Квантова телепортация	NOT_STARTED			todo	todo	todo		
+638	U	Закони	Алгоритъм на Гроувър	NOT_STARTED			todo	todo	todo		
+639	U	Закони	Кохерентни и свити състояния на светлината	NOT_STARTED			todo	todo	todo		
+640	U	Закони	Теорема на Блох и енергийни зони	NOT_STARTED			todo	todo	todo		
+641	U	Закони	Модел на силната връзка	NOT_STARTED			todo	todo	todo		
+642	U	Закони	Обратна решетка и зона на Брилюен	NOT_STARTED			todo	todo	todo		
+643	U	Закони	Повърхнина на Ферми	NOT_STARTED			todo	todo	todo		
+644	U	Закони	Ефективна маса	NOT_STARTED			todo	todo	todo		
+645	U	Закони	Блохови осцилации	NOT_STARTED			todo	todo	todo		
+646	C	Закони	Фонони	NOT_STARTED			todo	todo	todo		
+647	U	Закони	Нива на Ландау	NOT_STARTED			todo	todo	todo		
+648	U	Закони	Ефект на Ахаронов– Бом	NOT_STARTED			todo	todo	todo		
+649	U	Закони	Осцилации на де Хаас– ван Алфен	NOT_STARTED			todo	todo	todo		
+650	U	Закони	Графен	NOT_STARTED			todo	todo	todo		
+651	U	Закони	Неустойчивост на Пайерлс	NOT_STARTED			todo	todo	todo		
+652	U	Закони	Индекси на Милър	NOT_STARTED			todo	todo	todo		
+653	U	Закони	Точкова симетрия на молекули и кристали	NOT_STARTED			todo	todo	todo		
+654	U	Закони	Прецесия на перихелия	NOT_STARTED			todo	todo	todo		
+655	U	Закони	Геодезично отклонение	NOT_STARTED			todo	todo	todo		
+656	U	Закони	Въртяща се черна дупка (Кер)	NOT_STARTED			todo	todo	todo		
+657	U	Закони	Процес на Пенроуз	NOT_STARTED			todo	todo	todo		
+658	C	Закони	Заредена черна дупка (Райснер–Нордстрьом)	NOT_STARTED			todo	todo	todo		
+659	U	Закони	Диаграма на Пенроуз	NOT_STARTED			todo	todo	todo		
+660	U	Закони	Слоест модел на ядрото	NOT_STARTED			todo	todo	todo		
+661	P	Закони	Деформирани ядра	NOT_STARTED			todo	todo	todo		
+662	U	Закони	Строеж на звезда	NOT_STARTED			todo	todo	todo		
+663	U	Закони	Критерий на Джийнс	NOT_STARTED			todo	todo	todo		
+664	U	Закони	Плазма в космоса	NOT_STARTED			todo	todo	todo		
+665	U	Закони	Хоризонтални координати и алмукантарат	NOT_STARTED			todo	todo	todo		
+666	U	Закони	Фазов портрет	NOT_STARTED			todo	todo	todo		
+667	U	Закони	Осцилатор на Ван дер Пол	NOT_STARTED			todo	todo	todo		
+668	U	Закони	Фрактална размерност	NOT_STARTED			todo	todo	todo		
+669	U	Закони	Централна гранична теорема	NOT_STARTED			todo	todo	todo		
+670	U	Закони	Метод на най-малките квадрати	NOT_STARTED			todo	todo	todo		
+671	U	Закони	Интерполация	NOT_STARTED			todo	todo	todo		
+672	U	Закони	Числено търсене на корен	NOT_STARTED			todo	todo	todo		
+673	U	Закони	Числено интегриране	NOT_STARTED			todo	todo	todo		
+674	U	Закони	Числено решаване на диференциални уравнения	NOT_STARTED			todo	todo	todo		
+675	U	Закони	Грешки от закръгляване	NOT_STARTED			todo	todo	todo		
+676	U	Телекомуникации	Конволюция и импулсна характеристика	NOT_STARTED			todo	todo	todo		
+677	U	Телекомуникации	Z-преобразуване	NOT_STARTED			todo	todo	todo		
+678	P	Виртуална лаборатория	Печатна платка	NOT_STARTED			todo	todo	todo		
