@@ -26,8 +26,8 @@
 | `pic16` | Microchip, PIC16F84A Data Sheet (DS35007B) | 1 записа |
 | `pic18` | Microchip, PIC18FXX2 Data Sheet (DS39564C) | 1 записа |
 | `avr` | Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet (DS40002061B) | 1 записа |
-| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 91 записа |
-| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 105 записа |
+| `up1` | OpenStax, University Physics Volume 1 (Ling, Sanny, Moebs, 2016) | 97 записа |
+| `up2` | OpenStax, University Physics Volume 2 (Ling, Sanny, Moebs, 2016) | 106 записа |
 | `up3` | OpenStax, University Physics Volume 3 (Ling, Sanny, Moebs, 2016) | 59 записа |
 | `cp` | OpenStax, College Physics 2e (Urone, Hinrichs, 2022) | 27 записа |
 | `as` | OpenStax, Astronomy 2e (Fraknoi, Morrison, Wolff, 2022) | 4 записа |
@@ -36,8 +36,8 @@
 | `si` | BIPM, The International System of Units (SI Brochure), 9th ed., 2019 | 1 записа |
 | `nistasd` | NIST Atomic Spectra Database | 3 записа |
 | `ame` | AME2020 Atomic Mass Evaluation (Wang et al., Chin. Phys. C 45, 030003, 2021) | 5 записа |
-| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 10 записа |
-| `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 10 записа |
+| `feyn` | Feynman, Leighton, Sands, The Feynman Lectures on Physics | 16 записа |
+| `griff` | D. J. Griffiths, Introduction to Electrodynamics, 4th ed. | 19 записа |
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 17 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 14 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 11 записа |
@@ -64,15 +64,15 @@
 | `ts211` | 3GPP TS 38.211, NR; Physical channels and modulation | 4 записа |
 | `agrawal` | G. P. Agrawal, Fiber-Optic Communication Systems | 3 записа |
 | `white` | F. M. White, Fluid Mechanics | 14 записа |
-| `hecht` | E. Hecht, Optics, 5th ed. | 17 записа |
+| `hecht` | E. Hecht, Optics, 5th ed. | 19 записа |
 | `krane` | K. S. Krane, Introductory Nuclear Physics | 24 записа |
 | `hartle` | J. B. Hartle, Gravity: An Introduction to Einstein’s General Relativity | 10 записа |
 | `maggiore` | M. Maggiore, Gravitational Waves, Vol. 1 | 4 записа |
 | `chen` | F. F. Chen, Introduction to Plasma Physics and Controlled Fusion | 5 записа |
 | `tinkham` | M. Tinkham, Introduction to Superconductivity | 2 записа |
-| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 6 записа |
-| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 6 записа |
-| `pdg` | Particle Data Group, Review of Particle Physics | 11 записа |
+| `strogatz` | S. H. Strogatz, Nonlinear Dynamics and Chaos | 7 записа |
+| `callister` | W. D. Callister, D. G. Rethwisch, Materials Science and Engineering | 8 записа |
+| `pdg` | Particle Data Group, Review of Particle Physics | 13 записа |
 | `usstd` | U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF) | 2 записа |
 | `fraden` | J. Fraden, Handbook of Modern Sensors | 18 записа |
 | `kundert` | IEC 61672-1, Electroacoustics – Sound level meters | 2 записа |

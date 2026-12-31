@@ -22,6 +22,7 @@ SceneDemo sc(
   double rate = 1,
   OdeModel? ode,
   bool is3d = false,
+  Map<String, double Function(Vals v)> fn = const {},
 }) {
   final ps = [for (final l in _lines(params)) _param(l)];
   final outs = <Out>[], steps = <CalcStep>[];
@@ -32,6 +33,11 @@ SceneDemo sc(
       continue;
     }
     final sym = a[0], key = _key(sym);
+    // „=“: стойността се смята числено от [fn]; формулата се описва с „#“ ред.
+    if (a[4] == '=') {
+      outs.add(o(key, a[1], a[2], _coherent(a[3]), fn[key]!));
+      continue;
+    }
     // „|“ в израза е модул и се записва като ¦.
     final expr = a[4].replaceAll('¦', '|'), node = FormulaParser.parse(expr);
     outs.add(o(key, a[1], a[2], _coherent(a[3]), (v) => FormulaEvaluator((k) => v.map[k]).eval(node)));

@@ -572,26 +572,26 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 571	P	Виртуална лаборатория	SPICE файл	NOT_STARTED			todo	todo	todo		
 572	P	Виртуална лаборатория	Четене на сензорите на телефона	NOT_STARTED			todo	todo	todo		
 573	U	Виртуална лаборатория	Изнасяне на измервания в CSV	NOT_STARTED			todo	todo	todo		
-574	U	Закони	Определение на π	NOT_STARTED			todo	todo	todo		
-575	U	Закони	Оценка на π по Монте Карло	NOT_STARTED			todo	todo	todo		
-576	OK	Закони	Точно π срещу 3,14	NOT_STARTED			todo	todo	todo		
-577	U	Закони	Изкълчване на прът (формула на Ойлер)	NOT_STARTED			todo	todo	todo		
-578	C	Закони	Принцип на най- малкото действие	NOT_STARTED			todo	todo	todo		
-579	U	Закони	Малки трептения и нормални честоти	NOT_STARTED			todo	todo	todo		
-580	U	Закони	Тежък пумпал с нутация	NOT_STARTED			todo	todo	todo		
-581	U	Закони	Теорема на Лиувил	NOT_STARTED			todo	todo	todo		
-582	C	Закони	Скоби на Поасон	NOT_STARTED			todo	todo	todo		
-583	U	Закони	Адиабатни инварианти	NOT_STARTED			todo	todo	todo		
-584	U	Закони	Огъване на греда	NOT_STARTED			todo	todo	todo		
-585	C	Закони	Разсейване на Релей и Томсън	NOT_STARTED			todo	todo	todo		
-586	U	Закони	Поле на движещ се заряд	NOT_STARTED			todo	todo	todo		
-587	U	Закони	Синхротронно лъчение	NOT_STARTED			todo	todo	todo		
-588	U	Закони	Уравнения на Френел	NOT_STARTED			todo	todo	todo		
-589	U	Закони	Дисперсия в среда	NOT_STARTED			todo	todo	todo		
-590	U	Закони	Съотношения на Крамерс–Крониг	NOT_STARTED			todo	todo	todo		
-591	U	Закони	Преобразуване на E и B	NOT_STARTED			todo	todo	todo		
-592	OK	Закони	Калибровъчна инвариантност	NOT_STARTED			todo	todo	todo		
-593	U	Закони	Магнитен монопол	NOT_STARTED			todo	todo	todo		
+574	U	Закони	Определение на π	IMPLEMENTED_VERIFIED	ma.pi	lib/catalog/v31_mechanics2.dart	yes	no	no		
+575	U	Закони	Оценка на π по Монте Карло	IMPLEMENTED_VERIFIED	ma.montecarlo	lib/catalog/v31_mechanics2.dart	yes	no	yes		
+576	OK	Закони	Точно π срещу 3,14	IMPLEMENTED_VERIFIED	ma.piapprox	lib/catalog/v31_mechanics2.dart	yes	no	no		
+577	U	Закони	Изкълчване на прът (формула на Ойлер)	IMPLEMENTED_VERIFIED	mech.buckling	lib/catalog/v31_mechanics2.dart	yes	no	no	Стройна идеална колона; не е за оразмеряване	
+578	C	Закони	Принцип на най- малкото действие	IMPLEMENTED_VERIFIED	mech.action	lib/catalog/v31_mechanics2.dart	yes	no	no	Стационарно, не винаги минимално	
+579	U	Закони	Малки трептения и нормални честоти	IMPLEMENTED_VERIFIED	mech.normalmodes	lib/catalog/v31_mechanics2.dart	yes	no	yes		
+580	U	Закони	Тежък пумпал с нутация	IMPLEMENTED_VERIFIED	mech.heavytop	lib/catalog/v31_mechanics2.dart	yes	no	no		
+581	U	Закони	Теорема на Лиувил	IMPLEMENTED_VERIFIED	mech.liouville	lib/catalog/v31_mechanics2.dart	yes	no	no		
+582	C	Закони	Скоби на Поасон	IMPLEMENTED_VERIFIED	mech.poisson	lib/catalog/v31_mechanics2.dart	yes	no	no		
+583	U	Закони	Адиабатни инварианти	IMPLEMENTED_VERIFIED	mech.adiabatic	lib/catalog/v31_mechanics2.dart	yes	no	no		
+584	U	Закони	Огъване на греда	IMPLEMENTED_VERIFIED	mech.beam	lib/catalog/v31_mechanics2.dart	yes	no	no	Ойлер–Бернули, малки деформации	
+585	C	Закони	Разсейване на Релей и Томсън	IMPLEMENTED_VERIFIED	op.scattering	lib/catalog/v31_mechanics2.dart	yes	no	no		
+586	U	Закони	Поле на движещ се заряд	IMPLEMENTED_VERIFIED	em.lienard	lib/catalog/v31_mechanics2.dart	yes	no	no	Равномерно движение; излъченото поле е описано, не се смята	
+587	U	Закони	Синхротронно лъчение	IMPLEMENTED_VERIFIED	em.synchrotron	lib/catalog/v31_mechanics2.dart	yes	no	no		
+588	U	Закони	Уравнения на Френел	IMPLEMENTED_VERIFIED	op.fresneleq	lib/catalog/v31_mechanics2.dart	yes	no	no		
+589	U	Закони	Дисперсия в среда	IMPLEMENTED_VERIFIED	op.lorentzmodel	lib/catalog/v31_mechanics2.dart	yes	no	no		
+590	U	Закони	Съотношения на Крамерс–Крониг	IMPLEMENTED_VERIFIED	op.kramerskronig	lib/catalog/v31_mechanics2.dart	yes	no	no		
+591	U	Закони	Преобразуване на E и B	IMPLEMENTED_VERIFIED	em.fieldtransform	lib/catalog/v31_mechanics2.dart	yes	no	no		
+592	OK	Закони	Калибровъчна инвариантност	IMPLEMENTED_VERIFIED	em.gauge	lib/catalog/v31_mechanics2.dart	yes	no	no		
+593	U	Закони	Магнитен монопол	IMPLEMENTED_VERIFIED	em.monopole	lib/catalog/v31_mechanics2.dart	yes	no	no	Хипотеза	
 594	U	Закони	Статистически ансамбли	NOT_STARTED			todo	todo	todo		
 595	U	Закони	Двунивова система	NOT_STARTED			todo	todo	todo		
 596	U	Закони	Двуатомен газ	NOT_STARTED			todo	todo	todo		

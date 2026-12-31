@@ -37,6 +37,7 @@ import 'v31_astro.dart';
 import 'v31_fields.dart';
 import 'v31_heat.dart';
 import 'v31_mechanics.dart';
+import 'v31_mechanics2.dart';
 import 'v31_quantum.dart';
 import 'v31_waves.dart';
 import 'waves.dart';
@@ -84,6 +85,7 @@ class Registry {
     ...controllers,
     mixed,
     ...v31Mechanics,
+    ...v31Mechanics2,
     ...v31Astro,
     ...v31Quantum,
     ...v31Waves,

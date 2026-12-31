@@ -979,6 +979,78 @@ def _two(n, v, K):
 S["re.vlasov/0"] = _two
 S["re.aurora/0"] = lambda E, B, ε: (lambda p: dict(v=p * c * c / (E + me * c * c), r_L=p / (qe * B), λ=h * c / ε))(sqrt(E * E + 2 * E * me * c * c) / c)
 
+# ───────────── PhysiLab 3.1 · π, аналитична механика, електродинамика ─────────────
+S["ma.pi/0"] = lambda d, n: dict(C=4 * quad(lambda t: d / 2, 0, pi / 2), k=pi)
+def _mc(N, k):
+    s, hit = (int(k) * 48271 + 12345) % 2147483647, 0
+    for _ in range(int(N)):
+        s = s * 48271 % 2147483647; x = s / 2147483647
+        s = s * 48271 % 2147483647; y = s / 2147483647
+        hit += x * x + y * y <= 1
+    return dict(N_i=hit, P=4 * hit / int(N), σ=4 * stats.binom(int(N), pi / 4).std() / int(N))
+
+
+S["ma.montecarlo/0"] = _mc
+S["ma.piapprox/0"] = lambda k, r: dict(δ=expm1(k * log(3.14 / pi)), ε=expm1(k * log(22 / 7 / pi)))
+def _buck(E, b, h, L, K, P):
+    n, l = 400, K * L
+    I = b * h * quad(lambda t: t * t, -.5, .5) * h * h
+    dx = l / n
+    w = 2 * sin(pi / (2 * n)) / dx  # най-малка собствена стойност на −d²/dx² с крайни разлики
+    return dict(P_c=E * I * (w * w * (1 + (pi / n) ** 2 / 12)))
+
+
+S["mech.buckling/0"] = _buck
+def _action(ε, T, m, **k):
+    g = k["g"]
+    v = lambda t: g * (T / 2 - t) + ε * pi / T * cos(pi * t / T)
+    y = lambda t: g * t * (T - t) / 2 + ε * sin(pi * t / T)
+    return dict(S=integrate.quad(lambda t: .5 * m * v(t) ** 2 - m * g * y(t), 0, T, epsabs=1e-12)[0], S_0=integrate.quad(lambda t: .5 * m * (g * (T / 2 - t)) ** 2 - m * g * g * t * (T - t) / 2, 0, T, epsabs=1e-12)[0])
+
+
+S["mech.action/0"] = _action
+S["mech.normalmodes/0"] = lambda k, c, m, x_1, x_2: (lambda w: dict(ω_1=sqrt(w[0]), ω_2=sqrt(w[1])))(np.linalg.eigvalsh(np.array([[k + c, -c], [-c, k + c]]) / m))
+S["mech.heavytop/0"] = lambda m, l, I_1, I_3, ω, θ_0, **k: dict(Ω=m * k["g"] * l / (I_3 * ω), ω_c=sqrt(4 * I_1 * m * k["g"] * l / I_3**2))
+S["mech.liouville/0"] = lambda γ, A_0, t: dict(A=A_0 * np.linalg.det(__import__("scipy.linalg", fromlist=["expm"]).expm(np.array([[0, 1], [-1, -γ]]) * t)))
+S["mech.poisson/0"] = lambda q, p, m, k: dict(a=p / m, b=-k * q, c=2 * (p * p / (2 * m)) - 2 * (k * q * q / 2))
+S["mech.adiabatic/0"] = lambda ω_1, ω_2, E_1, τ: dict(E_2=E_1 * ω_2 / ω_1, A=(ω_1 / ω_2) ** .5)
+S["mech.beam/0"] = lambda F, L, b, h, E: dict(δ=quad(lambda x: F * x * x / (E * b * h**3 / 12), 0, L), θ=quad(lambda x: F * x / (E * b * h**3 / 12), 0, L)) if F else dict(δ=0)
+S["mech.beam/1"] = lambda F, L, b, h, E: dict(δ=2 * quad(lambda x: F / 2 * x * x / 2 / (E * b * h**3 / 12), 0, L / 2), σ=F * L / 4 * (h / 2) / (b * h**3 / 12)) if F else dict(δ=0)
+S["op.scattering/0"] = lambda λ, a, n: dict(σ_T=sc.value("Thomson cross section"), σ_R=8 * pi / 3 * (2 * pi / λ) ** 4 * a**6 * ((n * n - 1) / (n * n + 2)) ** 2, k=(6.5e-7 / λ) ** 4)
+def _lw(q, β, R, θ):
+    x, y = R * cos(θ), R * sin(θ)
+    tr = optimize.brentq(lambda t: sqrt((x + β * t) ** 2 + y * y) - t, 0, 1e6 * R, xtol=1e-14, rtol=1e-14)  # t = c·закъснение
+    rv = np.array([x + β * tr, y]); r = np.linalg.norm(rv); nn = rv / r
+    E = ke * q * (1 - β**2) * (nn - np.array([β, 0])) / ((1 - nn[0] * β) ** 3 * r * r)
+    return dict(E=np.linalg.norm(E), τ=tr / c)
+
+
+S["em.lienard/0"] = _lw
+S["em.synchrotron/0"] = lambda E, B: (lambda g: dict(P=2 * sc.value("Thomson cross section") * c * B * B / (2 * m0) * (g * g - 1), ε=1.5 * hb * g * g * qe * B / me, r=E / (qe * B * c)))(E / (me * c * c))
+def _fres(n_1, n_2, α):
+    b = asin(n_1 * sin(α) / n_2)
+    rs = -sin(α - b) / sin(α + b) if α > .01 else (n_1 - n_2) / (n_1 + n_2)
+    rp = tan(α - b) / tan(α + b) if α > .01 else (n_2 - n_1) / (n_2 + n_1)
+    return dict(R_s=rs * rs, R_p=rp * rp, T_s=1 - rs * rs) if α > .01 else {}
+
+
+S["op.fresneleq/0"] = _fres
+S["op.lorentzmodel/0"] = lambda ω, ω_0, ω_p, γ: (lambda e: dict(n=np.sqrt(e).real, κ=np.sqrt(e).imag, ε_1=e.real))(1 + ω_p**2 / (ω_0**2 - ω**2 - 1j * γ * ω))
+S["op.kramerskronig/0"] = lambda ω, γ, A: (lambda x: dict(K=x.real, R=x.real, B=x.imag))(A / (1 - ω**2 - 1j * γ * ω)) if abs(1 - ω) > .02 else {}
+def _boost(E_x, E_y, B_z, β):
+    F = np.zeros((4, 4))
+    F[0, 1], F[1, 0], F[0, 2], F[2, 0] = -E_x / c, E_x / c, -E_y / c, E_y / c
+    F[1, 2], F[2, 1] = -B_z, B_z
+    g = 1 / sqrt(1 - β * β)
+    L = np.eye(4); L[0, 0] = L[1, 1] = g; L[0, 1] = L[1, 0] = -g * β
+    G = L @ F @ L.T
+    return dict(E_n=-G[0, 2] * c, B_n=-G[1, 2])
+
+
+S["em.fieldtransform/0"] = _boost
+S["em.gauge/0"] = lambda B, λ, x, y: dict(B_n=B, A_x=-B * y / 2 + λ * B * y, A_y=B * x / 2 + λ * B * x)
+S["em.monopole/0"] = lambda n, k, r: dict(Φ=2 * n / k * sc.value("mag. flux quantum"), η=2 * n / k)
+
 
 def main(src, dst):
     pts = json.load(open(src))
