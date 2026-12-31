@@ -445,59 +445,59 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 444	OK	Цифрова електроника	Закон на Амдал	IMPLEMENTED_VERIFIED	cb.amdahl	lib/catalog/v31_digital.dart	yes	no	no		
 445	U	Цифрова електроника	Закон на Густафсон	IMPLEMENTED_VERIFIED	cb.gustafson	lib/catalog/v31_digital.dart	yes	no	no		
 446	C	Цифрова електроника	Закон на Мур	IMPLEMENTED_VERIFIED	cb.moore	lib/catalog/v31_digital.dart	yes	no	no		
-447	U	Телекомуникации	DSB-SC	NOT_STARTED			todo	todo	todo		
-448	U	Телекомуникации	Еднолентова модулация (SSB)	NOT_STARTED			todo	todo	todo		
-449	U	Телекомуникации	VSB	NOT_STARTED			todo	todo	todo		
-450	U	Телекомуникации	DPSK	NOT_STARTED			todo	todo	todo		
-451	C	Телекомуникации	OQPSK	NOT_STARTED			todo	todo	todo		
-452	U	Телекомуникации	π/4-QPSK	NOT_STARTED			todo	todo	todo		
-453	U	Телекомуникации	GMSK	NOT_STARTED			todo	todo	todo		
-454	U	Телекомуникации	Полярна модулация	NOT_STARTED			todo	todo	todo		
-455	OK	Телекомуникации	Импулсно-амплитудна модулация (PAM)	NOT_STARTED			todo	todo	todo		
-456	U	Телекомуникации	Импулсно-позиционна модулация (PPM)	NOT_STARTED			todo	todo	todo		
-457	U	Телекомуникации	Импулсно-честотна модулация (PFM)	NOT_STARTED			todo	todo	todo		
-458	U	Телекомуникации	Диференциална ИКМ (DPCM)	NOT_STARTED			todo	todo	todo		
-459	U	Телекомуникации	Адаптивна DPCM (ADPCM)	NOT_STARTED			todo	todo	todo		
-460	U	Телекомуникации	Делта модулация	NOT_STARTED			todo	todo	todo		
-461	U	Телекомуникации	Адаптивна делта модулация (CVSD)	NOT_STARTED			todo	todo	todo		
-462	U	Телекомуникации	DSSS	NOT_STARTED			todo	todo	todo		
-463	U	Телекомуникации	FHSS	NOT_STARTED			todo	todo	todo		
-464	U	Телекомуникации	Чирп модулация (CSS)	NOT_STARTED			todo	todo	todo		
-465	U	Телекомуникации	DTMF	NOT_STARTED			todo	todo	todo		
-466	U	Телекомуникации	DMT	NOT_STARTED			todo	todo	todo		
-467	U	Телекомуникации	Кодирана модулация (TCM)	NOT_STARTED			todo	todo	todo		
-468	U	Телекомуникации	Адаптивна модулация	NOT_STARTED			todo	todo	todo		
-469	U	Телекомуникации	NRZ	NOT_STARTED			todo	todo	todo		
-470	C	Телекомуникации	NRZI	NOT_STARTED			todo	todo	todo		
-471	U	Телекомуникации	RZ	NOT_STARTED			todo	todo	todo		
-472	U	Телекомуникации	Манчестърски код	NOT_STARTED			todo	todo	todo		
-473	U	Телекомуникации	Диференциален манчестърски код	NOT_STARTED			todo	todo	todo		
-474	OK	Телекомуникации	AMI	NOT_STARTED			todo	todo	todo		
-475	U	Телекомуникации	HDB3	NOT_STARTED			todo	todo	todo		
-476	U	Телекомуникации	B8ZS	NOT_STARTED			todo	todo	todo		
-477	C	Телекомуникации	CMI	NOT_STARTED			todo	todo	todo		
-478	U	Телекомуникации	Код на Милър	NOT_STARTED			todo	todo	todo		
-479	U	Телекомуникации	MLT-3	NOT_STARTED			todo	todo	todo		
-480	U	Телекомуникации	4B5B	NOT_STARTED			todo	todo	todo		
-481	C	Телекомуникации	8b/10b	NOT_STARTED			todo	todo	todo		
-482	U	Телекомуникации	64b/66b	NOT_STARTED			todo	todo	todo		
-483	OK	Телекомуникации	2B1Q	NOT_STARTED			todo	todo	todo		
-484	U	Телекомуникации	4B3T	NOT_STARTED			todo	todo	todo		
-485	U	Телекомуникации	Двумерна проверка по четност	NOT_STARTED			todo	todo	todo		
-486	OK	Телекомуникации	Код на Голей	NOT_STARTED			todo	todo	todo		
-487	U	Телекомуникации	Рийд–Мюлер	NOT_STARTED			todo	todo	todo		
-488	C	Телекомуникации	Рийд–Соломон	NOT_STARTED			todo	todo	todo		
-489	U	Телекомуникации	Код на Адамар (Уолш)	NOT_STARTED			todo	todo	todo		
-490	U	Телекомуникации	Конволюционен код и декодер на Витерби	NOT_STARTED			todo	todo	todo		
-491	U	Телекомуникации	Турбо код	NOT_STARTED			todo	todo	todo		
-492	U	Телекомуникации	LDPC код	NOT_STARTED			todo	todo	todo		
-493	U	Телекомуникации	Полярен код	NOT_STARTED			todo	todo	todo		
-494	U	Телекомуникации	Фонтанни кодове (LT, Raptor)	NOT_STARTED			todo	todo	todo		
-495	U	Телекомуникации	Каскадно кодиране	NOT_STARTED			todo	todo	todo		
-496	U	Телекомуникации	Код на Баркер	NOT_STARTED			todo	todo	todo		
-497	U	Телекомуникации	Пренареждане на битове срещу пакетни грешки	NOT_STARTED			todo	todo	todo		
-498	U	Телекомуникации	ARQ	NOT_STARTED			todo	todo	todo		
-499	U	Телекомуникации	Хибридно ARQ (HARQ)	NOT_STARTED			todo	todo	todo		
+447	U	Телекомуникации	DSB-SC	IMPLEMENTED_VERIFIED	tc.dsbsc	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+448	U	Телекомуникации	Еднолентова модулация (SSB)	IMPLEMENTED_VERIFIED	tc.ssb	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+449	U	Телекомуникации	VSB	IMPLEMENTED_VERIFIED	tc.vsb	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+450	U	Телекомуникации	DPSK	IMPLEMENTED_VERIFIED	tc.dpsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+451	C	Телекомуникации	OQPSK	IMPLEMENTED_VERIFIED	tc.oqpsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+452	U	Телекомуникации	π/4-QPSK	IMPLEMENTED_VERIFIED	tc.pi4qpsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+453	U	Телекомуникации	GMSK	IMPLEMENTED_VERIFIED	tc.gmsk	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+454	U	Телекомуникации	Полярна модулация	IMPLEMENTED_VERIFIED	tc.polar	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+455	OK	Телекомуникации	Импулсно-амплитудна модулация (PAM)	IMPLEMENTED_VERIFIED	tc.pam	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+456	U	Телекомуникации	Импулсно-позиционна модулация (PPM)	IMPLEMENTED_VERIFIED	tc.ppm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+457	U	Телекомуникации	Импулсно-честотна модулация (PFM)	IMPLEMENTED_VERIFIED	tc.pfm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+458	U	Телекомуникации	Диференциална ИКМ (DPCM)	IMPLEMENTED_VERIFIED	tc.dpcm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+459	U	Телекомуникации	Адаптивна DPCM (ADPCM)	IMPLEMENTED_VERIFIED	tc.adpcm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+460	U	Телекомуникации	Делта модулация	IMPLEMENTED_VERIFIED	tc.delta	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+461	U	Телекомуникации	Адаптивна делта модулация (CVSD)	IMPLEMENTED_VERIFIED	tc.cvsd	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+462	U	Телекомуникации	DSSS	IMPLEMENTED_VERIFIED	tc.dsss	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+463	U	Телекомуникации	FHSS	IMPLEMENTED_VERIFIED	tc.fhss	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+464	U	Телекомуникации	Чирп модулация (CSS)	IMPLEMENTED_VERIFIED	tc.css	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+465	U	Телекомуникации	DTMF	IMPLEMENTED_VERIFIED	tc.dtmf	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+466	U	Телекомуникации	DMT	IMPLEMENTED_VERIFIED	tc.dmt	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+467	U	Телекомуникации	Кодирана модулация (TCM)	IMPLEMENTED_VERIFIED	tc.tcm	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+468	U	Телекомуникации	Адаптивна модулация	IMPLEMENTED_VERIFIED	tc.amc	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+469	U	Телекомуникации	NRZ	IMPLEMENTED_VERIFIED	lc.nrz	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+470	C	Телекомуникации	NRZI	IMPLEMENTED_VERIFIED	lc.nrzi	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+471	U	Телекомуникации	RZ	IMPLEMENTED_VERIFIED	lc.rz	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+472	U	Телекомуникации	Манчестърски код	IMPLEMENTED_VERIFIED	lc.manchester	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+473	U	Телекомуникации	Диференциален манчестърски код	IMPLEMENTED_VERIFIED	lc.diffmanchester	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+474	OK	Телекомуникации	AMI	IMPLEMENTED_VERIFIED	lc.ami	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+475	U	Телекомуникации	HDB3	IMPLEMENTED_VERIFIED	lc.hdb3	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+476	U	Телекомуникации	B8ZS	IMPLEMENTED_VERIFIED	lc.b8zs	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+477	C	Телекомуникации	CMI	IMPLEMENTED_VERIFIED	lc.cmi	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+478	U	Телекомуникации	Код на Милър	IMPLEMENTED_VERIFIED	lc.miller	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+479	U	Телекомуникации	MLT-3	IMPLEMENTED_VERIFIED	lc.mlt3	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+480	U	Телекомуникации	4B5B	IMPLEMENTED_VERIFIED	lc.4b5b	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+481	C	Телекомуникации	8b/10b	IMPLEMENTED_VERIFIED	lc.8b10b	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+482	U	Телекомуникации	64b/66b	IMPLEMENTED_VERIFIED	lc.64b66b	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+483	OK	Телекомуникации	2B1Q	IMPLEMENTED_VERIFIED	lc.2b1q	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+484	U	Телекомуникации	4B3T	IMPLEMENTED_VERIFIED	lc.4b3t	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+485	U	Телекомуникации	Двумерна проверка по четност	IMPLEMENTED_VERIFIED	cd.parity2d	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+486	OK	Телекомуникации	Код на Голей	IMPLEMENTED_VERIFIED	cd.golay	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+487	U	Телекомуникации	Рийд–Мюлер	IMPLEMENTED_VERIFIED	cd.reedmuller	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+488	C	Телекомуникации	Рийд–Соломон	IMPLEMENTED_VERIFIED	cd.reedsolomon	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+489	U	Телекомуникации	Код на Адамар (Уолш)	IMPLEMENTED_VERIFIED	cd.hadamard	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+490	U	Телекомуникации	Конволюционен код и декодер на Витерби	IMPLEMENTED_VERIFIED	cd.viterbi	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+491	U	Телекомуникации	Турбо код	IMPLEMENTED_VERIFIED	cd.turbo	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+492	U	Телекомуникации	LDPC код	IMPLEMENTED_VERIFIED	cd.ldpc	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+493	U	Телекомуникации	Полярен код	IMPLEMENTED_VERIFIED	cd.polar	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+494	U	Телекомуникации	Фонтанни кодове (LT, Raptor)	IMPLEMENTED_VERIFIED	cd.fountain	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+495	U	Телекомуникации	Каскадно кодиране	IMPLEMENTED_VERIFIED	cd.concat	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+496	U	Телекомуникации	Код на Баркер	IMPLEMENTED_VERIFIED	cd.barker	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+497	U	Телекомуникации	Пренареждане на битове срещу пакетни грешки	IMPLEMENTED_VERIFIED	cd.interleave	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+498	U	Телекомуникации	ARQ	IMPLEMENTED_VERIFIED	cd.arq	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
+499	U	Телекомуникации	Хибридно ARQ (HARQ)	IMPLEMENTED_VERIFIED	cd.harq	lib/catalog/v31_modulation.dart,lib/catalog/v31_linecodes.dart,lib/catalog/v31_coding.dart	yes	no	no		
 500	OK	Телекомуникации	FDM	NOT_STARTED			todo	todo	todo		
 501	U	Телекомуникации	CDM	NOT_STARTED			todo	todo	todo		
 502	U	Телекомуникации	Статистическо мултиплексиране	NOT_STARTED			todo	todo	todo		

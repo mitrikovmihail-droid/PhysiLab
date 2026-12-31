@@ -907,7 +907,7 @@ final v31Quantum = <Entry>[
         L|път|path|km|200|0|2000''',
         r'''
         N|концентрация на електрони (Yₑ = 0,5)|electron density (Yₑ = 0.5)|1/m³|500 ρ N_A
-        A|влияние на веществото 2√2·G_F·N·E|matter term 2√2·G_F·N·E|J²|2 \sqrt{2} · 1.43585 · 10^{-62} N E
+        A|влияние на веществото 2√2·G_F·N·E|matter term 2√2·G_F·N·E|J²|2 \sqrt{2} · 1.435851 · 10^{-62} N E
         C|ефективна разлика|effective difference|J²|\sqrt{(D \cos(2 θ) - A)^2 + (D \sin(2 θ))^2}
         S|смесване във веществото sin²2θₘ|mixing in matter sin²2θₘ||\frac{(D \sin(2 θ))^2}{C^2}|Достига 1 при резонанса D·cos 2θ = A.|Reaches 1 at the resonance D·cos 2θ = A.
         P|вероятност за превръщане|conversion probability||S (\sin(\frac{C L}{4 E ħ c}))^2''',

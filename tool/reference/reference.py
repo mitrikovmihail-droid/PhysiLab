@@ -1954,6 +1954,282 @@ S["cb.pico/0"] = lambda U, K, d, U_t: (lambda n: dict(n=n, D=n / 4096, f=125e6 /
 S["cb.amdahl/0"] = lambda p, N: dict(S=N / (N * (1 - p) + p), S_m=1 / (1 - p), η=1 / (N * (1 - p) + p))
 S["cb.gustafson/0"] = lambda α, N: (lambda s: dict(S=s, S_A=s, η=s / N))(α + (1 - α) * N)
 S["cb.moore/0"] = lambda N_0, y, x: dict(k=(y - 1971) / x, N=N_0 * exp((y - 1971) / x * log(2)))
+S["tc.dsbsc/0"] = lambda A, f_m, f_c, φ: dict(f_1=f_c - f_m, f_2=f_c + f_m, B=2 * f_m, U_s=A / 2, U_d=integrate.quad(lambda t: 2 * A * cos(2 * pi * 20 * t) * cos(2 * pi * 20 * t + φ) / 2, 0, 1, limit=300)[0])
+S["tc.ssb/0"] = lambda f_m, f_c, k, B, δ: dict(f_1=f_c + f_m if k else f_c - f_m, B_2=2 * B, f_r=f_m + δ)
+S["tc.vsb/0"] = lambda B, v, f: (lambda a, b: dict(B_v=B + v, H_1=a, H_2=b, H=1))(float(np.interp(f, [-v, v], [0, 1])), float(np.interp(-f, [-v, v], [0, 1])))
+S["tc.dpsk/0"] = lambda L, R: (lambda g: dict(γ=g, P=exp(-g) / 2, P_c=float(special_norm(sqrt(2 * g))), T=1 / R))(10 ** (L / 10))
+
+
+def special_norm(x):
+    return integrate.quad(lambda t: exp(-t * t / 2) / sqrt(2 * pi), x, x + 30)[0]
+
+
+def _oq(R, k):
+    # Най-малкото разстояние до центъра и най-големият ъгъл между разрешените преходи.
+    P = [(a, b) for a in (1, -1) for b in (1, -1)]
+    M = [(p, q) for p in P for q in P if p != q and not (k and p[0] != q[0] and p[1] != q[1])]
+    ang = max(acos((p[0] * q[0] + p[1] * q[1]) / 2) for p, q in M)
+    d = min(min(hypot(*(np.array(p) * (1 - t) + np.array(q) * t)) for t in np.linspace(0, 1, 201)) for p, q in M) / sqrt(2)
+    return dict(T_s=2 / R, τ=k / R, φ=ang, A=d)
+
+
+S["tc.oqpsk/0"] = _oq
+S["tc.pi4qpsk/0"] = lambda b, φ_0, R: (lambda d: {"Δφ": d, "φ": φ_0 + d, "A": abs(1 + np.exp(1j * d)) / 2, "R_s": R / 2})({0: 45, 1: 135, 3: -135, 2: -45}[int(b)] * pi / 180)
+S["tc.gmsk/0"] = lambda x, R: {"B": x * R, "Δf": R / 4, "σ": sqrt(log(2)) / (2 * pi * x * R)}
+S["tc.polar/0"] = lambda I, Q: dict(A=abs(complex(I, Q)), φ=float(np.angle(complex(I, Q))), P=(I * I + Q * Q) / 2 / 50)
+S["tc.pam/0"] = lambda k, R_s, β, U: dict(M=2**k, R=k * R_s, B=R_s / 2 * (1 + β), d=U / (2**k - 1))
+S["tc.ppm/0"] = lambda k, n, T: dict(M=2**k, t=(int(n) % 2 ** int(k)) * T / 2**k, R=k / T, p=2**k)
+S["tc.pfm/0"] = lambda U, f_0, K, w: dict(f=f_0 + K * U, D=(f_0 + K * U) * w, U_m=5 * (f_0 + K * U) * w, f_m=1 / w)
+S["tc.dpcm/0"] = lambda ρ, a, N: (lambda g: dict(G=g, G_d=10 * log10(g), G_m=1 / (1 - ρ * ρ), n=10 * log10(g) / 6.02))(1 / float(np.array([1, -a]) @ np.array([[1, ρ], [ρ, 1]]) @ np.array([1, -a])))
+S["tc.adpcm/0"] = lambda k, n, f_s: {"Δ": 7 * 1.1**k, "d": 7 * 1.1**k * (n / 4 + 1 / 8), "k_2": min(88, max(0, k + (-1 if n < 4 else 2 * (n - 3)))), "R": 4 * f_s}
+S["tc.delta/0"] = lambda Δ, f_s, A, f: dict(S=Δ * f_s, S_x=2 * pi * f * A, A_m=Δ * f_s / (2 * pi * f), P_q=integrate.quad(lambda e: e * e / (2 * Δ), -Δ, Δ)[0])
+
+
+def _cv(δ, b, Δ_0, n):
+    d = Δ_0
+    for _ in range(int(n)):
+        d = b * d + δ
+    return {"Δ": d, "Δ_m": δ / (1 - b), "m": 1 / log(1 / b)}
+
+
+S["tc.cvsd/0"] = _cv
+S["tc.dsss/0"] = lambda R, N, L: dict(R_c=N * R, B=2 * N * R, G=10 * log10(N), L_o=L + 10 * log10(N))
+S["tc.fhss/0"] = lambda N, B, r, K: dict(B_t=N * B, t=1 / r, P=1 - ((N - 1) / N) ** (K - 1))
+S["tc.css/0"] = lambda K, B, n: dict(T=2**K / B, m=B * B / 2**K, R=K * B / 2**K, G=10 * log10(2**K), f=(int(n) % 2 ** int(K)) * B / 2**K)
+S["tc.dtmf/0"] = lambda n, δ: (lambda a, b: {"f_1": a, "f_2": b, "Δf": b - a})([697, 770, 852, 941][int(n) // 4] * (1 + δ), [1209, 1336, 1477, 1633][int(n) % 4] * (1 + δ))
+S["tc.dmt/0"] = lambda N, L_0, a, Γ, F: (lambda b: dict(n=float(b.sum()), R=float(b.sum()) * F, b_1=float(b[0])))(np.clip(np.floor(np.log2(1 + 10 ** ((L_0 - a * np.arange(int(N)) - Γ) / 10))), 0, 15))
+
+
+def _tcm(k, n):
+    P = np.exp(1j * pi / 4 * np.arange(8))
+    dn = min(abs(P[0] - P[i]) for i in range(2 ** int(n), 8, 2 ** int(n)))
+    d2 = [4, 4.5857864376269, 5.1715728752538][int(k)]
+    return dict(d_0=abs(P[1] - P[0]), d_n=dn, d_2=d2, G=10 * log10(d2 / 2))
+
+
+S["tc.tcm/0"] = _tcm
+S["tc.amc/0"] = lambda L, Γ, W: (lambda x: (lambda b: dict(x=x, b=b, R=b * W))(max([0] + [m for m in (1, 2, 4, 6, 8) if m <= x])))(log2(1 + 10 ** ((L - Γ) / 10)))
+def _bits(w, n):
+    return format(int(w), f"0{n}b")
+
+
+def _lcode(kind, w, n, k):
+    # Независимо описание: низове и правила за отделните битове.
+    b, o, last, half = _bits(w, n), [], -1, 1
+    if kind == "nrz":
+        return [int(x) if k else 2 * int(x) - 1 for x in b]
+    if kind == "rz":
+        return [y for x in b for y in (int(x) if k else 2 * int(x) - 1, 0)]
+    if kind == "nrzi":
+        inv = np.cumsum([(x == "1") != bool(k) for x in b])
+        return list(np.where(inv % 2 == 1, 1, -1))
+    if kind == "manchester":
+        return [y for x in b for y in ((-1, 1) if (x == "1") != bool(k) else (1, -1))]
+    if kind == "diffmanchester":
+        # Преходите: n_i = i + брой нули до i.
+        z = np.cumsum([x == "0" for x in b])
+        return [y for i in range(n) for y in (lambda a: (a, -a))(1 if (i + z[i]) % 2 == 0 else -1)]
+    if kind in ("ami", "hdb3", "b8zs"):
+        import re
+
+        t, p, pulses = b, -1, 0
+        if kind == "b8zs":
+            t = t.replace("00000000", "000VB0VB")
+        if kind == "hdb3":
+            while (m := t.find("0000")) >= 0:
+                since = len(re.split("V", t[:m])[-1].replace("0", ""))
+                t = t[:m] + ("B00V" if since % 2 == 0 else "000V") + t[m + 4 :]
+        for c in t:
+            if c in "1B":
+                p = -p
+            o.append(0 if c == "0" else p)
+        return o
+    if kind == "cmi":
+        ones = 0
+        for x in b:
+            ones += x == "1"
+            o += [-1, 1] if x == "0" else ([1, 1] if ones % 2 else [-1, -1])
+        return o
+    if kind == "miller":
+        flips = []
+        for i, x in enumerate(b):
+            flips += [x == "0" and i > 0 and b[i - 1] == "0", x == "1"]
+        return list(np.where(np.cumsum(flips) % 2 == 0, 1, -1))
+    if kind == "mlt3":
+        return [round(np.sin(pi / 2 * c)) for c in np.cumsum([int(x) for x in b])]
+    if kind == "2b1q":
+        return [{"10": 3, "11": 1, "01": -1, "00": -3}[b[i : i + 2]] / 3 for i in range(0, n, 2)]
+
+
+for _k, _n, _f in [("nrz", 8, .5), ("nrzi", 8, .5), ("rz", 8, 1), ("manchester", 8, 1), ("diffmanchester", 8, 1), ("ami", 8, .5), ("hdb3", 16, .5), ("b8zs", 16, .5), ("cmi", 8, 1), ("miller", 8, .5), ("mlt3", 8, .25), ("2b1q", 8, .25)]:
+    S[f"lc.{_k}/0"] = lambda w, R, k=0, _k=_k, _n=_n, _f=_f: (lambda l: dict(f_m=_f * R, n=float(np.count_nonzero(np.diff(l))), s=float(np.mean(l))))(np.array(_lcode(_k, w, _n, k), float))
+_M43 = dict(zip([1, 7, 4, 2, 11, 14, 9, 3, 13, 8, 6, 10, 15, 0, 5, 12], [(0, 0, 0, 0)] * 6 + [(1, 1, 1, -3), (1, 1, 1, -2), (1, 1, 1, -2), (1, 1, 1, -2), (1, 1, -1, -1), (1, 1, -1, -1), (2, -1, -1, -1), (2, -1, -1, -1), (2, -1, -1, -1), (3, -1, -1, -1)]))
+
+
+def _m43(w, S_0, R):
+    q = int(S_0)
+    for i in (12, 8, 4, 0):
+        q += _M43[int(w) >> i & 15][q - 1]
+    return dict(R_s=.75 * R, S=q, s=(q - S_0) / 12)
+
+
+S["lc.4b3t/0"] = _m43
+_F45 = "11110 01001 10100 10101 01010 01011 01110 01111 10010 10011 10110 10111 11010 11011 11100 11101".split()
+S["lc.4b5b/0"] = lambda w, R: (lambda c: dict(R_l=1.25 * R, c=int(c, 2), z=max(map(len, c.split("1")))))(_F45[int(w) >> 4] + _F45[int(w) & 15])
+
+
+def _810(w, r, R):
+    # Само сумите: кои подблокове са неравновесни.
+    x, y, d = int(w) & 31, int(w) >> 5, 1 if r else -1
+    s6 = 0 if x in (3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 25, 26, 28) else 2
+    n = 5 - d * (s6 + (0 if y in (1, 2, 3, 5, 6) else 2) * (-1 if s6 else 1)) / 2
+    return dict(R_l=1.25 * R, n=n, d=2 * n - 10, r_2=d if n == 5 else -d)
+
+
+S["lc.8b10b/0"] = _810
+
+
+def _6466(w, k, R):
+    h = 0x2A5F3C91B7E64D
+    ones = 0
+    for c in _bits(w, 8) * 8:
+        y = int(c) ^ (h >> 38 & 1) ^ (h >> 57 & 1)
+        h = (h << 1 | y) & (1 << 58) - 1
+        ones += y
+    return dict(R_l=R * 66 / 64, e=100 / 32, n=ones)
+
+
+S["lc.64b66b/0"] = _6466
+def _par2(D, e_1, e_2, e_3, e_4):
+    # Грешките в редове и колони не зависят от данните.
+    E = np.zeros(25, int)
+    for e in (e_1, e_2, e_3, e_4):
+        if e:
+            E[int(e) - 1] ^= 1
+    E = E.reshape(5, 5)
+    return dict(r=float((E.sum(1) % 2).sum()), c=float((E.sum(0) % 2).sum()), R=16 / 25)
+
+
+S["cd.parity2d/0"] = _par2
+
+
+def _golay(D, t, s):
+    # Чрез квадратичните остатъци по модул 23: търсене на най-близката дума.
+    G = [1 << i for i in range(12)]
+    g = 0b110001110101
+    basis = [g << i for i in range(12)]
+    words = [0]
+    for b in basis:
+        words += [w ^ b for w in words]
+    e, i = set(), int(s)
+    while len(e) < t:
+        e.add(i % 23)
+        i += 7
+    E = sum(1 << j for j in e)
+    best = min(words, key=lambda w: bin(w ^ E).count("1"))
+    return dict(N=sum(special.comb(23, j) for j in range(4)), S=2048, e=bin(best).count("1"))
+
+
+S["cd.golay/0"] = _golay
+
+
+def _rm(m, r):
+    # Рангът и разстоянието се намират от едночлените.
+    r = min(r, m)
+    k = sum(special.comb(m, i, exact=True) for i in range(int(r) + 1))
+    d = 2 ** (m - r)
+    return dict(n=2**m, k=k, d=d, t=(d - 1) // 2, R=k / 2**m)
+
+
+S["cd.reedmuller/0"] = _rm
+S["cd.reedsolomon/0"] = lambda m, p, b, a: (lambda n, t, x: dict(n=n, k=max(1, n - p), t=t, x=x, b_m=(t - 1) * m + 1))(2**m - 1, min(p, 2**m - 2) // 2, len({(int(a % m) + i) // int(m) for i in range(int(b))}))
+
+
+def _had(k, i, j):
+    from scipy.linalg import hadamard
+
+    n = 2 ** int(k)
+    H = hadamard(n)
+    return dict(n=n, d=n / 2, t=n / 4 - 1, r=float(H[int(i) % n] @ H[int(j) % n]))
+
+
+S["cd.hadamard/0"] = _had
+
+
+def _vit(D, e_1, e_2, e_3):
+    # Пълно търсене сред всички 256 съобщения.
+    def enc(d):
+        u = [int(c) for c in _bits(d, 8)] + [0, 0]
+        x = np.array([np.convolve(u, [1, 1, 1])[:10] % 2, np.convolve(u, [1, 0, 1])[:10] % 2]).T.ravel()
+        return x
+
+    y = enc(D).copy()
+    for e in (e_1, e_2, e_3):
+        if e:
+            y[int(e) - 1] ^= 1
+    ds = [int((enc(d) != y).sum()) for d in range(256)]
+    m = min(ds)
+    ok = [d for d in range(256) if ds[d] == m]
+    r = dict(m=m, R=.4)
+    if len(ok) == 1:
+        r["e"] = bin(ok[0] ^ int(D)).count("1")
+    return r
+
+
+S["cd.viterbi/0"] = _vit
+S["cd.turbo/0"] = lambda N, L, i, s: dict(n=3 * N, R=1 / 3)
+
+
+def _ldpc(e_1, e_2, e_3):
+    rows = "0 1 2 3,4 5 6 7,8 9 10 11,12 13 14 15,16 17 18 19,0 4 8 12,1 5 9 16,2 6 13 17,3 10 14 18,7 11 15 19,0 5 10 15,1 6 11 18,2 7 12 16,3 8 13 19,4 9 14 17".split(",")
+    H = np.zeros((15, 20), int)
+    for i, r in enumerate(rows):
+        H[i, [int(x) for x in r.split()]] = 1
+    # Ранг по модул 2 чрез гаусово изключване.
+    A, rk = H.copy(), 0
+    for c in range(20):
+        p = [i for i in range(rk, 15) if A[i, c]]
+        if p:
+            A[[rk, p[0]]] = A[[p[0], rk]]
+            for i in range(15):
+                if i != rk and A[i, c]:
+                    A[i] ^= A[rk]
+            rk += 1
+    w = np.zeros(20, int)
+    for e in (e_1, e_2, e_3):
+        if e:
+            w[int(e) - 1] ^= 1
+    c0, n = int((H @ w % 2).sum()), 0
+    while n < 10 and (H @ w % 2).any():
+        f = H.T @ (H @ w % 2)
+        w = (w + (f == f.max())) % 2
+        n += 1
+    return dict(c=c0, n=n, e=float(w.sum()), R=(20 - rk) / 20)
+
+
+S["cd.ldpc/0"] = _ldpc
+
+
+def _polar(m, ε, R):
+    N, m = 2 ** int(m), int(m)
+    z = []
+    for i in range(N):
+        x = ε
+        for c in format(i, f"0{m}b"):
+            x = x * x if c == "1" else x + x * (1 - x)
+        z.append(x)
+    K = int(floor(N * R + .5))
+    return dict(N=N, K=K, Z_g=ε**N, P=min(1, sum(sorted(z)[:K])), C=1 - ε)
+
+
+S["cd.polar/0"] = _polar
+S["cd.fountain/0"] = lambda K, d, p: dict(N=K + d, P=float(np.exp(sum(np.log1p(-(2.0 ** -(d + j))) for j in range(1, int(K) + 1)))), M=(K + d) / (1 - p), ε=d / K)
+S["cd.concat/0"] = lambda R_i, n, t, p: (lambda ps: dict(R=R_i * (1 - 2 * t / n), p_s=ps, P=float(stats.binom.sf(t, n, ps))))(-np.expm1(8 * np.log1p(-p)))
+_BK = ["+-", "++-", "++-+", "+++-+", "+++--+-", "+++---+--+-", "+++++--++-+-+"]
+S["cd.barker/0"] = lambda k, s: (lambda b: dict(N=len(b), C=float(np.correlate(b, b, "full")[len(b) - 1 + int(s)]) if s < len(b) else 0, L=20 * log10(len(b))))(np.array([1.0 if c == "+" else -1.0 for c in _BK[int(k)]]))
+S["cd.interleave/0"] = lambda D, n, b, a, t: dict(e=max([0] + [min(n, sum(1 for i in range(int(b)) if i % D == r)) for r in range(int(D))]), T=2 * D * n, b_m=D * t)
+S["cd.arq/0"] = lambda L, R, t, P, W: (lambda T: dict(T=T, a=t / T, n=1 / (1 - P), η_1=(1 - P) * T / (T + 2 * t), η_2=(1 - P) * min(1, W * T / (T + 2 * t))))(L / R)
+S["cd.harq/0"] = lambda L, R, n: (lambda g: dict(γ=g, C_1=log2(1 + n * g), C_2=n * log2(1 + g), G=10 * log10(n), R_n=R / n))(10 ** (L / 10))
 
 
 def main(src, dst):

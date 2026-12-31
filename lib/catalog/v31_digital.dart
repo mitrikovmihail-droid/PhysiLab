@@ -505,8 +505,8 @@ final v31Digital = <Entry>[
       C2 capacitor 15,17,1 na 0 ; C=1e-9
       C3 capacitor 24,17,1 nb 0 ; C=1e-9
       C1 capacitor 49,16,1 y 0 ; C=1e-9
-      RL resistor 53,16,1 y 0 ; R=100000
-      U vdc 58,12,1 v 0 ; U=5''',
+      RL resistor 54,16,1 y 0 ; R=100000
+      U vdc 59,12,1 v 0 ; U=5''',
         (a, b) => a != b,
         r'Y = A ⊕ B',
         rails: const {'0': 27, 'v': -4},

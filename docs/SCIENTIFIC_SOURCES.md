@@ -54,8 +54,8 @@
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 30 записа |
 | `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 132 записа |
-| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 19 записа |
-| `haykin` | S. Haykin, Communication Systems, 4th ed. | 23 записа |
+| `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 33 записа |
+| `haykin` | S. Haykin, Communication Systems, 4th ed. | 52 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
 | `hamming` | R. W. Hamming, Error Detecting and Error Correcting Codes, Bell Syst. Tech. J. 29, 1950 | 3 записа |
 | `balanis` | C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. | 5 записа |
@@ -93,4 +93,12 @@
 | `amdahl` | G. M. Amdahl, AFIPS Conf. Proc. 30, 483–485, 1967 | 1 записа |
 | `gustafson` | J. L. Gustafson, Commun. ACM 31(5), 532–533, 1988 | 1 записа |
 | `moore` | G. E. Moore, Electronics 38(8), 1965; IEDM Tech. Digest, 1975 | 1 записа |
+| `q23` | ITU-T Q.23, Technical features of push-button telephone sets | 1 записа |
+| `g703` | ITU-T G.703, Physical/electrical characteristics of hierarchical digital interfaces | 3 записа |
+| `ungerboeck` | G. Ungerboeck, IEEE Trans. Inf. Theory 28, 55–67, 1982 | 1 записа |
+| `widmer` | A. X. Widmer, P. A. Franaszek, IBM J. Res. Dev. 27, 440–451, 1983 | 1 записа |
+| `gallager` | R. G. Gallager, IRE Trans. Inf. Theory 8, 21–28, 1962 | 1 записа |
+| `arikan` | E. Arıkan, IEEE Trans. Inf. Theory 55, 3051–3073, 2009 | 1 записа |
+| `mackay` | D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms | 1 записа |
+| `tanenbaum` | A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed. | 1 записа |
 | `planck18` | Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020 | 3 записа |

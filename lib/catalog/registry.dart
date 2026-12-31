@@ -48,6 +48,9 @@ import 'v31_ics.dart';
 import 'v31_parts3.dart';
 import 'v31_digital.dart';
 import 'v31_electro.dart';
+import 'v31_coding.dart';
+import 'v31_linecodes.dart';
+import 'v31_modulation.dart';
 import 'v31_numeric.dart';
 import 'v31_quantum.dart';
 import 'v31_quantum2.dart';
@@ -110,6 +113,9 @@ class Registry {
     ...v31Parts3,
     ...v31Ics,
     ...v31Digital,
+    ...v31Modulation,
+    ...v31LineCodes,
+    ...v31Coding,
     ...v31Astro,
     ...v31Quantum,
     ...v31Waves,

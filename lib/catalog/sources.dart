@@ -74,6 +74,14 @@ const sources = <String, String>{
   'amdahl': 'G. M. Amdahl, AFIPS Conf. Proc. 30, 483–485, 1967',
   'gustafson': 'J. L. Gustafson, Commun. ACM 31(5), 532–533, 1988',
   'moore': 'G. E. Moore, Electronics 38(8), 1965; IEDM Tech. Digest, 1975',
+  'q23': 'ITU-T Q.23, Technical features of push-button telephone sets',
+  'g703': 'ITU-T G.703, Physical/electrical characteristics of hierarchical digital interfaces',
+  'ungerboeck': 'G. Ungerboeck, IEEE Trans. Inf. Theory 28, 55–67, 1982',
+  'widmer': 'A. X. Widmer, P. A. Franaszek, IBM J. Res. Dev. 27, 440–451, 1983',
+  'gallager': 'R. G. Gallager, IRE Trans. Inf. Theory 8, 21–28, 1962',
+  'arikan': 'E. Arıkan, IEEE Trans. Inf. Theory 55, 3051–3073, 2009',
+  'mackay': 'D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms',
+  'tanenbaum': 'A. S. Tanenbaum, D. J. Wetherall, Computer Networks, 5th ed.',
   'planck18': 'Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020',
 };
 
