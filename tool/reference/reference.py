@@ -1886,6 +1886,74 @@ S["ics.cd4046/0"] = lambda U, f_1, f_2, f, τ: dict(f_0=f_1 + (f_2 - f_1) / 2, f
 S["ics.cd4047/0"] = lambda R, C: dict(T=2 * 2.2 * R * C, f=1 / (4.4 * R * C), f_o=2 / (4.4 * R * C), t_M=2.48 * R * C)
 S["ics.cd4060/1"] = lambda R, C, n: dict(f=1 / (2.2 * R * C), f_n=0.5**n / (2.2 * R * C), T=2.2 * R * C * 2**n)
 S["ics.cd4541/0"] = lambda R, C, a, b: (lambda c: dict(f=1 / (2.3 * R * C), N=log2(c), T=c * 2.3 * R * C, t=c / 2 * 2.3 * R * C))({(0, 0): 8192, (0, 1): 1024, (1, 0): 256, (1, 1): 65536}[(int(a), int(b))])
+import itertools
+
+
+def _km(F):
+    F = int(F)
+    ones = [i for i in range(16) if F >> i & 1]
+    if not ones:
+        return dict(m=0, k=0, l=0)
+    # Всички кубове, а не само простите; минимум по (брой, букви) чрез динамично покриване.
+    cubes = []
+    for c in itertools.product("01-", repeat=4):
+        cells = [i for i in range(16) if all(x == "-" or x == b for x, b in zip(c, format(i, "04b")))]
+        if set(cells) <= set(ones):
+            cubes.append((sum(1 << i for i in cells), 4 - c.count("-")))
+    best = {0: (0, 0)}
+    full = sum(1 << i for i in ones)
+    for i in ones:
+        new = {}
+        for m, (k, l) in best.items():
+            opts = [(m, (k, l))] if m >> i & 1 else [(m | s, (k + 1, l + q)) for s, q in cubes if s >> i & 1]
+            for a, b in opts:
+                if a not in new or b < new[a]:
+                    new[a] = b
+        best = new
+    return dict(m=len(ones), k=best[full][0], l=best[full][1])
+
+
+S["gt.karnaugh/0"] = lambda F: _km(F)
+_sets = [lambda a, b, c: a & b, lambda a, b, c: a | b, lambda a, b, c: a ^ b, lambda a, b, c: a - b, lambda a, b, c: set(range(8)) - a - b, lambda a, b, c: a & b & c, lambda a, b, c: a | (b & c), lambda a, b, c: (a & b) | (b & c) | (a & c)]
+
+
+def _vn(k, A, B, C):
+    r = _sets[int(k)]({1, 3, 5, 7}, {2, 3, 6, 7}, {4, 5, 6, 7})
+    return dict(F=float(int(A + 2 * B + 4 * C) in r), n=len(r))
+
+
+S["gt.venn/0"] = _vn
+S["gt.noisemargin/0"] = lambda U_OH, U_IH, U_IL, U_OL, n: dict(N_H=U_OH - U_IH, N_L=U_IL - U_OL, k=min(U_OH - U_IH, U_IL - U_OL))
+S["sq.modn/2"] = lambda N, f: dict(k=ceil(log2(N) - 1e-12), z=2 ** ceil(log2(N) - 1e-12) - N, f_o=f / N)
+S["an.flashadc/0"] = lambda U, U_r, N: dict(M=2**N - 1, q=U_r / 2**N, n=sum(U >= i * U_r / 2**N - 1e-12 for i in range(1, int(2**N))))
+S["an.rampadc/0"] = lambda U, U_r, N, f: (lambda n: dict(q=U_r / 2**N, n=n, t=n / f, t_m=(2**N - 1) / f))(next(i for i in range(int(2**N)) if i * U_r / 2**N >= U - 1e-9 or i == 2**N - 1))
+S["an.trackadc/0"] = lambda A, f, N, f_C: dict(q=5 / 2**N, S=5 * f_C / 2**N, f_m=5 * f_C / 2**N / (2 * pi * A))
+S["an.dualslope/0"] = lambda U, U_r, T_1, f_n, f: dict(t_2=U * T_1 / U_r, n=floor(U * T_1 / U_r * f + 1e-6), k=abs(np.sinc(f_n * T_1)))
+S["an.deltasigma/0"] = lambda x, f_s, B: (lambda o: (lambda q: dict(OSR=o, SNR=q, N=(q - 1.76) / 6.02, d=0.5 + x / 2))(6.02 + 1.76 - 5.17 + 30 * log10(o)))(f_s / B / 2)
+S["sq.eeprom/0"] = lambda B, P, t_w, n, T: (lambda k: dict(k=k, t=k * t_w, t_1=B * t_w, L=n * T))(-(-int(B) // int(P)))
+S["sq.flash/0"] = lambda D, S, t_e, t_p: (lambda k: (lambda p: dict(k=k, p=p, t=k * t_e + p * t_p, a=k * S / D))(ceil(k * S / 256 - 1e-9)))(ceil(D / S - 1e-9))
+
+
+def _dram(U, C_S, C_B, τ, T, n):
+    u = U * exp(-T / τ)
+    # Запазване на заряда между клетката и линията.
+    f = lambda q: (C_S * q + C_B * U / 2) / (C_S + C_B) - U / 2
+    return {"U_1": u, "ΔU_0": f(U), "ΔU": f(u), "t": T / n}
+
+
+S["sq.dram/0"] = _dram
+S["sq.fifo/0"] = lambda B, f_w, f_r, D: (lambda n: dict(n=n, x=max(0, n - D), t=B / f_w))(max(1, ceil(B - B * f_r / f_w - 1e-9)))
+S["cb.dsp/0"] = lambda a, b, c: (lambda y: dict(y=y, w=float(np.array(int(y) & 0xFFFF, dtype=np.uint16).astype(np.int16)), s=float(np.clip(y, -32768, 32767))))(a * b + c)
+S["cb.dsp/1"] = lambda N, f_s, f: dict(R=N * f_s, k=f / f_s, x=N * f_s / f)
+import calendar
+
+S["sq.rtc/0"] = lambda x, θ, Q, I, y: dict(ε=x - 3.5e-8 * θ**2, d=86400 * (x - 3.5e-8 * θ**2), t=Q / I, n=calendar.monthrange(int(y), 2)[1])
+S["cb.esp32/0"] = lambda U, U_m, f: (lambda n, N: dict(n=n, D=n / 4096, N=N, k=2**N))(min(4095, floor(U / U_m * 4096 + 1e-9)), max(i for i in range(21) if f * 2**i <= 80e6 * (1 + 1e-9)))
+S["cb.esp8266/0"] = lambda U, R_1, R_2, L, R: (lambda a: dict(U_A=a, n=min(1023, floor(1024 * a + 1e-9)), t=(L + 28) * 8 / R, η=1 - 28 / (L + 28)))(U / (1 + R_1 / R_2))
+S["cb.pico/0"] = lambda U, K, d, U_t: (lambda n: dict(n=n, D=n / 4096, f=125e6 / d / (K + 1), T=273.15 + 27 - (U_t - 0.706) / 0.001721))(min(4095, floor(U / 3.3 * 4096 + 1e-9)))
+S["cb.amdahl/0"] = lambda p, N: dict(S=N / (N * (1 - p) + p), S_m=1 / (1 - p), η=1 / (N * (1 - p) + p))
+S["cb.gustafson/0"] = lambda α, N: (lambda s: dict(S=s, S_A=s, η=s / N))(α + (1 - α) * N)
+S["cb.moore/0"] = lambda N_0, y, x: dict(k=(y - 1971) / x, N=N_0 * exp((y - 1971) / x * log(2)))
 
 
 def main(src, dst):

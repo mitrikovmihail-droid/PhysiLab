@@ -411,40 +411,40 @@ id	review	group	title	status	model	path	calc	lab	experiment	limits	next
 410	P	Цифрова електроника	CD4538	IMPLEMENTED_VERIFIED	ics.cd4538	lib/catalog/v31_ics.dart	yes	no	no	Данни по CD14538B, който според TI заменя CD4538B и е съвместим по изводи	
 411	D	Цифрова електроника	CD4541	IMPLEMENTED_VERIFIED	ics.cd4541	lib/catalog/v31_ics.dart	yes	no	no		
 412	D	Цифрова електроника	CD4543	IMPLEMENTED_VERIFIED	ics.cd4543	lib/catalog/v31_ics.dart	no	no	no		
-413	OK	Цифрова електроника	Булева алгебра	NOT_STARTED			todo	todo	todo		
-414	U	Цифрова електроника	Карта на Карно	NOT_STARTED			todo	todo	todo		
-415	U	Цифрова електроника	Диаграми на Вен	NOT_STARTED			todo	todo	todo		
-416	OK	Цифрова електроника	Сума от произведения и произведение от суми	NOT_STARTED			todo	todo	todo		
-417	P	Цифрова електроника	Вътрешна схема на TTL елемент	NOT_STARTED			todo	todo	todo		
-418	OK	Цифрова електроника	Вътрешна схема на CMOS И-НЕ	NOT_STARTED			todo	todo	todo		
-419	P	Цифрова електроника	Изключващо ИЛИ с транзистори	NOT_STARTED			todo	todo	todo		
-420	U	Цифрова електроника	Отворен колектор и жично И	NOT_STARTED			todo	todo	todo		
-421	U	Цифрова електроника	Логически нива и запас от шум	NOT_STARTED			todo	todo	todo		
-422	U	Цифрова електроника	RS защелка с разрешение	NOT_STARTED			todo	todo	todo		
-423	U	Цифрова електроника	Брояч с произволен модул	NOT_STARTED			todo	todo	todo		
-424	U	Цифрова електроника	Пръстенов брояч	NOT_STARTED			todo	todo	todo		
-425	U	Цифрова електроника	Краен автомат	NOT_STARTED			todo	todo	todo		
-426	OK	Цифрова електроника	АЦП с паралелно преобразуване (flash)	NOT_STARTED			todo	todo	todo		
-427	U	Цифрова електроника	АЦП с цифров наклон	NOT_STARTED			todo	todo	todo		
-428	U	Цифрова електроника	Следящ АЦП	NOT_STARTED			todo	todo	todo		
-429	U	Цифрова електроника	Интегриращ АЦП	NOT_STARTED			todo	todo	todo		
-430	U	Цифрова електроника	Делта-сигма АЦП	NOT_STARTED			todo	todo	todo		
-431	U	Цифрова електроника	ЦАП с тегловни резистори	NOT_STARTED			todo	todo	todo		
-432	OK	Цифрова електроника	Постоянна памет (ROM) като таблица	NOT_STARTED			todo	todo	todo		
-433	U	Цифрова електроника	EEPROM	NOT_STARTED			todo	todo	todo		
-434	U	Цифрова електроника	Флаш памет	NOT_STARTED			todo	todo	todo		
-435	U	Цифрова електроника	Динамична памет (DRAM)	NOT_STARTED			todo	todo	todo		
-436	U	Цифрова електроника	FIFO буфер	NOT_STARTED			todo	todo	todo		
-437	U	Цифрова електроника	CPLD	NOT_STARTED			todo	todo	todo		
-438	U	Цифрова електроника	FPGA	NOT_STARTED			todo	todo	todo		
-439	U	Цифрова електроника	Сигнален процесор (DSP)	NOT_STARTED			todo	todo	todo		
-440	P	Цифрова електроника	Часовник за реално време (RTC)	NOT_STARTED			todo	todo	todo		
-441	P	Цифрова електроника	ESP32	NOT_STARTED			todo	todo	todo		
-442	P	Цифрова електроника	ESP8266	NOT_STARTED			todo	todo	todo		
-443	P	Цифрова електроника	Raspberry Pi Pico	NOT_STARTED			todo	todo	todo		
-444	OK	Цифрова електроника	Закон на Амдал	NOT_STARTED			todo	todo	todo		
-445	U	Цифрова електроника	Закон на Густафсон	NOT_STARTED			todo	todo	todo		
-446	C	Цифрова електроника	Закон на Мур	NOT_STARTED			todo	todo	todo		
+413	OK	Цифрова електроника	Булева алгебра	IMPLEMENTED_VERIFIED	gt.boolean	lib/catalog/v31_digital.dart	no	no	no		
+414	U	Цифрова електроника	Карта на Карно	IMPLEMENTED_VERIFIED	gt.karnaugh	lib/catalog/v31_digital.dart	yes	no	no	До 4 променливи	
+415	U	Цифрова електроника	Диаграми на Вен	IMPLEMENTED_VERIFIED	gt.venn	lib/catalog/v31_digital.dart	yes	no	no		
+416	OK	Цифрова електроника	Сума от произведения и произведение от суми	IMPLEMENTED_VERIFIED	gt.sop	lib/catalog/v31_digital.dart	no	no	no		
+417	P	Цифрова електроника	Вътрешна схема на TTL елемент	IMPLEMENTED_VERIFIED	gt.ttl	lib/catalog/v31_digital.dart	no	no	no	Класическа серия 74	
+418	OK	Цифрова електроника	Вътрешна схема на CMOS И-НЕ	IMPLEMENTED_VERIFIED	gt.cmosnand	lib/catalog/v31_digital.dart	no	no	no		
+419	P	Цифрова електроника	Изключващо ИЛИ с транзистори	IMPLEMENTED_VERIFIED	gt.xortrans	lib/catalog/v31_digital.dart	no	no	no	Избрана 12-транзисторна CMOS схема	
+420	U	Цифрова електроника	Отворен колектор и жично И	IMPLEMENTED_VERIFIED	gt.wiredand	lib/catalog/v31_digital.dart	no	no	no		
+421	U	Цифрова електроника	Логически нива и запас от шум	IMPLEMENTED_VERIFIED	gt.noisemargin	lib/catalog/v31_digital.dart	yes	no	no		
+422	U	Цифрова електроника	RS защелка с разрешение	IMPLEMENTED_VERIFIED	sq.gatedrs	lib/catalog/v31_digital.dart	no	no	no		
+423	U	Цифрова електроника	Брояч с произволен модул	IMPLEMENTED_VERIFIED	sq.modn	lib/catalog/v31_digital.dart	yes	no	no		
+424	U	Цифрова електроника	Пръстенов брояч	IMPLEMENTED_VERIFIED	sq.ring	lib/catalog/v31_digital.dart	no	no	no		
+425	U	Цифрова електроника	Краен автомат	IMPLEMENTED_VERIFIED	sq.fsm	lib/catalog/v31_digital.dart	no	no	no		
+426	OK	Цифрова електроника	АЦП с паралелно преобразуване (flash)	IMPLEMENTED_VERIFIED	an.flashadc	lib/catalog/v31_digital.dart	yes	no	no		
+427	U	Цифрова електроника	АЦП с цифров наклон	IMPLEMENTED_VERIFIED	an.rampadc	lib/catalog/v31_digital.dart	yes	no	no		
+428	U	Цифрова електроника	Следящ АЦП	IMPLEMENTED_VERIFIED	an.trackadc	lib/catalog/v31_digital.dart	yes	no	no		
+429	U	Цифрова електроника	Интегриращ АЦП	IMPLEMENTED_VERIFIED	an.dualslope	lib/catalog/v31_digital.dart	yes	no	no		
+430	U	Цифрова електроника	Делта-сигма АЦП	IMPLEMENTED_VERIFIED	an.deltasigma	lib/catalog/v31_digital.dart	yes	no	no	Първи ред, еднобитов	
+431	U	Цифрова електроника	ЦАП с тегловни резистори	IMPLEMENTED_VERIFIED	an.weighteddac	lib/catalog/v31_digital.dart	no	no	no		
+432	OK	Цифрова електроника	Постоянна памет (ROM) като таблица	IMPLEMENTED_VERIFIED	cb.rom	lib/catalog/v31_digital.dart	no	no	no		
+433	U	Цифрова електроника	EEPROM	IMPLEMENTED_VERIFIED	sq.eeprom	lib/catalog/v31_digital.dart	yes	no	no		
+434	U	Цифрова електроника	Флаш памет	IMPLEMENTED_VERIFIED	sq.flash	lib/catalog/v31_digital.dart	yes	no	no		
+435	U	Цифрова електроника	Динамична памет (DRAM)	IMPLEMENTED_VERIFIED	sq.dram	lib/catalog/v31_digital.dart	yes	no	no		
+436	U	Цифрова електроника	FIFO буфер	IMPLEMENTED_VERIFIED	sq.fifo	lib/catalog/v31_digital.dart	yes	no	no	Без закъснението на синхронизаторите	
+437	U	Цифрова електроника	CPLD	IMPLEMENTED_VERIFIED	cb.cpld	lib/catalog/v31_digital.dart	no	no	no		
+438	U	Цифрова електроника	FPGA	IMPLEMENTED_VERIFIED	cb.fpga	lib/catalog/v31_digital.dart	no	no	no		
+439	U	Цифрова електроника	Сигнален процесор (DSP)	IMPLEMENTED_VERIFIED	cb.dsp	lib/catalog/v31_digital.dart	yes	no	no		
+440	P	Цифрова електроника	Часовник за реално време (RTC)	IMPLEMENTED_VERIFIED	sq.rtc	lib/catalog/v31_digital.dart	yes	no	no	Обобщен модел с камертонен кварц	
+441	P	Цифрова електроника	ESP32	PARTIAL	cb.esp32	lib/catalog/v31_digital.dart	yes	no	no	Учебен модел АЦП→ШИМ; числата не са сверени с паспорта в тази сесия	Сверка с паспорта на Espressif
+442	P	Цифрова електроника	ESP8266	PARTIAL	cb.esp8266	lib/catalog/v31_digital.dart	yes	no	no	Учебен модел АЦП и UDP; числата не са сверени с паспорта в тази сесия	Сверка с паспорта на Espressif
+443	P	Цифрова електроника	Raspberry Pi Pico	PARTIAL	cb.pico	lib/catalog/v31_digital.dart	yes	no	no	Учебен модел на RP2040; числата не са сверени с паспорта в тази сесия	Сверка с паспорта на RP2040
+444	OK	Цифрова електроника	Закон на Амдал	IMPLEMENTED_VERIFIED	cb.amdahl	lib/catalog/v31_digital.dart	yes	no	no		
+445	U	Цифрова електроника	Закон на Густафсон	IMPLEMENTED_VERIFIED	cb.gustafson	lib/catalog/v31_digital.dart	yes	no	no		
+446	C	Цифрова електроника	Закон на Мур	IMPLEMENTED_VERIFIED	cb.moore	lib/catalog/v31_digital.dart	yes	no	no		
 447	U	Телекомуникации	DSB-SC	NOT_STARTED			todo	todo	todo		
 448	U	Телекомуникации	Еднолентова модулация (SSB)	NOT_STARTED			todo	todo	todo		
 449	U	Телекомуникации	VSB	NOT_STARTED			todo	todo	todo		

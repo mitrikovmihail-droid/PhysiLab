@@ -41,9 +41,9 @@
 | `griffq` | D. J. Griffiths, D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed. | 36 записа |
 | `kittel` | C. Kittel, Introduction to Solid State Physics, 8th ed. | 36 записа |
 | `sze` | S. M. Sze, K. K. Ng, Physics of Semiconductor Devices, 3rd ed. | 31 записа |
-| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 56 записа |
+| `sedra` | A. S. Sedra, K. C. Smith, Microelectronic Circuits, 7th ed. | 61 записа |
 | `sadiku` | C. K. Alexander, M. N. O. Sadiku, Fundamentals of Electric Circuits, 7th ed. | 57 записа |
-| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 257 записа |
+| `aoe` | P. Horowitz, W. Hill, The Art of Electronics, 3rd ed. | 274 записа |
 | `spice` | L. W. Nagel, SPICE2: A Computer Program to Simulate Semiconductor Circuits, UCB/ERL M520, 1975 | 3 записа |
 | `ne555` | Texas Instruments, NA555/NE555/SA555/SE555 Precision Timers datasheet (SLFS022) | 7 записа |
 | `lm317` | Texas Instruments, LM317 3-Pin Adjustable Regulator datasheet (SLVS044Z, 2025) | 2 записа |
@@ -53,7 +53,7 @@
 | `hyb` | Fitzgerald, Kingsley, Umans, Electric Machinery | 3 записа |
 | `chapman` | S. J. Chapman, Electric Machinery Fundamentals | 35 записа |
 | `mohan` | N. Mohan, T. Undeland, W. Robbins, Power Electronics | 30 записа |
-| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 119 записа |
+| `mano` | M. M. Mano, M. D. Ciletti, Digital Design | 132 записа |
 | `proakis` | J. G. Proakis, M. Salehi, Digital Communications, 5th ed. | 19 записа |
 | `haykin` | S. Haykin, Communication Systems, 4th ed. | 23 записа |
 | `shannon` | C. E. Shannon, A Mathematical Theory of Communication, Bell Syst. Tech. J. 27, 1948 | 3 записа |
@@ -90,4 +90,7 @@
 | `iec61131` | IEC 61131-3, Programmable controllers: programming languages | 6 записа |
 | `iso13849` | ISO 13849-1, Safety-related parts of control systems | 3 записа |
 | `hh` | A. L. Hodgkin, A. F. Huxley, J. Physiol. 117, 1952 | 2 записа |
+| `amdahl` | G. M. Amdahl, AFIPS Conf. Proc. 30, 483–485, 1967 | 1 записа |
+| `gustafson` | J. L. Gustafson, Commun. ACM 31(5), 532–533, 1988 | 1 записа |
+| `moore` | G. E. Moore, Electronics 38(8), 1965; IEDM Tech. Digest, 1975 | 1 записа |
 | `planck18` | Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020 | 3 записа |

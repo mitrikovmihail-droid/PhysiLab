@@ -71,6 +71,9 @@ const sources = <String, String>{
   'iec61131': 'IEC 61131-3, Programmable controllers: programming languages',
   'iso13849': 'ISO 13849-1, Safety-related parts of control systems',
   'hh': 'A. L. Hodgkin, A. F. Huxley, J. Physiol. 117, 1952',
+  'amdahl': 'G. M. Amdahl, AFIPS Conf. Proc. 30, 483–485, 1967',
+  'gustafson': 'J. L. Gustafson, Commun. ACM 31(5), 532–533, 1988',
+  'moore': 'G. E. Moore, Electronics 38(8), 1965; IEDM Tech. Digest, 1975',
   'planck18': 'Planck Collaboration, Planck 2018 results VI. Cosmological parameters, A&A 641, A6, 2020',
 };
 
