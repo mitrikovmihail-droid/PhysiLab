@@ -87,7 +87,13 @@ void _scene(Entry e, SceneDemo d) {
   for (final m in sets) {
     final v = d.compute(m), w = '${e.id} $m';
     for (final o in d.outs) {
-      expect(v[o.key].isNaN, isFalse, reason: '$w: ${o.key}');
+      if (v[o.key].isNaN) {
+        expect(d.domains.containsKey(o.key) && v.unavailable.containsKey(o.key), isTrue, reason: '$w: unexpected NaN ${o.key}');
+        expect(v.unavailable[o.key]!.bg, isNotEmpty);
+        expect(v.unavailable[o.key]!.en, isNotEmpty);
+      } else {
+        expect(v.unavailable.containsKey(o.key), isFalse, reason: '$w: ${o.key}');
+      }
     }
     _checkSteps(w, d.resolved(v));
     final session = SceneSession(e, d)..importParams(m);

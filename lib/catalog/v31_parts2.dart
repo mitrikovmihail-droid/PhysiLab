@@ -846,7 +846,24 @@ final v31Parts2 = <Entry>[
         U|напрежение на клетка|cell voltage|V|1.2 - A \ln(\frac{i}{j}) - i r + 0.05 \ln(1 - \frac{i}{L})
         P|мощност на батерията|stack power|W|n U i S
         η|КПД спрямо горната топлина на изгаряне|efficiency (higher heating value)||\frac{U}{1.48}
-        m|разход на водород|hydrogen consumption|kg/s|\frac{n i S}{2 e N_A} · 0.002016''',
+        m|теоретичен разход при зададения ток|theoretical consumption at requested current|kg/s|\frac{n i S}{2 e N_A} · 0.002016''',
+        domains: {
+          'U': DomainRule(
+            const Tx(
+              'Извън областта на генераторния режим: необходимо е 0 < i < L и положително клетъчно напрежение.',
+              'Outside generator operation: 0 < i < L and positive cell voltage are required.',
+            ),
+            (v, u) => v['i'] > 0 && v['i'] < v['L'] && !(u <= 0),
+          ),
+          'P': DomainRule(
+            const Tx('Мощност на генератор няма при тази работна точка.', 'No valid generator power at this operating point.'),
+            (v, _) => v['U'].isFinite && v['U'] > 0,
+          ),
+          'η': DomainRule(
+            const Tx('КПД на генератора няма извън генераторния режим.', 'Generator efficiency is undefined outside generator operation.'),
+            (v, _) => v['U'].isFinite && v['U'] > 0,
+          ),
+        },
         x: 'i',
         y: 'U',
       ),
@@ -1020,6 +1037,19 @@ final v31Parts2 = <Entry>[
         #Въздух|Air|A = 11.25 \t{ 1/(Pa·m)},  B = 273.8 \t{ V/(Pa·m)}
         U_b|пробивно напрежение|breakdown voltage|V|\frac{273.8 p d}{\ln(11.25 p d) - \ln(\ln(1 + \frac{1}{γ}))}
         E|средно поле при пробив|mean field at breakdown|V/m|\frac{U_b}{d}''',
+        domains: {
+          'U_b': DomainRule(
+            const Tx(
+              'Липсва положително напрежение на пробив според закона на Пашен: A p d трябва да е над ln(1+1/γ).',
+              'There is no positive breakdown voltage in Paschen’s law: A p d must exceed ln(1+1/γ).',
+            ),
+            (v, _) => v['γ'] > 0 && 11.25 * v['p'] * v['d'] > log(1 + 1 / v['γ']),
+          ),
+          'E': DomainRule(
+            const Tx('Няма поле на пробив извън областта на закона.', 'No breakdown field outside the law’s domain.'),
+            (v, _) => v['U_b'].isFinite && v['U_b'] > 0 && v['d'] > 0,
+          ),
+        },
         x: 'd',
         y: 'U_b',
       ),

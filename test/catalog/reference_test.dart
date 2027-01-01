@@ -42,6 +42,10 @@ void main() {
         }
         final v = d.compute(p);
         for (final MapEntry(:key, :value) in (row['out'] as Map).entries) {
+          if (value == null) {
+            expect(v[key].isNaN && v.unavailable.containsKey(key), isTrue, reason: '$id $key: expected declared domain exclusion');
+            continue;
+          }
           final w = (value as num).toDouble(), x = v[key];
           final ok = referenceMatches(x, w, tol[id] ?? 2e-6);
           if (report) {

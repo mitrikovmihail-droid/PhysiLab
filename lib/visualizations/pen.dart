@@ -6,6 +6,7 @@ import 'package:flutter/painting.dart';
 
 import '../core/format.dart';
 import '../core/numerics.dart';
+import '../core/tx.dart';
 import 'palette.dart';
 
 export 'dart:ui' show Offset, Rect, Color, Canvas, Path, Paint;
@@ -14,6 +15,7 @@ export 'dart:ui' show Offset, Rect, Color, Canvas, Path, Paint;
 class Vals {
   Vals(this.map);
   final Map<String, double> map;
+  final unavailable = <String, Tx>{};
   double operator [](String k) => map[k] ?? (throw ArgumentError('missing "$k"'));
   bool has(String k) => map.containsKey(k);
 }

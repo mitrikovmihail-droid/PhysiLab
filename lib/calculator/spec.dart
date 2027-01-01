@@ -35,7 +35,7 @@ class CalcQuantity {
     // Мащабът на плъзгача е авторитетен за числата, въвеждани със
     // същата единица. Не допускаме неизвестна представка с множител 1.
     if (l.any((u) => u.symbol == p.unit)) {
-      return [for (final u in l) u.symbol == p.unit ? Unit(u.symbol, u.name, p.scale) : u];
+      return [for (final u in l) u.symbol == p.unit ? Unit(u.symbol, u.name, p.scale, u.offset) : u];
     }
     return [...l, Unit(p.unit, const Tx('единица', 'unit'), p.scale)];
   }();
@@ -210,9 +210,22 @@ class FormulaSpec {
     final s = u.spec;
     final w = u.value.abs() > 0 ? u.value.abs() * 100 : 1.0;
     final lo = u.physicalMin ?? (s == null ? -w : s.min * s.scale), hi = u.physicalMax ?? (s == null ? w : s.max * s.scale);
+    final domain = demo.domains[result.key];
+    bool allowed(double v) {
+      if (!u.inside(v) || u.angle && s != null && !(v >= lo - 1e-9 && v <= hi + 1e-9)) return false;
+      if (domain == null) return true;
+      final x = Vals({...known, unknown: v});
+      return domain.valid(x, x[result.key]);
+    }
+
     List<Root> roots;
     try {
-      roots = solver.solve(unknown, known, lo: lo, hi: hi, inside: (v) => u.inside(v) && (!u.angle || s == null || v >= lo - 1e-9 && v <= hi + 1e-9));
+      roots = solver.solve(unknown, known, lo: lo, hi: hi, inside: allowed);
+      if (domain != null) {
+        final allowedRoots = roots.where((r) => allowed(r.value)).toList();
+        if (allowedRoots.isEmpty && roots.isNotEmpty) return Solution.error(this, unknown, known, CalcError.domain, u);
+        roots = allowedRoots;
+      }
     } on FormulaError {
       roots = const [];
     }
@@ -246,7 +259,7 @@ class FormulaSpec {
   }
 }
 
-enum CalcError { missing, range, integer, infinite, none, indeterminate }
+enum CalcError { missing, range, integer, infinite, none, indeterminate, domain }
 
 class Solution {
   Solution(this.spec, this.unknown, this.known, this.roots) : error = null, about = null;
@@ -268,6 +281,7 @@ class Solution {
     return switch (error!) {
       CalcError.missing => bg ? 'Въведете стойност: $n.' : 'Enter a value: $n.',
       CalcError.range => bg ? 'Недопустима стойност: $n.' : 'Value outside the physical range: $n.',
+      CalcError.domain => spec.demo.domains[spec.result.key]!.reason.s,
       CalcError.integer => bg ? 'Нужно е цяло число: $n.' : 'A whole number is required: $n.',
       CalcError.infinite =>
         bg

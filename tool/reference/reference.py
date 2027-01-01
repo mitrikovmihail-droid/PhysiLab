@@ -1742,7 +1742,7 @@ S["sd.pin/0"] = lambda I, W, τ, μ, f: (lambda R: dict(Q=I * τ, R=R, A=-20 * l
 S["sd.apd/0"] = lambda U, U_B, n, P, S, k: (lambda M: dict(M=M, I=M * S * P, F=M * (1 - (1 - k) * ((M - 1) / M) ** 2)))(U_B**n / (U_B**n - U**n))
 S["sd.srd/0"] = lambda I_F, I_R, τ, t_r: dict(Q=I_F * τ, t_s=optimize.brentq(lambda t: (I_F + I_R) * τ * exp(-t / τ) - I_R * τ, 0, 100 * τ, xtol=1e-18), f_m=0.35 / t_r)
 S["sd.ujt/0"] = lambda U, η, R, C, U_v: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), U_v, p)[0]))(η * U + 0.6)
-S["sd.put/0"] = lambda U, R_1, R_2, R, C: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), 1, p)[0]))(U * R_1 / (R_1 + R_2) + 0.6)
+S["sd.put/0"] = lambda U, R_1, R_2, R, C: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), 1, p)[0] if 1 < p < U else None))(U * R_1 / (R_1 + R_2) + 0.6)
 S["sd.sith/0"] = lambda U_G, μ, U_D, Q, I_G: dict(U_m=μ * U_G, k=μ * U_G / U_D, t_s=Q / I_G)
 S["sd.depletion/0"] = lambda U_G, U_t, K, U_D: dict(I_0=K / 2 * U_t**2, I=integrate.quad(lambda v: K * max(0, U_G - U_t - v), 0, U_D, points=[min(U_D, max(0, U_G - U_t))] if U_D else None)[0])
 S["sd.ldmos/0"] = lambda U, U_k, R_L, G, θ, T_c: (lambda I: (lambda po, dc, pi_: dict(P_o=po, P_0=dc, η=(po - pi_) / dc, T_j=T_c + θ * (dc + pi_ - po)))(I * (U - U_k) / 2, 2 * I / pi * U, I * (U - U_k) / 2 * 10 ** (-G / 10)))((U - U_k) / R_L)
@@ -1790,11 +1790,11 @@ S["vt.dekatron/0"] = lambda f, k: dict(f_o=f / 10, N=int("9" * int(k)), T=10**k 
 S["vt.plasma/0"] = lambda n, f, m: dict(k=sum((int(n) >> i & 1) * 2**i for i in range(8)) / 255, N=n * m * f)
 S["vt.microled/0"] = lambda N, I, d, a: dict(I_p=I * N / d, j=I * N / d / a / a, I_a=I / d)
 S["vt.flipdisc/0"] = lambda U, R, t, n, T: dict(W=(U / R) ** 2 * R * t, P=n * U * U / R * t / T)
-S["ps.fuelcell/0"] = lambda i, A, j, r, L, S, n: (lambda U: dict(U=U, P=n * U * i * S, η=U / 1.48, m=n * i * S / (2 * sc.physical_constants["Faraday constant"][0]) * 2.016e-3))(1.2 - A * (log(i) - log(j)) - i * r + 0.05 * log1p(-i / L))
+S["ps.fuelcell/0"] = lambda i, A, j, r, L, S, n: (lambda U: dict(U=U if U > 0 else None, P=n * U * i * S if U > 0 else None, η=U / 1.48 if U > 0 else None, m=n * i * S / (2 * sc.physical_constants["Faraday constant"][0]) * 2.016e-3))(1.2 - A * (log(i) - log(j)) - i * r + 0.05 * log1p(-i / L))
 S["ps.teg/0"] = lambda α, T_h, T_c, r, R, K: (lambda I: dict(I=I, P=I * I * R, Q=I * I * (R + r / 2) + α * T_c * I + K * (T_h - T_c), η=I * I * R / (α * T_h * I + K * (T_h - T_c) - I * I * r / 2)))(α * (T_h - T_c) / (r + R))
 S["ps.vandegraaff/0"] = lambda r, σ, b, v, R: dict(C=r / 8.9875517923e9, I=σ * b * v, U_m=3e6 * r, U_R=σ * b * v * R, τ=R * r / 8.9875517923e9)
 S["ps.polyfuse/0"] = lambda I_h, T_a, T_t, U, P_d: dict(I_1=I_h * sqrt((T_t - T_a) / (T_t - 293)), I_L=P_d / U, R=U / (P_d / U))
-S["ps.sparkgap/0"] = lambda d, p, γ: (lambda U: dict(U_b=U, E=U / d))(273.8 * p * d / log(11.25 * p * d / log(1 + 1 / γ)))
+S["ps.sparkgap/0"] = lambda d, p, γ: (lambda U: dict(U_b=273.8 * p * d / U, E=273.8 * p / U) if U > 0 else dict(U_b=None,E=None))(log(11.25 * p * d / log(1 + 1 / γ)))
 S["ps.arrester/0"] = lambda U_0, α, I_p, t: (lambda U: dict(U_p=U, k=U / U_0, W=U * I_p * t, I_w=1e-3 * 10 ** (α * log10(0.7))))(U_0 * 10 ** (log10(I_p / 1e-3) / α))
 S["ps.afci/0"] = lambda U_d, U, q, f: dict(θ=optimize.brentq(lambda x: sqrt(2) * U * sin(x) - U_d, 0, pi / 2), N=2 * f * 0.5 * q)
 
@@ -2340,7 +2340,7 @@ S["tc.ztransform/0"] = _ztr
 _E0 = 376.730313412
 S["ln.monopole/0"] = lambda f, k: dict(λ=c / f, l=k * c / f / 4, R=73.13 / 2, G=10 * log10(2 * 1.641))
 S["ln.foldeddipole/0"] = lambda f, n, k, Z_0: (lambda R: dict(l=k * c / f / 2, R=R, Γ=abs(R - Z_0) / (R + Z_0), S=max(R / Z_0, Z_0 / R)))(73.13 * n * n)
-S["ln.loop/0"] = lambda f, D, N: (lambda k: dict(k=k, R=20 * pi**2 * N**2 * k**4, G=10 * log10(1.5)))(pi * D * f / c)
+S["ln.loop/0"] = lambda f, D, N: (lambda k: dict(k=k, R=20 * pi**2 * N**2 * k**4 if k < .1 else None, G=10 * log10(1.5) if k < .1 else None))(pi * D * f / c)
 S["ln.ferriterod/0"] = lambda f, E, N, d, μ_e, Q, θ: (lambda A, k: dict(h=k * N * A * μ_e, U=k * N * A * μ_e * E * Q * cos(θ), R=20 * k**4 * (N * A * μ_e) ** 2))(pi * d * d / 4, 2 * pi * f / c)
 
 
@@ -2515,7 +2515,7 @@ def main(src, dst):
                 r = f(**{n(a): b for a, b in p.items()})
             except (ZeroDivisionError, OverflowError):  # граничен случай без крайна стойност
                 r = {}
-            r = {names[n(a)]: float(b) for a, b in r.items() if math.isfinite(b)}
+            r = {names[n(a)]: None if b is None else float(b) for a, b in r.items() if b is None or math.isfinite(b)}
             cnt += len(r)
             rows.append({"in": p, "out": r})
         if not any(row["out"] for row in rows):

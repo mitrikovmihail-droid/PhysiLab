@@ -111,6 +111,8 @@ void main() {
     final store = MemoryStore();
     await store.write('params/me.servo/0', {'θ_0': 90, 'K': .5});
     await store.write('params/cp.varcap/0', {'φ': 100, 'r': .02});
+    await store.write('params/me.stepper/0', {'f': 400});
+    await store.write('params/me.servo/1', {'t_p': .0015});
     final app = AppState(store);
     final old = app.savedParams('me.servo/0');
     expect(old['θ_0'], closeTo(math.pi / 2, 1e-12));
@@ -118,12 +120,51 @@ void main() {
     expect(app.savedParams('cp.varcap/0')['φ'], closeTo(100 * math.pi / 180, 1e-12));
     app.saveParams('me.servo/0', old);
     expect(AppState(store).savedParams('me.servo/0')['θ_0'], closeTo(math.pi / 2, 1e-12));
+    expect(AppState(store).savedParams('me.servo/0').keys, unorderedEquals(['θ_0', 'K']));
+    expect(AppState(store).savedParams('me.stepper/0'), {'f': 400});
+    expect(AppState(store).savedParams('me.servo/1'), {'t_p': .0015});
   });
 
   test('Smith chart full reflection is 100 percent', () {
     final d = Registry.byId('mt.vna')!.demos[1] as SceneDemo;
     expect(d.compute({'R': 0, 'X': 0, 'Z_0': 50})['P_r'], closeTo(100, 1e-10));
     expect(d.compute({'R': 50, 'X': 0, 'Z_0': 50})['P_r'], 0);
+  });
+
+  test('explicit domain exclusions do not return misleading negative engineering values', () {
+    SceneDemo scene(String id) => Registry.byId(id)!.demos.first as SceneDemo;
+    final gap = scene('ps.sparkgap');
+    final gv = gap.compute({'p': 5000, 'd': .00005, 'γ': .01});
+    expect(gv['U_b'].isNaN && gv['E'].isNaN, isTrue);
+    expect(gv.unavailable.keys, containsAll(['U_b', 'E']));
+    expect(gap.resolved(gv).where((q) => !q.lawOnly && q.resultKey == 'U_b'), isEmpty);
+    expect(FormulaSpec.byId['ps.sparkgap/U_b']!.solve('U_b', {'p': 5000, 'd': .00005, 'γ': .01}).error, CalcError.domain);
+    expect(gap.compute({})['U_b'], greaterThan(0));
+    final put = scene('sd.put'), pv = put.compute({'U': 5, 'R_1': 1000, 'R_2': 1e6});
+    expect(pv['T'].isNaN && pv.unavailable.containsKey('T'), isTrue);
+    expect(put.compute({})['T'], greaterThan(0));
+    final fuel = scene('ps.fuelcell'), fv = fuel.compute({'i': 14000, 'A': .1, 'j': .01, 'r': .00004, 'L': 14500});
+    for (final k in ['U', 'P', 'η']) {
+      expect(fv[k].isNaN && fv.unavailable.containsKey(k), isTrue, reason: k);
+    }
+    expect(fuel.compute({})['P'], greaterThan(0));
+    final loop = scene('ln.loop'), lv = loop.compute({'f': 30e6, 'D': 1.3});
+    expect(lv['R'].isNaN && lv['G'].isNaN, isTrue);
+    expect(lv.unavailable.keys, containsAll(['R', 'G']));
+    expect(loop.compute({'f': .5e6})['R'], greaterThan(0));
+  });
+
+  test('affine temperature unit offset is retained', () {
+    final q = CalcQuantity(
+      const FSym('T', null, 'T'),
+      const Tx('температура', 'temperature'),
+      'K',
+      298.15,
+      spec: const PSpec('T', Tx('температура', 'temperature'), 'K', 298.15, 0, 1000),
+    );
+    final c = q.units.firstWhere((u) => u.symbol == '°C');
+    expect(toUnit(298.15, c), closeTo(25, 1e-10));
+    expect(fromUnit(25, c), closeTo(298.15, 1e-10));
   });
 
   test('F09: ESP8266 packet time uses bit rate, not carrier frequency', () {

@@ -41,6 +41,7 @@ Entry _ln(
   String? limits,
   String tags = '',
   Map<String, double Function(Vals v)> fn = const {},
+  Map<String, DomainRule> domains = const {},
 }) => en(
   'ln.$id',
   Cat.links,
@@ -52,7 +53,7 @@ Entry _ln(
   src: src,
   formula: formula,
   tags: tags,
-  demos: [sc(ps, os, fn: fn, draw: draw)],
+  demos: [sc(ps, os, fn: fn, domains: domains, draw: draw)],
 );
 
 const _f = 'f|честота|frequency|MHz';
@@ -163,7 +164,11 @@ final v31Antennas = <Entry>[
       }
       vals(s, ['k', 'R']);
     },
-    limits: 'При k ≥ 0,1 стойностите R и G са екстраполация извън областта на малка рамка, не надеждни резултати за реална антена. Загубите в проводника често са по-големи от R.|At k ≥ 0.1, R and G are extrapolations outside the small-loop approximation, not reliable results for a real antenna. Wire losses are often larger than R.',
+    limits: 'При k ≥ 0,1 стойностите R и G не се изчисляват извън областта на малка рамка. Загубите в проводника често са по-големи от R.|At k ≥ 0.1, R and G are not evaluated outside the small-loop approximation. Wire losses are often larger than R.',
+    domains: {
+      for (final key in ['R', 'G'])
+        key: DomainRule(const Tx('Моделът на малка рамка изисква C/λ < 0,1.', 'The small-loop model requires C/λ < 0.1.'), (v, _) => v['k'] < .1),
+    },
     tags: 'антена магнитна рамка пеленгатор loop',
   ),
   _ln(

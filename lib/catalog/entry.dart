@@ -140,6 +140,14 @@ class OdeModel {
   final double dt;
 }
 
+/// Изрично условие, при което формулата е физически приложима.
+/// Не променя числената стойност; извън областта моделът няма резултат.
+class DomainRule {
+  const DomainRule(this.reason, this.valid);
+  final Tx reason;
+  final bool Function(Vals v, double result) valid;
+}
+
 /// Научна сцена: параметри → изчислени величини → стъпки и рисунка.
 class SceneDemo extends Demo {
   const SceneDemo(
@@ -151,6 +159,7 @@ class SceneDemo extends Demo {
     this.ode,
     this.rate = 1,
     this.is3d = false,
+    this.domains = const {},
   }) : super(title);
   final List<PSpec> params;
   final List<Out> outs;
@@ -161,11 +170,18 @@ class SceneDemo extends Demo {
   /// Симулирани секунди за една реална секунда.
   final double rate;
   final bool is3d;
+  final Map<String, DomainRule> domains;
 
   Vals compute(Map<String, double> p) {
     final v = Vals({for (final s in params) s.key: p[s.key] ?? s.si});
     for (final o in outs) {
-      v.map[o.key] = o.f(v);
+      final result = o.f(v), rule = domains[o.key];
+      if (rule != null && !rule.valid(v, result)) {
+        v.unavailable[o.key] = rule.reason;
+        v.map[o.key] = double.nan;
+      } else {
+        v.map[o.key] = result;
+      }
     }
     return v;
   }
@@ -182,10 +198,10 @@ class SceneDemo extends Demo {
         CalcStep(
           s.title,
           formula: s.formula,
-          note: s.note,
+          note: v.unavailable[s.resultKey] ?? s.note,
           focus: s.focus,
           at: s.at,
-          lawOnly: s.lawOnly,
+          lawOnly: s.lawOnly || v.unavailable.containsKey(s.resultKey),
           tol: s.tol, //
           vars: s.vars.isEmpty ? v.map : {...v.map, ...s.vars},
           angles: ang,
