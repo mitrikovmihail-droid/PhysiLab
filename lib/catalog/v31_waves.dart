@@ -328,7 +328,7 @@ final v31Waves = <Entry>[
         r_1|отражение от горната повърхност|upper-surface amplitude||\frac{n_0 - n_f}{n_0 + n_f}
         r_2|отражение от долната повърхност|lower-surface amplitude||\frac{n_f - n_s}{n_f + n_s}
         δ|фазова разлика за двоен ход|round-trip phase|rad|\frac{4 π n_f d}{λ}
-        R|отразен дял|reflectance||\frac{r_1^2 + r_2^2 + 2 r_1 r_2 \cos δ}{1 + r_1^2 r_2^2 + 2 r_1 r_2 \cos δ}
+        R|отразен дял|reflectance||\frac{(r_1 + r_2)^2 (\cos(\frac{δ}{2}))^2 + (r_1 - r_2)^2 (\sin(\frac{δ}{2}))^2}{(1 + r_1 r_2)^2 (\cos(\frac{δ}{2}))^2 + (1 - r_1 r_2)^2 (\sin(\frac{δ}{2}))^2}|Равностойна формула със сборове от квадрати; запазва точността при гасене.|Equivalent sum-of-squares expression preserves accuracy near cancellation.
         R_0|без покритие|uncoated||(\frac{n_0 - n_s}{n_0 + n_s})^2
         d_4|четвъртвълнова дебелина|quarter-wave thickness|m|\frac{λ}{4 n_f}''',
         x: 'd',
