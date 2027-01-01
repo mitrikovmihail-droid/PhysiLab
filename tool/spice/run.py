@@ -76,5 +76,7 @@ ok = {k: v for k, v, e in res if v}
 for k, v, e in res:
     if e:
         print("ГРЕШКА", k, e)
+if not res or len(ok) != len(res):
+    sys.exit(f"Непълен износ: {len(ok)} от {len(res)}. Не е записан нов еталон.")
 json.dump(ok, open(dst, "w"), separators=(",", ":"), sort_keys=True)
 print(len(ok), "еталона от", len(res))
