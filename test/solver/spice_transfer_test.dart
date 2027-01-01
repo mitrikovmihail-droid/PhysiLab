@@ -36,7 +36,11 @@ Map<String, Object> _sample(String id) {
       for (final (i, s) in run.indexed) {
         if (!s.t.isFinite || (s.t - times[i]).abs() > 1e-13) throw StateError('Time mismatch');
       }
-      return {'mode': mode, 't': times, 'v': [for (final s in run) s.v.sublist(1)]};
+      return {
+        'mode': mode,
+        't': times,
+        'v': [for (final s in run) s.v.sublist(1)],
+      };
   }
 }
 
