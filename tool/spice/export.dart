@@ -51,7 +51,7 @@ void main() => test('export', () {
           'mode': d.mode.name,
           'nodes': sim.topo.nodeCount,
           'f': sim.frequency,
-          if (setup != null) ...{'stop': setup.tStop, 'dt': setup.dt, 'fromDc': setup.fromDc},
+          if (setup != null) ...{'stop': setup.tStop, 'dt': setup.dt, 'fromDc': setup.fromDc, 'events': prescribedEdges(sim.devs, setup.tStop)},
         }),
       );
       n++;
@@ -60,6 +60,93 @@ void main() => test('export', () {
   stdout.writeln('изнесени: $n, пропуснати по вид компонент: $skipped');
 });
 
+// Native 44.2 uses CODATA 2014 k/q. Normalize the numerical SPICE emission
+// factor so that n*k*T/q is exactly the model's SI thermal exponent. The
+// runner's preflight checks the native convention, resistance and conductance.
+const ngspice44ThermalVoltage = 1.38064852e-23 * 300 / 1.6021766208e-19;
+const ngspice44EmissionScale = thermalVoltage / ngspice44ThermalVoltage;
+
+/// Control signal for the *ideal* switching threshold, not a physical slew
+/// on the device. A finite control ramp makes native SPICE locate its edges;
+/// switching happens at the centre (0.5), the same time as the Dart model.
+(bool, String) periodicControl(double f, double duty, double delay, {bool inverted = false}) {
+  if (!f.isFinite || f <= 0 || !duty.isFinite || !delay.isFinite) throw ArgumentError('Invalid periodic control');
+  final period = 1 / f;
+  const phaseBias = 1e-9; // same as pulseWave / pwmClosed
+  int level(bool active) => active != inverted ? 1 : 0;
+  if (duty <= 0) return (inverted, 'DC ${level(false)}');
+  final start = delay - phaseBias * period;
+  if (duty >= 1) {
+    if (start <= 0) return (!inverted, 'DC ${level(true)}');
+    final e = math.min(period * 1e-5, start / 2);
+    return (inverted, 'PWL(0 ${level(false)} ${start - e / 2} ${level(false)} ${start + e / 2} ${level(true)})');
+  }
+  final x = -delay * f + phaseBias;
+  final frac = x - x.floorToDouble();
+  final active = x >= 0 && frac < duty;
+  final first = x < 0 ? start : (active ? duty - frac : 1 - frac) * period;
+  final nextDuration = (active ? 1 - duty : duty) * period;
+  final edge = math.min(period * 1e-5, math.min(first / 2, math.min(duty, 1 - duty) * period / 4));
+  if (!(edge > 0)) throw ArgumentError('Unrepresentable periodic edge');
+  return (active != inverted, 'PULSE(${level(active)} ${level(!active)} ${first - edge / 2} $edge $edge ${nextDuration - edge} $period)');
+}
+
+/// Time-controlled contact: the ramp threshold equals timedClosed's t0
+/// (including the 1 ps numerical comparison bias). Preserve t=0 state.
+(bool, String) timedControl(Map<String, double> p) {
+  final initial = timedClosed(p, 0);
+  final t0 = p['t0']! - 1e-12, width = p['tw'] ?? 0;
+  final times = [if (t0 > 0) t0, if (width > 0 && t0 + width > 0) t0 + width];
+  int level(bool state) => state ? 1 : 0;
+  if (times.isEmpty) return (initial, 'DC ${level(initial)}');
+  var state = initial;
+  final out = StringBuffer('PWL(0 ${level(state)}');
+  for (final t in times) {
+    final edge = math.min(2e-12, math.min(t / 2, width > 0 ? width / 4 : double.infinity));
+    out.write(' ${t - edge / 2} ${level(state)}');
+    state = !state;
+    out.write(' ${t + edge / 2} ${level(state)}');
+  }
+  out.write(')');
+  return (initial, out.toString());
+}
+
+/// Known ideal jumps for strict reference sample validation. Do not silently
+/// interpolate across a source/contact discontinuity in the native result.
+List<double> prescribedEdges(List<Dev> devices, double stop) {
+  final events = <double>{};
+  void add(double t) {
+    if (t > 0 && t <= stop) events.add(t);
+  }
+
+  for (final d in devices) {
+    final p = d.p, model = d.model;
+    final pulse = model is VSourceModel && model.wave == pulseWave;
+    final pwm = model is SwitchModel && model.closed == pwmClosed;
+    if (pulse || pwm) {
+      final f = p['f']!, duty = p['D']!;
+      if (!f.isFinite || f <= 0 || !duty.isFinite) throw ArgumentError('Invalid prescribed event');
+      if (duty <= 0) continue;
+      final period = 1 / f, start = (pulse ? p['td'] ?? 0.0 : 0.0) - 1e-9 * period;
+      if (duty >= 1) {
+        add(start);
+        continue;
+      }
+      final first = math.max(0, (-start / period).floor()), last = ((stop - start) / period).ceil();
+      if (last - first > 100000) throw ArgumentError('Too many prescribed events');
+      for (var n = first; n <= last; n++) {
+        add(start + n * period);
+        add(start + (n + duty) * period);
+      }
+    } else if (model is SwitchModel && model.closed == timedClosed) {
+      final t0 = p['t0']! - 1e-12, width = p['tw'] ?? 0;
+      add(t0);
+      if (width > 0) add(t0 + width);
+    }
+  }
+  return events.toList()..sort();
+}
+
 String node(int n) => n < 0 ? '0' : 'n${n + 1}';
 
 /// Един компонент; null – няма еквивалент в SPICE със същия модел.
@@ -67,9 +154,11 @@ String? card(Dev d, String type, String id) {
   final p = d.p;
   final n = [for (final k in d.n) node(k)];
   final m = d.model;
-  // Нулева проводимост при отворен ключ, като SwitchModel, без ROFF=1e12.
-  String sw(String ctl) =>
-      'B$id ${n[0]} ${n[1]} I=V(${n[0]},${n[1]})*ternary_fcn(V(${id}c)>0.5,${1 / math.max(p['Ron'] ?? 1e-3, 1e-4)},0)\nV${id}c ${id}c 0 $ctl\n';
+  // Native switch tracks its own events, unlike a Newton-discontinuous B
+  // conductance. ROFF=1e309 is parsed as infinity by tested ngspice 44.2:
+  // GOFF = 1/inf = exactly zero, checked by mandatory runner preflight.
+  String sw(String ctl, bool on) =>
+      'S$id ${n[0]} ${n[1]} ${id}c 0 ${id}m ${on ? 'ON' : 'OFF'}\n.model ${id}m SW(VT=0.5 VH=0 RON=${math.max(p['Ron'] ?? 1e-3, 1e-4)} ROFF=1e309)\nV${id}c ${id}c 0 $ctl\n';
   if (m is ResistorModel) return 'R$id ${n[0]} ${n[1]} ${m.r(d)}\n';
   switch (type) {
     case 'gnd':
@@ -88,7 +177,7 @@ String? card(Dev d, String type, String id) {
       final q = m as DiodeModel;
       final j = '${id}j';
       final b = StringBuffer(
-        'R${id}s ${n[0]} $j ${math.max(p['Rs']!, 1e-4)}\nD$id $j ${n[1]} ${id}m\n.model ${id}m D(IS=${p['Is']} N=${p['n']} RS=0 CJO=0)\n',
+        'R${id}s ${n[0]} $j ${math.max(p['Rs']!, 1e-4)}\nD$id $j ${n[1]} ${id}m\n.model ${id}m D(IS=${p['Is']} N=${p['n']! * ngspice44EmissionScale} RS=0 CJO=0)\n',
       );
       if (q.iph(d) != 0) b.writeln('I$id ${n[1]} $j DC ${q.iph(d)}');
       if (p['Rsh'] != null) b.writeln('R${id}h $j ${n[1]} ${p['Rsh']}');
@@ -97,17 +186,17 @@ String? card(Dev d, String type, String id) {
       }
       return '$b';
     case 'npn' || 'pnp':
-      return 'Q$id ${n[0]} ${n[1]} ${n[2]} ${id}m\n.model ${id}m ${type.toUpperCase()}(IS=${p['Is']} BF=${p['β']} BR=${p['βr'] ?? 1})\n';
+      return 'Q$id ${n[0]} ${n[1]} ${n[2]} ${id}m\n.model ${id}m ${type.toUpperCase()}(IS=${p['Is']} BF=${p['β']} BR=${p['βr'] ?? 1} NF=$ngspice44EmissionScale NR=$ngspice44EmissionScale)\n';
     case 'nmos' || 'pmos' || 'njfet':
       final j = type == 'njfet', k = FetModel.kOf(p, j), v = FetModel.vtOf(p, j);
       return 'M$id ${n[0]} ${n[1]} ${n[2]} ${n[2]} ${id}m W=100u L=100u\n'
           '.model ${id}m ${type == 'pmos' ? 'PMOS' : 'NMOS'}(LEVEL=1 VTO=${type == 'pmos' ? -v : v} KP=$k LAMBDA=${p['λ'] ?? 0} IS=1e-30 CGSO=0 CGDO=0 TOX=1)\n';
     case 'igbt':
-      return 'D$id ${n[0]} ${id}x ${id}d\n.model ${id}d D(IS=1e-12 N=1 CJO=0)\n'
+      return 'D$id ${n[0]} ${id}x ${id}d\n.model ${id}d D(IS=1e-12 N=$ngspice44EmissionScale CJO=0)\n'
           'M$id ${id}x ${n[1]} ${n[2]} ${n[2]} ${id}m W=100u L=100u\n'
           '.model ${id}m NMOS(LEVEL=1 VTO=${p['Ut']} KP=${p['K']} LAMBDA=0.01 IS=1e-30 TOX=1)\n';
     case 'opto':
-      return 'V${id}s ${n[0]} ${id}a DC 0\nD$id ${id}a ${n[1]} ${id}d\n.model ${id}d D(IS=1e-18 N=1.3 CJO=0)\n'
+      return 'V${id}s ${n[0]} ${id}a DC 0\nD$id ${id}a ${n[1]} ${id}d\n.model ${id}d D(IS=1e-18 N=${1.3 * ngspice44EmissionScale} CJO=0)\n'
           'B$id ${n[2]} ${n[3]} I=${p['CTR']}*i(V${id}s)*tanh((v(${n[2]})-v(${n[3]}))/0.2)\n';
     case 'opamp':
       final s = OpAmpModel.sat(p);
@@ -121,8 +210,10 @@ String? card(Dev d, String type, String id) {
       final a = p['U']! * math.sqrt2;
       return 'V$id ${n[0]} ${n[1]} DC 0 AC $a ${(p['φ'] ?? 0) - 90} SIN(0 $a ${p['f']} 0 0 ${p['φ'] ?? 0})\n';
     case 'pulse':
-      final per = 1 / p['f']!, tr = per * 1e-5;
-      return 'V$id ${n[0]} ${n[1]} PULSE(${p['Ulow'] ?? 0} ${p['U']} ${p['td'] ?? 0} $tr $tr ${per * p['D']! - tr} $per)\n';
+      final (_, ctl) = periodicControl(p['f']!, p['D']!, p['td'] ?? 0);
+      // An ideal step voltage, not a smoothed physical output. The control
+      // ramp only locates the discontinuity, at the same threshold as PWM.
+      return 'B$id ${n[0]} ${n[1]} V=ternary_fcn(V(${id}c)>0.5,${p['U']},${p['Ulow'] ?? 0})\nV${id}c ${id}c 0 $ctl\n';
     case 'idc':
       return 'I$id ${n[1]} ${n[0]} DC ${p['I']}\n';
     case 'ammeter':
@@ -132,13 +223,11 @@ String? card(Dev d, String type, String id) {
     case 'spdt':
       return 'R$id ${n[0]} ${n[p['pos']! > .5 ? 2 : 1]} 1e-3\n';
     case 'tswitch':
-      final a = p['on']! > .5 ? 1 : 0, w = p['tw'] ?? 0;
-      return w == 0
-          ? sw('PWL(0 $a ${p['t0']! + 1e-15} $a ${p['t0']! * (1 + 1e-7) + 2e-12} ${1 - a})')
-          : sw('PULSE($a ${1 - a} ${p['t0']} ${w * 1e-6} ${w * 1e-6} $w 1e9)');
+      final (on, ctl) = timedControl(p);
+      return sw(ctl, on);
     case 'pwm':
-      final per = 1 / p['f']!, e = per * 1e-5, a = (p['inv'] ?? 0) > .5 ? 0 : 1;
-      return sw('PULSE(${1 - a} $a 0 $e $e ${per * p['D']! - e} $per)');
+      final (on, ctl) = periodicControl(p['f']!, p['D']!, 0, inverted: (p['inv'] ?? 0) > .5);
+      return sw(ctl, on);
   }
   return null;
 }
