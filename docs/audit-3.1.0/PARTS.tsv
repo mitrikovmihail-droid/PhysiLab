@@ -1,0 +1,130 @@
+ID	изводи	настройки
+ceramic	2	{C: 1.0000000000000001e-7, r: 0.05, Ls: 1e-9, U0: 0.0}
+varcap	2	{Cmin: 1e-11, Cmax: 4.9e-10, k: 0.5, r: 0.05, U0: 0.0}
+supercap	2	{C: 1.0, r: 0.05, Rp: 100000.0, Umax: 2.7, U0: 0.0}
+choke	2	{L: 0.05, r: 0.05, In: 1.0}
+ferrite	2	{L: 0.0000016, C: 6e-13, Rp: 600.0, r: 0.05}
+quartz	2	{C: 2e-14, Ls: 2.0, r: 50.0, Cp: 3e-12}
+ceramicRes	2	{C: 2e-11, Ls: 0.005, r: 30.0, Cp: 1e-10}
+saw	2	{C: 1e-10, Ls: 0.001, r: 20.0}
+signalGen	2	{U: 2.0, off: 2.5, f: 100.0, φ: 0.0, shape: 0.0, r: 50.0}
+ohmmeter	2	{}
+multimeter	2	{mode: 0.0, range: 100.0}
+wattmeter	4	{}
+counter	2	{R: 1000000.0, level: 1.5}
+scope	2	{R: 1000000.0, level: 1.5}
+logic	2	{R: 1000000.0, level: 1.5}
+spectrum	2	{R: 1000000.0}
+probe	2	{R: 10000000.0}
+stm32f103c8t6	6	{f: 500.0}
+pic16f84a	6	{f: 100.0}
+pic18f452	6	{f: 500.0}
+atmega328p	6	{f: 500.0}
+logicIO	9	{f: 1000.0}
+lm317	3	{drop: 2.5, limit: 1.5, Iadj: 0.000049999999999999996}
+lm358	8	{}
+lm386	8	{}
+ne556	14	{}
+thermalCutoff	2	{r: 0.05, T: 25.0, Tc: 100.0}
+gdt	2	{Ub: 90.0, Ih: 0.01, r: 2.0, td: 0.001}
+rcd	4	{r: 0.05, Id: 0.03, td: 0.02}
+darlington	3	{β: 150.0, Is: 1.0000000000000002e-14, β2: 80.0}
+rgb	4	{Rs: 4.0, Imax: 0.025}
+laser	2	{Is: 1.0000000000000001e-19, n: 2.0, Rs: 4.0, Ith: 0.02, η: 0.6, λ: 6.5e-7}
+varicap	2	{Is: 2.52e-9, n: 1.752, Rs: 0.568, C0: 4.7e-11, φ: 0.7, m: 0.5, Ur: 6.0}
+accumulator	2	{Q: 3600.0, z: 0.7000000000000001, r: 0.1, E0: 3.0, span: 1.2}
+contactor	6	{L: 0.3, r: 120.0, Ion: 0.06, k: 0.5, td: 0.01, Rc: 0.02}
+temperature	3	{x: 25.0, Ro: 1000.0}
+humidity	3	{x: 50.0, Ro: 1000.0}
+pressure	3	{x: 100000.0, Ro: 1000.0}
+hall	3	{x: 0.03, Ro: 1000.0}
+ultrasonic	3	{x: 1.0, Ro: 1000.0, T: 20.0}
+optical	3	{x: 0.001, Ro: 1000.0}
+light	3	{x: 100.0, Ro: 1000.0}
+infrared	3	{x: 40.0, Ro: 1000.0, T: 20.0, ε: 0.95}
+accelerometer	3	{x: 9.80665, Ro: 1000.0}
+gyroscope	3	{x: 1.5707963267948966, Ro: 1000.0}
+motion	3	{x: 1.0, Ro: 1000.0, contrast: 0.8, width: 0.5}
+touch	3	{x: 5e-12, Ro: 1000.0, threshold: 3e-12}
+reed	2	{x: 0.015, Bon: 0.01, Rc: 0.1}
+brushed	2	{kφ: 0.05, Ra: 2.0, La: 0.001, J: 0.000019999999999999998, b: 0.000019999999999999998, M: 0.02}
+solenoid	2	{L: 0.03, a: 3.0, r: 20.0, mass: 0.02, b: 1.0, k: 120.0, xmax: 0.008}
+microphone	2	{Pa: 1.0, S: 0.005, f: 440.0, r: 200.0}
+piezo	2	{F: 10.0, d: 3e-10, C: 1e-8, Rp: 100000000.0, f: 100.0}
+generator	2	{f: 50.0, N: 100.0, B: 0.5, A: 0.001, r: 2.0}
+bldc	2	{R: 4.0, K: 0.05, J: 0.000049999999999999996, b: 0.0002, load: 0.0005, pairs: 2.0, duty: 0.7000000000000001}
+stepper	2	{R: 4.0, K: 0.05, J: 0.000049999999999999996, b: 0.0002, load: 0.0005, pairs: 50.0, rate: 20.0, reverse: 0.0}
+servo	2	{R: 4.0, K: 0.05, J: 0.000049999999999999996, b: 0.0002, load: 0.0005, target: 0.7853981633974483, gain: 3.0, kd: 0.1}
+induction	2	{pairs: 2.0, f: 50.0, r: 2.0, L: 0.03, R2: 1.0, slip: 0.04}
+synchronous	2	{pairs: 2.0, f: 50.0, r: 2.0, L: 0.03, E: 90.0, delta: 0.2617993877991494}
+labSupply	2	{U: 12.0, I: 1.0, P: 100.0}
+smu	2	{mode: 0.0, U: 5.0, Ic: 0.02, I: 0.01, Uc: 20.0}
+eLoad	2	{mode: 0.0, I: 1.0, R: 10.0, P: 10.0, Rmin: 0.05}
+batteryTester	2	{I1: 0.1, I2: 1.0, f: 10.0}
+megohmmeter	2	{U: 500.0, Ik: 0.001}
+decadeBox	2	{k: 1.0, h: 0.0, t: 0.0, o: 0.0, d: 0.0, δ: 0.001, Rc: 0.02, L: 5e-7, C: 5e-11, P: 0.5}
+vna	3	{U: 1.0, f: 10000000.0, Z0: 50.0, dir: 0.0}
+diodeQ	2	{Is: 2.52e-9, n: 1.752, Rs: 0.568, C0: 4e-12, φ: 0.75, m: 0.33, τt: 2e-8}
+npnGP	3	{Is: 1.4e-14, β: 200.0, βr: 4.0, Ua: 100.0, Ikf: 0.2, Ise: 1.0000000000000002e-14, ne: 1.5, τF: 4e-10, Cje: 2e-11, Cjc: 8e-12, T: 300.15}
+nmosX	3	{K: 0.5, Ut: 2.0, n: 1.4, λ: 0.01, Cgs: 5e-10, Cgd: 5e-11, Cds: 2e-10, τt: 5.0000000000000004e-8}
+opampR	5	{A0: 200000.0, GBW: 1000000.0, SR: 500000.0, Uos: 0.001, Ib: 8e-8, Rin: 2000000.0, Ro: 75.0, Iq: 0.0017}
+satInductor	2	{L: 0.01, L∞: 0.0005, Isat: 1.0, r: 0.5}
+thermRes	2	{R: 100.0, αR: 0.0039, Rθ: 100.0, Cθ: 0.1, Ta: 25.0}
+ratedRes	2	{R: 100.0, αR: 0.0039, Rθ: 100.0, Cθ: 0.1, Ta: 25.0, Tmax: 250.0, fail: 0.0}
+eFuse	2	{Ron: 0.05, Im: 1.0, kf: 0.3, Uf: 12.0, Rθ: 60.0, τ: 0.1, Ta: 25.0, Tsd: 150.0, Th: 20.0}
+relayM	4	{L: 0.2, r: 120.0, Ion: 0.06, Ioff: 0.015, td: 0.005, tr: 0.003, tb: 0.0008, Ua: 14.0, tg: 0.001, ra: 2.0, Ia: 0.4}
+gnd	1	{}
+resistor	2	{R: 100.0, Rθ: 10.0}
+rheostat	2	{R: 100.0, k: 0.5}
+pot	3	{R: 1000.0, k: 0.5}
+ntc	2	{T: 25.0, R: 10000.0, β: 3950.0}
+ptc	2	{T: 25.0, R: 1000.0}
+ldr	2	{E: 100.0, R: 15000.0, γ: 0.7}
+varistor	2	{U1: 22.0, α: 30.0}
+capacitor	2	{C: 0.00009999999999999999, U0: 0.0}
+elcap	2	{C: 0.00047, U0: 0.0, Umax: 25.0}
+inductor	2	{L: 0.1, r: 0.001}
+transformer	4	{N1: 200.0, N2: 100.0, L1: 2.0, k: 0.999, r1: 0.5, r2: 0.2}
+autotransformer	3	{N1: 200.0, N2: 120.0, L1: 2.0, k: 0.9999, r1: 0.1, r2: 0.1}
+diode	2	{Is: 2.52e-9, n: 1.752, Rs: 0.568}
+schottky	2	{Is: 0.000001, n: 1.05, Rs: 0.05}
+zener	2	{Uz: 5.1, Is: 2.52e-9, n: 1.752, Rs: 0.568}
+tvs	2	{Uz: 15.0, Is: 1e-9, n: 1.5, Rs: 0.1}
+led	2	{Is: 9.3e-20, n: 2.0, Rs: 4.0, λ: 6.3e-7, Inom: 0.02, Imax: 0.03}
+photodiode	2	{Ee: 10.0, S: 0.55, A: 0.000007499999999999999, Is: 2e-9, n: 1.2, Rs: 10.0}
+npn	3	{β: 150.0, Is: 1.0000000000000002e-14}
+pnp	3	{β: 150.0, Is: 1.0000000000000002e-14}
+nmos	3	{Ut: 2.0, K: 0.2, λ: 0.01}
+pmos	3	{Ut: 2.0, K: 0.2, λ: 0.01}
+njfet	3	{Idss: 0.01, Up: -3.0, λ: 0.01}
+igbt	3	{Ut: 5.5, K: 2.0}
+scr	3	{Igt: 0.005, Ih: 0.01, Ron: 0.05}
+triac	3	{Igt: 0.005, Ih: 0.01, Ron: 0.05}
+diac	2	{Ubo: 32.0, Ih: 0.001, Ron: 10.0}
+opto	4	{CTR: 1.0}
+vdc	2	{U: 10.0}
+battery	2	{U: 9.0, r: 0.5}
+vac	2	{U: 12.0, f: 50.0, φ: 0.0}
+pulse	2	{U: 5.0, f: 1.0, D: 0.5, td: 0.0}
+idc	2	{I: 0.01}
+solar	2	{G: 1000.0, Isc: 3.0, Is: 1e-9, n: 1.1, Rs: 0.01, Rsh: 100.0}
+switch	2	{on: 1.0}
+button	2	{on: 0.0}
+tswitch	2	{t0: 0.01, on: 0.0, tw: 0.0}
+spdt	3	{pos: 0.0}
+pwm	2	{f: 20000.0, D: 0.5, inv: 0.0, Ron: 0.01}
+fuse	2	{In: 1.0, I2t: 2.0, Rf: 0.05}
+breaker	2	{In: 10.0, m: 5.0, I2t: 2000.0, Rf: 0.01}
+relay	5	{L: 0.2, r: 120.0, Ion: 0.06, Ioff: 0.02}
+lamp	2	{Un: 12.0, Pn: 5.0, τ: 0.05}
+motor	2	{kφ: 0.05, Ra: 2.0, La: 0.001, J: 0.000019999999999999998, b: 0.000019999999999999998, M: 0.02}
+emagnet	2	{N: 500.0, l: 0.1, r: 6.0, L: 0.005}
+speaker	2	{r: 7.2, L: 0.0005, Bl: 7.0}
+vcvs	4	{k: 2.0}
+vccs	4	{k: 0.001}
+opamp	3	{A: 100000.0, Us: 15.0}
+comparator	3	{Uoh: 5.0, Uol: 0.0, Uh: 0.0, init: 1.0}
+ne555	6	{}
+regulator	3	{Un: 5.0, Udo: 2.0}
+ammeter	2	{}
+voltmeter	2	{}

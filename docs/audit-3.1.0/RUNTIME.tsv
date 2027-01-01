@@ -1,0 +1,1296 @@
+ID	тип	детайли
+mech.newton1/0	scene	∑\vec{F} = 0 ⇒ \vec{v} = \t{const} | a = \frac{F}{m} | v = v_0 + a·2
+mech.newton2/0	scene	F_f = μ m g | a = \frac{F - F_f}{m} | v = a·2
+mech.newton3/0	scene	\vec{F}_{12} = -\vec{F}_{21} | a_1 = \frac{F}{m_1} | a_2 = \frac{F}{m_2} | v_1 = a_1 τ | v_2 = a_2 τ
+mech.gravitation/0	scene	F = G \frac{m_1 m_2}{r^2} | g_r = \frac{F}{m_2}
+mech.uniform/0	scene	v = \frac{Δs}{Δt} | s = v t
+mech.accelerated/0	scene	v = v_0 + a t | s = v_0 t + \frac{a t^2}{2} | v = \sqrt{v_0^2 + 2 a s}
+mech.freefall/0	scene	h = \frac{g t^2}{2} | t = \sqrt{\frac{2h}{g}} | v = \sqrt{2 g h}
+mech.horizontal/0	scene	t = \sqrt{\frac{2h}{g}} | x = v_0 t | v_y = g t | v = \sqrt{v_0^2 + v_y^2}
+mech.projectile/0	scene	v_x = v_0 \cos α, v_y = v_0 \sin α - g t | T = \frac{2 v_0 \sin α}{g} | H = \frac{v_0^2 \sin^2 α}{2g} | L = \frac{v_0^2 \sin(2α)}{g}
+mech.circular/0	scene	ω = \frac{v}{r} | T = \frac{2π}{ω} | a_c = \frac{v^2}{r} | F_c = m a_c
+mech.friction/0	scene	N = m g | F_{max} = μ_s N | F_f = F ≤ F_{max} | a = \frac{F - F_f}{m}
+mech.hooke/0	scene	F = m g | x = \frac{F}{k} | W = \frac{k x^2}{2}
+mech.work/0	scene	F_x = F \cos α | A = F s \cos α
+mech.power/0	scene	A = m g h | P = \frac{A}{t} | v = \frac{h}{t}
+mech.kinetic/0	scene	E_k = \frac{m v^2}{2} | F_f = μ m g | s = \frac{E_k}{F_f}
+mech.potential/0	scene	E_p = m g h
+mech.energy/0	scene	E = m g h | m g h = \frac{m v_{max}^2}{2} | v_{max} = \sqrt{2 g h}
+mech.impulse/0	scene	p = m v | F = \frac{p}{Δt}
+mech.elastic/0	scene	p = m_1 v_1 + m_2 v_2 | E_k = \frac{m_1 v_1^2}{2} + \frac{m_2 v_2^2}{2} | u_1 = \frac{(m_1 - m_2)v_1 + 2 m_2 v_2}{m_1 + m_2} | u_2 = \frac{(m_2 - m_1)v_2 + 2 m_1 v_1}{m_1 + m_2} | p = m_1 u_1 + m_2 u_2 | E_k = \frac{m_1 u_1^2}{2} + \frac{m_2 u_2^2}{2}
+mech.inelastic/0	scene	p = m_1 v_1 + m_2 v_2 | v = \frac{p}{m_1 + m_2} | Q = \frac{m_1 m_2}{2(m_1 + m_2)}(v_1 - v_2)^2
+mech.rotation/0	scene	ω = ω_0 + ε t | φ = ω_0 t + \frac{ε t^2}{2} | v = ω r
+mech.torque/0	scene	d = r \sin α | M = F r \sin α
+mech.inertia/0	scene	I_1 = \frac{2}{5} m r^2 | I_2 = \frac{1}{2} m r^2 | I_3 = m r^2 | a = \frac{g \sin α}{1 + \frac{I}{m r^2}} | a_1 = \frac{g \sin α}{1 + \frac{I_1}{m r^2}} | a_3 = \frac{g \sin α}{1 + \frac{I_3}{m r^2}}
+mech.angmomentum/0	scene	I_1 = I_0 + 2 m r_1^2 | L = I_1 ω_1 | I_2 = I_0 + 2 m r_2^2 | ω_2 = \frac{L}{I_2}
+mech.equilibrium/0	scene	x = k L | R_B = \frac{M_b g \frac{L}{2} + m g x}{L} | R_A = (M_b + m) g - R_B
+mech.lever/0	scene	F_1 d_1 = F_2 d_2 | F_2 = \frac{F_1 d_1}{d_2} | n = \frac{d_2}{d_1}
+mech.pulley/0	scene	G_t = m g | F = \frac{G_t}{n} | s = n h | A = F s
+mech.incline/0	scene	F_1 = m g \sin α | N = m g \cos α | F_f = μ N | a = \frac{F_1 - F_f}{m}
+mech.pendulum/0	scene	θ'' = -\frac{g}{l} \sin θ | T_0 = 2π \sqrt{\frac{l}{g}} | T = \frac{T_0}{M} | v_{max} = \sqrt{2 g l (1 - \cos θ)}
+mech.gyroscope/0	scene	I = \frac{m r^2}{2} | L = I ω | M = m g d | Ω = \frac{M}{L}
+mech.young/0	scene	S = \frac{π d^2}{4} | σ_n = \frac{F}{S} | ε = \frac{σ_n}{E} | Δl = ε l
+em.ohm/0	dc	5 R1=resistor,U=vdc
+em.ohm/1	dc	7 U=vdc,A1=ammeter,R1=resistor,V1=voltmeter
+em.ohm/2	scene	I = \frac{U}{R} | P = U I
+em.ohm_full/0	dc	5 R1=resistor,E=battery
+em.ohm_full/1	scene	I = \frac{ℰ}{R + r} | U = ℰ - I r | P = I^2 R | η = \frac{R}{R + r} | I_k = \frac{ℰ}{r}
+em.kirchhoff1/0	dc	15 R1=resistor,R2=resistor,R3=resistor,U=vdc
+em.kirchhoff1/1	dc	26 R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor,U=vdc
+em.kirchhoff2/0	dc	8 R1=resistor,R2=resistor,R3=resistor,U=vdc
+em.kirchhoff2/1	dc	8 U1=vdc,R1=resistor,R3=resistor,R2=resistor,U2=vdc
+em.coulomb/0	scene	F_0 = k_e \frac{|q_1 q_2|}{r^2} | F = \frac{F_0}{ε_r}
+em.charge/0	scene	Q = I t | N = \frac{Q}{e} | v_d = \frac{I}{n e S}
+em.efield/0	scene	r = \sqrt{(\frac{d}{2})^2 + y^2} | E_1 = k_e \frac{|q_1|}{r^2} | E_2 = k_e \frac{|q_2|}{r^2} | E_x = \frac{k_e (q_1 - q_2) d}{2 r^3} | E_y = \frac{k_e (q_1 + q_2) y}{r^3} | E = \sqrt{E_x^2 + E_y^2}
+em.potential/0	scene	φ_A = k_e \frac{q}{r_A} | φ_B = k_e \frac{q}{r_B} | U = φ_A - φ_B | A = q_0 U
+em.gauss/0	scene	∮ \vec{E}·d\vec{S} = \frac{Q}{ε_0} | Φ = \frac{Q}{ε_0} | S = 4 π r^2 | E = \frac{Φ}{S}
+em.capacitance/0	scene	C = \frac{ε_0 ε_r S}{d} | Q = C U | E = \frac{U}{d} | W = \frac{C U^2}{2}
+em.capacitance/1	transient	6 R1=resistor,C1=capacitor,U=vdc
+em.joule/0	dc	6 R1=resistor,R2=resistor,U=vdc
+em.joule/1	scene	P = I^2 R | Q = I^2 R t | ΔT = \frac{Q}{c_w m}
+em.power/0	dc	5 H1=lamp,U=vdc
+em.power/1	dc	14 R1=resistor,R2=resistor,R3=resistor,U=vdc
+em.energy/0	transient	3 C1=capacitor,R1=resistor,L1=inductor
+em.bfield/0	scene	d\vec{B} = \frac{μ_0}{4π} \frac{I d\vec{l} × \hat{r}}{r^2} | B_∞ = \frac{μ_0 |I|}{2 π r} | B = B_∞ \frac{l}{\sqrt{l^2 + 4 r^2}}
+em.ampere_law/0	scene	∮ \vec{B}·d\vec{l} = μ_0 μ_r N I | B = \frac{μ_0 μ_r N I}{l} | S = π R^2 | L = \frac{μ_0 μ_r N^2 S}{l}
+em.ampere_force/0	scene	F = B I l \sin α
+em.lorentz/0	scene	m = A u | q = Z e | F = |q| v B | r = \frac{m v}{|q| B} | T = \frac{2π m}{|q| B}
+em.flux/0	scene	Φ = B S \cos α | Φ_m = B S | ω = 2 π f | ℰ_m = N Φ_m ω
+em.faraday/0	scene	ℰ = -N \frac{dΦ}{dt} | ℰ = N \frac{ΔΦ}{Δt}
+em.lenz/0	scene	ℰ = N \frac{ΔΦ}{Δt} | I = \frac{ℰ}{R} | W = ℰ I Δt
+em.selfinduction/0	transient	6 R1=resistor,L1=inductor,U=vdc
+em.mutual/0	scene	M = k \sqrt{L_1 L_2} | ω = 2 π f | U_2 = M ω I_m
+em.maxwell/0	scene	∮ \vec{E}·d\vec{S} = \frac{Q}{ε_0} | ∮ \vec{B}·d\vec{S} = 0 | ∮ \vec{E}·d\vec{l} = -\frac{dΦ_B}{dt} | ∮ \vec{B}·d\vec{l} = μ_0 (I + ε_0 \frac{dΦ_E}{dt}) | S = π R^2 | Φ_E = \frac{U_m}{d} S | ω = 2 π f | I_d = ε_0 ω Φ_E | B = \frac{μ_0 I_d}{2 π R} | v_0 = \frac{1}{\sqrt{ε_0 μ_0}}
+em.wave/0	scene	λ = \frac{c}{f} | B_m = \frac{E_m}{c} | I_e = \frac{c ε_0 E_m^2}{2} | E_f = h f
+em.acdc/0	ac	5 R1=resistor,U=vac
+em.acdc/1	dc	5 R1=resistor,U=vdc
+em.resonance/0	ac	8 R1=resistor,L1=inductor,C1=capacitor,U=vac
+em.resonance/1	scene	f_0 = \frac{1}{2π\sqrt{L C}} | I_0 = \frac{U}{R} | Q = \frac{1}{R}\sqrt{\frac{L}{C}} | Δf = \frac{f_0}{Q}
+th.zeroth/0	scene	m_1 c_1 (T_1 - T) = m_2 c_2 (T - T_2) | T = \frac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2} | Q = m_1 c_1 (T_1 - T)
+th.first/0	scene	Q = ΔU + A | A = n R ΔT | ΔU = \frac{i}{2} n R ΔT | Q = ΔU + A
+th.second/0	scene	S_h = -\frac{Q}{T_h} | S_c = \frac{Q}{T_c} | ΔS = S_h + S_c
+th.second/1	scene	S = k_B \ln W | p = \frac{1}{2^N} | ΔS = N k_B \ln(2)
+th.third/0	scene	a = \frac{12 π^4}{5} \frac{R}{θ_D^3} | C_m = a T^3 | S = \frac{C_m}{3}
+th.boyle/0	scene	p_1 = \frac{n R T}{V_1} | p_2 = \frac{p_1 V_1}{V_2} | A = n R T \ln(\frac{V_2}{V_1})
+th.charles/0	scene	V_1 = \frac{n R T_1}{p} | V_2 = V_1 \frac{T_2}{T_1} | A = p (V_2 - V_1)
+th.gaylussac/0	scene	p_1 = \frac{n R T_1}{V} | p_2 = p_1 \frac{T_2}{T_1} | Q = \frac{i}{2} n R (T_2 - T_1)
+th.adiabatic/0	scene	γ = \frac{i + 2}{i} | p_1 = \frac{n R T_1}{V_1} | p_2 = p_1 (\frac{V_1}{V_2})^γ | T_2 = T_1 (\frac{V_1}{V_2})^{γ - 1} | A = \frac{p_1 V_1 - p_2 V_2}{γ - 1}
+th.avogadro/0	scene	V_m = \frac{R T}{p} | n = \frac{V}{V_m} | N = n N_A
+th.ideal/0	scene	p = \frac{n R T}{V} | E_k = \frac{3}{2} k_B T | v_s = \sqrt{\frac{3 R T}{0.001 M}}
+th.conduction/0	scene	ΔT = T_1 - T_2 | R_t = \frac{d}{λ S} | Φ = \frac{ΔT}{R_t}
+th.convection/0	scene	Φ = h S (T_0 - T_f) | τ = \frac{c_w m}{h S} | T = T_f + (T_0 - T_f) \e{-\frac{t}{τ}}
+th.radiation/0	scene	P = ε σ S T^4 | λ_m = \frac{b}{T}
+th.heat/0	scene	Q_1 = c_l m (0 - T_0) | Q_2 = L_t m | Q_3 = c_w m·100 | Q_4 = L_i m | Q = Q_1 + Q_2 + Q_3 + Q_4 | t = \frac{Q}{P}
+th.carnot/0	scene	η = 1 - \frac{T_c}{T_h} | Q_h = n R T_h \ln k | A = η Q_h | Q_c = Q_h - A
+th.refrigerator/0	scene	ε_c = \frac{T_c}{T_h - T_c} | ε_r = ν ε_c | Q_c = ε_r P | Q_h = Q_c + P
+th.diffusion/0	scene	J = -D \frac{dc}{dx} | c(x,t) = \frac{N}{\sqrt{4πDt}} \e{-\frac{x^2}{4Dt}} | σ_x = \sqrt{2 D t} | t_1 = \frac{x^2}{2 D}
+th.brownian/0	scene	D = \frac{k_B T}{6 π η r} | s = \sqrt{4 D t}
+fl.pascal/0	scene	S_1 = \frac{π d_1^2}{4} | S_2 = \frac{π d_2^2}{4} | p = \frac{F_1}{S_1} | F_2 = p S_2 | h_2 = h_1 \frac{S_1}{S_2}
+fl.archimedes/0	scene	G_t = ρ_b g V | F_m = ρ g V | k = \frac{ρ_b}{ρ} | F_A = ρ g V k
+fl.hydrostatic/0	scene	p_h = ρ g h | p = p_0 + p_h
+fl.atmosphere/0	scene	H = \frac{R T}{M g} | p = p_0 \e{-\frac{h}{H}} | h_{Hg} = \frac{p}{ρ_{Hg} g}
+fl.continuity/0	scene	S_1 = \frac{π d_1^2}{4} | Q = S_1 v_1 | S_2 = \frac{π d_2^2}{4} | v_2 = \frac{Q}{S_2}
+fl.bernoulli/0	scene	v_2 = v_1 (\frac{d_1}{d_2})^2 | p_1 + \frac{ρ v_1^2}{2} = p_2 + \frac{ρ v_2^2}{2} | p_2 = p_1 + \frac{ρ (v_1^2 - v_2^2)}{2}
+fl.torricelli/0	scene	h = H (1 - k) | v = \sqrt{2 g h} | x = 2 \sqrt{h H k} | Q = \frac{π d^2}{4} v
+fl.surface/0	scene	h = \frac{2 γ \cos θ}{ρ g r} | Δp = \frac{2 γ}{r}
+fl.stokes/0	scene	v_t = \frac{2 r^2 g (ρ_b - ρ_f)}{9 η} | F = 6 π η r v_t | \v{Re} = \frac{2 ρ_f v_t r}{η} | τ = \frac{2 ρ_b r^2}{9 η}
+fl.poiseuille/0	scene	Q = \frac{π r^4 Δp}{8 η l} | v_{max} = \frac{Δp r^2}{4 η l} | \v{Re} = \frac{ρ v_{max} r}{η}
+fl.reynolds/0	scene	\v{Re} = \frac{ρ v d}{η} | 
+fl.drag/0	scene	m g = \frac{1}{2} C_x ρ S v_t^2 | v_t = \sqrt{\frac{2 m g}{C_x ρ S}} | F = \frac{C_x ρ S v_t^2}{2}
+fl.lift/0	scene	C_L = 2 π α | L = \frac{C_L ρ S v^2}{2}
+wv.shm/0	scene	ω = \sqrt{\frac{k}{m}} | T = \frac{2π}{ω} | f = \frac{1}{T} | v_{max} = A ω | W = \frac{k A^2}{2}
+wv.damped/0	scene	β = \frac{b}{2m} | ω_0 = \sqrt{\frac{k}{m}} | x = A \e{-βt} (\cos(ωt)+\frac{β}{ω}\sin(ωt)) | ω = \sqrt{ω_0^2 - β^2} | b_k = 2 \sqrt{k m}
+wv.forced/0	scene	ω_0 = \sqrt{\frac{k}{m}} | β = \frac{b}{2 m} | A = \frac{\frac{F_0}{m}}{\sqrt{(ω_0^2 - ω^2)^2 + 4 β^2 ω^2}} | φ = \t{atan2}(2 β ω, ω_0^2 - ω^2) | ω_r = \sqrt{\t{max}(0, ω_0^2 - 2 β^2)}
+wv.params/0	scene	y(x,t) = A \sin(k x - ω t) | T = \frac{1}{f} | λ = \frac{v}{f} | k = \frac{2π}{λ} | ω = 2 π f
+wv.longitudinal/0	scene	v = \sqrt{\frac{γ R T}{M}} | λ = \frac{v}{f}
+wv.superposition/0	scene	y = y_1 + y_2 | f_b = |f_1 - f_2| | f_m = \frac{f_1 + f_2}{2} | A_{max} = A_1 + A_2 | A_{min} = |A_1 - A_2|
+wv.standing/0	scene	v = \sqrt{\frac{F}{μ}} | λ_n = \frac{2 L}{n} | f_1 = \frac{v}{2 L} | f_n = n f_1
+wv.reflection/0	scene	v_1 = \sqrt{\frac{F}{μ_1}} | v_2 = \sqrt{\frac{F}{μ_2}} | r = \frac{v_2 - v_1}{v_2 + v_1} | t = \frac{2 v_2}{v_1 + v_2} | R = r^2
+wv.refraction/0	scene	q = \frac{v_2}{v_1} \sin θ_1 | θ_2 = \arcsin q | λ_1 = \frac{v_1}{f} | λ_2 = \frac{v_2}{f}
+wv.interference/0	scene	r_1 = \sqrt{(x + \frac{d}{2})^2 + y^2} | r_2 = \sqrt{(x - \frac{d}{2})^2 + y^2} | Δr = |r_1 - r_2| | n = \frac{Δr}{λ} | k = |\cos(π n)|
+wv.diffraction/0	scene	q = \frac{λ}{a} | θ = \arcsin q
+wv.doppler/0	scene	λ = \frac{v - v_s}{f} | f_o = f \frac{v + v_o}{v - v_s}
+wv.pipe/0	scene	f_o = \frac{n v}{2 L} | f_z = \frac{(2 n - 1) v}{4 L}
+wv.spl/0	scene	I = \frac{P}{4 π r^2} | p = \sqrt{I Z} | L_p = 20 \lg(\frac{p}{p_0})
+op.reflection/0	scene	β = α | b = a | x = a \tan α
+op.snell/0	scene	q = \frac{n_1 \sin α}{n_2} | β = \arcsin q
+op.fiber/0	scene	\v{NA} = \sqrt{n_1^2 - n_2^2} | θ_{max} = \arcsin(\v{NA}) | φ = \arcsin(\frac{\sin θ}{n_1})
+op.converging/0	scene	\frac{1}{f} = \frac{1}{a} + \frac{1}{b} | b = \frac{a f}{a - f} | m = -\frac{b}{a} | D = \frac{1}{f}
+op.diverging/0	scene	\frac{1}{f} = \frac{1}{a} + \frac{1}{b} | b = \frac{a f}{a - f} | m = -\frac{b}{a} | D = \frac{1}{f}
+op.concave/0	scene	\frac{1}{f} = \frac{1}{a} + \frac{1}{b} | b = \frac{a f}{a - f} | m = -\frac{b}{a} | D = \frac{1}{f}
+op.convex/0	scene	\frac{1}{f} = \frac{1}{a} + \frac{1}{b} | b = \frac{a f}{a - f} | m = -\frac{b}{a} | D = \frac{1}{f}
+op.prism/0	scene	n = A_0 + \frac{B_0}{λ^2} | β_1 = \arcsin(\frac{\sin α}{n}) | β_2 = φ - β_1 | δ = α + \arcsin(n \sin β_2) - φ
+op.beer/0	scene	A = 0.001 ε c_m l | T_r = 10^{-A} | I = I_0 T_r
+op.malus/0	scene	I_1 = \frac{I_n}{2} | I_2 = I_1 \cos^2 θ | θ_B = \arctan n
+op.young/0	scene	d \sin θ = m λ | θ_1 = \arcsin(\frac{λ}{d}) | Δx = \frac{λ L}{d} | W = \frac{2 λ L}{w}
+op.grating/0	scene	d \sin θ = m λ | θ_1 = \arcsin(\frac{λ}{d}) | I = I_0 (\frac{\sin β}{β})^2 (\frac{\sin(N γ)}{N \sin γ})^2 | R = N
+op.laser/0	scene	E_f = \frac{h c}{λ} | N_s = \frac{P}{E_f} | θ = \frac{λ}{π w_0} | w = w_0 \sqrt{1 + (\frac{z λ}{π w_0^2})^2} | Δf = \frac{c}{2 L}
+op.microscope/0	scene	M_1 = \frac{L_t}{f_1} | M_2 = \frac{0.25}{f_2} | M = M_1 M_2 | d_r = \frac{λ}{2 \v{NA}}
+op.telescope/0	scene	M = \frac{f_1}{f_2} | L = f_1 + f_2 | θ_r = \frac{1.22 λ}{D} | G = (\frac{D}{0.007})^2
+qu.atoms/0	scene	 | r = n^2 a_0 | q = \frac{r}{d}
+qu.rutherford/0	scene	d = \frac{2 Z k_e e^2}{E} | θ = 2 \arctan(\frac{d}{2 b})
+qu.bohr/0	scene	E_1 = -\frac{h c R_∞ Z^2}{n_1^2} | E_2 = -\frac{h c R_∞ Z^2}{n_2^2} | ΔE = |E_1 - E_2| | E_f = \frac{ΔE}{e} | λ = \frac{h c}{ΔE}
+qu.spectra/0	scene	R_H = \frac{R_∞}{1 + \frac{m_e}{m_p}} | λ = \frac{1}{R_H (\frac{1}{4} - \frac{1}{n^2})}
+qu.planck/0	scene	f = \frac{c}{λ} | E = h f | E_v = \frac{E}{e} | N = \frac{P}{E}
+qu.photo/0	scene	E = \frac{h c}{λ} | λ_0 = \frac{h c}{A} | E_k = E - A | U_s = \frac{E_k}{e} | v = \sqrt{\frac{2 E_k}{m_e}}
+qu.compton/0	scene	Δλ = \frac{h}{m_e c} (1 - \cos θ) | λ_1 = λ + Δλ | E_e = \frac{h c}{λ} - \frac{h c}{λ_1}
+qu.xray/0	scene	λ_m = \frac{h c}{e U} | λ_K = \frac{4}{3 R_∞ (Z - 1)^2} | E_K = \frac{h c}{e λ_K}
+qu.debroglie/0	scene	E_k = e U | p = \sqrt{2 m_e E_k (1 + \frac{E_k}{2 m_e c^2})} | λ = \frac{h}{p}
+qu.heisenberg/0	scene	Δp = \frac{ħ}{2 Δx} | Δv = \frac{Δp}{m_e} | σ_t = Δx \sqrt{1 + (\frac{ħ t}{2 m_e Δx^2})^2}
+qu.well/0	scene	-\frac{ħ^2}{2m} \frac{d^2ψ}{dx^2} = E ψ | ψ_n = \sqrt{\frac{2}{L}} \sin(\frac{n π x}{L}) | E_n = \frac{n^2 h^2}{8 m_e L^2} | E_v = \frac{E_n}{e} | P = \frac{1}{4} - \frac{\sin(\frac{n π}{2})}{2 n π}
+qu.well/1	scene	ψ = \sqrt{a} ψ_1 + \sqrt{b} ψ_m | b = 1 - a | E_1 = \frac{h^2}{8 m_e L^2} | E_m = E_1 (a + b m^2) | T = \frac{h}{E_1 (m^2 - 1)}
+qu.tunnel/0	scene	κ = \frac{\sqrt{2 m_e (U_0 - E)}}{ħ} | T = \frac{1}{1 + \frac{U_0^2 (\e{κ a} - \e{-κ a})^2}{16 E (U_0 - E)}} | R = 1 - T
+qu.orbitals/0	scene	ψ = R_{nl}(r) Y_{lm}(θ,φ) | E_n = -\frac{h c R_∞}{e n^2} | r_m = \frac{a_0}{2} (3 n^2 - l (l+1)) | N_r = n - l - 1
+qu.pauli/0	scene	n = 1, 2, …; l = 0 … n-1; m = -l … l; s = ±½ | N_m = 2 n^2 | 
+qu.stern/0	scene	F = μ_B G | a = \frac{F}{m} | z = \frac{a L}{v^2} (\frac{L}{2} + D)
+qu.qubit/0	scene	\t{|ψ⟩ = α|0⟩ + β|1⟩} | P_0 = \cos^2(\frac{θ}{2}) | P_1 = \sin^2(\frac{θ}{2}) | P_0 + P_1 = 1
+qu.measurement/0	scene	\t{P(k) = |⟨k|ψ⟩|²} | P_1 = \sin^2(\frac{θ}{2}) | n_1 = N P_1 | σ_n = \sqrt{N P_1 (1 - P_1)}
+nu.structure/0	scene	A = Z + N | R = r_0 \root{3}{A} | ρ = \frac{A u}{\frac{4}{3} π R^3} | E_c = \frac{3}{5} \frac{k_e Z (Z-1) e^2}{R}
+nu.structure/1	scene	y = 1 - x | A_r = x m_{35} + y m_{37}
+nu.decay/0	scene	λ = \frac{\ln 2}{T} | N = N_0 \e{-λ t} | A = λ N | τ = \frac{1}{λ}
+nu.chain/0	scene	λ_1 = \frac{\ln 2}{T_1} | λ_2 = \frac{\ln 2}{T_2} | n_1 = \e{-λ_1 t} | n_2 = \frac{λ_1}{λ_2 - λ_1} (\e{-λ_1 t} - \e{-λ_2 t}) | n_3 = 1 - n_1 - n_2
+nu.alpha/0	scene	 | Q = (m_X - m_Y - m_α)·931.49410 | E_α = Q \frac{A - 4}{A}
+nu.beta/0	scene	 | Q = (m_X - m_Y - q m_{eu})·931494.10
+nu.gamma/0	scene	x_h = \frac{\ln 2}{μ} | T = \e{-μ x}
+nu.interaction/0	scene	ε = \frac{E}{m_e c^2} | E_m = E \frac{2 ε}{1 + 2 ε} | E_{pr} = 2 m_e c^2 | E_{ex} = E - E_{pr}
+nu.binding/0	scene	Δm = Z m_H + (A - Z) m_n - m | E_b = Δm·931.49410 | ε = \frac{E_b}{A}
+nu.fission/0	scene	Δm = m_U - m_{Ba} - m_{Kr} - 2 m_n | Q = Δm·931.49410 | n_f = \frac{P}{200·10^6 e} | N_g = 100 k^g
+nu.fusion/0	scene	Δm = m_D + m_T - m_{He} - m_n | Q = Δm·931.49410 | E_n = Q \frac{m_{He}}{m_{He} + m_n} | E_t = \frac{3}{2} k_B T | W = \frac{m}{5.03015 u} Q·10^6 e
+re.dilation/0	scene	v = β c | γ = \frac{1}{\sqrt{1 - β^2}} | t = γ t_0
+re.contraction/0	scene	γ = \frac{1}{\sqrt{1 - β^2}} | L = \frac{L_0}{γ}
+re.lorentz/0	scene	γ = \frac{1}{\sqrt{1 - β^2}} | x_1 = γ (x - β w) | w_1 = γ (w - β x) | S = w_1^2 - x_1^2
+re.velocity/0	scene	w_k = u + v | w = \frac{u + v}{1 + u v}
+re.emc2/0	scene	E_0 = m c^2 | γ = \frac{1}{\sqrt{1 - β^2}} | p = γ m β c | E_k = (γ - 1) E_0 | E = \sqrt{(p c)^2 + (m c^2)^2}
+re.redshift/0	scene	q = \sqrt{\frac{1 + β}{1 - β}} | z = q - 1 | λ = λ_0 q
+re.general/0	scene	G_{μν} = \frac{8 π G}{c^4} T_{μν} | δ_g = 86400 \frac{G M}{c^2} (\frac{1}{R_E} - \frac{1}{r}) | v = \sqrt{\frac{G M}{r}} | δ_v = -86400 \frac{v^2}{2 c^2} | δ = δ_g + δ_v
+re.kepler12/0	scene	r = \frac{a (1 - e^2)}{1 + e \cos ν} | r_p = a (1 - e) | r_a = a (1 + e) | v_p = \sqrt{G M (\frac{2}{r_p} - \frac{1}{a})} | v_a = \frac{r_p v_p}{r_a}
+re.kepler3/0	scene	T = 2 π \sqrt{\frac{a^3}{G M}} | T_a = \frac{T}{31557600} | v = \frac{2 π a}{T}
+re.orbits/0	scene	v_1 = \sqrt{\frac{G M}{r}} | v_2 = \sqrt{2} v_1 | ε = \frac{v^2}{2} - \frac{G M}{r} | e = |\frac{v^2}{v_1^2} - 1|
+re.hohmann/0	scene	a = \frac{r_1 + r_2}{2} | Δv_1 = \sqrt{G M (\frac{2}{r_1} - \frac{1}{a})} - \sqrt{\frac{G M}{r_1}} | Δv_2 = \sqrt{\frac{G M}{r_2}} - \sqrt{G M (\frac{2}{r_2} - \frac{1}{a})} | t = π \sqrt{\frac{a^3}{G M}}
+re.binary/0	scene	r_1 = a \frac{m_2}{m_1 + m_2} | r_2 = a \frac{m_1}{m_1 + m_2} | T = 2 π \sqrt{\frac{a^3}{G (m_1 + m_2)}} | F = \frac{G m_1 m_2}{a^2}
+re.blackhole/0	scene	r_s = \frac{2 G M}{c^2} | r_f = \frac{3}{2} r_s | r_i = 3 r_s | b_k = \frac{\sqrt{27}}{2} | T_H = \frac{ħ c^3}{8 π G M k_B}
+re.lensing/0	scene	θ_E = \sqrt{\frac{4 G M}{c^2} \frac{D_s - D_l}{10^9 a D_l D_s}} | x_1 = \frac{y + \sqrt{y^2 + 4}}{2} | x_2 = \frac{y - \sqrt{y^2 + 4}}{2}
+re.gwaves/0	scene	M_c = \frac{(m_1 m_2)^{0.6}}{(m_1 + m_2)^{0.2}} | τ = \frac{5}{256} (π f)^{-\frac{8}{3}} (\frac{G M_c}{c^3})^{-\frac{5}{3}} | h = \frac{4}{10^6 a D} (\frac{G M_c}{c^2})^{\frac{5}{3}} (\frac{π f}{c})^{\frac{2}{3}} | ΔL = 4000 h
+re.hubble/0	scene	v = H d | z = \frac{1000 v}{c} | t_H = \frac{10^6 a}{1000 H·31557600·10^9}
+re.cosmology/0	scene	Ω_L = 1 - Ω_m | t_0 = t_H \frac{2}{3 \sqrt{Ω_L}} \ln(\frac{1 + \sqrt{Ω_L}}{\sqrt{Ω_m}}) | a = \frac{1}{1 + z} | q = \sqrt{Ω_m (1 + z)^3 + Ω_L}
+re.stars/0	scene	L = 4 π (R a)^2 σ T^4 | L_s = \frac{L}{3.828·10^{26}} | λ_m = \frac{b}{T} | E = \frac{L}{4 π d^2}
+ad.crystal/0	scene	 | r = \frac{\sqrt{2} a}{4} | ρ = \frac{Z M}{N_A a^3} | η = \frac{4 π Z r^3}{3 a^3}
+ad.bragg/0	scene	θ_1 = \arcsin(\frac{λ}{2 d}) | Δ = 2 d \sin θ | n = \frac{Δ}{λ}
+ad.semiconductor/0	scene	E_g = 1.17 - \frac{4.73·10^{-4} T^2}{T + 636} | n = \frac{N_d}{2} + \sqrt{\frac{N_d^2}{4} + n_i^2} | p_h = \frac{n_i^2}{n} | σ_e = e (0.135 n + 0.048 p_h) (\frac{T}{300})^{-2.4}
+ad.pn/0	scene	U_{bi} = \frac{k_B·300}{e} \ln(\frac{N_a N_d}{n_i^2}) | w = \sqrt{\frac{2·11.7 ε_0}{e} (\frac{1}{N_a} + \frac{1}{N_d}) (U_{bi} - U)} | x_n = w \frac{N_a}{N_a + N_d} | E_m = \frac{e N_d x_n}{11.7 ε_0} | C = \frac{11.7 ε_0}{w}
+ad.superconductivity/0	scene	B_c = B_0 (1 - \frac{T^2}{T_c^2}) | Δ = 1.764 k_B T_c
+ad.plasma/0	scene	f_p = \frac{1}{2π} \sqrt{\frac{n_e e^2}{ε_0 m_e}} | λ_D = \sqrt{\frac{ε_0 k_B T}{n_e e^2}} | N_D = \frac{4}{3} π λ_D^3 n_e
+ad.statistics/0	scene	x = \frac{E}{k_B T} | f_F = \frac{1}{\e{x} + 1} | f_M = \e{-x} | f_B = \frac{1}{\e{x} - 1}
+ad.materials/0	scene	S = \frac{π d^2}{4} | σ_m = \frac{F}{S} | ε = \frac{σ_m}{E} | ΔL = ε L
+ad.nano/0	scene	E_c = \frac{ħ^2 π^2}{2 m_e r^2} (\frac{1}{0.13} + \frac{1}{0.45}) | E_q = \frac{1.8 e^2}{4 π ε_0·10.6 r} | E = 1.74 + \frac{E_c - E_q}{e} | λ = \frac{h c}{E e}
+ad.geo/0	scene	v_P = \sqrt{\frac{B + \frac{4}{3} G}{ρ}} | v_S = \sqrt{\frac{G}{ρ}} | Δt = \frac{d}{v_S} - \frac{d}{v_P} | E = 10^{4.8 + 1.5 M}
+ad.atmosphere/0	scene	f = 2 Ω \sin φ | a_K = |f| v | v_g = \frac{G}{1.225 |f|} | R = \frac{v}{|f|}
+ad.bio/0	scene	U_K = \frac{k_B T}{e} \ln(\frac{c_o}{c_i}) | C \frac{dU}{dt} = I - g_{Na} m^3 h (U - U_{Na}) - g_K n^4 (U - U_K) - g_L (U - U_L) | 
+ad.particles/0	scene	E = \sqrt{p^2 + m^2} | β = \frac{p}{E} | r = \frac{p·10^6}{c B}
+ad.logistic/0	scene	x_1 = r x_0 (1 - x_0) | x_s = 1 - \frac{1}{r} | λ = \frac{1}{N} ∑ \ln |r (1 - 2 x_n)|
+ad.lorenz/0	scene	x_e = \sqrt{\frac{8}{3} (ρ - 1)} | ρ_H = \frac{σ (σ + \frac{8}{3} + 3)}{σ - \frac{8}{3} - 1}
+dc.series/0	dc	8 R1=resistor,R2=resistor,R3=resistor,U=vdc
+dc.series/1	dc	6 HL1=lamp,HL2=lamp,U=vdc
+dc.series/2	dc	8 S1=switch,R1=resistor,R2=resistor,U=vdc
+dc.parallel/0	dc	13 R1=resistor,R2=resistor,U=vdc
+dc.parallel/1	dc	21 R1=resistor,R2=resistor,R3=resistor,R4=resistor,U=vdc
+dc.parallel/2	dc	16 HL1=lamp,S1=switch,HL2=lamp,U=vdc
+dc.mixed/0	dc	14 R1=resistor,R2=resistor,R3=resistor,U=vdc
+dc.mixed/1	dc	36 R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor,R6=resistor,R7=resistor,U=vdc
+dc.mixed/2	dc	32 R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor,R6=resistor,R7=resistor,U=vdc
+dc.mixed/3	dc	30 R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor,R6=resistor,U=vdc
+dc.divider/0	dc	6 R1=resistor,R2=resistor,U=vdc
+dc.divider/1	dc	14 R1=resistor,R2=resistor,R3=resistor,U=vdc
+dc.divider/2	dc	5 U=vdc,RP1=pot,R1=resistor
+dc.currentdivider/0	dc	13 R1=resistor,R2=resistor,J=idc
+dc.bridge/0	dc	12 U=vdc,R1=resistor,R2=resistor,R3=resistor,R4=resistor,PA1=ammeter
+dc.bridge/1	dc	12 U=vdc,R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor
+dc.thevenin/0	dc	14 R1=resistor,R2=resistor,R3=resistor,U=vdc
+dc.thevenin/1	dc	6 R1=resistor,R3=resistor,U=vdc
+dc.superposition/0	dc	8 U1=vdc,R1=resistor,R3=resistor,R2=resistor,U2=vdc
+dc.superposition/1	dc	8 U1=vdc,R1=resistor,R3=resistor,R2=resistor,U2=vdc
+dc.maxpower/0	dc	5 R1=resistor,E=battery
+dc.maxpower/1	scene	P = \frac{ℰ^2 R}{(R + r)^2} | P_m = \frac{ℰ^2}{4 r} | η = \frac{R}{R + r}
+dc.stardelta/0	dc	12 U=vdc,R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor
+dc.batteries/0	dc	8 R1=resistor,E1=battery,E2=battery
+dc.batteries/1	dc	6 E1=battery,E2=battery,R1=resistor
+ac.basic/0	ac	5 L1=inductor,U=vac
+ac.basic/1	ac	5 C1=capacitor,U=vac
+ac.basic/2	ac	5 R1=resistor,U=vac
+ac.rl/0	ac	6 R1=resistor,L1=inductor,U=vac
+ac.rc/0	ac	6 R1=resistor,C1=capacitor,U=vac
+ac.rlc/0	ac	8 R1=resistor,L1=inductor,C1=capacitor,U=vac
+ac.rlc/1	ac	15 L1=inductor,R1=resistor,C1=capacitor,U=vac
+ac.power/0	ac	6 R1=resistor,L1=inductor,U=vac
+ac.power/1	ac	16 R1=resistor,L1=inductor,C1=capacitor,U=vac
+ac.threephase/0	ac	17 U1=vac,R1=resistor,U2=vac,R2=resistor,U3=vac,R3=resistor,PA0=ammeter
+ac.threephase/1	ac	14 U1=vac,U2=vac,U3=vac,R1=resistor,R2=resistor,R3=resistor
+tr.rc/0	transient	6 R1=resistor,C1=capacitor,U=vdc
+tr.rc/1	transient	5 R1=resistor,C1=capacitor
+tr.rc/2	transient	6 R1=resistor,C1=capacitor,U=pulse
+tr.rl/0	transient	6 R1=resistor,L1=inductor,U=vdc
+tr.rlc/0	transient	8 R1=resistor,L1=inductor,C1=capacitor,U=vdc
+tr.rlc/1	transient	6 R1=resistor,L1=inductor,C1=capacitor
+tr.switching/0	transient	18 R1=resistor,C1=capacitor,S1=tswitch,R2=resistor,U=vdc
+cp.resistor/0	dc	7 U=vdc,A1=ammeter,R1=resistor,V1=voltmeter
+cp.resistor/1	scene	R_n = (10 a + b) 10^n | R_{min} = R_n (1 - δ) | R_{max} = R_n (1 + δ)
+cp.varresistor/0	dc	6 RP1=rheostat,HL1=lamp,U=vdc
+cp.varresistor/1	dc	6 R1=resistor,RP1=rheostat,U=vdc
+cp.potentiometer/0	dc	5 U=vdc,RP1=pot,V1=voltmeter
+cp.ntc/0	dc	7 U=vdc,R1=resistor,NTC1=ntc,V1=voltmeter
+cp.ntc/1	scene	T = t + 273.15 | R_T = R_{25} \e{β (\frac{1}{T} - \frac{1}{298.15})} | a = -\frac{β}{T^2}
+cp.ptc/0	dc	7 U=vdc,R1=resistor,PTC1=ptc,V1=voltmeter
+cp.ldr/0	dc	12 U=vdc,R1=resistor,LDR1=ldr,Q1=npn,LED1=led,R2=resistor
+cp.ldr/1	dc	7 U=vdc,R1=resistor,LDR1=ldr,V1=voltmeter
+cp.varistor/0	dc	14 R1=resistor,RV1=varistor,R2=resistor,U=vdc
+cp.varistor/1	transient	14 R1=resistor,RV1=varistor,R2=resistor,U=pulse
+cp.ceramic/0	transient	6 C1=capacitor,R1=resistor,U=pulse
+cp.ceramic/1	ac	6 C1=capacitor,R1=resistor,U=vac
+cp.ceramic/2	ac	6 X1=ceramic,R1=resistor,U=vac
+cp.electrolytic/0	transient	14 D1=diode,C1=elcap,R1=resistor,U=vac
+cp.electrolytic/1	dc	6 R1=resistor,C1=elcap,U=vdc
+cp.varcap/0	scene	S = π r^2 \frac{φ}{360} | C = \frac{N ε_0 S}{d} | f_0 = \frac{1}{2π\sqrt{L C}}
+cp.varcap/1	ac	8 R1=resistor,L1=inductor,C1=capacitor,U=vac
+cp.varcap/2	ac	6 X1=varcap,R1=resistor,U=vac
+cp.supercap/0	transient	6 R1=resistor,HL1=lamp,C1=capacitor
+cp.supercap/1	transient	6 R1=resistor,C1=supercap,U=vdc
+cp.inductor/0	transient	18 S1=tswitch,D1=diode,R1=resistor,L1=inductor,U=vdc
+cp.inductor/1	ac	6 R1=resistor,L1=inductor,U=vac
+cp.choke/0	transient	6 L1=inductor,R1=resistor,U=pulse
+cp.choke/1	ac	6 X1=choke,R1=resistor,U=vac
+cp.transformer/0	ac	4 U=vac,TR1=transformer,R1=resistor
+cp.transformer/1	ac	4 U=vac,TR1=transformer,R1=resistor
+cp.transformer/2	scene	n = \frac{N_1}{N_2} | U_2 = \frac{U_1}{n} | I_2 = \frac{U_2}{R} | I_1 = \frac{I_2}{n} | P = U_2 I_2 | B_m = \frac{\sqrt{2} U_1}{2π f N_1 S}
+cp.autotransformer/0	ac	5 U=vac,TR1=autotransformer,R1=resistor
+cp.ferrite/0	scene	X_L = 2π f L | X_C = \frac{1}{2π f C_p} | Z = \frac{1}{\sqrt{\frac{1}{R_p^2} + (\frac{1}{X_L} - \frac{1}{X_C})^2}} | R = \frac{Z^2}{R_p} | A = \frac{R_L}{\sqrt{(R_L + R)^2 + X^2}}
+cp.ferrite/1	ac	6 X1=ferrite,R1=resistor,U=vac
+sd.diode/0	dc	16 D1=diode,R1=resistor,D2=diode,R2=resistor,U=vdc
+sd.diode/1	scene	U_j = U - I R_s | I = I_S (\e{\frac{U_j}{n U_T}} - 1) | r_d = \frac{n U_T}{I + I_S} + R_s | P = U I
+sd.rectifier/0	transient	6 D1=diode,R1=resistor,U=vac
+sd.zener/0	dc	14 R1=resistor,DZ1=zener,R2=resistor,U=vdc
+sd.zener/1	scene	P = U I
+sd.schottky/0	dc	16 D1=schottky,R1=resistor,D2=diode,R2=resistor,U=vdc
+sd.schottky/1	scene	U_j = U - I R_s | I = I_S (\e{\frac{U_j}{n U_T}} - 1) | r_d = \frac{n U_T}{I + I_S} + R_s | P = U I
+sd.led/0	dc	6 R1=resistor,LED1=led,U=vdc
+sd.led/1	scene	U_j = U - I R_s | I = I_S (\e{\frac{U_j}{n U_T}} - 1) | r_d = \frac{n U_T}{I + I_S} + R_s | P = U I
+sd.led/2	scene	E_g = \frac{h c}{λ} | U_g = \frac{E_g}{e} | N = \frac{η I}{e} | P = N E_g
+sd.rgb/0	dc	20 R1=resistor,LED1=led,R2=resistor,LED2=led,R3=resistor,LED3=led,U=vdc
+sd.rgb/1	scene	I = I_m (D_R + D_G + D_B)
+sd.rgb/2	dc	9 U=vdc,D1=rgb,R1=resistor,R2=resistor,R3=resistor
+sd.photodiode/0	dc	6 PD1=photodiode,R1=resistor,U=vdc
+sd.photodiode/1	scene	I = I_D - I_{ph} | P = U I
+sd.laser/0	scene	S = \frac{η h c}{λ e} | P = S (I - I_{th})
+sd.laser/1	dc	6 R1=resistor,D1=laser,U=vdc
+sd.varicap/0	scene	C = \frac{C_0}{(1 + \frac{U_R}{φ})^m} | f_0 = \frac{1}{2π\sqrt{L C}}
+sd.varicap/1	ac	6 R1=resistor,D1=varicap,U=vac
+sd.tvs/0	transient	14 R1=resistor,TVS1=tvs,R2=resistor,U=pulse
+sd.tvs/1	scene	P = U I
+sd.npn/0	dc	10 U=vdc,UB=vdc,R1=resistor,Q1=npn,LED1=led,R2=resistor
+sd.npn/1	dc	13 U=vdc,R1=resistor,R2=resistor,Q1=npn,R3=resistor,R4=resistor
+sd.npn/2	scene	I_C = \frac{U_0 - U_{CE}}{R} | I_C = β I_B | P = U_{CE} I_C
+sd.pnp/0	dc	9 U=vdc,Q1=pnp,R1=resistor,S1=switch,R2=resistor,LED1=led
+sd.nmos/0	dc	9 U=vdc,UG=vdc,Q1=nmos,HL1=lamp
+sd.nmos/1	scene	U_{ov} = U_{GS} - U_t | I_D = K (U_{ov} U_{DS} - \frac{U_{DS}^2}{2})(1 + λ U_{DS}) | P = U_{DS} I_D
+sd.pmos/0	dc	11 U=vdc,Q1=pmos,R1=resistor,S1=switch,R2=resistor,HL1=lamp
+sd.jfet/0	dc	10 U=vdc,R2=resistor,Q1=njfet,R1=resistor,R3=resistor
+sd.igbt/0	dc	9 U=vdc,UG=vdc,Q1=igbt,R1=resistor
+sd.igbt/1	scene	I_C = \frac{U_0 - U_{CE}}{R} | P = U_{CE} I_C
+sd.darlington/0	dc	9 U=vdc,UB=vdc,R1=resistor,Q1=npn,Q2=npn,HL1=lamp
+sd.darlington/1	dc	9 U=vdc,R1=resistor,Q1=darlington,R2=resistor
+sd.scr/0	transient	8 UG=pulse,R1=resistor,VS1=scr,HL1=lamp,U=vdc,S1=tswitch
+sd.triac/0	transient	11 U=vac,HL1=lamp,RP1=rheostat,VD1=diac,C1=capacitor,VS1=triac
+sd.diac/0	transient	18 R1=resistor,C1=capacitor,VD1=diac,R2=resistor,U=vdc
+sd.opto/0	dc	6 U1=vdc,R1=resistor,OC1=opto,R2=resistor,U2=vdc
+sd.opto/1	transient	6 U1=pulse,R1=resistor,OC1=opto,R2=resistor,U2=vdc
+ps.battery/0	dc	5 R1=resistor,E=battery
+ps.battery/1	scene	I = \frac{ℰ}{R + r} | U = ℰ - I r | t = \frac{Q_0}{I} | W = ℰ Q_0
+ps.accumulator/0	dc	6 R1=resistor,E1=battery,U=vdc
+ps.accumulator/1	scene	s_1 = \frac{4.2 - I_c r - 3.4}{0.8} | t_1 = \frac{s_1 Q}{I_c} | τ = \frac{r Q}{0.8} | t_2 = τ \ln 20
+ps.accumulator/2	transient	5 R1=resistor,E=accumulator
+ps.dcsource/0	dc	16 R1=resistor,S1=switch,R2=resistor,U=vdc
+ps.acsource/0	ac	5 R1=resistor,U=vac
+ps.currentsource/0	dc	8 LED1=led,LED2=led,R1=resistor,J=idc
+ps.solar/0	dc	5 R1=resistor,PV1=solar
+ps.solar/1	scene	I = \frac{U}{R} | P = U I | η = \frac{P}{G A}
+ps.fuse/0	transient	18 FU1=fuse,R1=resistor,S1=tswitch,R2=resistor,U=vdc
+ps.fuse/1	dc	6 FU1=fuse,R1=resistor,U=vdc
+ps.breaker/0	transient	16 QF1=breaker,R1=resistor,R2=resistor,S1=tswitch,U=vdc
+ps.breaker/1	transient	6 QF1=breaker,R1=resistor,U=vdc
+ps.switch/0	dc	6 S1=switch,HL1=lamp,U=vdc
+ps.switch/1	dc	28 S1=switch,S2=switch,HL1=lamp,S3=switch,S4=switch,HL2=lamp,U=vdc
+ps.changeover/0	dc	5 S1=spdt,S2=spdt,HL1=lamp,U=vdc
+ps.changeover/1	dc	8 S1=spdt,R1=resistor,R2=resistor,LED1=led,LED2=led,U=vdc
+ps.button/0	dc	7 U=vdc,R1=resistor,SB1=button,V1=voltmeter
+ps.button/1	scene	τ = R C
+ps.relay/0	dc	6 U1=vdc,S1=switch,K1=relay,HL1=lamp,U2=vdc
+ps.relay/1	transient	10 U1=vdc,S1=tswitch,K1=relay,HL1=lamp,U2=vdc,D1=diode
+ps.contactor/0	transient	12 U=vdc,S2=tswitch,S1=tswitch,K1=relay,HL1=lamp
+ps.contactor/1	transient	13 U=pulse,K1=contactor,E=vdc,R1=resistor,R2=resistor
+pw.bridge/0	transient	12 U=vac,D1=diode,D2=diode,D3=diode,D4=diode,R1=resistor
+pw.bridge/1	transient	16 U=vac,D1=diode,D2=diode,D3=diode,D4=diode,C1=elcap,R1=resistor
+pw.linear/0	dc	5 U=vdc,DA1=regulator,R1=resistor
+pw.linear/1	transient	6 U=vdc,U2=vac,DA1=regulator,R1=resistor
+pw.buck/0	transient	26 S1=pwm,D1=schottky,L1=inductor,C1=capacitor,R1=resistor,U=vdc
+pw.boost/0	transient	26 L1=inductor,S1=pwm,D1=schottky,C1=capacitor,R1=resistor,U=vdc
+pw.boost/1	transient	26 S1=pwm,L1=inductor,D1=schottky,C1=capacitor,R1=resistor,U=vdc
+pw.acdc/0	transient	25 U=vac,TR1=transformer,D1=diode,D2=diode,D3=diode,D4=diode,C1=elcap,DA1=regulator,C2=capacitor,R1=resistor
+pw.inverter/0	transient	13 U=vdc,S1=pwm,S2=pwm,S3=pwm,S4=pwm,R1=resistor,L1=inductor
+pw.inverter/1	scene	U_1 = m U_d | U = \frac{U_1}{\sqrt{2}} | f_c = N f
+me.dcmotor/0	transient	6 S1=tswitch,M1=motor,U=vdc
+me.dcmotor/1	scene	I = \frac{M}{k} | ω = \frac{U - R_a I}{k} | P = k I ω | η = \frac{P}{U I}
+me.brushed/0	scene	M_m = N B S I | M_{sr} = \frac{2 M_m}{π}
+me.brushed/1	transient	5 M1=brushed,U=vdc
+me.bldc/0	scene	I = \frac{M}{k} | ω = \frac{U - R I}{k} | n = \frac{30 ω}{π} | f_e = \frac{ω}{2π}
+me.bldc/1	transient	5 M1=bldc,U=vdc
+me.stepper/0	scene	N = 2 m N_r | α = \frac{360}{N} | n = \frac{60 f}{N}
+me.stepper/1	transient	5 M1=stepper,U=vdc
+me.servo/0	scene	ω_0 = \sqrt{\frac{K}{J}} | ζ = \frac{D}{2 \sqrt{K J}} | σ = \e{-\frac{π ζ}{\sqrt{1 - ζ^2}}}
+me.servo/1	scene	α = 90 \frac{t_p - 0.001}{0.001}
+me.servo/2	transient	5 M1=servo,U=vdc
+me.electromagnet/0	scene	B = \frac{μ_0 N I}{2 g} | F = \frac{B^2 S}{μ_0} | m = \frac{F}{g_n}
+me.electromagnet/1	transient	6 S1=tswitch,YA1=emagnet,U=vdc
+me.solenoid/0	scene	B = \frac{μ_0 N I}{\sqrt{l^2 + 4 R^2}} | B_d = \frac{μ_0 N I}{l}
+me.solenoid/1	transient	5 L1=solenoid,U=vdc
+me.speaker/0	scene	F = \v{Bl} I | f_0 = \frac{1}{2π} \sqrt{\frac{k}{m}} | ω = 2π f | x_m = \frac{F}{\sqrt{(k - m ω^2)^2 + (b ω)^2}}
+me.speaker/1	ac	5 BA1=speaker,U=vac
+me.microphone/0	scene	v_m = 2π f x_m | U_m = \v{Bl} v_m
+me.microphone/1	scene	C = \frac{ε_0 S}{d} | Q = C U_0 | U_m = U_0 \frac{x_m}{d}
+me.microphone/2	transient	5 R1=resistor,M1=microphone
+me.piezo/0	scene	Q = d_{33} F | C = \frac{ε_0 ε_r S}{h} | U = \frac{Q}{C}
+me.piezo/1	scene	Δl = n d_{33} U
+me.piezo/2	transient	5 R1=resistor,P1=piezo
+mc.rotfield/0	scene	B = \frac{3}{2} B_m | n_s = \frac{60 f}{p}
+mc.induction/0	scene	n_s = \frac{60 f}{p} | n = (1 - s) n_s | ω_s = \frac{2π f}{p} | I_2 = \frac{U}{\sqrt{(\frac{R_2}{s})^2 + X^2}} | M = \frac{3 I_2^2 R_2}{s ω_s} | s_k = \frac{R_2}{X} | M_k = \frac{3 U^2}{2 ω_s X}
+mc.induction/1	transient	5 M1=induction,U=vac
+mc.synchronous/0	scene	P = \frac{3 U E}{X_s} \sin δ | ω_s = \frac{2π f}{p} | M = \frac{P}{ω_s} | P_m = \frac{3 U E}{X_s}
+mc.synchronous/1	transient	5 M1=synchronous,U=vac
+mc.generator/0	scene	ω = \frac{π n}{30} | E_m = N B S ω | E = \frac{E_m}{\sqrt{2}} | f = \frac{n}{60}
+mc.generator/1	scene	ω = \frac{π n}{30} | E_m = N B S ω | E_{sr} = \frac{2 E_m}{π} | f = \frac{n}{60}
+mc.generator/2	transient	5 R1=resistor,G1=generator
+mc.speed/0	transient	14 S1=pwm,M1=motor,D1=schottky,U=vdc
+an.opamp/0	dc	6 U1=vdc,GND1=gnd,DA1=opamp,RL=resistor,GND3=gnd
+an.opamp/1	scene	U_d = U_+ - U_- | U_i = A U_d
+an.inverting/0	dc	10 U1=vdc,GND1=gnd,R1=resistor,DA1=opamp,R2=resistor,GND2=gnd,RL=resistor,GND3=gnd
+an.inverting/1	transient	10 U1=vac,GND1=gnd,R1=resistor,DA1=opamp,R2=resistor,GND2=gnd,RL=resistor,GND3=gnd
+an.noninverting/0	dc	10 U1=vdc,GND1=gnd,DA1=opamp,RL=resistor,GND3=gnd,R1=resistor,R2=resistor,GND2=gnd
+an.summing/0	dc	13 U1=vdc,GND1=gnd,R1=resistor,DA1=opamp,R2=resistor,GND2=gnd,U2=vdc,GND4=gnd,R3=resistor,RL=resistor,GND3=gnd
+an.difference/0	dc	14 U1=vdc,GND1=gnd,U2=vdc,GND4=gnd,R1=resistor,R3=resistor,R4=resistor,GND2=gnd,DA1=opamp,R2=resistor,RL=resistor,GND3=gnd
+an.integrator/0	transient	10 U1=pulse,GND1=gnd,R1=resistor,DA1=opamp,C1=capacitor,GND2=gnd,RL=resistor,GND3=gnd
+an.integrator/1	transient	10 U1=vac,GND1=gnd,C1=capacitor,DA1=opamp,R1=resistor,GND2=gnd,RL=resistor,GND3=gnd
+an.comparator/0	transient	6 U1=vac,GND1=gnd,U2=vdc,GND2=gnd,DA1=comparator,RL=resistor,GND3=gnd
+an.comparator/1	transient	9 U1=vac,GND1=gnd,DA1=comparator,R1=resistor,R2=resistor,GND2=gnd,RL=resistor,GND3=gnd
+an.passivefilter/0	ac	6 R1=resistor,C1=capacitor,U=vac
+an.passivefilter/1	ac	6 C1=capacitor,R1=resistor,U=vac
+an.passivefilter/2	scene	f_0 = \frac{1}{2π \sqrt{L C}} | Q = \frac{1}{R} \sqrt{\frac{L}{C}} | Δf = \frac{f_0}{Q} | X = 2π f L - \frac{1}{2π f C} | K = \frac{R}{\sqrt{R^2 + X^2}}
+an.activefilter/0	ac	15 U1=vac,GND1=gnd,R1=resistor,R2=resistor,C1=capacitor,C2=capacitor,GND2=gnd,DA1=opamp,RL=resistor,GND3=gnd
+an.activefilter/1	scene	x = \frac{f}{f_0} | K = \frac{1}{\sqrt{(1 - x^2)^2 + (\frac{x}{Q})^2}} | G = 20 \lg K
+an.oscillator/0	transient	15 R3=resistor,GND2=gnd,R4=resistor,DA1=opamp,R1=resistor,C1=capacitor,R2=resistor,C2=capacitor,GND1=gnd
+an.oscillator/1	transient	10 C1=capacitor,GND1=gnd,DA1=comparator,R=resistor,R1=resistor,R2=resistor,GND2=gnd
+an.ne555/0	transient	13 U=vdc,DA1=ne555,R1=resistor,R3=resistor,LED1=led,R2=resistor,C1=capacitor
+an.ne555/1	transient	15 U=vdc,DA1=ne555,R1=resistor,R3=resistor,LED1=led,C1=capacitor,U2=pulse
+an.ceamp/0	transient	18 U1=vac,C1=capacitor,R1=resistor,R2=resistor,VT1=npn,RC=resistor,RE=resistor,C3=capacitor,RL=resistor,U=vdc,C2=capacitor
+an.ceamp/1	transient	15 U1=vac,C1=capacitor,R1=resistor,R2=resistor,VT1=npn,RC=resistor,RE=resistor,C3=capacitor,RL=resistor,U=vdc
+an.pushpull/0	transient	14 U3=vac,GND1=gnd,R2=resistor,VT1=npn,VT2=pnp,R1=resistor,U1=vdc,U2=vdc,GND2=gnd
+an.pushpull/1	transient	15 U3=vac,GND1=gnd,R2=resistor,VT1=npn,VT2=pnp,R1=resistor,U1=vdc,U2=vdc,GND2=gnd,U4=vdc,U5=vdc
+an.mirror/0	dc	10 U=vdc,R1=resistor,R2=resistor,VT1=npn,VT2=npn
+an.diffamp/0	dc	13 U1=vdc,GND1=gnd,U2=vdc,GND2=gnd,VT1=npn,VT2=npn,R1=resistor,R2=resistor,R3=resistor,U3=vdc,U4=vdc,GND3=gnd
+an.detector/0	transient	18 D1=schottky,C1=capacitor,R1=resistor,U3=vac,U2=vac,U=vac
+an.detector/1	transient	7 U1=vac,GND1=gnd,DA1=opamp,D1=diode,RL=resistor,GND2=gnd
+an.modulator/0	scene	f_1 = f_c - f_m | f_2 = f_c + f_m | A_o = \frac{A}{2} \cos φ
+an.adc/0	scene	q = \frac{U_r}{2^N} | n = \t{clamp}(\t{⌊}\frac{U_i}{q}\t{⌋},0,2^N-1) | U_n = n q | ΔU = U_i - U_n
+an.adc/1	scene	L = 2^N | \v{SNR} = 6.02 N + 1.76 + 20 \lg A
+an.dac/0	dc	22 R0=resistor,GND0=gnd,U=vdc,GND9=gnd,V1=voltmeter,GND8=gnd,R1=resistor,S1=spdt,GND1=gnd,R2=resistor,S2=spdt,GND2=gnd,R5=resistor,R3=resistor,S3=spdt,GND3=gnd,R6=resistor,R4=resistor,S4=spdt,GND4=gnd,R7=resistor
+an.lm317/0	dc	9 U=vdc,VR=lm317,R1=resistor,R2=resistor,RL=resistor
+an.lm317/1	transient	10 U=vdc,VR=lm317,R1=resistor,R2=resistor,RL=resistor,U2=vac
+an.lm358/0	transient	22 U=vdc,IC=lm358,R1=resistor,R2=resistor,U2=vac,U1=vdc,RA=resistor,RB=resistor
+an.lm358/1	transient	22 U=vdc,IC=lm358,R1=resistor,R2=resistor,U2=vac,U1=vdc,RA=resistor,RB=resistor
+an.lm386/0	transient	12 U=vdc,IC=lm386,U1=vac,C1=capacitor,RL=resistor,C3=capacitor
+an.lm386/1	transient	14 U=vdc,IC=lm386,U1=vac,C1=capacitor,RL=resistor,C3=capacitor,C2=capacitor
+an.ne556/0	transient	31 U=vdc,IC=ne556,R1=resistor,R2=resistor,C1=capacitor,R3=resistor,R4=resistor,C2=capacitor,R5=resistor,LED1=led,R6=resistor,LED2=led
+sn.temperature/0	scene	R = 100 (1 + 0.0039083 t - 0.0000005775 t^2) | U = 0.001 R
+sn.temperature/1	scene	E = α (t_1 - t_0)
+sn.temperature/2	dc	14 U=vdc,GND1=gnd,NTC1=ntc,R1=resistor,RP1=pot,GND4=gnd,DA1=comparator,R3=resistor,HL1=led,GND2=gnd
+sn.temperature/3	dc	5 U=vdc,S1=temperature,R1=resistor
+sn.humidity/0	scene	C = C_0 (1 + k φ) | f = \frac{1}{2 \ln2 R C}
+sn.humidity/1	dc	5 U=vdc,S1=humidity,R1=resistor
+sn.pressure/0	scene	ε = \frac{3 p a^2 (1 - 0.3^2)}{8 E h^2} | δ = k ε | U_o = U δ
+sn.pressure/1	dc	12 U=vdc,R1=resistor,R2=resistor,R3=resistor,R4=resistor,V1=voltmeter
+sn.pressure/2	dc	5 U=vdc,S1=pressure,R1=resistor
+sn.magnetic/0	scene	B = \frac{μ_0 m}{2π r_0^3} | r_1 = \root{3}{\frac{μ_0 m}{2π B_1}} | B_2 < B_1
+sn.magnetic/1	dc	6 S1=reed,R1=resistor,U=vdc
+sn.hall/0	scene	S = \frac{I}{n e d} | U_H = S B
+sn.hall/1	scene	f = \frac{n z}{60} | ω = \frac{2π n}{60}
+sn.hall/2	dc	5 U=vdc,S1=hall,R1=resistor
+sn.ultrasonic/0	scene	v = 331.3 \sqrt{1 + \frac{t_C}{273.15}} | t = \frac{2 d}{v} | d = \frac{v t}{2} | d_{20} = \frac{343.2 t}{2}
+sn.ultrasonic/1	dc	5 U=vdc,S1=ultrasonic,R1=resistor
+sn.optical/0	dc	9 PD1=photodiode,GND1=gnd,DA1=opamp,RF=resistor,V1=voltmeter,GND2=gnd,GND3=gnd
+sn.optical/1	dc	5 U=vdc,S1=optical,R1=resistor
+sn.light/0	dc	14 U=vdc,GND1=gnd,R1=resistor,LDR1=ldr,RP1=pot,GND4=gnd,DA1=comparator,R3=resistor,HL1=led,GND2=gnd
+sn.light/1	dc	7 U=vdc,R1=resistor,LDR1=ldr,V1=voltmeter
+sn.light/2	dc	5 U=vdc,S1=light,R1=resistor
+sn.infrared/0	scene	q = ε σ (T^4 - T_a^4) | T_m = \root{4}{\frac{q}{ε_s σ} + T_a^4} | t_m = T_m - 273.15
+sn.infrared/1	dc	5 U=vdc,S1=infrared,R1=resistor
+sn.accelerometer/0	scene	ω_0 = 2π f_0 | x = \frac{a}{ω_0^2} | ΔC = \frac{2 C_0 x}{g_0}
+sn.accelerometer/1	scene	a_x = g \sin α | a_z = g \cos α | β = \t{arctg}\frac{a_x}{a_z}
+sn.accelerometer/2	dc	5 U=vdc,S1=accelerometer,R1=resistor
+sn.gyroscope/0	scene	v_m = 2π f_d x_m | a_C = 2 Ω v_m
+sn.gyroscope/1	dc	5 U=vdc,S1=gyroscope,R1=resistor
+sn.motion/0	scene	L = d θ | f = \frac{v}{2 L} | Δq = σ ((t + 273.15)^4 - (t_a + 273.15)^4)
+sn.motion/1	transient	5 U=vdc,S1=motion,R1=resistor
+sn.touch/0	transient	18 R1=resistor,C1=capacitor,S1=tswitch,CF=capacitor,U=pulse
+sn.touch/1	scene	C_F = \frac{ε_0 ε_r S}{h}
+sn.touch/2	dc	5 U=vdc,S1=touch,R1=resistor
+mt.ammeter/0	dc	6 PA1=ammeter,R1=resistor,U=vdc
+mt.ammeter/1	dc	18 R1=resistor,RS=resistor,RG=resistor,PA1=ammeter,U=vdc
+mt.voltmeter/0	dc	8 RP=resistor,RG=resistor,PA1=ammeter,U=vdc
+mt.voltmeter/1	dc	16 R1=resistor,R2=resistor,RV=resistor,V1=voltmeter,U=vdc
+mt.ohmmeter/0	dc	8 R0=resistor,PA1=ammeter,RX=resistor,U=vdc
+mt.ohmmeter/1	dc	16 RL1=resistor,RX=resistor,V1=voltmeter,RL2=resistor,I1=idc
+mt.wattmeter/0	ac	18 PA1=ammeter,R1=resistor,L1=inductor,PV1=voltmeter,U=vac
+mt.wattmeter/1	scene	S = U I | P = S \cos φ
+mt.multimeter/0	scene	 | q = \frac{U_m}{2000} | U_p = q · \t{round}(U/q) | ΔU = δ U_p + m q
+mt.scope/0	scene	U_{pp} = n_y k_u | T = n_x k_t | f = \frac{1}{T}
+mt.scope/1	scene	t_B = \frac{0.35}{B} | t_m = \sqrt{t_s^2 + t_B^2}
+mt.counter/0	scene	N = \t{⌊}f_x T_g\t{⌋} | f = \frac{N}{T_g} | Δf = \frac{1}{T_g}
+mt.logic/0	scene	n = \frac{f_s}{f_b} | T_f = \frac{10}{f_b} | 
+mt.generator/0	scene	T = \frac{1}{f} | U_a = \frac{U_m}{k} | U_{ef} = \sqrt{U_a^2 + U_0^2}
+mt.probe/0	transient	26 R0=resistor,R1=resistor,C1=capacitor,R2=resistor,C2=capacitor,V1=voltmeter,U=pulse
+mt.spectrum/0	scene	L_1 = 20 \lg(\frac{U_1}{\sqrt{2}}) | L_2 = 20 \lg(\frac{U_2}{\sqrt{2}}) | Δf > B
+gt.and/0	logic	[A, B] → [Y], 1
+gt.or/0	logic	[A, B] → [Y], 1
+gt.not/0	logic	[A] → [Y], 1
+gt.nand/0	logic	[A, B] → [Y], 1
+gt.nor/0	logic	[A, B] → [Y], 1
+gt.xor/0	logic	[A, B] → [Y], 1
+gt.xnor/0	logic	[A, B] → [Y], 1
+gt.buf/0	logic	[A] → [Y], 1
+gt.demorgan/0	logic	[A, B] → [Y1, Y2], 4
+gt.demorgan/1	logic	[A, B] → [Y1, Y2], 4
+gt.universal/0	logic	[A, B] → [AND, OR], 5
+gt.universal/1	logic	[A, B] → [Y], 4
+sq.rs/0	logic	[R, S] → [Q, ¬Q], 2
+sq.d/0	logic	[D, C] → [Q, ¬Q], 1
+sq.d/1	logic	[D, E] → [Q, ¬Q], 5
+sq.jk/0	logic	[J, C, K] → [Q, ¬Q], 1
+sq.t/0	logic	[C] → [Q0, Q1], 2
+sq.counter/0	logic	[C] → [Q0, Q1, Q2], 3
+sq.counter/1	logic	[EN, C] → [Q0, Q1, Q2], 5
+sq.register/0	logic	[D, C] → [Q0, Q1, Q2, Q3], 4
+sq.register/1	logic	[D0, D1, D2, C] → [Q0, Q1, Q2], 3
+sq.memory/0	logic	[A1, A0, D1, D0, WE, C] → [Q1, Q0], 1
+sq.clock/0	scene	N = 2 k + 1 | T = 2 N t_d | f = \frac{1}{T}
+cb.halfadder/0	logic	[A, B] → [S, C], 2
+cb.fulladder/0	logic	[A, B, Ci] → [S, Co], 5
+cb.fulladder/1	logic	[A0, B0, A1, B1, A2, B2, 0] → [S0, S1, S2, S3], 3
+cb.mux/0	logic	[D0, D1, S] → [Y], 4
+cb.mux/1	logic	[D0, D1, D2, D3, S1, S0] → [Y], 7
+cb.demux/0	logic	[D, S1, S0] → [Y0, Y1, Y2, Y3], 6
+cb.encoder/0	logic	[D3, D2, D1, D0] → [Y1, Y0, V], 5
+cb.decoder/0	logic	[E, A1, A0] → [Y0, Y1, Y2, Y3], 6
+cb.decoder/1	scene	 | 
+cb.comparator/0	logic	[A, B] → [A>B, A=B, A<B], 5
+cb.alu/0	logic	[A2, A1, A0, B2, B1, B0, S1, S0] → [C, F2, F1, F0, Z], 1
+cb.cpu/0	scene	\v{IR} ← \t{M}[\v{PC}] | | | S = \frac{N (N + 1)}{2} | k = 3 N + 4
+cb.mcu/0	scene	U = 0.01 T | n = \t{⌊}\frac{U}{5} 1024\t{⌋} | D = \frac{T - T_1}{T_2 - T_1}
+tc.analogdigital/0	scene	N = 2^n | q = \frac{2 U_m}{N} | L = 10 \lg(\frac{3}{2} N^2)
+tc.analogdigital/1	scene	u > 0.5 ⇒ 1 | P = \t{Q}(\frac{0.5}{σ})
+tc.sinepulse/0	scene	τ = D T | U_0 = D U | U_{ef} = U \sqrt{D} | B = \frac{1}{τ}
+tc.am/0	scene	P_c = \frac{U_c^2}{2 R} | P = P_c (1 + \frac{m^2}{2}) | η = \frac{m^2}{2 + m^2} | B = 2 F
+tc.fm/0	scene	β = \frac{Δf}{F} | B = 2 (Δf + F)
+tc.pm/0	scene	Δf = Δφ F | B = 2 (Δφ + 1) F
+tc.ask/0	scene	 | T_b = \frac{1}{R_b} | B = 2 R_b
+tc.fsk/0	scene	 | Δf = \frac{h R_b}{2} | B = 2 (Δf + R_b)
+tc.psk/0	scene	 | s = \cos(ω t + π (1 - b))
+tc.psk/1	scene	γ = 10^{L/10} | P_b = \t{Q}(\sqrt{2 γ}) | 
+tc.qam/0	scene	k = 2 m | M = 2^k | R = k R_s | P_s = 1 - (1 - 2 (1 - \frac{1}{\sqrt{M}}) \t{Q}(\sqrt{\frac{3 γ}{M - 1}}))^2
+tc.ofdm/0	scene	T_u = \frac{1}{Δf} | T_s = T_u + T_g | R = \frac{N k}{T_s}
+tc.noise/0	scene	U_n = \sqrt{4 k_B T R B} | P_n = k_B T B | L_n = 10 \lg\frac{P_n}{0.001}
+tc.snr/0	scene	γ = 10^{L/10} | P_n = \frac{P_s}{γ} | a = \sqrt{γ}
+tc.spectrum/0	scene	f_4 = 4 f_1 | U_{ef} = \sqrt{\frac{A_1^2 + A_2^2 + A_3^2 + A_4^2}{2}}
+tc.fourier/0	scene	b_n = \frac{4}{π n}, n = 1, 3, 5 | n_m = 2 K - 1 | 
+tc.sampling/0	scene	T_s = \frac{1}{f_s} | k = \frac{f_s}{f} | R = f_s n
+tc.nyquist/0	scene	f_N = \frac{f_s}{2} | f ≥ f_N | f_a = |f - m f_s|
+ln.antenna/0	scene	λ = \frac{c}{f} | l = \frac{λ}{2} | S = \frac{1.64 P}{4π r^2} | E = \sqrt{2 S μ_0 c}
+ln.radio/0	scene	λ = \frac{c}{f} | L = 20 \lg\frac{4π d}{λ} | p_t = 10 \lg(1000 P_t) | p_r = p_t + G_t + G_r - L | P_r = 0.001 · 10^{p_r/10}
+ln.reflection/0	scene	r_1 = \sqrt{d^2 + (h_1 - h_2)^2} | r_2 = \sqrt{d^2 + (h_1 + h_2)^2} | φ = \frac{2π (r_2 - r_1)}{λ} | F = 2 |\sin\frac{φ}{2}|
+ln.reflection/1	scene	f_c = \frac{e}{2π} \sqrt{\frac{N}{ε_0 m_e}} | f_m = \frac{f_c}{\sin α}
+ln.line/0	scene	Z_0 = \sqrt{\frac{L}{C}} | v = \frac{1}{\sqrt{L C}} | t = \frac{l}{v} | Γ = \frac{R - Z_0}{R + Z_0}
+ln.impedance/0	scene	Γ = |\frac{R - Z_0}{R + Z_0}| | η = 1 - Γ^2 | Z_1 = \sqrt{Z_0 R} | l = \frac{k c}{4 f}
+ln.standing/0	scene	Γ = \sqrt{\frac{(R - Z_0)^2 + X^2}{(R + Z_0)^2 + X^2}} | S = \frac{1 + Γ}{1 - Γ} | L = -20 \lg Γ
+ln.coax/0	scene	C = \frac{2π ε_0 ε_r}{\ln(g/d)} | L = \frac{μ_0}{2π} \ln\frac{g}{d} | Z_0 = \sqrt{\frac{L}{C}} | v = \frac{c}{\sqrt{ε_r}}
+ln.fiber/0	scene	P = P_0 - α L | Δt = D_c Δλ L | T_b = \frac{1000}{R} | Δt < \frac{T_b}{4}
+ln.mobile/0	scene	q = \sqrt{3 N} | D = q R | γ = \frac{q^n}{6} | L = 10 \lg γ
+ln.mobile/1	scene	Δf = 15000 · 2^μ | T = \frac{0.001}{14 · 2^μ} | B = 12 N Δf | R = \frac{12 N m ν r}{T}
+cd.parity/0	scene	p = d_1 ⊕ d_2 ⊕ … ⊕ d_8 | 
+cd.parity/1	scene	 | P = 3 p^2 (1 - p) + p^3
+cd.hamming/0	scene	 | s_1 = r_1 ⊕ r_3 ⊕ r_5 ⊕ r_7 | s_2 = r_2 ⊕ r_3 ⊕ r_6 ⊕ r_7 | s_4 = r_4 ⊕ r_5 ⊕ r_6 ⊕ r_7 | S = 4 s_4 + 2 s_2 + s_1 | 
+cd.crc/0	scene	R = x^4 D(x) \t{mod} (x^4 + x + 1) | | 
+cd.bch/0	scene	c(x) = x^8 d(x) + (x^8 d(x) \t{mod} g(x)) | S_1 = r(α), S_3 = r(α^3) | σ(x) = 1 + S_1 x + \frac{S_3 + S_1^3}{S_1} x^2 | 
+cd.gain/0	scene	γ = 10^{L/10} | p = \t{Q}(\sqrt{2 γ · 4/7}) | P_w = 1 - (1 - p)^7 - 7 p (1 - p)^6 | 
+cd.capacity/0	scene	γ = 10^{L/10} | C = B \frac{\ln(1 + γ)}{\ln2} | η = \frac{C}{B} | R < C
+dc.millman/0	dc	8 E1=vdc,E2=vdc,R1=resistor,R2=resistor,R3=resistor
+dc.tellegen/0	dc	8 E1=vdc,E2=vdc,R1=resistor,R2=resistor,R3=resistor
+dc.tellegen/1	transient	6 R1=resistor,C1=capacitor,U=vdc
+dc.nodal/0	dc	8 E1=vdc,E2=vdc,R1=resistor,R2=resistor,R3=resistor
+dc.nodal/1	dc	8 E1=vdc,R1=resistor,R2=resistor,E2=vdc,R3=resistor
+dc.mesh/0	dc	8 E1=vdc,E2=vdc,R1=resistor,R2=resistor,R3=resistor
+em.resistivity/0	scene	ρ = ρ_0 (1 + α (T - 20)) | R = ρ l / A | E = U / l | J = σ E | I = J A
+em.conductance/0	scene	ρ = ρ_0 (1 + α (T - 20)) | R = ρ l / A | σ = 1 / ρ | G = 1 / R | E = U / l | J = σ E | I = J A
+em.localOhm/0	scene	ρ = ρ_0 (1 + α (T - 20)) | R = ρ l / A | σ = 1 / ρ | G = 1 / R | E = U / l | J = σ E | I = J A
+em.drude/0	scene	v = -e E τ / m | σ = n e^2 τ / m | J = σ E
+em.maxwellLocal/0	scene	D = ρ / ε_0 | E = D r / 3
+em.maxwellLocal/1	scene	D = a - a | B = a r
+em.maxwellLocal/2	scene	D = -b | E = D r / 2
+em.maxwellLocal/3	scene	J_d = ε_0 u | D = μ_0 (J + J_d) | B = D r / 2
+em.poynting/0	scene	H_0 = E_0 / (μ_0 c) | S_m = E_0 H_0 / 2 | P = S_m A
+cd.radix/0	scene	N = b Q + r | N = b Q + r | | | 
+tc.tdm/0	scene	R = 2 r | T = 1 / r
+tc.wdm/0	scene	λ_b = λ + d | f = c / λ | g = c / λ_b | Δ = f - g
+tc.wdm/1	scene	d = \frac{λ^2 Δ}{c - λ Δ} | T = \e{-4 \ln 2 (Δ / w)^2} | X = 10 \lg T | P = b_A + T b_B > 0.5
+em.hysteresis/0	scene	 | W = 4 B_s H_c | P = f W
+ac.harmonicBalance/0	scene	U = u + R a u^3 | | 
+dc.laplace/0	transient	6 R1=resistor,C1=capacitor,U=vdc
+dc.laplace/1	transient	6 R1=resistor,L1=inductor,U=vdc
+dc.laplace/2	transient	8 R1=resistor,L1=inductor,C1=capacitor,U=vdc
+ac.parasitics/0	scene	Z = R + j (ω L - 1/(ω C)) | f_0 = 1 / (2 π \sqrt{L C}) | Z_i = 1 / (2 π f C)
+ac.parasitics/1	scene	1/Z = 1/(R+j ω L) + j ω C | f_0 = 1 / (2 π \sqrt{L C}) | f_r = \sqrt{1/(L C) - (R/L)^2} / (2 π) | Z_i = 2 π f L
+ac.parasitics/2	scene	Z = R + j (ω L - 1/(ω C)) | f_0 = 1 / (2 π \sqrt{L C}) | ℓ = \frac{2}{3} c \sqrt{L C} | n = f \sqrt{L C} | Z_i = 1 / (2 π f C)
+ps.thermalCutoff/0	dc	6 X=thermalCutoff,R1=resistor,U=vdc
+ps.gdt/0	transient	6 R1=resistor,X=gdt,U=pulse
+ps.rcd/0	transient	6 U=vdc,X=rcd,R1=resistor,R2=resistor
+cp.quartz/0	ac	8 Rs=resistor,X=quartz,RL=resistor,U=vac
+cp.ceramicRes/0	ac	8 Rs=resistor,X=ceramicRes,RL=resistor,U=vac
+cp.saw/0	ac	8 Rs=resistor,X=saw,RL=resistor,U=vac
+cb.segment/0	scene	 | I = N (5 - 2) / 330
+cb.matrix/0	scene	 | I = N (5 - 2) / 330
+cb.lcd/0	scene	 | 
+cb.oled/0	scene	 | 
+cb.stm32f103/0	transient	15 M=stm32f103c8t6,U=vdc,A=vdc,E=vdc,R1=resistor,D=led,R2=resistor
+cb.pic16f84a/0	transient	15 M=pic16f84a,U=vdc,A=vdc,E=vdc,R1=resistor,D=led,R2=resistor
+cb.pic18f452/0	transient	15 M=pic18f452,U=vdc,A=vdc,E=vdc,R1=resistor,D=led,R2=resistor
+cb.atmega328p/0	transient	15 M=atmega328p,U=vdc,A=vdc,E=vdc,R1=resistor,D=led,R2=resistor
+cb.mixed/0	dc	21 IO=logicIO,U=vdc,A=vdc,R1=resistor,R2=resistor,R3=resistor,V=vdc
+mech.com/0	scene	x_c = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} | M = m_1 + m_2
+mech.reduced/0	scene	μ = \frac{m_1 m_2}{m_1 + m_2} | ω = \sqrt{\frac{k}{μ}} | T = \frac{2 π}{ω}
+mech.steiner/0	scene	I_c = \frac{m l^2}{12} | I = I_c + m d^2
+mech.physpend/0	scene	T = 2 π \sqrt{\frac{I}{m g d}} | f = \frac{1}{T} | l_r = \frac{I}{m d}
+mech.torsion/0	scene	ω = \sqrt{\frac{κ}{I}} | T = 2 π \sqrt{\frac{I}{κ}} | M_0 = κ θ_0
+mech.ballistic/0	scene	V = \frac{m v}{m + M} | h = \frac{V^2}{2 g} | Q = \frac{m v^2}{2} - \frac{(m + M) V^2}{2}
+mech.atwood/0	scene	a = g \frac{m_1 - m_2}{m_1 + m_2} | F = \frac{2 m_1 m_2 g}{m_1 + m_2}
+mech.rolling/0	scene	N = m g | F_r = C N | F_s = μ N | n = \frac{F_s}{F_r}
+mech.dalembert/0	scene	a = \frac{g (m_2 - m_1 \sin α)}{m_1 + m_2} | A_1 = (-m_1 g \sin α - m_1 a) s | A_2 = (m_2 g - m_2 a) s | A_1 + A_2 = 0
+mech.lagrange/0	scene	L = T - V | V = -m g l (2 \cos α + \cos β) | ω = \sqrt{\frac{g}{l}} | T + V = \t{const}
+mech.hamilton/0	scene	H = \frac{p^2}{2 m l^2} + m g l (1 - \cos q) | H_s = 2 m g l
+mech.noether/0	scene	L_0 = m x_0 u_0 | E = \frac{m u_0^2}{2} + \frac{k x_0^2}{2} | \frac{dL}{dt} = -k ε x y
+mech.galilean/0	scene	x' = x - v t | u' = u - v | β = \frac{v}{c} | u' = \frac{u - v}{1 - \frac{u v}{c^2}}
+mech.centrifugal/0	scene	F = m ω^2 r | a = ω^2 r | n = \frac{a}{g} | φ = \arctan \frac{a}{g}
+mech.eulerRigid/0	scene	E = \frac{I_1 ω_1^2 + I_2 ω_2^2 + I_3 ω_3^2}{2} | L = \sqrt{(I_1 ω_1)^2 + (I_2 ω_2)^2 + (I_3 ω_3)^2} | a_1 = \frac{(I_2 - I_3) ω_2 ω_3}{I_1} | a_2 = \frac{(I_3 - I_1) ω_3 ω_1}{I_2}
+mech.lagrangePoints/0	scene	r = R \root{3}{\frac{m}{3 M}} | k = \frac{M}{m} | T = 2 π \sqrt{\frac{R^3}{G (M + m)}}
+mech.fatigue/0	scene	σ_a = σ_f (2 N)^b | k = \frac{σ_a}{σ_f}
+mech.hollomon/0	scene	σ = K ε^n | ε_n = n | σ_e = σ \e{-ε}
+fl.darcy/0	scene	Q = \frac{k A Δp}{η L} | q = \frac{Q}{A}
+fl.dalembert/0	scene	u = 2 v \sin θ | c_p = 1 - 4 \sin^2 θ | Δp = \frac{ρ v^2}{2} c_p | F = -∫ p \cos θ dS = 0
+fl.euler/0	scene	u_2 = \frac{u_1 A_1}{A_2} | Δp = \frac{ρ (u_2^2 - u_1^2)}{2} | a = \frac{Δp}{ρ L}
+fl.faxen/0	scene	k = -\frac{2 u_0}{b^2} | u_s = u_0 + \frac{a^2}{6} k | F = 6 π η a (u_s - v) | λ = \frac{1}{1 - \frac{9 a}{16 h} + \frac{a^3}{8 h^3}} | F_w = -6 π η a v λ
+fl.green/0	scene	A_2 = A_1 (\frac{h_1}{h_2})^{\frac{1}{4}} | c_1 = \sqrt{g h_1} | c_2 = \sqrt{g h_2}
+fl.jet/0	scene	Q = A v | F = ρ Q v (1 - \cos θ) | F_y = -ρ Q v \sin θ | P = \frac{ρ Q v^2}{2}
+ma.pi/0	scene	C = π d | s = n C | k = \frac{C}{d}
+ma.montecarlo/0	scene	P = 4 \frac{N_i}{N} | σ = 4 \sqrt{\frac{\frac{π}{4} (1 - \frac{π}{4})}{N}} | δ = P - π
+ma.piapprox/0	scene	δ = (\frac{3.14}{π})^k - 1 | ε = (\frac{22}{7 π})^k - 1 | S = π r^2 | S_3 = 3.14 r^2
+mech.buckling/0	scene	I = \frac{b h^3}{12} | P_c = \frac{π^2 E I}{(K L)^2} | k = \frac{P}{P_c} | σ = \frac{P_c}{b h}
+mech.action/0	scene	S_0 = -\frac{m g^2 T^3}{24} | ΔS = \frac{π^2 m ε^2}{4 T} | S = S_0 + ΔS
+mech.normalmodes/0	scene	ω_1 = \sqrt{\frac{k}{m}} | ω_2 = \sqrt{\frac{k + 2 c}{m}} | q_1 = \frac{x_1 + x_2}{2} | q_2 = \frac{x_1 - x_2}{2}
+mech.heavytop/0	scene	Ω = \frac{m g l}{I_3 ω} | n = \frac{I_3 ω}{I_1} | ω_c = \frac{2 \sqrt{I_1 m g l}}{I_3}
+mech.liouville/0	scene	A = A_0 \e{-γ t}
+mech.poisson/0	scene	H = \frac{p^2}{2 m} + \frac{k q^2}{2} | a = \frac{p}{m} | b = -k q | c = \frac{p^2}{m} - k q^2
+mech.adiabatic/0	scene	J = \frac{E_1}{ω_1} | E_2 = J ω_2 | A = \sqrt{\frac{ω_1}{ω_2}} | s = ω_1 τ
+mech.beam/0	scene	I = \frac{b h^3}{12} | δ = \frac{F L^3}{3 E I} | θ = \frac{F L^2}{2 E I} | σ = \frac{6 F L}{b h^2}
+mech.beam/1	scene	I = \frac{b h^3}{12} | δ = \frac{F L^3}{48 E I} | σ = \frac{3 F L}{2 b h^2}
+op.scattering/0	scene	k = (\frac{650 · 10^{-9}}{λ})^4 | σ_R = \frac{128 π^5 a^6}{3 λ^4} (\frac{n^2 - 1}{n^2 + 2})^2 | r_e = \frac{e^2}{4 π ε_0 m_e c^2} | σ_T = \frac{8 π r_e^2}{3}
+em.lienard/0	scene	E_0 = \frac{q}{4 π ε_0 R^2} | E = E_0 \frac{1 - β^2}{(1 - β^2 (\sin θ)^2)^{\frac{3}{2}}} | k = \frac{E}{E_0} | τ = \frac{R (β \cos θ + \sqrt{1 - β^2 (\sin θ)^2})}{c (1 - β^2)}
+em.synchrotron/0	scene	γ = \frac{E}{m_e c^2} | r = \frac{E}{e B c} | P = \frac{e^4 B^2 (γ^2 - 1)}{6 π ε_0 m_e^2 c} | ε = \frac{3 h c γ^3}{4 π r} | α = \frac{1}{γ}
+op.fresneleq/0	scene	β = \arcsin(\frac{n_1 \sin α}{n_2}) | r_s = \frac{n_1 \cos α - n_2 \cos β}{n_1 \cos α + n_2 \cos β} | r_p = \frac{n_2 \cos α - n_1 \cos β}{n_2 \cos α + n_1 \cos β} | R_s = r_s^2 | R_p = r_p^2 | T_s = \frac{n_2 \cos β}{n_1 \cos α} (1 + r_s)^2 | α_B = \arctan \frac{n_2}{n_1}
+op.lorentzmodel/0	scene	D = (ω_0^2 - ω^2)^2 + γ^2 ω^2 | ε_1 = 1 + \frac{ω_p^2 (ω_0^2 - ω^2)}{D} | ε_2 = \frac{ω_p^2 γ ω}{D} | n = \sqrt{\frac{\sqrt{ε_1^2 + ε_2^2} + ε_1}{2}} | κ = \frac{ε_2}{2 n}
+op.kramerskronig/0	scene	χ_1 = \frac{2}{π} ∫ \frac{x χ_2(x)}{x^2 - ω^2} dx | R = \frac{A (1 - ω^2)}{(1 - ω^2)^2 + γ^2 ω^2} | B = \frac{A γ ω}{(1 - ω^2)^2 + γ^2 ω^2}
+em.fieldtransform/0	scene	γ = \frac{1}{\sqrt{1 - β^2}} | E_n = γ (E_y - β c B_z) | B_n = γ (B_z - \frac{β E_y}{c}) | I = E_y^2 + E_x^2 - c^2 B_z^2 | I_n = E_n^2 + E_x^2 - c^2 B_n^2
+em.gauge/0	scene	A_x = B y (λ - 0.5) | A_y = B x (λ + 0.5) | a = B (λ + 0.5) | b = B (λ - 0.5) | B_n = a - b
+em.monopole/0	scene	Φ = \frac{2 π ħ n}{k e} | B = \frac{Φ}{4 π r^2} | η = \frac{2 e Φ}{h}
+st.ensembles/0	scene	E = \frac{3}{2} N k_B T | σ = k_B T \sqrt{\frac{3 N}{2}} | k = \frac{σ}{E}
+st.partition/0	scene	Z = g_0 + g_1 \e{-\frac{Δ}{k_B T}} | p_1 = \frac{g_1 \e{-\frac{Δ}{k_B T}}}{Z} | U = p_1 Δ | C = k_B (\frac{Δ}{k_B T})^2 p_1 (1 - p_1)
+st.gasheat/0	scene	C_t = \frac{3}{2} R | C_r = R (⟨x^2⟩ - ⟨x⟩^2), x = J (J + 1) \frac{θ_r}{T} | C_v = R (\frac{\frac{θ_v}{2 T}}{\sinh(\frac{θ_v}{2 T})})^2 | C_V = C_t + C_r + C_v
+st.debye/0	scene	C = 9 R (\frac{T}{Θ})^3 ∫ \frac{x^4 \e{x}}{(\e{x} - 1)^2} dx | C_3 = \frac{12 π^4 R}{5} (\frac{T}{Θ})^3 | k = \frac{C}{3 R}
+st.chempot/0	scene	λ = \frac{h}{\sqrt{\frac{2 π A k_B T}{N_A}}} | μ_1 = k_B T \ln(n_1 λ^3) | μ_2 = k_B T \ln(n_2 λ^3) | Δμ = μ_1 - μ_2
+st.bec/0	scene	T_c = \frac{2 π ħ^2 N_A}{A k_B} (\frac{n}{2.612375})^{\frac{2}{3}} | x = \frac{T}{T_c} | f = \frac{1 - x^{\frac{3}{2}} + |1 - x^{\frac{3}{2}}|}{2}
+st.paulilandau/0	scene	E_F = \frac{ħ^2}{2 m_e} (3 π^2 n)^{\frac{2}{3}} | μ_B = \frac{e ħ}{2 m_e} | χ_P = \frac{3 μ_0 n μ_B^2}{2 E_F} | χ_L = -\frac{χ_P}{3} | χ = χ_P + χ_L | M = \frac{χ B}{μ_0}
+th.clapeyron/0	scene	p = p_1 \e{\frac{L}{R} (\frac{1}{T_1} - \frac{1}{T})} | k = \frac{L p}{R T^2} | Δv = \frac{R T}{p}
+th.vdwmaxwell/0	scene	∫ p dv = p_s (v_g - v_l) | k = \frac{v_g}{v_l}
+st.ising/0	scene	τ_c = \frac{2}{\ln(1 + \sqrt{2})} | z = 1 - (\sinh(\frac{2}{τ}))^{-4} | m = (\frac{z + |z|}{2})^{\frac{1}{8}} | m_1 = \tanh \frac{1}{τ}
+st.landau/0	scene	a = α t | η = \sqrt{\frac{|a| - a}{4 b}} | F_m = a η^2 + b η^4
+st.boltzmanneq/0	scene	k = \e{-\frac{t}{τ}} | v_t = \sqrt{\frac{N_A k_B T}{A}} | D = v_t^2 τ | l = \sqrt{3} v_t τ
+st.langevin/0	scene	m = \frac{4}{3} π r^3 ρ | γ = 6 π η r | τ = \frac{m}{γ} | D = \frac{k_B T}{γ} | x = \sqrt{2 D (t - τ (1 - \e{-\frac{t}{τ}}))}
+st.fokkerplanck/0	scene	a = x_0 \e{-k t} | σ = \sqrt{\frac{D}{k} (1 - \e{-2 k t})} | σ_s = \sqrt{\frac{D}{k}} | τ = \frac{1}{k}
+st.johnson/0	scene	V_n = \sqrt{4 k_B T R B} | S = 4 k_B T R | P = k_B T B | I_n = \frac{V_n}{R}
+fl.potential/0	scene	v = 2 U \sin θ | C_p = 1 - 4 (\sin θ)^2 | Δp = \frac{ρ U^2 C_p}{2}
+fl.kelvincirc/0	scene	Γ = 2 π r_1 v_1 | v_2 = \frac{Γ}{2 π r_2} | k = (\frac{v_2}{v_1})^2
+fl.magnus/0	scene	Γ = 2 π a^2 ω | f = ρ U Γ | k = \frac{ω a}{U}
+fl.couette/0	scene	g = \frac{U}{h} | τ = η g | F = τ A | P = F U | R_e = \frac{ρ U h}{η}
+fl.blasius/0	scene	R_x = \frac{U x}{ν} | δ = \frac{5 x}{\sqrt{R_x}} | c_f = \frac{0.664}{\sqrt{R_x}} | τ = \frac{c_f ρ U^2}{2}
+fl.heleshaw/0	scene	K = \frac{b^2}{12} | v = \frac{K G}{η} | λ = π b \sqrt{\frac{γ}{η v}}
+fl.surfacewaves/0	scene	k = \frac{2 π}{λ} | ω = \sqrt{(g k + \frac{σ k^3}{ρ}) \tanh(k h)} | v = \frac{ω}{k} | T = \frac{2 π}{ω} | λ_m = 2 π \sqrt{\frac{σ}{ρ g}}
+fl.rossby/0	scene	β = \frac{2 · 7.2921 · 10^{-5} \cos φ}{6.371 · 10^6} | k = \frac{2 π}{λ_x} | l = \frac{2 π}{λ_y} | ω = -\frac{β k}{k^2 + l^2 + L^{-2}} | c_x = \frac{ω}{k}
+fl.burgers/0	scene	s = \frac{u_1 + u_2}{2} | d = \frac{4 ν}{u_1 - u_2} | t_s = \frac{λ}{π (u_1 - u_2)}
+fl.shock/0	scene	p_2 = p_1 (1 + \frac{2 γ (M_1^2 - 1)}{γ + 1}) | k = \frac{(γ + 1) M_1^2}{(γ - 1) M_1^2 + 2} | T_2 = \frac{T_1 p_2}{p_1 k} | M_2 = \sqrt{\frac{(γ - 1) M_1^2 + 2}{2 γ M_1^2 - (γ - 1)}}
+fl.kelvinhelmholtz/0	scene	k = \frac{2 π}{λ} | q = \frac{ρ_1 ρ_2 k^2 U^2}{(ρ_1 + ρ_2)^2} - \frac{9.81 k (ρ_1 - ρ_2) + σ k^3}{ρ_1 + ρ_2} | Γ = \sqrt{\frac{q + |q|}{2}}
+fl.rayleightaylor/0	scene	A = \frac{ρ_1 - ρ_2}{ρ_1 + ρ_2} | k = \frac{2 π}{λ} | q = A g k - \frac{σ k^3}{ρ_1 + ρ_2} | Γ = \sqrt{\frac{q + |q|}{2}}
+fl.benard/0	scene	R_a = \frac{g β ΔT d^3}{ν α} | ΔT_c = \frac{1708 ν α}{9.80665 β d^3} | λ = 2.016 d | k = \frac{R_a}{1708}
+fl.kolmogorov/0	scene	ε = \frac{u^3}{L} | η = (\frac{ν^3}{ε})^{\frac{1}{4}} | τ = \sqrt{\frac{ν}{ε}} | R_e = \frac{u L}{ν} | n = \frac{L}{η}
+qu.variational/0	scene	b = \frac{1}{s^2} | T = \frac{3 ħ^2 b}{2 m_e} | V = -\frac{e^2}{4 π ε_0} \sqrt{\frac{8 b}{π}} | E = T + V | E_m = -\frac{4}{3 π} \frac{m_e e^4}{(4 π ε_0)^2 ħ^2} | E_0 = -\frac{m_e e^4}{2 (4 π ε_0)^2 ħ^2}
+qu.wkb/0	scene	d = \frac{φ}{e E} | κ = \frac{\sqrt{2 m_e φ}}{ħ} | B = \frac{4 κ d}{3} | T = \e{-B}
+qu.helium/0	scene	E_1 = \frac{m_e e^4}{2 (4 π ε_0)^2 ħ^2} | E_n = -2 Z^2 E_1 | z = Z - \frac{5}{16} | E = -2 z^2 E_1 | I = -Z^2 E_1 - E
+qu.hartreefock/0	scene	F_{n + 1} = h + J(C_n) | I = -ε
+qu.finestructure/0	scene	α = \frac{e^2}{4 π ε_0 ħ c} | E_1 = -\frac{α^4 m_e c^2 Z^4}{2 n^3} (1 - \frac{3}{4 n}) | E_3 = -\frac{α^4 m_e c^2 Z^4}{2 n^3} (\frac{1}{2} - \frac{3}{4 n}) | ΔE = E_3 - E_1 | ν = \frac{4 · 5.585694689 α^4 m_e^2 c^2}{3 m_p h} | λ = \frac{c}{ν}
+qu.stark/0	scene	a_0 = \frac{4 π ε_0 ħ^2}{m_e e^2} | ΔE = 3 e a_0 E | α = \frac{9}{2} · 4 π ε_0 a_0^3 | E_q = -\frac{α E^2}{2}
+qu.rabi/0	scene	W = \sqrt{Ω^2 + δ^2} | A = \frac{Ω^2}{W^2} | P = A (\sin(\frac{W t}{2}))^2 | t_π = \frac{π}{Ω}
+qu.selection/0	scene	Δl = l_2 - l_1 | λ = \frac{1}{1.0967758 · 10^7 (\frac{1}{n_2^2} - \frac{1}{n_1^2})}
+qu.jaynescummings/0	scene	p_n = \frac{\e{-N} N^n}{n!} | Ω = 2 χ \sqrt{N + 1} | t_c = \frac{\sqrt{2}}{χ} | t_r = \frac{2 π \sqrt{N}}{χ}
+qu.bornoppenheimer/0	scene	ω = a \sqrt{\frac{2 D N_A}{μ}} | E_n = ħ ω (n + \frac{1}{2}) - \frac{(ħ ω (n + \frac{1}{2}))^2}{4 D} | D_0 = D - \frac{ħ ω}{2} + \frac{(ħ ω)^2}{16 D} | B = \frac{ħ^2 N_A}{2 μ r_0^2} | k = \frac{m_e N_A}{μ}
+qu.berry/0	scene	W = 2 π (1 - \cos θ) | γ = -\frac{W}{2} | I = (\cos(\frac{γ}{2}))^2
+qu.opticaltheorem/0	scene	σ = \frac{4 π}{k^2} ∑ (2 l + 1) \sin^2 δ | S = \frac{4 π f}{k} | q = \frac{σ}{π a^2}
+qu.densitymatrix/0	scene	p_0 = (\cos(\frac{θ}{2}))^2 | r = \frac{\sin θ}{2} \e{-\frac{t}{T_2}} | P = p_0^2 + (1 - p_0)^2 + 2 r^2 | V = 2 r
+qu.cnot/0	scene	P_0 = (\cos(\frac{θ}{2}))^2 | P_1 = (\sin(\frac{θ}{2}))^2 | C = \sin θ | X = \sin θ
+qu.teleportation/0	scene	p = (\cos(\frac{θ}{2}))^2 | s = \frac{p + p + (1 - p) + (1 - p)}{4}
+qu.grover/0	scene	N = 2^n | θ = \arcsin(\sqrt{\frac{M}{N}}) | P = (\sin((2 k + 1) θ))^2 | k_m = \frac{π}{4 θ} - \frac{1}{2} | c = \frac{N + 1}{M + 1}
+qu.squeezed/0	scene	X = \frac{\e{-r}}{\sqrt{2}} | P = \frac{\e{r}}{\sqrt{2}} | u = X P | D = 20 \lg(\e{r}) | n = α^2 + (\sinh(r))^2
+cm.bloch/0	scene	ε = \frac{ħ^2}{2 m_e a^2} | E_1 = ε x^2 | E_2 = ε π^2 | E_3 = ε y^2 | E_g = E_3 - E_2
+cm.tightbinding/0	scene	E = E_0 - 2 t \cos(q) | v = \frac{2 t a \sin(q)}{ħ} | W = 4 t | k = \frac{q}{a}
+cm.reciprocal/0	scene	S = a_1 a_2 \sin γ | b_1 = \frac{2 π}{a_1 \sin γ} | b_2 = \frac{2 π}{a_2 \sin γ} | A = \frac{4 π^2}{S}
+cm.fermisurface/0	scene	n = \frac{2}{π^2} ∫ \arccos(-\frac{x}{2} - \cos q) dq | f = \frac{n}{2}
+cm.effectivemass/0	scene	m_0 = \frac{ħ^2}{2 t a^2} | k = \frac{m_0}{m_e} | w = \frac{\cos(q)}{m_0} | A = e E w
+cm.blochosc/0	scene	ω = \frac{e E a}{ħ} | T = \frac{2 π}{ω} | L = \frac{W}{e E} | k = ω τ
+cm.phonons/0	scene	s = N_A (\frac{1}{m_1} + \frac{1}{m_2}) | D = \sqrt{s^2 - \frac{4 N_A^2 (\sin(\frac{q}{2}))^2}{m_1 m_2}} | ω_a = \sqrt{C (s - D)} | ω_o = \sqrt{C (s + D)} | v = a \sqrt{\frac{C N_A}{2 (m_1 + m_2)}}
+cm.landaulevels/0	scene	ω_c = \frac{e B}{k m_e} | E_n = ħ ω_c (n + \frac{1}{2}) | l = \sqrt{\frac{ħ}{e B}} | N = \frac{e B}{h} | z = \frac{ħ ω_c}{k_B T}
+qu.aharonovbohm/0	scene	Φ = π r^2 B | φ = \frac{e Φ}{ħ} | w = \frac{λ L}{d} | x = \frac{φ w}{2 π} | n = \frac{Φ e}{h}
+cm.dehaas/0	scene	k_F = (3 π^2 n)^{\frac{1}{3}} | A = π k_F^2 | F = \frac{ħ A}{2 π e} | p = \frac{1}{F} | x = \frac{2 π^2 k_B T m_e}{ħ e B} | R = \frac{x}{\sinh(x)}
+cm.graphene/0	scene	v_F = \frac{3 t d}{2 ħ} | E = ħ v_F |q| | N = \frac{q^2}{π} | E_1 = v_F \sqrt{2 e ħ B}
+cm.peierls/0	scene	E_e = -\frac{2 t}{π} ∫ \sqrt{\cos^2 q + δ^2 \sin^2 q} dq | E_l = \frac{κ t δ^2}{2} | E_t = E_e + E_l + \frac{4 t}{π} | E_g = 4 t δ
+cm.miller/0	scene	d = \frac{a}{\sqrt{H^2 + K^2 + L^2}} | θ = \arcsin(\frac{λ}{2 d}) | x = \frac{a}{H} | φ = \arccos(\frac{L}{\sqrt{H^2 + K^2 + L^2}})
+cm.pointgroups/0	scene	φ = \frac{2 π}{n} | s = 2 \cos(\frac{2 π}{n}) | N = 2 n
+re.perihelion/0	scene	Δφ = \frac{6 π G M}{a (1 - ε^2) c^2} | T = 2 π \sqrt{\frac{a^3}{G M}} | n = \frac{3.15576 · 10^9}{T} | φ = \frac{180 · 3600 n Δφ}{π}
+re.tidal/0	scene	a_r = \frac{2 G M L}{r^3} | a_t = -\frac{G M L}{r^3} | r_s = \frac{2 G M}{c^2} | k = \frac{a_r}{9.80665}
+re.kerr/0	scene	r_g = \frac{G M}{c^2} | r_p = r_g (1 + \sqrt{1 - s^2}) | r_e = 2 r_g | Ω = \frac{s c}{2 r_p} | x = 1 + \root{3}{1 - s^2} (\root{3}{1 + s} + \root{3}{1 - s}) | y = \sqrt{3 s^2 + x^2} | r_i = r_g (3 + y - \sqrt{(3 - x) (3 + x + 2 y)})
+re.penrose/0	scene	m = M \sqrt{\frac{1 + \sqrt{1 - s^2}}{2}} | E = (M - m) c^2 | η = 1 - \sqrt{\frac{1 + \sqrt{1 - s^2}}{2}} | k = \frac{1}{2} (\sqrt{\frac{2}{1 + \sqrt{1 - s^2}}} - 1)
+re.reissner/0	scene	r_g = \frac{G M}{c^2} | Q = q M \sqrt{4 π ε_0 G} | 1 - \frac{2 r_g}{r} + \frac{q^2 r_g^2}{r^2} = 0
+re.penrosediagram/0	scene	T = \arctan(t + r) + \arctan(t - r) | X = \arctan(t + r) - \arctan(t - r) | z = t^2 - r^2
+nu.shell/0	scene	N = ∑ (2 j + 1) | v = N - a
+nu.nilsson/0	scene	w = \frac{41 · 1.602176634 · 10^{-13}}{\root{3}{A}} | \v{det}(H - E) = 0 | E = x w
+re.starstructure/0	scene	\frac{1}{x^2} \frac{d}{dx} (x^2 \frac{dy}{dx}) = -y^n | ρ = \frac{3 M D}{4 π R^3} | p = \frac{w G M^2}{R^4} | T = \frac{1.66053907 · 10^{-27} μ p}{k_B ρ}
+re.jeans/0	scene	ρ = 1.66053907 · 10^{-27} μ n | v_s = \sqrt{\frac{k_B T n}{ρ}} | λ_J = v_s \sqrt{\frac{π}{G ρ}} | M_J = \frac{π ρ λ_J^3}{6} | k = \frac{M}{M_J} | t_f = \sqrt{\frac{3 π}{32 G ρ}}
+re.fluxfreezing/0	scene	Φ = π r_1^2 B_1 | B_2 = \frac{Φ}{π r_2^2} | k = (\frac{r_1}{r_2})^2 | R_m = μ_0 σ v r_1 | τ = μ_0 σ r_1^2
+re.horizontal/0	scene	a = \arcsin(\sin φ \sin δ + \cos φ \cos δ \cos H) | \tan A = \frac{-\cos δ \sin H}{\sin δ \cos φ - \cos δ \sin φ \cos H} | h_m = \arcsin(\cos(φ - δ)) | ζ = \frac{π}{2} - a
+ad.phaseportrait/0	scene	E = \frac{m l^2 ω_0^2}{2} + m g l (1 - \cos θ_0) | E_s = 2 m g l | k = \frac{E}{E_s} | ω_s = 2 \sqrt{\frac{g}{l}}
+ad.vanderpol/0	scene	x'' = μ (1 - x^2) x' - x | T_1 = 2 π (1 + \frac{μ^2}{16}) | T_2 = (3 - 2 \ln 2) μ
+ad.fractal/0	scene	D = \frac{\ln N}{\ln s} | k = N^n | L = (\frac{N}{s})^n | D ≈ \frac{\lg N_2 - \lg N_1}{\lg s_2 - \lg s_1}
+ma.clt/0	scene	M = \frac{7 n}{2} | σ = \sqrt{\frac{35 n}{12}} | p_n(s) = ∑ \frac{p_{n - 1}(s - k)}{6} | G = \frac{1}{σ \sqrt{2 π}}
+ma.leastsquares/0	scene	b = \frac{∑ (x - m_x) (y - m_y)}{∑ (x - m_x)^2} | s_r^2 = \frac{∑ (y - a - b x)^2}{n - 2} | z = \frac{b - b_0}{u}
+ma.interpolation/0	scene	y = \frac{1}{1 + 25 x^2} | δ_L = L - y | δ_S = S - y
+ma.roots/0	scene	x_{n + 1} = x_n - \frac{x_n^3 - 2 x_n - q}{3 x_n^2 - 2} | w = \frac{4}{2^n}
+ma.quadrature/0	scene	I = 1 - \cos b | w = \frac{b}{2 m} | δ_T = T - I | δ_S = S - I
+ma.odesolvers/0	scene	w = \frac{T}{n} | z = k w | x = \e{-k T} | x_E = (1 - z)^n | x_R = (1 - z + \frac{z^2}{2} - \frac{z^3}{6} + \frac{z^4}{24})^n | δ_E = x_E - x | δ_R = x_R - x
+ma.roundoff/0	scene	ε = 2^{-52} | \frac{1}{2} - \frac{x^2}{24} + \frac{x^4}{720} | δ = \frac{a}{b} - 1
+dc.branchcurrent/0	dc	8 U1=vdc,R1=resistor,R3=resistor,R2=resistor,U2=vdc
+dc.capacitors/0	transient	8 R1=resistor,C1=capacitor,C2=capacitor,U=vdc
+dc.capacitors/1	transient	14 R1=resistor,C1=capacitor,C2=capacitor,U=vdc
+dc.inductors/0	transient	8 R1=resistor,L1=inductor,L2=inductor,U=vdc
+dc.inductors/1	transient	14 R1=resistor,L1=inductor,L2=inductor,U=vdc
+dc.wire/0	scene	S = \frac{π d^2}{4} | R = \frac{ρ l}{S} | ΔU = I R | P = I^2 R | J = \frac{I}{S} | k = \frac{ΔU}{U}
+dc.breakdown/0	scene	U_b = E_b d | E = \frac{U}{d} | U_w = \frac{U_b}{k}
+dc.safety/0	ac	14 R1=resistor,R2=resistor,R3=resistor,U=vac
+dc.faults/0	dc	8 S1=switch,R1=resistor,R2=resistor,U=battery
+dc.faults/1	dc	14 R2=resistor,R1=resistor,S1=switch,U=battery
+dc.galvanic/0	scene	E = E_0 - \frac{R T}{2 N_A e} \ln \frac{a}{b} | I = \frac{E}{R_L + r} | U = I R_L
+ac.complex/0	scene	Z = \sqrt{a^2 + b^2} | φ = atan2(b, a) | I = \frac{U}{Z}
+ac.admittance/0	ac	15 R1=resistor,L1=inductor,C1=capacitor,U=vac
+ac.skin/0	scene	ω = 2 π f | δ = \sqrt{\frac{2 ρ}{ω μ_r μ_0}} | k = \frac{R_{AC}}{R_{DC}}
+ac.mixedfreq/0	transient	8 U2=vac,R1=resistor,R2=resistor,U=vac
+ac.mixedfreq/1	transient	8 U2=vac,D1=schottky,R2=resistor,U=vac
+ac.bridges/0	ac	14 U=vac,L1=inductor,R2=resistor,R3=resistor,R1=resistor,C1=capacitor,R5=resistor
+ac.bridges/1	ac	15 U=vac,R1=resistor,C1=capacitor,R2=resistor,C2=capacitor,R3=resistor,R4=resistor,R5=resistor
+ac.mixedres/0	ac	16 L1=inductor,R1=resistor,C1=capacitor,U=vac
+ac.mixedres/1	ac	14 L1=inductor,C1=capacitor,R1=resistor,U=vac
+ac.harmonics3/0	transient	21 U1=vac,D1=zener,D4=zener,R1=resistor,U2=vac,D2=zener,D5=zener,R2=resistor,U3=vac,D3=zener,D6=zener,R3=resistor,PA0=ammeter
+ac.sequence/0	ac	13 U1=vac,C1=capacitor,U2=vac,R1=resistor,U3=vac,R2=resistor
+ac.sequence/1	ac	13 U1=vac,C1=capacitor,U2=vac,R1=resistor,U3=vac,R2=resistor
+ac.transf3/0	ac	25 U1=vac,T1=transformer,R1=resistor,U2=vac,T2=transformer,R2=resistor,U3=vac,T3=transformer,R3=resistor
+ac.regulation/0	ac	10 R1=resistor,L1=inductor,R2=resistor,L2=inductor,U=vac
+ac.regulation/1	ac	10 R1=resistor,L1=inductor,R2=resistor,C2=capacitor,U=vac
+mc.condenser/0	scene	Q = \frac{3 U (E - U)}{X_s} | I = \frac{|E - U|}{X_s} | S = \sqrt{P^2 + (Q_L - Q)^2} | k = \frac{P}{S}
+mc.reluctance/0	scene	i_d = I \cos β | i_q = I \sin β | M = \frac{3}{2} p (L_d - L_q) i_d i_q | ω = \frac{2 π f}{p}
+mc.woundrotor/0	scene	R = R_2 + R_x | I = \frac{U}{\sqrt{(R_1 + \frac{R}{s})^2 + X^2}} | M = \frac{3 I^2 R}{s ω_s} | s_m = \frac{R}{\sqrt{R_1^2 + X^2}} | M_m = \frac{3 U^2}{2 ω_s (R_1 + \sqrt{R_1^2 + X^2})}
+mc.singlephase/0	ac	20 L1=inductor,R1=resistor,L2=inductor,R2=resistor,C1=capacitor,U=vac
+mc.selsyn/0	scene	U_a = U_m \cos θ_1 | U_b = U_m \cos(θ_1 - \frac{2 π}{3}) | U_c = U_m \cos(θ_1 + \frac{2 π}{3}) | M = M_m \sin(θ_1 - θ_2)
+mc.selsyn/1	scene	ω_0 = \sqrt{\frac{k}{J}} | ζ = \frac{b}{2 \sqrt{k J}}
+mc.universal/0	scene	X = 2 π f L | I = \frac{U}{\sqrt{(R_a + k ω)^2 + X^2}} | M = k I^2 | P = M ω | η = \frac{P}{P + I^2 R_a}
+mc.tacho/0	scene	ω = 2 π n | E = k_e ω | U = E \frac{R_L}{R_L + R_a} | k_n = 2 π k_e
+mc.ladder/0	transient	13 U=vdc,S1=tswitch,S2=tswitch,K1=relay,D1=diode,H1=lamp
+mc.interlock/0	transient	15 U=vdc,K1=contactor,K2=contactor,S2=tswitch,S1=tswitch,D1=diode,D2=diode
+mc.failsafe/0	transient	18 S1=tswitch,S2=switch,L1=inductor,H1=lamp,D1=diode,U=vdc
+mc.failsafe/1	dc	8 S1=switch,S2=switch,R1=resistor,U=vdc
+mc.failsafe/2	scene	P_i = ((1 - β) p)^2 | P_c = β p | P = P_i + P_c | k = \frac{p}{P}
+mc.plc/0	scene	T_{min} = T_s + t_i + t_o | T_{max} = 2 T_s + t_i + t_o | p = \frac{\frac{t_p}{T_s} + 1 - |\frac{t_p}{T_s} - 1|}{2}
+ac.protection/0	scene	I = M I_s | t = k \frac{0.14}{M^{0.02} - 1} | t_u = m \frac{0.14}{M^{0.02} - 1} | Δ = t_u - t
+an.clipper/0	transient	8 U=vac,R1=resistor,D1=diode,U2=vdc,RL=resistor
+an.clipper/1	transient	11 U=vac,R1=resistor,D1=diode,U2=vdc,D2=diode,U3=vdc,RL=resistor
+an.clamper/0	transient	8 U=vac,R1=resistor,C1=capacitor,D1=diode,RL=resistor
+an.multiplier/0	transient	10 U=vac,C1=capacitor,D1=diode,C2=capacitor,D2=diode,RL=resistor
+an.multiplier/1	transient	13 U=vac,C1=capacitor,D1=diode,C2=capacitor,D2=diode,C3=capacitor,D3=diode,RL=resistor
+an.multiplier/2	transient	16 U=vac,C1=capacitor,D1=diode,C2=capacitor,D2=diode,C3=capacitor,D3=diode,C4=capacitor,D4=diode,RL=resistor
+an.diodelogic/0	dc	8 UA=vdc,UB=vdc,D1=diode,D2=diode,R1=resistor
+an.diodelogic/1	dc	9 UA=vdc,UB=vdc,D1=diode,D2=diode,R1=resistor,U=vdc
+an.cc/0	transient	17 U1=vac,C1=capacitor,R1=resistor,R2=resistor,VT1=npn,RE=resistor,C2=capacitor,RL=resistor,U=vdc
+an.cb/0	transient	20 U1=vac,C1=capacitor,RE=resistor,VT1=npn,RC=resistor,R1=resistor,R2=resistor,CB=capacitor,C2=capacitor,RL=resistor,U=vdc
+an.cascode/0	transient	25 U1=vac,C1=capacitor,R1=resistor,R2=resistor,R3=resistor,CG=capacitor,VT1=npn,VT2=npn,RC=resistor,RE=resistor,CE=capacitor,C2=capacitor,RL=resistor,U=vdc
+an.bias/0	dc	9 U=vdc,RB=resistor,VT1=npn,RC=resistor
+an.bias/1	dc	9 U=vdc,RB=resistor,VT1=npn,RC=resistor
+an.bias/2	dc	12 U=vdc,R1=resistor,R2=resistor,VT1=npn,RC=resistor,RE=resistor
+an.feedback/0	transient	21 U1=vac,C1=capacitor,R1=resistor,R2=resistor,VT1=npn,RC=resistor,RF=resistor,RE=resistor,CE=capacitor,C2=capacitor,RL=resistor,U=vdc
+an.cs/0	transient	20 U1=vac,C1=capacitor,R1=resistor,R2=resistor,VT1=nmos,RD=resistor,RS=resistor,CS=capacitor,C2=capacitor,RL=resistor,U=vdc
+an.cd/0	transient	17 U1=vac,C1=capacitor,R1=resistor,R2=resistor,VT1=nmos,RS=resistor,C2=capacitor,RL=resistor,U=vdc
+an.cg/0	transient	20 U1=vac,C1=capacitor,RS=resistor,VT1=nmos,RD=resistor,R1=resistor,R2=resistor,CG=capacitor,C2=capacitor,RL=resistor,U=vdc
+an.attenuator/0	dc	9 U=vdc,RS=resistor,R1=resistor,R2=resistor,R3=resistor,RL=resistor
+an.attenuator/1	dc	10 U=vdc,RS=resistor,R1=resistor,R3=resistor,R2=resistor,RL=resistor
+an.attenuator/2	scene	k = 10^{\frac{L}{20}} | R_1 = Z \frac{k - 1}{k + 1} | R_2 = Z \frac{2 k}{k^2 - 1} | R_3 = Z \frac{k + 1}{k - 1} | R_4 = Z \frac{k^2 - 1}{2 k} | η = \frac{1}{k^2}
+an.classd/0	transient	16 U1=vac,U2=signalGen,DA1=comparator,VT1=pmos,VT2=nmos,L1=inductor,C1=capacitor,RL=resistor,U3=vdc,U4=vdc,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd,GND5=gnd,GND6=gnd
+an.instrumentation/0	dc	18 UC=vdc,UD=vdc,DA1=opamp,DA2=opamp,R1=resistor,RG=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor,R6=resistor,DA3=opamp,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+an.vtoi/0	dc	6 U1=vdc,DA1=opamp,RL=resistor,R1=resistor,GND1=gnd,GND2=gnd
+an.logamp/0	dc	8 U1=vdc,R1=resistor,D1=diode,DA1=opamp,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+an.logamp/1	dc	8 U1=vdc,D1=diode,R1=resistor,DA1=opamp,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+an.monostable/0	transient	16 R3=resistor,C1=capacitor,D1=diode,DA1=comparator,R1=resistor,R2=resistor,D2=diode,R4=resistor,C2=capacitor,U1=pulse,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd,GND5=gnd
+an.bistable/0	transient	9 U1=pulse,U2=pulse,R1=resistor,DA1=comparator,R2=resistor,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+an.zerocross/0	transient	6 U1=vac,U2=vac,DA1=comparator,R1=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+an.tone/0	ac	20 U1=vac,R1=resistor,RP1=pot,R2=resistor,C1=capacitor,C2=capacitor,R3=resistor,R4=resistor,RP2=pot,R5=resistor,C3=capacitor,DA1=opamp,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+an.pga/0	dc	16 U1=vdc,DA1=opamp,RF=resistor,R1=resistor,R2=resistor,VT1=nmos,VT2=nmos,U2=vdc,U3=vdc,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd,GND5=gnd,GND6=gnd
+pw.load/0	dc	9 U=battery,DA1=opamp,VT1=nmos,RS=resistor,U2=vdc
+pw.batterylevel/0	dc	26 U=vdc,R1=resistor,R2=resistor,U2=vdc,R3=resistor,R4=resistor,R5=resistor,R6=resistor,DA1=comparator,DA2=comparator,DA3=comparator,R7=resistor,R8=resistor,R9=resistor,LED1=led,LED2=led,LED3=led
+an.triangle/0	transient	12 DA1=comparator,R2=resistor,R3=resistor,C1=capacitor,DA2=opamp,R1=resistor,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd
+pw.sepic/0	transient	13 U=vdc,L1=inductor,S1=pwm,C1=capacitor,L2=inductor,D1=schottky,C2=capacitor,RL=resistor
+pw.chargepump/0	transient	11 U1=pulse,C1=capacitor,U2=vdc,D1=schottky,D2=schottky,C2=capacitor,RL=resistor
+pw.chargepump/1	transient	10 U1=pulse,C1=capacitor,D1=schottky,D2=schottky,C2=capacitor,RL=resistor
+pw.reverse/0	dc	9 U=vdc,VT1=pmos,D1=diode,R1=resistor,RL=resistor
+pw.reverse/1	dc	9 U=vdc,VT1=pmos,D1=diode,R1=resistor,RL=resistor
+pw.joulethief/0	transient	14 U=battery,TR1=transformer,R1=resistor,VT1=npn,LED1=led,C1=capacitor,C2=capacitor
+pw.overvoltage/0	transient	15 U=vdc,U1=pulse,R1=resistor,R2=resistor,U2=vdc,DA1=comparator,VT1=nmos,RL=resistor
+pw.dual/0	dc	19 U1=vdc,DA1=lm317,R1=resistor,R2=resistor,RL1=resistor,U2=vdc,DA2=lm317,R3=resistor,R4=resistor,RL2=resistor
+pw.ups/0	transient	11 U1=vdc,S1=tswitch,D1=schottky,U2=battery,D2=schottky,C1=elcap,RL=resistor
+pw.ups/1	scene	E = U Q k | t = \frac{η E}{P}
+pw.charger/0	scene	E = 3 + 1.2 z | z_1 = \frac{U_m - I_0 R - 3}{1.2} | t_1 = \frac{Q z_1}{I_0} | θ = \frac{Q R}{1.2}
+pw.leddriver/0	dc	14 U=vdc,LED1=led,LED2=led,LED3=led,VT1=nmos,DA1=opamp,RS=resistor,U2=vdc
+an.pll/0	scene	ω_n = 2 π f_n | B_n = \frac{ω_n}{2} (ζ + \frac{1}{4 ζ}) | f_L = 2 ζ f_n | T = \frac{4}{ζ ω_n}
+an.amreceiver/0	transient	14 U1=vac,U2=vac,U3=vac,R1=resistor,L1=inductor,C1=capacitor,D1=schottky,C2=capacitor,R2=resistor
+an.fmreceiver/0	scene	β = \frac{Δf}{f_m} | B = 2 (Δf + f_m) | U_m = K_d Δf | U_0 = K_d ε
+an.notch/0	ac	12 U=vac,R1=resistor,R2=resistor,C3=capacitor,C1=capacitor,C2=capacitor,R3=resistor,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd
+an.crystalosc/0	ac	8 BQ1=quartz,C1=ceramic,R1=resistor,U=vac
+an.crystalosc/1	scene	τ = \frac{2 L}{R_n - R} | t_s = τ \ln k | m = \frac{R_n}{R}
+an.chaser/0	scene	f = \frac{1}{\ln 2 (R_1 + 2 R_2) C} | T = \frac{10}{f} | I = \frac{U - U_D}{R}
+an.siren/0	transient	26 U=vdc,DA1=ne556,R1=resistor,R2=resistor,C1=capacitor,R3=resistor,R4=resistor,C2=capacitor,R5=resistor,R6=resistor
+an.toggle555/0	transient	21 U=vdc,R1=resistor,R2=resistor,DA1=ne555,R3=resistor,C1=capacitor,S1=tswitch,S2=tswitch,R4=resistor,LED1=led
+an.dimmer555/0	transient	20 U=vdc,R1=resistor,D1=schottky,R2=resistor,D2=schottky,R3=resistor,C1=capacitor,DA1=ne555,R4=resistor,LED1=led
+an.lightbarrier/0	dc	15 U=vdc,LDR1=ldr,R1=resistor,R2=resistor,R3=resistor,DA1=comparator,R4=resistor,LED1=led
+an.currentdetector/0	transient	20 U=vdc,S1=tswitch,RL=resistor,RS=resistor,DA1=opamp,R1=resistor,R2=resistor,DA2=ne555,R3=resistor,LED1=led
+mt.esr/0	transient	5 U1=pulse,R1=resistor,C1=ceramic
+mt.curvetracer/0	transient	5 U1=signalGen,R1=resistor,D1=diode
+mt.curvetracer/1	transient	5 U1=signalGen,R1=resistor,R2=resistor
+mt.curvetracer/2	transient	7 U1=signalGen,R1=resistor,VT1=npn,I1=idc
+mt.optotester/0	dc	9 U1=vdc,R1=resistor,VO1=opto,R2=resistor,U2=vdc
+mt.noncontact/0	ac	7 U=vac,C1=capacitor,R1=resistor,C2=capacitor
+an.irrigation/0	scene	W_2 = W_1 + d | t_1 = \frac{d}{a} | t_2 = \frac{d}{b - a} | D = \frac{t_2}{t_1 + t_2} | n = \frac{24}{t_1 + t_2}
+an.laseraudio/0	scene	P_m = η I_m | i_m = S k P_m | U_m = i_m R | m = \frac{I_m}{I_0 - I_t}
+cp.trimmer/0	dc	7 U=vdc,R1=resistor,RP=pot,R2=resistor
+cp.film/0	scene	X = \frac{1}{2 π f C} | I = \frac{U}{X} | r = D X | P = U I D
+cp.film/1	ac	6 R1=resistor,C1=ceramic,U=vac
+cp.mica/0	scene	X = \frac{1}{2 π f C} | Q = \frac{X}{R_s} | f_r = \frac{1}{2 π \sqrt{L_s C}}
+cp.tantalum/0	transient	6 U=vdc,S1=tswitch,R1=resistor,C1=elcap
+cp.tantalum/1	scene	P = I_r^2 R_s | ΔT = P θ | I_L = \frac{C U}{100}
+cp.vacuumcap/0	scene	C = \frac{ε_0 A}{d} | U_m = E d | I = 2 π f C \frac{U_m}{\sqrt{2}}
+cp.dualgang/0	scene	C_1 = C_a + (C_b - C_a) \frac{θ}{π} | C_2 = \frac{C_1 C_s}{C_1 + C_s} | f_1 = \frac{1}{2 π \sqrt{L_1 C_1}} | f_2 = \frac{1}{2 π \sqrt{L_2 C_2}} | Δf = f_2 - f_1
+cp.feedthrough/0	scene	X_C = \frac{1}{2 π f C} | A_1 = 10 \lg (1 + \frac{Z_0^2}{4 X_C^2}) | X_L = 2 π f L_s - X_C | A_2 = 10 \lg (1 + \frac{Z_0^2}{4 X_L^2})
+cp.motorcap/0	ac	11 U=vac,R1=resistor,L1=inductor,C1=capacitor,R2=resistor,L2=inductor
+cp.motorcap/1	ac	11 U=vac,R1=resistor,L1=inductor,C1=capacitor,R2=resistor,L2=inductor
+cp.xy/0	ac	9 U=vac,CX=capacitor,CY=capacitor,RB=resistor
+cp.array/0	scene	C_p = n C | C_s = \frac{C}{n} | k = \frac{2 π f C_x R}{\sqrt{1 + (2 π f C_x R)^2}}
+cp.varinductor/0	scene	L = L_0 (1 + (k - 1) x) | f = \frac{1}{2 π \sqrt{L C}}
+cp.saturable/0	scene	Ψ = L_s I + (L_0 - L_s) I_s \arctan(\frac{I}{I_s}) | L_d = L_s + \frac{L_0 - L_s}{1 + (\frac{I}{I_s})^2}
+cp.magamp/0	scene	α = \arccos(1 - 2 k (1 - c)) | U_L = U \sqrt{1 - \frac{α}{π} + \frac{\sin(2 α)}{2 π}} | P = \frac{U_L^2}{R}
+cp.centertap/0	ac	12 U=vac,TR1=transformer,TR2=transformer,R1=resistor,R2=resistor,GND1=gnd
+cp.ct/0	ac	8 U=vac,R1=resistor,TR1=transformer,R2=resistor,GND1=gnd
+cp.vt/0	ac	7 U=vac,TR1=transformer,R1=resistor,GND1=gnd
+cp.emifilter/0	ac	12 U1=vac,U2=vac,TR1=transformer,C1=capacitor,C2=capacitor,R1=resistor,R2=resistor,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd,GND5=gnd,GND6=gnd
+cp.emifilter/1	ac	12 U1=vac,U2=vac,TR1=transformer,C1=capacitor,C2=capacitor,R1=resistor,R2=resistor,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd,GND5=gnd,GND6=gnd
+cp.heater/0	scene	P_0 = \frac{U^2}{R_0} | ΔT = \frac{2 P_0 θ}{1 + \sqrt{1 + 4 a P_0 θ}} | R = R_0 (1 + a ΔT) | P = \frac{U^2}{R}
+sn.humistor/0	scene	R = R_5 \e{-a (φ - 50)} | U_1 = U \frac{R_1}{R_1 + R}
+cp.ceramicfilter/0	ac	8 R1=resistor,BQ1=ceramicRes,R2=resistor,U=vac
+sd.tunnel/0	scene	I = I_p \frac{U}{U_p} \e{1 - \frac{U}{U_p}} + I_s \e{\frac{U}{0.03878}} | g = \frac{I_p}{U_p} (1 - \frac{U}{U_p}) \e{1 - \frac{U}{U_p}} + \frac{I_s}{0.03878} \e{\frac{U}{0.03878}}
+sd.pin/0	scene	Q = I τ | R = \frac{W^2}{2 μ Q} | A = 20 \lg (1 + \frac{R}{100}) | f_m = \frac{10}{2 π τ}
+sd.apd/0	scene	M = \frac{1}{1 - (\frac{U}{U_B})^n} | I = M S P | F = k M + (1 - k) (2 - \frac{1}{M})
+sd.currentdiode/0	dc	8 U=vdc,VT1=njfet,R1=resistor
+sd.srd/0	scene	Q = I_F τ | t_s = τ \ln(1 + \frac{I_F}{I_R}) | f_m = \frac{0.35}{t_r}
+sd.shockley4/0	transient	10 U=vdc,R1=resistor,C1=capacitor,VS1=scr,D1=zener,R2=resistor
+sd.bridge3/0	transient	18 U1=vac,U2=vac,U3=vac,D1=diode,D3=diode,D5=diode,D4=diode,D6=diode,D2=diode,R1=resistor
+sd.ujt/0	scene	U_p = η U + 0.6 | T = R C \ln \frac{U - U_v}{U - U_p} | f = \frac{1}{T}
+sd.put/0	scene	η = \frac{R_1}{R_1 + R_2} | U_p = U η + 0.6 | T = R C \ln \frac{U - 1}{U (1 - η) - 0.6}
+sd.sith/0	scene	U_m = μ U_G | k = \frac{U_m}{U_D} | t_s = \frac{Q}{I_G}
+sd.scs/0	transient	20 U=vdc,R1=resistor,VT1=pnp,VT2=npn,R3=resistor,S1=tswitch,R2=resistor,S2=tswitch,C1=capacitor,C2=capacitor
+sd.lascr/0	dc	7 U=vdc,R1=resistor,VS1=scr,VD1=photodiode
+sd.phototransistor/0	dc	9 U=vdc,VD1=photodiode,VT1=npn,R1=resistor
+sd.photodarlington/0	dc	9 U=vdc,VD1=photodiode,VT1=darlington,R1=resistor
+sd.sziklai/0	dc	12 U=vdc,U2=vdc,R1=resistor,VT1=npn,VT2=pnp,R2=resistor
+sd.depletion/0	scene	I_D = \frac{K}{2} (U_{GS} - U_t)^2 | I_0 = \frac{K U_t^2}{2}
+sd.ldmos/0	scene	P_o = \frac{(U - U_k)^2}{2 R_L} | P_i = \frac{P_o}{10^{\frac{G}{10}}} | P_0 = \frac{2 U (U - U_k)}{π R_L} | η = \frac{P_o - P_i}{P_0} | T_j = T_c + θ (P_0 + P_i - P_o)
+sd.cmos/0	transient	12 U=vdc,U1=pulse,VT1=pmos,VT2=nmos,C1=capacitor
+sd.mesfet/0	scene	U_P = \frac{e N a^2}{2 · 12.9 ε_0} | U_t = U_b - U_P | w = \sqrt{\frac{2 · 12.9 ε_0 (U_b - U_G)}{e N}}
+sd.hemt/0	scene	n = \frac{8.9 ε_0 U}{e d} | I = e n v W | g = \frac{8.9 ε_0 v W}{d} | f_T = \frac{v}{2 π L}
+sd.tft/0	scene	R = \frac{1}{μ C_i k U} | t = \frac{1}{n f} | q = 1 - \e{-\frac{t}{R C}} | ΔU = \frac{I_L}{C f}
+sd.finfet/0	scene	W_e = n (2 H + W) | I = W_e j | k = \frac{2 H + W}{p}
+sn.slot/0	scene	f = N n | I_C = k I_F | U = I_C R | γ = \frac{2 π}{N}
+sd.irled/0	scene	E = \frac{h c}{λ} | U = \frac{E}{e} | n = η \frac{I}{e} | P = n E
+vt.diode/0	scene	I_c = \frac{4 ε_0}{9} \sqrt{\frac{2 e}{m_e}} \frac{A U^{3/2}}{d^2} | I_s = \frac{4 π m_e k_B^2 e}{h^3} A T^2 \e{-\frac{W}{k_B T}}
+vt.triode/0	scene	I_a = K (μ U_g + U_a)^{3/2}
+vt.tetrode/0	scene	I_k = K (μ U_1 + U_2)^{3/2} | I_g = I_k - I_a
+vt.pentode/0	scene	I_k = K (μ U_1 + U_2)^{3/2} | I_g = I_k - I_a
+vt.photocell/0	scene	E = \frac{h c}{λ} | λ_m = \frac{h c}{W} | I = η \frac{P λ e}{h c}
+vt.pmt/0	scene	U_d = \frac{U}{N + 1} | δ = a U_d^k | G = δ^N | I = q n G e
+vt.crt/0	scene	v = \sqrt{\frac{2 e U}{m_e}} | y = \frac{U_d l}{2 d U} (L + \frac{l}{2}) | k = \frac{l}{2 d U} (L + \frac{l}{2})
+vt.xray/0	scene	E_m = e U | λ_m = \frac{h c}{e U} | E_α = \frac{3}{4} · 13.6057 e (Z - 1)^2 | P = U I
+vt.magnetron/0	scene	B_c = \frac{\sqrt{\frac{8 m_e U}{e}}}{b (1 - \frac{a^2}{b^2})} | k = \frac{B}{B_c} | f_c = \frac{e B}{2 π m_e}
+vt.klystron/0	scene	v = \sqrt{\frac{2 e U}{m_e}} | t = \frac{2 m_e v L}{e (U + U_r)} | f = \frac{n + 0.75}{t}
+vt.mercuryarc/0	scene	U_d = \frac{2 \sqrt{2}}{π} U - U_B | I = \frac{U_d}{R} | P = U_B I | η = \frac{U_d}{U_d + U_B}
+vt.gasreg/0	scene	U_0 = U \frac{R_L}{R + R_L} | I_L = \frac{U_m}{R_L} | I = \frac{U - U_m}{R} - I_L
+vt.magiceye/0	scene	γ = γ_0 (1 - \frac{U_g}{U_z})
+vt.neon/0	scene	T = R C \ln \frac{U - U_2}{U - U_1} | W = \frac{C (U_1^2 - U_2^2)}{2}
+vt.vfd/0	scene	D = \frac{1 - b}{N} | t = \frac{1 - b}{N f} | P = U I (1 - b)
+vt.nixie/0	scene	R = \frac{U - U_m}{I} | P = (U - U_m) I | P_L = U_m I
+vt.numitron/0	scene	I = \frac{U}{R} | P = \frac{U^2}{R} | T = \root{4}{\frac{P}{ε σ A}}
+vt.dekatron/0	scene	f_o = \frac{f}{10} | N = 10^k - 1 | T = \frac{10^k}{f}
+vt.plasma/0	scene	k = \frac{n}{255} | N = n m f
+vt.microled/0	scene	I_p = \frac{I N}{d} | j = \frac{I_p}{a^2} | I_a = \frac{I}{d}
+vt.flipdisc/0	scene	W = \frac{U^2}{R} t | P = \frac{n W}{T}
+ps.fuelcell/0	scene	U = 1.2 - A \ln(\frac{i}{j}) - i r + 0.05 \ln(1 - \frac{i}{L}) | P = n U i S | η = \frac{U}{1.48} | m = \frac{n i S}{2 e N_A} · 0.002016
+ps.teg/0	scene	U_0 = α (T_h - T_c) | I = \frac{U_0}{R + r} | P = I^2 R | Q = α T_h I + K (T_h - T_c) - \frac{I^2 r}{2} | η = \frac{P}{Q}
+ps.vandegraaff/0	scene	C = 4 π ε_0 r | I = σ b v | U_m = 3000000 r | U_R = I R | τ = R C
+ps.vcvs/0	dc	7 U=vdc,E1=vcvs,R1=resistor
+ps.vccs/0	dc	7 U=vdc,E1=vccs,R1=resistor
+ps.polyfuse/0	scene	I_1 = I_h \sqrt{\frac{T_t - T_a}{T_t - 293}} | I_2 = 2 I_1 | I_L = \frac{P_d}{U} | R = \frac{U^2}{P_d}
+ps.sparkgap/0	scene	A = 11.25 \t{ 1/(Pa·m)}, B = 273.8 \t{ V/(Pa·m)} | U_b = \frac{273.8 p d}{\ln(11.25 p d) - \ln(\ln(1 + \frac{1}{γ}))} | E = \frac{U_b}{d}
+ps.arrester/0	scene	U_p = U_0 (\frac{I_p}{0.001})^{\frac{1}{α}} | k = \frac{U_p}{U_0} | W = U_p I_p t | I_w = 0.001 · 0.7^{α}
+ps.afci/0	scene	θ = \arcsin(\frac{U_d}{\sqrt{2} U}) | N = f q
+ps.sidactor/0	transient	11 U=vdc,U1=pulse,R1=resistor,R2=resistor,VS1=scr,D1=zener,R3=resistor
+ps.disconnector/0	transient	6 U=vdc,S1=tswitch,S2=tswitch,R1=resistor
+ps.recloser/0	scene	T_2 = t_1 + d_1 | T_3 = 2 t_1 + d_1 + d_2
+ps.netprotector/0	scene	P = \frac{U_1 U_2}{X} \sin(δ) | Q = \frac{U_1^2 - U_1 U_2 \cos(δ)}{X} | k = -\frac{P}{P_s}
+ps.dpst/0	transient	5 U=vac,S1.1=tswitch,S1.2=tswitch,R1=resistor,GND1=gnd
+ps.dpdt/0	transient	14 U=vdc,S1.1=tswitch,S1.2=tswitch,S1.3=tswitch,S1.4=tswitch,M1=motor,R1=resistor
+ps.rotary/0	scene	U_o = \frac{U}{10^n} | R_n = \frac{R}{10^n} | I = \frac{U}{R}
+ps.slide/0	dc	7 U1=vdc,U2=vdc,S1=spdt,R1=resistor
+ps.dip/0	scene	I = \frac{U}{R} | P = n U I
+ps.keypad/0	scene	T = 4 t | t_d = n T | w = 16 - 8
+ps.limit/0	scene	x_r = x_o - h | s = v t
+ps.mercury/0	scene	a = 9.80665 \sin(θ)
+ps.centrifugal/0	scene	n_1 = \frac{1}{2 π} \sqrt{\frac{F}{m r_1}} | n_2 = \frac{1}{2 π} \sqrt{\frac{F}{m r_2}} | F_c = 4 π^2 n^2 m r_1
+ps.pedal/0	scene	W_1 = P t | W_2 = \frac{P T}{2}
+ps.knife/0	dc	6 S1=switch,R1=resistor,U=vdc
+ps.thermostat/0	scene	X_2 = X_1 + h | t_1 = τ \ln \frac{X_m - X_1}{X_m - X_2} | t_2 = τ \ln \frac{X_2 - X_a}{X_1 - X_a} | D = \frac{t_1}{t_1 + t_2}
+ps.humidistat/0	scene	X_2 = X_1 + h | t_1 = τ \ln \frac{X_m - X_1}{X_m - X_2} | t_2 = τ \ln \frac{X_2 - X_a}{X_1 - X_a} | D = \frac{t_1}{t_1 + t_2}
+ps.timerelay/0	scene	t_1 = \frac{t - T + |t - T|}{2} | t_2 = t + T
+ps.ssr/0	transient	8 U=vac,R1=resistor,VS1=triac,R2=resistor,S1=tswitch
+ps.ssr/1	dc	7 U=vdc,R1=resistor,VT1=nmos,U2=vdc
+ps.ats/0	scene	K_1 · K_2 = 0
+ps.starter/0	scene	I = k I_n | t = τ \ln \frac{k^2}{k^2 - 1.1025}
+ps.camtimer/0	scene	t_1 = \frac{α}{2 π} T | t_2 = \frac{β}{2 π} T | t_p = \frac{(α - β + |α - β|) T}{4 π}
+me.buzzer/0	scene	A = \frac{1}{\sqrt{1 + Q^2 (\frac{f}{f_0} - \frac{f_0}{f})^2}} | L = 20 \lg A | B = \frac{f_0}{Q}
+me.ultrasonicmotor/0	scene	λ = \frac{2 π r}{n} | v = 2 π f A \frac{2 π h}{λ} | N = \frac{v}{2 π r} | M = μ F r
+me.fan/0	scene	Q = \frac{n}{\sqrt{\frac{1}{Q_0^2} + \frac{1}{Q_s^2}}} | p = p_0 (\frac{Q}{Q_s})^2 | ΔT = \frac{P}{1.2 · 1005 Q}
+cp.heatsink/0	scene	T_j = T_a + P (θ_j + θ_c + θ_s) | T_c = T_a + P (θ_c + θ_s) | T_s = T_a + P θ_s | τ = C θ_s
+cp.heatpipe/0	scene	p = \frac{2 · 0.06}{r} | h = 960 · 9.80665 L \sin(φ) | Q = \frac{960 · 2260000 K A (p - h + |p - h|)}{2 · 0.00028 L} | k = \frac{Q L}{400 · 5 A}
+me.peltier/0	scene	Q_c = α I T_c - \frac{I^2 R}{2} - K (T_h - T_c) | P = I^2 R + α I (T_h - T_c) | Q_h = Q_c + P | I_m = \frac{α T_c}{R}
+sn.lvdt/0	scene	U_o = S U x | U_1 = U (0.6 + \frac{S x}{2}) | U_2 = U (0.6 - \frac{S x}{2})
+sn.encoder/0	scene	q = 4 N | Δθ = \frac{2 π}{q} | f = |n| N | Δn = \frac{1}{q T}
+sn.inclinometer/0	scene	a_x = 9.80665 \sin(θ) + a | a_z = 9.80665 \cos(θ) | θ_m = \arctan \frac{a_x}{a_z} | ε = θ_m - θ
+sn.vibration/0	scene	v = 2 π f x | v_e = \frac{v}{\sqrt{2}} | a = 4 π^2 f^2 x | U = S a
+sn.flow/0	scene	f = K q | N = f t | V = q t | v = \frac{4 q}{π d^2}
+sn.strain/0	dc	12 U=vdc,R1=resistor,RT=resistor,R3=resistor,R4=resistor,PV1=voltmeter
+sn.strain/1	scene	ε = \frac{F}{A E} | δ = k ε | U_m = \frac{U δ}{4 + 2 δ}
+sn.loadcell/0	scene	F = 9.80665 m | U_o = S U \frac{m}{M} | Δm = \frac{M}{S G 2^n}
+sn.bolometer/0	scene	τ = \frac{C}{G} | ΔT = \frac{η P}{G \sqrt{1 + (2 π f τ)^2}} | ΔU = \frac{U α ΔT}{2}
+sn.magnetometer/0	scene	B_h = B \cos(I) | B_x = B_h \cos(ψ) + b_x | B_y = -B_h \sin(ψ) + b_y | \tan ψ_m = \frac{-B_y}{B_x}
+sn.image/0	scene	n_0 = \frac{q E a^2 t λ}{h c} | n = \frac{n_0 + W - |n_0 - W|}{2} | S = \frac{n}{\sqrt{n + σ^2}} | D = 20 \lg \frac{W}{σ}
+sn.proximity/0	scene	s_1 = k s_n | s_2 = s_1 (1 + h)
+sn.level/0	scene	p = ρ · 9.80665 h | t = \frac{2 (H - h)}{343} | C = C_0 (H + (ε - 1) h)
+sn.current/0	scene	U_s = I R_s | P_s = I^2 R_s | U_H = U_0 + S I | δ = \frac{u}{S}
+sn.ph/0	scene	s = k \frac{R T \ln 10}{e N_A} | U = s (7 - p) | c = 10^{-p}
+sn.pulse/0	scene	T = \frac{60}{n} | i = m P_0 | k = f_s T
+cn.terminal/0	dc	6 RC=resistor,R1=resistor,U=vdc
+cn.usb/0	dc	9 U=vdc,RP=resistor,RD=resistor,PV1=voltmeter
+cn.dsub/0	scene	 | m = |U| - 3
+cn.trs/0	scene	k_1 = \frac{s}{n} | U_o = 2 s | r = \frac{n}{10^{\frac{C}{20}}}
+cn.rfcoax/0	scene	Z_0 = \frac{1}{2 π} \sqrt{\frac{μ_0}{ε_0 ε_r}} \ln \frac{D}{d} | Γ = \frac{Z_L - Z_0}{Z_L + Z_0} | p = Γ^2
+cn.pinheader/0	scene	i = \frac{I}{n} | ΔU = \frac{2 I R_c}{n} | P = ΔU I | l = 2 n · 0.00254
+cn.barrel/0	dc	12 U=vdc,D1=diode,D2=diode,D3=diode,D4=diode,R1=resistor
+cn.barrel/1	dc	12 U=vdc,D1=diode,D2=diode,D3=diode,D4=diode,R1=resistor
+cn.modular/0	scene	
+cn.socket/0	scene	U_R = I R_c | U_L = L \frac{ΔI}{Δt}
+cn.shield/0	ac	5 U1=vac,C1=capacitor,R1=resistor
+cn.shield/1	ac	8 U1=vac,C1=capacitor,RS=resistor,C2=capacitor,R1=resistor
+cn.ribbon/0	scene	C_m = L c | U_n = R C_m \frac{ΔU}{Δt} (1 - \e{-\frac{Δt}{R C_m}}) | U_n = R C_m \frac{ΔU}{Δt} (1 - \e{-\frac{Δt}{R C_m}}) | U_g = g U_n | t_d = \frac{1.5 L}{299792458}
+cp.digipot/0	scene	R_b = R \frac{D}{256} + R_w | U_w = U \frac{D}{256} | ΔU = \frac{U}{256}
+an.tda2050/0	scene	P = \frac{(U_s - ΔU)^2}{2 R_L} | P_c = 1.28 P | P_d = \frac{2 U_s^2}{π^2 R_L} | U_i = \frac{U_s - ΔU}{G}
+pw.motordriver/0	transient	13 U=vdc,S1=pwm,S2=pwm,S3=pwm,S4=pwm,R1=resistor,L1=inductor
+an.switchedcap/0	scene	R_e = \frac{1}{f_k C_1} | f_1 = \frac{f_k C_1}{2 π C_2} | f_c = \frac{f_k}{N} | f_a = \frac{f_k}{2}
+cp.isolator/0	scene	T = \frac{0.000001}{f_b} | q = \frac{t_w}{T} | I = 100 π C U
+ics.74hc03/0	logic	[1-A1, 2-B1, 4-A2, 5-B2, 9-A3, 10-B3, 12-A4, 13-B4] → [3-Y1, 6-Y2, 8-Y3, 11-Y4], 4
+ics.74hc05/0	logic	[1-A1, 3-A2, 5-A3, 9-A4, 11-A5, 13-A6] → [2-Y1, 4-Y2, 6-Y3, 8-Y4, 10-Y5, 12-Y6], 6
+ics.74hc11/0	logic	[1-A1, 2-B1, 13-C1, 3-A2, 4-B2, 5-C2, 9-A3, 10-B3, 11-C3] → [12-Y1, 6-Y2, 8-Y3], 3
+ics.74hc21/0	logic	[1-A1, 2-B1, 4-C1, 5-D1, 9-A2, 10-B2, 12-C2, 13-D2] → [6-Y1, 8-Y2], 2
+ics.74hc27/0	logic	[1-A1, 2-B1, 13-C1, 3-A2, 4-B2, 5-C2, 9-A3, 10-B3, 11-C3] → [12-Y1, 6-Y2, 8-Y3], 3
+ics.74ls47/0	logic	[7-A, 1-B, 2-C, 6-D, 3-/LT, 5-/RBI, 4-/BI] → [13-/a, 12-/b, 11-/c, 10-/d, 9-/e, 15-/f, 14-/g, RBO], 1
+ics.74hc73/0	logic	[14-1J, 3-1K, 1-1CLK, 2-/1R, 7-2J, 10-2K, 5-2CLK, 6-/2R] → [12-1Q, 13-/1Q, 9-2Q, 8-/2Q], 2
+ics.74hc85/0	logic	[10-A0, 12-A1, 13-A2, 15-A3, 9-B0, 11-B1, 14-B2, 1-B3, 2-I(A<B), 3-I(A=B), 4-I(A>B)] → [7-A<B, 6-A=B, 5-A>B], 1
+ics.74121/0	scene	t_w = \ln(2) R C
+ics.74hc123/0	scene	t_w = 0.45 R C
+ics.74hc125/0	logic	[1-/1OE, 2-1A, 4-/2OE, 5-2A, 10-/3OE, 9-3A, 13-/4OE, 12-4A] → [3-1Y, 1Z, 6-2Y, 2Z, 8-3Y, 3Z, 11-4Y, 4Z], 4
+ics.74hc132/0	logic	[1-A1, 2-B1, 4-A2, 5-B2, 9-A3, 10-B3, 12-A4, 13-B4] → [3-Y1, 6-Y2, 8-Y3, 11-Y4], 4
+ics.74hc132/1	scene	h = (a - b) U | T = R C \ln \frac{a (1 - b)}{b (1 - a)} | f = \frac{1}{T}
+ics.74hc138/0	logic	[1-A0, 2-A1, 3-A2, 4-/E1, 5-/E2, 6-E3] → [15-/Y0, 14-/Y1, 13-/Y2, 12-/Y3, 11-/Y4, 10-/Y5, 9-/Y6, 7-/Y7], 1
+ics.74hc139/0	logic	[2-1A0, 3-1A1, 1-/1E, 14-2A0, 13-2A1, 15-/2E] → [4-/1Y0, 5-/1Y1, 6-/1Y2, 7-/1Y3, 12-/2Y0, 11-/2Y1, 10-/2Y2, 9-/2Y3], 2
+ics.74hc147/0	logic	[11-/I1, 12-/I2, 13-/I3, 1-/I4, 2-/I5, 3-/I6, 4-/I7, 5-/I8, 10-/I9] → [9-/Y0, 7-/Y1, 6-/Y2, 14-/Y3], 1
+ics.74hc148/0	logic	[10-/I0, 11-/I1, 12-/I2, 13-/I3, 1-/I4, 2-/I5, 3-/I6, 4-/I7, 5-/EI] → [9-/A0, 7-/A1, 6-/A2, 14-/GS, 15-/EO], 1
+ics.74hc151/0	logic	[4-I0, 3-I1, 2-I2, 1-I3, 15-I4, 14-I5, 13-I6, 12-I7, 11-S0, 10-S1, 9-S2, 7-/E] → [5-Y, 6-/Y], 1
+ics.74hc153/0	logic	[14-S0, 2-S1, 1-/1E, 6-1I0, 5-1I1, 4-1I2, 3-1I3, 15-/2E, 10-2I0, 11-2I1, 12-2I2, 13-2I3] → [7-1Y, 9-2Y], 1
+ics.74hc157/0	logic	[1-S, 15-/E, 2-1I0, 3-1I1, 5-2I0, 6-2I1, 11-3I0, 10-3I1, 14-4I0, 13-4I1] → [4-1Y, 7-2Y, 9-3Y, 12-4Y], 1
+ics.74hc160/0	logic	[1-/MR, 2-CLK, 3-D0, 4-D1, 5-D2, 6-D3, 7-ENP, 10-ENT, 9-/LOAD] → [14-Q0, 13-Q1, 12-Q2, 11-Q3, 15-RCO], 1
+ics.74hc161/0	logic	[1-/MR, 2-CLK, 3-D0, 4-D1, 5-D2, 6-D3, 7-ENP, 10-ENT, 9-/LOAD] → [14-Q0, 13-Q1, 12-Q2, 11-Q3, 15-RCO], 1
+ics.74hc163/0	logic	[1-/SR, 2-CLK, 3-D0, 4-D1, 5-D2, 6-D3, 7-ENP, 10-ENT, 9-/LOAD] → [14-Q0, 13-Q1, 12-Q2, 11-Q3, 15-RCO], 1
+ics.74hc164/0	logic	[1-A, 2-B, 8-CLK, 9-/MR] → [3-Q0, 4-Q1, 5-Q2, 6-Q3, 10-Q4, 11-Q5, 12-Q6, 13-Q7], 1
+ics.74hc165/0	logic	[1-/PL, 2-CLK, 15-INH, 10-SER, 11-D0, 12-D1, 13-D2, 14-D3, 3-D4, 4-D5, 5-D6, 6-D7] → [9-Q7, 7-/Q7], 1
+ics.74hc173/0	logic	[7-CLK, 15-MR, 9-/E1, 10-/E2, 1-/OE1, 2-/OE2, 14-D0, 13-D1, 12-D2, 11-D3] → [3-Q0, 4-Q1, 5-Q2, 6-Q3, Z], 1
+ics.74hc174/0	logic	[9-CLK, 1-/MR, 3-D0, 4-D1, 6-D2, 11-D3, 13-D4, 14-D5] → [2-Q0, 5-Q1, 7-Q2, 10-Q3, 12-Q4, 15-Q5], 1
+ics.74hc181/0	logic	[2-A0, 23-A1, 21-A2, 19-A3, 1-B0, 22-B1, 20-B2, 18-B3, 6-S0, 5-S1, 4-S2, 3-S3, 8-M, 7-/Cn] → [9-F0, 10-F1, 11-F2, 13-F3, 14-A=B, 16-/Cn+4, 15-X, 17-Y], 1
+ics.74hc189/0	logic	[1-A0, 15-A1, 14-A2, 13-A3, 2-/CS, 3-/WE, 4-D1, 6-D2, 10-D3, 12-D4] → [5-/Q1, 7-/Q2, 9-/Q3, 11-/Q4, Z], 1
+ics.74hc190/0	logic	[14-CLK, 5-D/U, 4-/CTEN, 11-/LOAD, 15-A, 1-B, 10-C, 9-D] → [3-QA, 2-QB, 6-QC, 7-QD, 12-MAX/MIN, 13-/RCO], 1
+ics.74hc193/0	logic	[5-UP, 4-DOWN, 14-CLR, 11-/LOAD, 15-A, 1-B, 10-C, 9-D] → [3-QA, 2-QB, 6-QC, 7-QD, 12-/CO, 13-/BO], 1
+ics.74hc194/0	logic	[11-CLK, 1-/MR, 9-S0, 10-S1, 2-DSR, 7-DSL, 3-D0, 4-D1, 5-D2, 6-D3] → [15-Q0, 14-Q1, 13-Q2, 12-Q3], 1
+ics.74hc221/0	scene	t_w = 0.7 R C
+ics.74hc240/0	logic	[1-/1OE, 2-1A1, 4-1A2, 6-1A3, 8-1A4, 19-/2OE, 11-2A1, 13-2A2, 15-2A3, 17-2A4] → [18-1Y1, 16-1Y2, 14-1Y3, 12-1Y4, 1Z, 9-2Y1, 7-2Y2, 5-2Y3, 3-2Y4, 2Z], 2
+ics.74hc244/0	logic	[1-/1OE, 2-1A1, 4-1A2, 6-1A3, 8-1A4, 19-/2OE, 11-2A1, 13-2A2, 15-2A3, 17-2A4] → [18-1Y1, 16-1Y2, 14-1Y3, 12-1Y4, 1Z, 9-2Y1, 7-2Y2, 5-2Y3, 3-2Y4, 2Z], 2
+ics.74hc245/0	logic	[1-DIR, 19-/OE, 2-A1, 3-A2, 4-A3, 5-A4, 6-A5, 7-A6, 8-A7, 9-A8, 18-B1, 17-B2, 16-B3, 15-B4, 14-B5, 13-B6, 12-B7, 11-B8] → [Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8, A→B, B→A], 1
+ics.74hc257/0	logic	[1-S, 15-/OE, 2-1I0, 3-1I1, 5-2I0, 6-2I1, 11-3I0, 10-3I1, 14-4I0, 13-4I1] → [4-1Y, 7-2Y, 9-3Y, 12-4Y, Z], 1
+ics.74hc259/0	logic	[1-A0, 2-A1, 3-A2, 13-D, 14-/LE, 15-/MR] → [4-Q0, 5-Q1, 6-Q2, 7-Q3, 9-Q4, 10-Q5, 11-Q6, 12-Q7], 1
+ics.74hc273/0	logic	[11-CLK, 1-/MR, 3-D0, 4-D1, 7-D2, 8-D3, 13-D4, 14-D5, 17-D6, 18-D7] → [2-Q0, 5-Q1, 6-Q2, 9-Q3, 12-Q4, 15-Q5, 16-Q6, 19-Q7], 1
+ics.74hc283/0	logic	[5-A1, 3-A2, 14-A3, 12-A4, 6-B1, 2-B2, 15-B3, 11-B4, 7-C0] → [4-S1, 1-S2, 13-S3, 10-S4, 9-C4], 1
+ics.74hc373/0	logic	[1-/OE, 11-LE, 3-D0, 4-D1, 7-D2, 8-D3, 13-D4, 14-D5, 17-D6, 18-D7] → [2-Q0, 5-Q1, 6-Q2, 9-Q3, 12-Q4, 15-Q5, 16-Q6, 19-Q7, Z], 1
+ics.74hc573/0	logic	[1-/OE, 11-LE, 2-D0, 3-D1, 4-D2, 5-D3, 6-D4, 7-D5, 8-D6, 9-D7] → [19-Q0, 18-Q1, 17-Q2, 16-Q3, 15-Q4, 14-Q5, 13-Q6, 12-Q7, Z], 1
+ics.74hc374/0	logic	[1-/OE, 11-CLK, 3-D0, 4-D1, 7-D2, 8-D3, 13-D4, 14-D5, 17-D6, 18-D7] → [2-Q0, 5-Q1, 6-Q2, 9-Q3, 12-Q4, 15-Q5, 16-Q6, 19-Q7, Z], 1
+ics.74hc574/0	logic	[1-/OE, 11-CLK, 2-D0, 3-D1, 4-D2, 5-D3, 6-D4, 7-D5, 8-D6, 9-D7] → [19-Q0, 18-Q1, 17-Q2, 16-Q3, 15-Q4, 14-Q5, 13-Q6, 12-Q7, Z], 1
+ics.74hc390/0	logic	[1-/1CPA, 4-/1CPB, 2-1MR, 15-/2CPA, 12-/2CPB, 14-2MR] → [3-1Q0, 5-1Q1, 6-1Q2, 7-1Q3, 13-2Q0, 11-2Q1, 10-2Q2, 9-2Q3], 2
+ics.74hc393/0	logic	[1-/1CP, 2-1MR, 13-/2CP, 12-2MR] → [3-1Q0, 4-1Q1, 5-1Q2, 6-1Q3, 11-2Q0, 10-2Q1, 9-2Q2, 8-2Q3], 2
+ics.74hc595/0	logic	[14-SER, 11-SRCLK, 10-/SRCLR, 12-RCLK, 13-/OE] → [15-QA, 1-QB, 2-QC, 3-QD, 4-QE, 5-QF, 6-QG, 7-QH, Z, 9-QH′], 1
+ics.cd4002/0	logic	[2-A1, 3-B1, 4-C1, 5-D1, 9-A2, 10-B2, 11-C2, 12-D2] → [1-Y1, 13-Y2], 2
+ics.cd4012/0	logic	[2-A1, 3-B1, 4-C1, 5-D1, 9-A2, 10-B2, 11-C2, 12-D2] → [1-Y1, 13-Y2], 2
+ics.cd4014/0	logic	[9-P/S, 10-CLK, 11-SI, 7-P1, 6-P2, 5-P3, 4-P4, 13-P5, 14-P6, 15-P7, 1-P8] → [2-Q6, 12-Q7, 3-Q8], 1
+ics.cd4015/0	logic	[7-1D, 9-1CLK, 6-1R, 15-2D, 1-2CLK, 14-2R] → [5-1Q1, 4-1Q2, 3-1Q3, 10-1Q4, 13-2Q1, 12-2Q2, 11-2Q3, 2-2Q4], 2
+ics.cd4016/0	logic	[1-1A, 13-1C, 4-2A, 5-2C, 8-3A, 6-3C, 11-4A, 12-4C] → [2-1B, 1Z, 3-2B, 2Z, 9-3B, 3Z, 10-4B, 4Z], 4
+ics.cd4016/1	scene	U_o = U_i \frac{R_L}{R_L + R_n} | δ = \frac{R_n}{R_L + R_n} | f = \frac{R_n + R_L}{2 π R_n R_L C}
+ics.cd4020/0	logic	[10-/CLK, 11-R] → [9-Q1, 7-Q4, 5-Q5, 4-Q6, 6-Q7, 13-Q8, 12-Q9, 14-Q10, 15-Q11, 1-Q12, 2-Q13, 3-Q14], 1
+ics.cd4021/0	logic	[9-P/S, 10-CLK, 11-SI, 7-P1, 6-P2, 5-P3, 4-P4, 13-P5, 14-P6, 15-P7, 1-P8] → [2-Q6, 12-Q7, 3-Q8], 1
+ics.cd4022/0	logic	[14-CLK, 13-INH, 15-R] → [2-Q0, 1-Q1, 3-Q2, 7-Q3, 11-Q4, 4-Q5, 5-Q6, 10-Q7, 12-CO], 1
+ics.cd4023/0	logic	[1-A1, 2-B1, 8-C1, 3-A2, 4-B2, 5-C2, 11-A3, 12-B3, 13-C3] → [9-Y1, 6-Y2, 10-Y3], 3
+ics.cd4024/0	logic	[1-/CLK, 2-R] → [12-Q1, 11-Q2, 9-Q3, 6-Q4, 5-Q5, 4-Q6, 3-Q7], 1
+ics.cd4025/0	logic	[1-A1, 2-B1, 8-C1, 3-A2, 4-B2, 5-C2, 11-A3, 12-B3, 13-C3] → [9-Y1, 6-Y2, 10-Y3], 3
+ics.cd4026/0	logic	[1-CLK, 2-INH, 15-R, 3-DEI] → [10-a, 12-b, 13-c, 9-d, 11-e, 6-f, 7-g, 4-DEO, 5-CO, 14-UCS], 1
+ics.cd4027/0	logic	[6-1J, 5-1K, 3-1CLK, 4-1R, 7-1S, 10-2J, 11-2K, 13-2CLK, 12-2R, 9-2S] → [1-1Q, 2-/1Q, 15-2Q, 14-/2Q], 2
+ics.cd4028/0	logic	[10-A, 13-B, 12-C, 11-D] → [3-Q0, 14-Q1, 2-Q2, 15-Q3, 1-Q4, 6-Q5, 7-Q6, 4-Q7, 9-Q8, 5-Q9], 1
+ics.cd4029/0	logic	[15-CLK, 1-PE, 5-/CI, 9-B/D, 10-U/D, 4-J1, 12-J2, 13-J3, 3-J4] → [6-Q1, 11-Q2, 14-Q3, 2-Q4, 7-/CO], 1
+ics.cd4040/0	logic	[10-/CLK, 11-R] → [9-Q1, 7-Q2, 6-Q3, 5-Q4, 3-Q5, 2-Q6, 4-Q7, 13-Q8, 12-Q9, 14-Q10, 15-Q11, 1-Q12], 1
+ics.cd4043/0	logic	[4-S1, 3-R1, 6-S2, 7-R2, 12-S3, 11-R3, 14-S4, 15-R4, 5-EN] → [2-Q1, 9-Q2, 10-Q3, 1-Q4, Z], 1
+ics.cd4046/0	scene	f_0 = \frac{f_1 + f_2}{2} | f_L = \frac{f_2 - f_1}{2} | f_C = \frac{1}{2 π} \sqrt{\frac{2 π f_L}{τ}} | U_v = U \frac{f - f_1}{f_2 - f_1} | φ = \frac{π (f - f_1)}{f_2 - f_1}
+ics.cd4047/0	scene	T = 4.40 R C | f = \frac{1}{T} | f_o = \frac{1}{2.20 R C} | t_M = 2.48 R C
+ics.cd4049/0	logic	[3-A1, 5-A2, 7-A3, 9-A4, 11-A5, 14-A6] → [2-Y1, 4-Y2, 6-Y3, 10-Y4, 12-Y5, 15-Y6], 6
+ics.cd4050/0	logic	[3-A1, 5-A2, 7-A3, 9-A4, 11-A5, 14-A6] → [2-Y1, 4-Y2, 6-Y3, 10-Y4, 12-Y5, 15-Y6], 6
+ics.cd4051/0	logic	[11-A, 10-B, 9-C, 6-INH, 13-X0, 14-X1, 15-X2, 12-X3, 1-X4, 5-X5, 2-X6, 4-X7] → [3-X, Z], 1
+ics.cd4051/1	scene	U_o = U_i \frac{R_L}{R_L + R_n} | δ = \frac{R_n}{R_L + R_n} | f = \frac{R_n + R_L}{2 π R_n R_L C}
+ics.cd4052/0	logic	[10-A, 9-B, 6-INH, 12-X0, 14-X1, 15-X2, 11-X3, 1-Y0, 5-Y1, 2-Y2, 4-Y3] → [13-X, 3-Y, Z], 1
+ics.cd4052/1	scene	U_o = U_i \frac{R_L}{R_L + R_n} | δ = \frac{R_n}{R_L + R_n} | f = \frac{R_n + R_L}{2 π R_n R_L C}
+ics.cd4053/0	logic	[11-A, 10-B, 9-C, 6-INH, 12-ax, 13-ay, 2-bx, 1-by, 5-cx, 3-cy] → [14-a, 15-b, 4-c, Z], 1
+ics.cd4053/1	scene	U_o = U_i \frac{R_L}{R_L + R_n} | δ = \frac{R_n}{R_L + R_n} | f = \frac{R_n + R_L}{2 π R_n R_L C}
+ics.cd4060/0	logic	[11-φI, 12-R] → [7-Q4, 5-Q5, 4-Q6, 6-Q7, 14-Q8, 13-Q9, 15-Q10, 1-Q12, 2-Q13, 3-Q14, 10-/φO, 9-φO], 1
+ics.cd4060/1	scene	f = \frac{1}{2.2 R C} | f_n = \frac{f}{2^n} | T = \frac{2^n}{f}
+ics.cd4066/0	logic	[1-1A, 13-1C, 4-2A, 5-2C, 8-3A, 6-3C, 11-4A, 12-4C] → [2-1B, 1Z, 3-2B, 2Z, 9-3B, 3Z, 10-4B, 4Z], 4
+ics.cd4066/1	scene	U_o = U_i \frac{R_L}{R_L + R_n} | δ = \frac{R_n}{R_L + R_n} | f = \frac{R_n + R_L}{2 π R_n R_L C}
+ics.cd4070/0	logic	[1-A1, 2-B1, 5-A2, 6-B2, 8-A3, 9-B3, 12-A4, 13-B4] → [3-Y1, 4-Y2, 10-Y3, 11-Y4], 4
+ics.cd4071/0	logic	[1-A1, 2-B1, 5-A2, 6-B2, 8-A3, 9-B3, 12-A4, 13-B4] → [3-Y1, 4-Y2, 10-Y3, 11-Y4], 4
+ics.cd4072/0	logic	[2-A1, 3-B1, 4-C1, 5-D1, 9-A2, 10-B2, 11-C2, 12-D2] → [1-Y1, 13-Y2], 2
+ics.cd4073/0	logic	[1-A1, 2-B1, 8-C1, 3-A2, 4-B2, 5-C2, 11-A3, 12-B3, 13-C3] → [9-Y1, 6-Y2, 10-Y3], 3
+ics.cd4081/0	logic	[1-A1, 2-B1, 5-A2, 6-B2, 8-A3, 9-B3, 12-A4, 13-B4] → [3-Y1, 4-Y2, 10-Y3, 11-Y4], 4
+ics.cd4082/0	logic	[2-A1, 3-B1, 4-C1, 5-D1, 9-A2, 10-B2, 11-C2, 12-D2] → [1-Y1, 13-Y2], 2
+ics.cd4093/0	logic	[1-A1, 2-B1, 5-A2, 6-B2, 8-A3, 9-B3, 12-A4, 13-B4] → [3-Y1, 4-Y2, 10-Y3, 11-Y4], 4
+ics.cd4093/1	scene	h = (a - b) U | T = R C \ln \frac{a (1 - b)}{b (1 - a)} | f = \frac{1}{T}
+ics.cd4094/0	logic	[2-D, 3-CLK, 1-STR, 15-OE] → [4-Q1, 5-Q2, 6-Q3, 7-Q4, 14-Q5, 13-Q6, 12-Q7, 11-Q8, Z, 9-QS, 10-QS′], 1
+ics.cd4098/0	scene	t_w = 0.5 R C
+ics.cd4511/0	logic	[7-A, 1-B, 2-C, 6-D, 3-/LT, 4-/BL, 5-LE] → [13-a, 12-b, 11-c, 10-d, 9-e, 15-f, 14-g], 1
+ics.cd4518/0	logic	[1-1CLK, 2-1EN, 7-1R, 9-2CLK, 10-2EN, 15-2R] → [3-1Q1, 4-1Q2, 5-1Q3, 6-1Q4, 11-2Q1, 12-2Q2, 13-2Q3, 14-2Q4], 2
+ics.cd4520/0	logic	[1-1CLK, 2-1EN, 7-1R, 9-2CLK, 10-2EN, 15-2R] → [3-1Q1, 4-1Q2, 5-1Q3, 6-1Q4, 11-2Q1, 12-2Q2, 13-2Q3, 14-2Q4], 2
+ics.cd4538/0	scene	t_w = 1.0 R C
+ics.cd4541/0	scene	f = \frac{1}{2.3 R C} | AB = 00: 2^{13}, 01: 2^{10}, 10: 2^8, 11: 2^{16} | T = \frac{2^N}{f} | t = \frac{2^{N - 1}}{f}
+ics.cd4543/0	logic	[5-A, 3-B, 2-C, 4-D, 1-LD, 7-BL, 6-PH] → [9-a, 10-b, 11-c, 12-d, 13-e, 15-f, 14-g], 1
+gt.boolean/0	logic	[A, B, C] → [F1, F2], 5
+gt.karnaugh/0	scene	
+gt.venn/0	scene	
+gt.sop/0	logic	[A, B, C] → [SOP, POS], 7
+gt.ttl/0	transient	28 UA=signalGen,UB=signalGen,R1=resistor,Q1=npn,Q2=npn,Q3=npn,R2=resistor,R3=resistor,R4=resistor,Q4=npn,D1=diode,Q5=npn,C1=capacitor,RL=resistor,U=vdc
+gt.cmosnand/0	transient	20 UA=signalGen,UB=signalGen,VT1=pmos,VT2=pmos,VT3=nmos,VT4=nmos,C1=capacitor,RL=resistor,U=vdc
+gt.xortrans/0	transient	47 UA=signalGen,UB=signalGen,VT1=pmos,VT2=nmos,VT3=pmos,VT4=nmos,VT5=pmos,VT6=pmos,VT7=pmos,VT8=pmos,VT9=nmos,VT10=nmos,VT11=nmos,VT12=nmos,C4=capacitor,C5=capacitor,C2=capacitor,C3=capacitor,C1=capacitor,RL=resistor,U=vdc
+gt.wiredand/0	transient	19 UA=signalGen,UB=signalGen,R1=resistor,VT1=npn,R2=resistor,VT2=npn,R3=resistor,C1=capacitor,RL=resistor,U=vdc
+gt.noisemargin/0	scene	N_H = U_{OH} - U_{IH} | N_L = U_{IL} - U_{OL}
+sq.gatedrs/0	logic	[R, E, S] → [Q, ¬Q], 4
+sq.modn/0	logic	[C] → [Q0, Q1, Q2], 8
+sq.modn/1	logic	[C] → [Q0, Q1, Q2, R], 4
+sq.modn/2	scene	z = 2^k - N | f_o = \frac{f}{N}
+sq.ring/0	logic	[P, C] → [Q0, Q1, Q2, Q3], 4
+sq.fsm/0	logic	[X, C, R] → [S1, S0, Y], 7
+an.flashadc/0	scene	M = 2^N - 1 | q = \frac{U_r}{2^N}
+an.rampadc/0	scene	q = \frac{U_r}{2^N} | t = \frac{n}{f} | t_m = \frac{2^N - 1}{f}
+an.trackadc/0	scene	q = \frac{5}{2^N} | S = q f_C | f_m = \frac{S}{2 π A}
+an.dualslope/0	scene	t_2 = T_1 \frac{U}{U_r} | k = \frac{|\sin(π f_n T_1)|}{π f_n T_1}
+an.deltasigma/0	scene	\v{OSR} = \frac{f_s}{2 B} | \v{SNR} = 6.02 + 1.76 - 5.17 + 30 \lg \v{OSR} | N = \frac{\v{SNR} - 1.76}{6.02} | d = \frac{1 + x}{2}
+an.weighteddac/0	dc	17 U3=vdc,U2=vdc,U1=vdc,U0=vdc,R1=resistor,R2=resistor,R3=resistor,R4=resistor,R5=resistor,DA1=opamp,RL=resistor,GND1=gnd,GND2=gnd,GND3=gnd,GND4=gnd,GND5=gnd,GND6=gnd
+cb.rom/0	logic	[A2, A1, A0] → [D5, D4, D3, D2, D1, D0], 1
+sq.eeprom/0	scene	t = k t_w | t_1 = B t_w | L = n T
+sq.flash/0	scene	t = k t_e + p t_p | a = \frac{k S}{D}
+sq.dram/0	scene	U_1 = U \e{-\frac{T}{τ}} | ΔU_0 = \frac{U}{2} \frac{C_S}{C_S + C_B} | ΔU = (U_1 - \frac{U}{2}) \frac{C_S}{C_S + C_B} | t = \frac{T}{n}
+sq.fifo/0	scene	t = \frac{B}{f_w}
+cb.cpld/0	logic	[A, B, C, CLK, M] → [Q, Y], 6
+cb.fpga/0	logic	[c0, c1, c2, c3, A, B, CLK, M] → [D, Q, Y], 3
+cb.dsp/0	scene	y = a b + c
+cb.dsp/1	scene	R = N f_s | k = \frac{f}{f_s} | x = \frac{R}{f}
+sq.rtc/0	scene	ε = x - 0.000000035 θ^2 | d = 86400 ε | t = \frac{Q}{I}
+cb.esp32/0	scene	D = \frac{n}{4096} | k = 2^N
+cb.esp8266/0	scene	U_A = U \frac{R_2}{R_1 + R_2} | t = \frac{8 (L + 28)}{R} | η = \frac{L}{L + 28}
+cb.pico/0	scene	D = \frac{n}{4096} | f = \frac{125000000}{d (K + 1)} | T = 300.15 - \frac{U_t - 0.706}{0.001721}
+cb.amdahl/0	scene	S = \frac{1}{(1 - p) + \frac{p}{N}} | S_m = \frac{1}{1 - p} | η = \frac{S}{N}
+cb.gustafson/0	scene	S = N - α (N - 1) | S_A = \frac{1}{\frac{α}{S} + \frac{1 - \frac{α}{S}}{N}} | η = \frac{S}{N}
+cb.moore/0	scene	k = \frac{y - 1971}{x} | N = N_0 · 2^k
+tc.dsbsc/0	scene	f_1 = f_c - f_m | f_2 = f_c + f_m | B = 2 f_m | U_s = \frac{A}{2} | U_d = \frac{A}{2} \cos φ
+tc.ssb/0	scene	f_1 = f_c + (2 k - 1) f_m | B_2 = 2 B | f_r = f_m + δ
+tc.vsb/0	scene	B_v = B + v | H = H_1 + H_2
+tc.dpsk/0	scene	γ = 10^{\frac{L}{10}} | P = \frac{1}{2} \e{-γ} | P_c = \frac{1}{2} \erfc \sqrt{γ} | T = \frac{1}{R}
+tc.oqpsk/0	scene	T_s = \frac{2}{R} | τ = \frac{k T_s}{2}
+tc.pi4qpsk/0	scene	φ = φ_0 + Δφ | A = \cos \frac{Δφ}{2} | R_s = \frac{R}{2}
+tc.gmsk/0	scene	B = x R | Δf = \frac{R}{4} | σ = \frac{\sqrt{\ln 2}}{2 π x R}
+tc.polar/0	scene	A = \sqrt{I^2 + Q^2} | P = \frac{A^2}{100}
+tc.pam/0	scene	M = 2^k | R = k R_s | B = \frac{(1 + β) R_s}{2} | d = \frac{U}{M - 1}
+tc.ppm/0	scene	M = 2^k | R = \frac{k}{T} | p = M
+tc.pfm/0	scene	f = f_0 + K U | D = f w | U_m = 5 D | f_m = \frac{1}{w}
+tc.dpcm/0	scene	G = \frac{1}{1 + a^2 - 2 a ρ} | G_d = 10 \lg G | G_m = \frac{1}{1 - ρ^2} | n = \frac{G_d}{6.02}
+tc.adpcm/0	scene	Δ = 7 · 1.1^k | d = Δ \frac{2 n + 1}{8} | R = 4 f_s
+tc.delta/0	scene	S = Δ f_s | S_x = 2 π f A | A_m = \frac{Δ f_s}{2 π f} | P_q = \frac{Δ^2}{3}
+tc.cvsd/0	scene	Δ = b^n Δ_0 + δ \frac{1 - b^n}{1 - b} | Δ_m = \frac{δ}{1 - b} | m = -\frac{1}{\ln b}
+tc.dsss/0	scene	R_c = N R | B = 2 R_c | G = 10 \lg N | L_o = L + G
+tc.fhss/0	scene	B_t = N B | t = \frac{1}{r} | P = 1 - (1 - \frac{1}{N})^{K - 1}
+tc.css/0	scene	T = \frac{2^K}{B} | m = \frac{B}{T} | R = \frac{K B}{2^K} | G = 10 K \lg 2
+tc.dtmf/0	scene	Δf = f_2 - f_1
+tc.dmt/0	scene	R = n F
+tc.tcm/0	scene	d_0 = 2 \sin \frac{π}{8} | d_n = 2 \sin(2^n \frac{π}{8}) | G = 10 \lg \frac{d_2}{2}
+tc.amc/0	scene	x = \log2(1 + 10^{\frac{L - Γ}{10}}) | R = b W
+lc.nrz/0	scene	f_m = \frac{R}{2}
+lc.nrzi/0	scene	f_m = \frac{R}{2}
+lc.rz/0	scene	f_m = R
+lc.manchester/0	scene	f_m = R
+lc.diffmanchester/0	scene	f_m = R
+lc.ami/0	scene	f_m = \frac{R}{2}
+lc.hdb3/0	scene	f_m = \frac{R}{2}
+lc.b8zs/0	scene	f_m = \frac{R}{2}
+lc.cmi/0	scene	f_m = R
+lc.miller/0	scene	f_m = \frac{R}{2}
+lc.mlt3/0	scene	f_m = \frac{R}{4}
+lc.2b1q/0	scene	f_m = \frac{R}{4}
+lc.4b3t/0	scene	R_s = \frac{3}{4} R
+lc.4b5b/0	scene	R_l = \frac{5}{4} R
+lc.8b10b/0	scene	R_l = \frac{10}{8} R | d = 2 n - 10
+lc.64b66b/0	scene	R_l = \frac{66}{64} R | e = 100 \frac{2}{64}
+cd.parity2d/0	scene	R = \frac{16}{25}
+cd.golay/0	scene	N = 1 + 23 + 253 + 1771 | S = 2^{11}
+cd.reedmuller/0	scene	n = 2^m | R = \frac{k}{n}
+cd.reedsolomon/0	scene	n = 2^m - 1 | b_m = (t - 1) m + 1
+cd.hadamard/0	scene	n = 2^k | d = \frac{n}{2} | t = \frac{n}{4} - 1
+cd.viterbi/0	scene	R = \frac{8}{20}
+cd.turbo/0	scene	n = 3 N | R = \frac{1}{3}
+cd.ldpc/0	scene	R = \frac{7}{20}
+cd.polar/0	scene	N = 2^m | Z_g = ε^N | C = 1 - ε
+cd.fountain/0	scene	N = K + d | M = \frac{N}{1 - p} | ε = \frac{d}{K}
+cd.concat/0	scene	R = R_i \frac{n - 2 t}{n} | p_s = 1 - (1 - p)^8
+cd.barker/0	scene	L = 20 \lg N
+cd.interleave/0	scene	T = 2 D n | b_m = D t
+cd.arq/0	scene	T = \frac{L}{R} | a = \frac{t}{T} | n = \frac{1}{1 - P} | η_1 = \frac{1 - P}{1 + 2 a}
+cd.harq/0	scene	γ = 10^{\frac{L}{10}} | C_1 = \log2(1 + n γ) | C_2 = n \log2(1 + γ) | G = 10 \lg n | R_n = \frac{R}{n}
+tc.fdm/0	scene	B = N b + (N - 1) g | f_n = f_1 + (n - 1) (b + g) + \frac{b}{2} | η = 100 \frac{N b}{B}
+tc.cdm/0	scene	e = r - d
+tc.statmux/0	scene	C = n r | m = N p | G = \frac{N}{n}
+tc.sdm/0	scene	ρ = 10^{\frac{L}{10}} | σ_1 = 1 + k | σ_2 = 1 - k | C = \log2(1 + \frac{ρ σ_1^2}{2}) + \log2(1 + \frac{ρ σ_2^2}{2}) | C_0 = \log2(1 + ρ)
+tc.pdm/0	scene	P_1 = (\cos θ)^2 | P_2 = (\sin θ)^2 | X = 20 \lg(\cot θ) | R_2 = 2 R
+tc.oam/0	scene	z_R = \frac{π w_0^2}{λ} | w = w_0 \sqrt{1 + (\frac{z}{z_R})^2} | L = l
+tc.fdma/0	scene	M = \frac{N}{K} | P_n = k_B 290 Δ
+tc.tdma/0	scene	t = \frac{T}{N} | b = R (t - g) | R_1 = \frac{b}{T} | d = \frac{c g}{2}
+tc.cdma/0	scene	G = \frac{W}{R} | E = 10 \lg \frac{G}{(N - 1) a} | N_m = 1 + \frac{G}{a 10^{\frac{L}{10}}}
+tc.ofdma/0	scene	T = \frac{1}{Δf} + g | B = 12 M Δf | e = 100 \frac{g}{T}
+tc.csma/0	scene	S = N p (1 - p)^{N - 1} | Q = 1 - (1 - p)^N - S | p_m = \frac{1}{N} | L = \frac{2 d R}{2 · 10^8}
+tc.topology/0	scene	
+tc.protocols/0	scene	W = 8 (D + 78 n) | η = 100 \frac{D}{D + 78 n} | t = \frac{W}{R}
+tc.poisson/0	scene	m = λ t | P_0 = \e{-λ t} | τ = \frac{1}{λ}
+tc.erlang/0	scene	A = λ h | a = \frac{A}{n} | N = 3600 \frac{n}{h}
+tc.erlangb/0	scene	A_c = A (1 - B) | a = \frac{A_c}{n}
+tc.erlangext/0	scene	
+tc.erlangc/0	scene	
+tc.engset/0	scene	
+tc.little/0	scene	L = λ W | τ = \frac{1}{λ}
+tc.convolution/0	scene	h_0 = \frac{1}{τ} | y_m = U (1 - \e{-\frac{T}{τ}})
+tc.ztransform/0	scene	h = r^n \frac{\sin((n + 1) θ)}{\sin θ} | m = -\frac{1}{\ln r}
+ln.monopole/0	scene	λ = \frac{c}{f} | l = \frac{k c}{4 f} | R = \frac{73.13}{2} | G = 10 \lg(2 · 1.641)
+ln.foldeddipole/0	scene	l = \frac{k c}{2 f} | R = 73.13 n^2 | Γ = |\frac{R - Z_0}{R + Z_0}| | S = \frac{1 + Γ}{1 - Γ}
+ln.loop/0	scene	k = \frac{π D f}{c} | R = 20 π^2 N^2 k^4 | G = 10 \lg 1.5
+ln.ferriterod/0	scene	h = 2 π N \frac{π d^2}{4} μ_e \frac{f}{c} | U = h E Q \cos θ | R = 20 (N μ_e)^2 (\frac{2 π f}{c})^4 (\frac{π d^2}{4})^2
+ln.yagi/0	scene	
+ln.logperiodic/0	scene	α = \arctan \frac{1 - τ}{4 σ} | B = \frac{f_2}{f_1} (1.1 + 7.7 (1 - τ)^2 \frac{4 σ}{1 - τ}) | N = 1 + \frac{\ln B}{\ln \frac{1}{τ}} | l_1 = \frac{c}{2 f_1} | l = \frac{c}{2 f}
+ln.patch/0	scene	W = \frac{c}{2 f} \sqrt{\frac{2}{ε + 1}} | ε_e = \frac{ε + 1}{2} + \frac{ε - 1}{2 \sqrt{1 + \frac{12 h}{W}}} | ΔL = 0.412 h \frac{(ε_e + 0.3) (\frac{W}{h} + 0.264)}{(ε_e - 0.258) (\frac{W}{h} + 0.8)} | L = \frac{c}{2 f \sqrt{ε_e}} - 2 ΔL
+ln.ifa/0	scene	λ_g = \frac{c}{f \sqrt{ε_e}} | L = \frac{c}{4 f \sqrt{ε_e}} - H | l = L + H
+ln.horn/0	scene	λ = \frac{c}{f} | G = 10 \lg \frac{4 π η A B}{λ^2} | R_H = \frac{A^2}{3 λ} | R_E = \frac{B^2}{2 λ}
+ln.parabolic/0	scene	G = 10 \lg(η (\frac{π D f}{c})^2) | β = \frac{70 π c}{180 D f} | h = \frac{D^2}{16 F} | ψ = 2 \arctan \frac{D}{4 F}
+ln.lens/0	scene	T = \frac{1}{n + 1} (\sqrt{F^2 + \frac{(n + 1) D^2}{4 (n - 1)}} - F) | G = 20 \lg \frac{π D f}{c} | ρ = 100 (\frac{n - 1}{n + 1})^2
+ln.slot/0	scene	l = \frac{c}{2 f} | R_s = \frac{(μ_0 c)^2 R}{4 (R^2 + X^2)} | X_s = -\frac{(μ_0 c)^2 X}{4 (R^2 + X^2)} | Z = \sqrt{R_s^2 + X_s^2}
+ln.helical/0	scene	S = C \tan α | d = \frac{C c}{π f} | D = 10 \lg(15 N C^2 S) | β = \frac{52 π}{180 C \sqrt{N S}} | R = 140 C | A = \frac{2 N + 1}{2 N}
+ln.turnstile/0	scene	f_1 = \frac{\cos(\frac{π}{2} \cos φ)}{\sin φ} | f_2 = \frac{\cos(\frac{π}{2} \sin φ)}{\cos φ} | E = \sqrt{f_1^2 + f_2^2 + 2 f_1 f_2 \cos δ}
+ln.biconical/0	scene	Z = \frac{μ_0 c}{π} \ln(\cot \frac{θ}{2}) | f_1 = \frac{c}{4 l} | Γ = |\frac{Z - Z_0}{Z + Z_0}|
+ln.discone/0	scene	l = \frac{c}{4 f_1} | C = 2 l \sin θ | D = 0.7 C | Z = \frac{μ_0 c}{2 π} \ln(\cot \frac{θ}{2})
+ln.rhombic/0	scene	λ = \frac{c}{f} | h = \frac{c}{4 f \sin β} | l = \frac{c}{2 f (\sin β)^2} | φ = \frac{π}{2} - β
+ln.phasedarray/0	scene	ψ = 2 π d \sin θ - α | s = \frac{α}{2 π d} | d_m = \frac{1}{1 + |s|}
+ln.waveguide/0	scene	f_c = \frac{c}{2 a} | f_2 = \frac{c}{a}
+ln.balun/0	scene	Z_2 = n^2 Z_1 | U_1 = \frac{n U}{2} | U_2 = -\frac{n U}{2} | I = \frac{n U}{R} | Γ = |\frac{R - Z_2}{R + Z_2}|
+ln.coupler/0	scene	P_3 = P 10^{-\frac{C}{10}} | P_o = P - P_3 | P_r = Γ^2 P_o | P_4 = P_r 10^{-\frac{C}{10}} | P_e = P_3 10^{-\frac{D}{10}}
+ln.circulator/0	scene	P_2 = P 10^{-\frac{L}{10}} | P_i = P 10^{-\frac{I}{10}} | P_r = Γ^2 P_2 10^{-\frac{L}{10}} | P_3 = P_i + P_r
+ln.lna/0	scene	F_1 = 10^{\frac{N_1}{10}} | F_2 = 10^{\frac{N_2}{10}} | F = F_1 + \frac{F_2 - 1}{10^{\frac{G_1}{10}}} | N = 10 \lg F | T = 290 (F - 1) | P = k_B 290 F B
+ln.transceiver/0	scene	P_r = P 10^{-\frac{L}{10}} | I_1 = \frac{2 R P_r}{1 + 10^{-\frac{r}{10}}} | I_0 = I_1 10^{-\frac{r}{10}} | σ_1 = \sqrt{s^2 + 2 e I_1 B} | σ_0 = \sqrt{s^2 + 2 e I_0 B} | Q = \frac{I_1 - I_0}{σ_1 + σ_0} | E = \frac{1}{2} \erfc \frac{Q}{\sqrt{2}}
+ln.rfidnfc/0	scene	B = \frac{μ_0 N_1 I a^2}{2 (a^2 + d^2)^{1.5}} | M = \frac{π N_2 b^2 B}{I} | U = 2 π f M I | r = \frac{c}{2 π f}
+mt.labsupply/0	dc	6 PSU=labSupply,RL=resistor
+mt.eload/0	dc	5 U=vdc,Ri=resistor,EL=eLoad
+mt.decade/0	dc	5 U=vdc,R1=resistor,RD=decadeBox
+mt.megohm/0	transient	8 M=megohmmeter,C1=capacitor,RL=resistor
+mt.battery/0	transient	6 GB=accumulator,BT=batteryTester
+mt.smu/0	dc	6 S=smu,D1=diode
+mt.smu/1	dc	5 S=smu,R1=resistor,GB=vdc
+sm.recovery/0	transient	5 U=pulse,R1=resistor,D1=diodeQ
+sm.gummelpoon/0	dc	6 UB=vdc,Q1=npnGP,UC=vdc
+sm.mosfetx/0	dc	6 UG=vdc,Q1=nmosX,UD=vdc
+sm.mosfetx/1	transient	8 UG=pulse,RG=resistor,Q1=nmosX,RL=resistor,UD=vdc
+an.realopamp/0	transient	14 U=vac,DA=opampR,RL=resistor,V1=vdc,V2=vdc
+an.realopamp/1	dc	16 DA=opampR,R1=resistor,R2=resistor,RL=resistor,V1=vdc,V2=vdc
+ps.saturation/0	transient	5 U=vdc,R1=resistor,L1=satInductor
+ps.selfheating/0	transient	6 U=vdc,R1=thermRes
+pr.efuse/0	transient	5 U=vdc,F1=eFuse,RL=resistor
+em.relaybounce/0	transient	12 U=pulse,K1=relayM,E=vdc,RL=resistor
+ps.failure/0	transient	5 U=vdc,Ri=resistor,R1=ratedRes
+mt.tester/0	dc	6 P1=smu,D1=diode
+mt.logger/0	transient	5 U=vdc,R=resistor,C=capacitor
+mt.thermocam/0	scene	D = T_k - T | L = ∫ \frac{2 h c^2}{λ^5 (e^{h c / (λ k T)} - 1)} dλ
+mt.vna/0	ac	6 N1=vna,L1=inductor,C1=capacitor
+mt.vna/1	scene	Γ_r = \frac{R^2 - Z_0^2 + X^2}{(R + Z_0)^2 + X^2} | Γ_i = \frac{2 X Z_0}{(R + Z_0)^2 + X^2} | Γ = \sqrt{Γ_r^2 + Γ_i^2} | P_r = Γ^2
+mt.optpower/0	scene	R = \frac{η e λ}{h c} | I = R P | L = 10 \lg(1000 P) | P_m = \frac{P λ}{λ_s} | D = 10 \lg(\frac{λ}{λ_s})
+ac.multitone/0	transient	6 U1=vac,U2=vac,R=resistor,C=capacitor
+mt.event/0	transient	7 U=vdc,R=resistor,C=capacitor,F1=gdt
+dg.xstate/0	logic	[A, S] → [Y], 4
+wr.boards/0	scene	R = \frac{ρ L}{w d} | U = I R | P = I^2 R | I = 0.048 D^{0.44} A^{0.725}
+re.framedrag/0	scene	Ω = \frac{G J}{2 c^2 r^3} | φ = Ω · 31557600 · 206264806.2
+re.magnitude/0	scene	m = M + 5 \lg \frac{d}{10} + A | μ = 5 \lg \frac{d}{10} | k = 10^{0.4 (6 - m)}
+re.distances/0	scene	D_C = \frac{c}{H_0} ∫ \frac{dz'}{\sqrt{Ω_m (1 + z')^3 + 1 - Ω_m}} | D_L = (1 + z) D_C | D_A = \frac{D_C}{1 + z} | k = \frac{D_L}{D_A}
+re.colour/0	scene	B = V + C | k = C - E | T = 4600 (\frac{1}{0.92 k + 1.7} + \frac{1}{0.92 k + 0.62}) | λ = \frac{0.002897771955}{T}
+re.chandrasekhar/0	scene	M_C = 3.09797 \frac{(\frac{ħ c}{G})^{\frac{3}{2}}}{(μ · 1.66053907 · 10^{-27})^2} | k = \frac{M}{M_C} | R = 4.512213 \frac{ħ^2}{G m_e (μ · 1.66053907 · 10^{-27})^{\frac{5}{3}} M^{\frac{1}{3}}}
+re.titius/0	scene	a = 0.4 + 0.3 · 2^n
+re.saha/0	scene	K = \frac{1}{n} (\frac{2 π m_e k_B T}{h^2})^{\frac{3}{2}} \e{-\frac{χ}{k_B T}} | x = \frac{2 K}{K + \sqrt{K^2 + 4 K}} | n_e = x n
+re.drake/0	scene	N = R f_p n_e f_l f_i f_c L | P = 1 - \e{-N}
+re.parallax/0	scene	d = \frac{1}{p} | d_m = \frac{149597870700}{\tan(\frac{p π}{648000})} | d_y = \frac{d_m}{9.4607304725808 · 10^{15}}
+re.michelsonmorley/0	scene	ΔN = \frac{2 L v^2}{λ c^2} | k = \frac{ΔN}{u} | v_m = c \sqrt{\frac{u λ}{2 L}}
+re.vlasov/0	scene	ω_p = \sqrt{\frac{n e^2}{ε_0 m_e}} | D = K^2 + 0.5 - \sqrt{0.25 + 2 K^2} | λ = \frac{2 π v}{K ω_p}
+re.aurora/0	scene	v = c \sqrt{1 - \frac{1}{(1 + \frac{E}{m_e c^2})^2}} | r_L = \frac{m_e v (1 + \frac{E}{m_e c^2})}{e B} | f = \frac{v}{2 π r_L} | λ = \frac{h c}{ε}
+qu.oscillator/0	scene	E = ħ ω (n + \frac{1}{2}) | E_0 = \frac{ħ ω}{2} | x_0 = \sqrt{\frac{ħ}{m ω}} | x_n = x_0 \sqrt{2 n + 1}
+qu.zeeman/0	scene	μ_B = \frac{e ħ}{2 m_e} | ΔE = g μ_B B | Δν = \frac{ΔE}{h} | Δλ = \frac{λ^2 Δν}{c}
+qu.dirac/0	scene	E_0 = m m_e c^2 | E = E_0 \sqrt{1 + p^2} | E_n = -E | Δ = 2 E_0 | β = \frac{p}{\sqrt{1 + p^2}}
+qu.bell/0	scene	E_1 = -\cos(a - b) | E_2 = -\cos(a - b') | E_3 = -\cos(a' - b) | E_4 = -\cos(a' - b') | S = |E_1 - E_2 + E_3 + E_4|
+qu.goldenrule/0	scene	Γ = \frac{2 π V^2 ρ}{ħ} | τ = \frac{1}{Γ} | w = ħ Γ
+qu.ehrenfest/0	scene	x = x_0 \cos(ω t) | v = -x_0 ω \sin(ω t) | σ = \sqrt{\frac{ħ}{2 m m_e ω}}
+qu.dos/0	scene	g_3 = \frac{1}{2 π^2} (\frac{2 m m_e}{ħ^2})^{\frac{3}{2}} \sqrt{E} | g_2 = \frac{m m_e}{π ħ^2} | g_1 = \frac{1}{π ħ} \sqrt{\frac{2 m m_e}{E}} | n = \frac{2 E g_3}{3}
+qu.current/0	scene	k = \frac{2 π}{λ} | v = \frac{ħ k}{m_e} | j = v (A^2 - B^2) | P_m = (A + B)^2 | P_n = (A - B)^2
+qu.angular/0	scene	L = ħ \sqrt{l (l + 1)} | L_m = l ħ | α = \arccos \frac{l}{\sqrt{l (l + 1)}} | N = 2 l + 1
+qu.franckhertz/0	scene	ΔU = \frac{E_1}{e} | λ = \frac{h c}{E_1} | k = \frac{U - U_c}{ΔU}
+qu.auger/0	scene	E_X = E_K - E_1 | E_k = E_K - E_1 - E_3
+qu.davisson/0	scene	λ = \frac{h}{\sqrt{2 m_e e U}} | φ = \arcsin \frac{λ}{D}
+qu.lamb/0	scene	ΔE = h ν | λ = \frac{c}{ν} | k = \frac{ΔE}{\frac{m_e e^4}{32 ε_0^2 h^2}}
+qu.josephson/0	scene	I_0 = I_c \sin φ | f = \frac{2 e U}{h} | K_J = \frac{2 e}{h}
+qu.clock/0	scene	Ω = \frac{π}{τ} | W = \sqrt{Ω^2 + (2 π δ)^2} | P = \frac{Ω^2}{W^2} (\sin(\frac{W τ}{2}))^2 | y = \frac{δ}{9192631770} | d = 86400 y
+nu.dose/0	scene	D = \frac{W}{m} | H = w_R D | E = w_T H
+nu.dose/1	scene	k = 2^{-n} | E = \frac{P t k}{r^2}
+nu.breitwigner/0	scene	k = \frac{\sqrt{2 m_n E}}{ħ} | Γ = Γ_a + Γ_b | σ = \frac{π}{k^2} \frac{Γ_a Γ_b}{(E - E_r)^2 + \frac{Γ^2}{4}} | τ = \frac{ħ}{Γ}
+nu.mott/0	scene	γ = 1 + \frac{E}{m_e c^2} | β = \sqrt{1 - \frac{1}{γ^2}} | a = \frac{Z e^2}{4 π ε_0 γ m_e c^2 β^2} | σ_R = \frac{a^2}{4 (\sin(\frac{θ}{2}))^4} | σ_M = σ_R (1 - β^2 (\sin(\frac{θ}{2}))^2) | k = \frac{σ_M}{σ_R}
+qu.born/0	scene	k = \frac{\sqrt{2 m_e E}}{ħ} | q = 2 k \sin(\frac{θ}{2}) | f = -\frac{2 m_e V_0 a^3}{ħ^2 (1 + q^2 a^2)} | σ = f^2 | w = \frac{2 m_e V_0 a^2}{ħ^2}
+nu.forces/0	scene	r = \frac{ħ c}{m} | F_e = \frac{e^2}{4 π ε_0 d^2} | F_g = \frac{G m_p^2}{d^2} | k = \frac{F_e}{F_g}
+qu.feynman/0	scene	q = 2 E \sin(\frac{θ}{2}) | r = \frac{ħ c}{q} | α = \frac{e^2}{4 π ε_0 ħ c} | M = α^{\frac{n}{2}}
+qu.neutrino/0	scene	N = 500 ρ N_A | A = 2 \sqrt{2} · 1.435851 · 10^{-62} N E | C = \sqrt{(D \cos(2 θ) - A)^2 + (D \sin(2 θ))^2} | S = \frac{(D \sin(2 θ))^2}{C^2} | P = S (\sin(\frac{C L}{4 E ħ c}))^2
+wv.group/0	scene	v_f = \frac{ω_1 + ω_2}{k_1 + k_2} | v_g = \frac{ω_2 - ω_1}{k_2 - k_1}
+wv.impedance/0	scene	Z_1 = ρ_1 c_1 | Z_2 = ρ_2 c_2 | R = (\frac{Z_2 - Z_1}{Z_2 + Z_1})^2 | T = \frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}
+wv.helmholtz/0	scene	A = π r^2 | L_e = L + 1.7 r | f = \frac{c}{2 π} \sqrt{\frac{A}{V L_e}} | λ = \frac{c}{f}
+wv.mach/0	scene	v = M c | α = \arcsin \frac{1}{M} | x = \frac{h}{\tan α}
+wv.soliton/0	scene	A = \frac{c}{2} | ξ = x - c t | u = \frac{c}{2 (\cosh(\frac{\sqrt{c}}{2} ξ))^2} | w = \frac{2}{\sqrt{c}}
+wv.energy/0	scene	v = \sqrt{\frac{F}{μ}} | ω = 2 π f | P = \frac{μ v ω^2 A^2}{2} | w = \frac{P}{v}
+wv.sabine/0	scene	A = α S | T_{60} = 0.161 \frac{V}{A}
+op.thinfilm/0	scene	r_1 = \frac{n_0 - n_f}{n_0 + n_f} | r_2 = \frac{n_f - n_s}{n_f + n_s} | δ = \frac{4 π n_f d}{λ} | R = \frac{r_1^2 + r_2^2 + 2 r_1 r_2 \cos δ}{1 + r_1^2 r_2^2 + 2 r_1 r_2 \cos δ} | R_0 = (\frac{n_0 - n_s}{n_0 + n_s})^2 | d_4 = \frac{λ}{4 n_f}
+op.lensmaker/0	scene	D = (\frac{n_l}{n_m} - 1) (\frac{1}{R_1} - \frac{1}{R_2}) | f = \frac{1}{D}
+op.fresnel/0	scene	F = \frac{a^2}{λ z} | z_1 = \frac{a^2}{λ} | I = 4 (\sin(\frac{π F}{2}))^2
+op.airy/0	scene	θ = 1.22 \frac{λ}{D} | r = θ f | N = \frac{f}{D}
+op.planckball/0	scene	B = \frac{2 h c^2}{λ^5} \frac{1}{\e{\frac{h c}{λ k_B T}} - 1} | M = \frac{2 π^5 k_B^4}{15 h^3 c^2} T^4 | L = \frac{M}{π}
+op.lambert/0	scene	I = I_0 \cos θ | E = \frac{I_0 \cos θ}{r^2} | Φ = π I_0
+op.pressure/0	scene	p = (1 + ρ) \frac{I}{c} | F = p A | a = \frac{F}{m}
+op.cherenkov/0	scene	θ = \arccos \frac{1}{n β} | β_t = \frac{1}{n} | γ_t = \frac{1}{\sqrt{1 - β_t^2}} | N = 2 π \frac{1}{137.036} (\sin θ)^2 (\frac{1}{4 · 10^{-7}} - \frac{1}{7 · 10^{-7}})
+op.raman/0	scene	λ_s = \frac{1}{\frac{1}{λ_0} - k_v} | λ_a = \frac{1}{\frac{1}{λ_0} + k_v} | E_v = h c k_v | k = (\frac{λ_s}{λ_a})^4 \e{-\frac{E_v}{k_B T}}
+op.michelson/0	scene	m = \frac{2 Δd}{λ} | φ = \frac{4 π Δd}{λ} | I = \frac{1 + \cos φ}{2}
+op.fabryperot/0	scene	Δν = \frac{c}{2 n L} | F = \frac{π \sqrt{R}}{1 - R} | w = \frac{Δν}{F} | δ = \frac{4 π n L \cos θ}{λ} | T = \frac{1}{1 + \frac{4 R}{(1 - R)^2} (\sin(\frac{δ}{2}))^2}
+op.fresnellens/0	scene	β = \arctan \frac{r}{f} | α = \arctan \frac{\sin β}{n - \cos β} | w = \frac{R}{N} | h = w \tan α
+th.vdw/0	scene	p = \frac{R T}{v - b} - \frac{a}{v^2} | p_i = \frac{R T}{v} | T_c = \frac{8 a}{27 R b} | p_c = \frac{a}{27 b^2}
+th.dalton/0	scene	p_1 = \frac{n_1 R T}{V} | p_2 = \frac{n_2 R T}{V} | p = p_1 + p_2 | x_2 = \frac{n_2}{n_1 + n_2}
+th.graham/0	scene	k = \sqrt{\frac{M_2}{M_1}} | v_1 = \sqrt{\frac{8 R T}{π M_1}} | v_2 = \sqrt{\frac{8 R T}{π M_2}}
+th.henry/0	scene	c = H p | n = c V | V_g = \frac{n R T}{100000}
+th.raoult/0	scene	p_1 = x p_a | p_2 = (1 - x) p_b | p = p_1 + p_2 | y = \frac{p_1}{p}
+th.joulethomson/0	scene	μ = \frac{1}{C_p} (\frac{2 a}{R T} - b) | ΔT = -μ Δp | T_i = \frac{2 a}{R b}
+th.maxwell/0	scene	v_p = \sqrt{\frac{2 R T}{M}} | v_m = \sqrt{\frac{8 R T}{π M}} | v_q = \sqrt{\frac{3 R T}{M}} | f = 4 π (\frac{M}{2 π R T})^{\frac{3}{2}} v^2 \e{-\frac{M v^2}{2 R T}}
+th.freepath/0	scene	n = \frac{p}{k_B T} | λ = \frac{1}{\sqrt{2} π d^2 n} | v = \sqrt{\frac{8 R T}{π M}} | f = \frac{v}{λ}
+th.equipartition/0	scene	E = \frac{f k_B T}{2} | U = \frac{f n R T}{2} | C_V = \frac{f R}{2} | γ = \frac{f + 2}{f}
+th.enthalpy/0	scene	W = p ΔV | ΔH = ΔU + p ΔV
+th.gibbs/0	scene	ΔG = ΔH - T ΔS | T_e = \frac{ΔH}{ΔS}
+th.gibbs/1	scene	ΔU = 0 n | ΔS = n R \ln k | ΔF = ΔU - T ΔS | W = -ΔF
+th.maxwellrel/0	scene	ΔS = n R \ln \frac{V + ΔV}{V} | Δp = \frac{n R (T + ΔT)}{V} - \frac{n R T}{V} | A = \frac{ΔS}{ΔV} | B = \frac{Δp}{ΔT}
+th.gibbshelmholtz/0	scene	g_2 = T_2 (\frac{g_1}{T_1} + ΔH (\frac{1}{T_2} - \frac{1}{T_1})) | ΔS = \frac{ΔH - g_1}{T_1} | k = -\frac{g_2}{R T_2}
+th.mayer/0	scene	C_p = C_V + R | Q_V = n C_V ΔT | Q_p = n C_p ΔT | W = Q_p - Q_V | γ = \frac{C_p}{C_V}
+th.expansion/0	scene	Δl = α l ΔT | l_2 = l + Δl | k = 3 α ΔT
+th.expansion/1	scene	k = \frac{3 (α_1 - α_2) ΔT}{2 h} | δ = \frac{k l^2}{2}
+th.freeexpansion/0	scene	ΔS = n R \ln \frac{V_2}{V_1} | T_2 = T | p_1 = \frac{n R T}{V_1} | p_2 = \frac{n R T}{V_2} | W_r = T ΔS
+th.compressibility/0	scene	Z = \frac{3 v_r}{3 v_r - 1} - \frac{9}{8 v_r T_r} | p_r = \frac{8 T_r}{3 v_r - 1} - \frac{3}{v_r^2} | T_B = \frac{27}{8}
+th.hess/0	scene	ΔH = H_1 + H_2 | Q = -n ΔH
+th.kopp/0	scene	C = n_1 c_1 + n_2 c_2 | D = 3 R (n_1 + n_2) | δ = \frac{C - C_e}{C_e}
+th.leidenfrost/0	scene	q = \frac{k (T_p - 373)}{h} | d = \root{3}{\frac{6 m}{997 π}} | t = \frac{4 m · 2257000}{π d^2 q}
+th.wall/0	scene	R_t = 0.13 + \frac{d_1}{k_1} + \frac{d_2}{k_2} + 0.04 | q = \frac{T_1 - T_2}{R_t} | P = q A | U = \frac{1}{R_t} | T_m = T_1 - q (0.13 + \frac{d_1}{k_1})
+fl.laplace/0	scene	Δp = σ (\frac{1}{R_1} + \frac{1}{R_2}) | p_1 = \frac{2 σ}{R_1} | p_2 = \frac{4 σ}{R_1}
+em.laplace/0	scene	φ_1 = \frac{4 U}{π} \sin(π q) \frac{\sinh(π h)}{\sinh(π)} | φ_3 = \frac{4 U}{3 π} \sin(3 π q) \frac{\sinh(3 π h)}{\sinh(3 π)} | φ_5 = \frac{4 U}{5 π} \sin(5 π q) \frac{\sinh(5 π h)}{\sinh(5 π)} | φ = φ_1 + φ_3 + φ_5
+em.dipole/0	scene	p = q d | τ = p E \sin θ | W = -p E \cos θ | E_p = \frac{2 p}{4 π ε_0 r^3}
+em.dielectric/0	scene	E = \frac{U}{d} | P = ε_0 (ε_r - 1) E | D = ε_0 E + P | C = \frac{ε_0 ε_r A}{d}
+em.mmoment/0	scene	m = N I A | τ = m B \sin θ | W = -m B \cos θ
+em.vecpot/0	scene	k = \frac{r + R - |r - R|}{2} | A = \frac{B k^2}{2 r} | Φ = 2 π r A
+em.hopkinson/0	scene	R_m = \frac{l}{μ_0 μ_r A} | R_g = \frac{g}{μ_0 A} | Φ = \frac{N I}{R_m + R_g} | B = \frac{Φ}{A} | L = \frac{N^2}{R_m + R_g}
+em.magnetics/0	scene	μ_r = 1 + χ | M = χ H | B = μ_0 (H + M) | p = \frac{μ_0 χ H^2}{2}
+em.curie/0	scene	χ = \frac{C}{T} | μ_r = 1 + χ
+em.curie/1	scene	T = θ + ΔT | χ = \frac{C}{T - θ} | χ_0 = \frac{C}{T}
+em.electrolysis/0	scene	Q = I t | F = N_A e | n = \frac{η Q}{z F} | m = n M
+em.larmor/0	scene	P = \frac{q^2 a^2}{6 π ε_0 c^3} | S = \frac{3 P}{8 π r^2} \sin^2 θ
