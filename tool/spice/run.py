@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Решава изнесените схеми с ngspice и записва еталонните стойности (JSON)."""
-import bisect, glob, json, math, os, subprocess, sys
+import bisect, json, math, os, subprocess, sys, tempfile
+from manifest import numerical_decks, ANALYTICAL
 from pathlib import Path
 from ngspice_backend import invoke
 from preflight import preflight, fatal_diagnostics
 from concurrent.futures import ThreadPoolExecutor
 
 src, dst = [str(Path(p).resolve()) for p in sys.argv[1:3]]
+if os.path.lexists(dst):
+    sys.exit("Refusing to overwrite existing reference.")
+try:
+    decks = numerical_decks(src)
+except (ValueError, OSError, KeyError, TypeError) as exc:
+    sys.exit(f"Invalid catalogue export: {exc}")
 version = preflight()
 maxstep_divisor = int(os.environ.get('SPICE_MAXSTEP_DIVISOR', '4'))
 if maxstep_divisor < 4:
@@ -16,13 +23,16 @@ SAMPLES = [(i - 0.4142) / 12 for i in range(1, 13)]
 
 # Прецизен изправител с идеален усилвател: ngspice се справя само с
 # добавен капацитет, който изкривява изхода. Проверява се аналитично.
-UNRELIABLE = {"an.detector_1"}
+UNRELIABLE = ANALYTICAL
 
 
 def solve(cir):
     """Solve only the exact exported deck: no CJO or tolerance fallbacks."""
-    r = attempt(cir, open(cir).read())
+    text = Path(cir).read_text()
+    r = attempt(cir, text)
     if r[1]:
+        r[1]["deck"] = text
+        r[1]["meta"] = json.loads(Path(cir).with_suffix(".json").read_text())
         r[1]["try"] = 0
         r[1]["ngspice_version"] = version
         if r[1]["mode"] == "transient":
@@ -51,16 +61,20 @@ def attempt(cir, text):
         run = f"tran {step} {meta['stop']} 0 {step / maxstep_divisor}" + ("" if meta["fromDc"] else " uic")
         out = f"wrdata {dat} " + " ".join(nodes)
     text += f".control\nset numdgt=12\nset wr_singlescale\noption method=gear itl4=200\n{run}\n{out}\nquit\n.endc\n.end\n"
-    run_file = base + ".run.cir"
-    open(run_file, "w").write(text)
     try:
-        p = invoke(run_file, timeout=100)
+        with tempfile.TemporaryDirectory() as temp:
+            run_file = Path(temp) / "native.cir"
+            run_file.write_text(text)
+            p = invoke(run_file, timeout=100)
     except subprocess.TimeoutExpired:
         return os.path.basename(base), None, "timeout"
     output = p.stdout + p.stderr
     if p.returncode or fatal_diagnostics(output) or not os.path.exists(dat):
         return os.path.basename(base), None, output[-1000:]
     rows = [[float(x) for x in l.split()] for l in open(dat) if l.strip()]
+    width = 1 + len(nodes) * (2 if mode == "ac" else 1)
+    if any(len(row) != width for row in rows) or (mode != "transient" and len(rows) != 1):
+        return os.path.basename(base), None, "Unexpected native data shape"
     if not rows or any(not math.isfinite(x) for row in rows for x in row):
         return os.path.basename(base), None, "Missing or nonfinite native data"
     if mode == "dc":
@@ -99,12 +113,13 @@ def attempt(cir, text):
 
 print("Explicit analytical-only exclusions:", ", ".join(sorted(UNRELIABLE)))
 with ThreadPoolExecutor(min(os.cpu_count() or 1, 8)) as ex:
-    res = list(ex.map(solve, sorted(f for f in glob.glob(src + "/*.cir") if ".run." not in f and os.path.basename(f)[:-4] not in UNRELIABLE)))
+    res = list(ex.map(solve, decks))
 ok = {k: v for k, v, e in res if v}
 for k, v, e in res:
     if e:
         print("ГРЕШКА", k, e)
 if not res or len(ok) != len(res):
     sys.exit(f"Непълен износ: {len(ok)} от {len(res)}. Не е записан нов еталон.")
-json.dump(ok, open(dst, "w"), separators=(",", ":"), sort_keys=True)
+with open(dst, "x") as output:
+    json.dump(ok, output, separators=(",", ":"), sort_keys=True)
 print(len(ok), "еталона от", len(res))

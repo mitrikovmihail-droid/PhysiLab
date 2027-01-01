@@ -13,11 +13,15 @@ import 'package:physilab/electronics/circuit_sim.dart';
 /// Изнася схемите от каталога като netlist за ngspice – независим решавател,
 /// с който се сверява собственото изчислително ядро.
 ///   OUT=/път flutter test tool/spice/export.dart
-///   python3 tool/spice/run.py /път test/fixtures/spice.json
+///   python3 tool/spice/run.py /път /нов/еталон.json
 void main() => test('export', () {
-  final out = Directory(Platform.environment['OUT']!)..createSync(recursive: true);
-  final skipped = <String, int>{};
-  var n = 0;
+  exportCatalog(Directory(Platform.environment['OUT']!));
+});
+
+void exportCatalog(Directory out) {
+  out.createSync(recursive: true);
+  if (out.listSync().isNotEmpty) throw StateError('Export requires an empty directory.');
+  final manifest = <Map<String, Object?>>[];
   for (final e in Registry.all) {
     for (var k = 0; k < e.demos.length; k++) {
       final d = e.demos[k];
@@ -30,10 +34,15 @@ void main() => test('export', () {
         final c = card(sim.devs[i], s.parts[i].type, 'x$i');
         c == null ? why = s.parts[i].type : cards.write(c);
       }
-      if (why != null) {
-        skipped.update(why, (v) => v + 1, ifAbsent: () => 1);
-        continue;
-      }
+      final name = '${e.id}_$k';
+      manifest.add({
+        'id': name,
+        'mode': d.mode.name,
+        'status': why == null ? 'exported' : 'unsupported',
+        'unsupportedType': why,
+        if (name == 'an.detector_1') 'analyticalOnly': true,
+      });
+      if (why != null) continue;
       // Галванично отделените части получават същата опорна точка.
       for (final t in sim.ties) {
         cards.writeln('Rtie$t n${t + 1} 0 1');
@@ -44,7 +53,6 @@ void main() => test('export', () {
         }
       }
       final setup = d.mode == SimMode.transient ? d.tran!(s) : null;
-      final name = '${e.id}_$k';
       File('${out.path}/$name.cir').writeAsStringSync('$cards');
       File('${out.path}/$name.json').writeAsStringSync(
         jsonEncode({
@@ -54,11 +62,10 @@ void main() => test('export', () {
           if (setup != null) ...{'stop': setup.tStop, 'dt': setup.dt, 'fromDc': setup.fromDc, 'events': prescribedEdges(sim.devs, setup.tStop)},
         }),
       );
-      n++;
     }
   }
-  stdout.writeln('изнесени: $n, пропуснати по вид компонент: $skipped');
-});
+  File('${out.path}/manifest.json').writeAsStringSync(jsonEncode(manifest));
+}
 
 // Native 44.2 uses CODATA 2014 k/q. Normalize the numerical SPICE emission
 // factor so that n*k*T/q is exactly the model's SI thermal exponent. The

@@ -7,6 +7,15 @@ import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/electronics/circuit_sim.dart';
 
+import 'export.dart' show exportCatalog;
+
+void requireCoverage(Set<String> expected, Iterable<String> actual) {
+  final supplied = actual.toSet();
+  if (expected.isEmpty || expected.difference(supplied).isNotEmpty || supplied.difference(expected).isNotEmpty) {
+    throw StateError('Reference IDs do not match the current exported catalogue.');
+  }
+}
+
 /// Mandatory independent release check with a fresh identical-model export:
 /// REF=/path/to/fresh.json flutter test tool/spice/synchronized_test.dart
 /// This does not accept a min/max time window or altered CJO/solver tolerances.
@@ -15,6 +24,26 @@ void main() {
   if (path == null) throw StateError('Set REF to a fresh independent reference generated from the same model.');
   final ref = (jsonDecode(File(path).readAsStringSync()) as Map).cast<String, dynamic>();
   if (ref.isEmpty) throw StateError('Fresh independent reference must not be empty.');
+  final dir = Directory.systemTemp.createTempSync('physilab-manifest-');
+  try {
+    exportCatalog(dir);
+    final manifest = jsonDecode(File('${dir.path}/manifest.json').readAsStringSync()) as List;
+    final expected = {
+      for (final row in manifest)
+        if (row['status'] == 'exported' && row['analyticalOnly'] != true) row['id'] as String,
+    };
+    requireCoverage(expected, ref.keys);
+    for (final id in expected) {
+      final deck = File('${dir.path}/$id.cir').readAsStringSync();
+      final meta = jsonDecode(File('${dir.path}/$id.json').readAsStringSync());
+      test('$id reference provenance', () {
+        expect(ref[id]['deck'], deck);
+        expect(ref[id]['meta'], meta);
+      });
+    }
+  } finally {
+    dir.deleteSync(recursive: true);
+  }
   const tol = {'dc': 2e-6, 'ac': 2e-4, 'transient': 1e-2};
   const pair = {'pw.bridge_1': (2, 3)};
   for (final MapEntry(key: name, value: r) in ref.entries) {
@@ -30,6 +59,12 @@ void main() {
       final sim = CircuitSim(d.build());
       expect(d.mode.name, r['mode']);
       final v = r['v'] as List;
+      final width = sim.topo.nodeCount - 1;
+      if (d.mode == SimMode.transient) {
+        expect(v, everyElement(hasLength(width)));
+      } else {
+        expect(v, hasLength(d.mode == SimMode.ac ? 2 * width : width));
+      }
       var worst = 0.0, scale = 1e-6;
       String at = '';
       double num_(Object? v) => (v! as num).toDouble();
@@ -57,6 +92,8 @@ void main() {
         case SimMode.transient:
           final setup = d.tran!(d.build());
           final times = [for (final t in r['t'] as List) num_(t)];
+          expect(times, [for (var i = 1; i <= 12; i++) (i - .4142) / 12 * setup.tStop]);
+          expect(v.length, times.length);
           final run = sim.transientAt(setup, times);
           expect(run.length, times.length);
           final pr = pair[name];
