@@ -110,7 +110,10 @@ GateFn _sync(int mod, {bool syncClear = false}) => (v, s) {
     if (!v[8]) {
       s[1] = _n(v, 2, 4);
     } else if (v[6] && v[7]) {
-      s[1] = s[1] >= mod - 1 ? 0 : s[1] + 1;
+      // 74HC160: фиг. 6 от паспорта на Nexperia описва и шестте
+      // недесетични състояния, в които може да попадне чрез /LOAD.
+      const decadeNext = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 9, 4, 9, 0, 9, 0];
+      s[1] = mod == 10 ? decadeNext[s[1]] : (s[1] + 1) % mod;
     }
   }
   return [..._bits(s[1], 4), v[7] && s[1] == mod - 1];

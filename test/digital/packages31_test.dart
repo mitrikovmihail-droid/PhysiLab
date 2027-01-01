@@ -265,6 +265,18 @@ void main() {
     expect(b.run('1Q /1Q', ['1CLK=1', '1CLK=0', '1CLK=1', '1S=1', '1R=1', '1S=0']), [1, 1, 2, 1, 3, 2]);
   });
 
+  test('74HC160: всички преходи след паралелно зареждане на 4 бита', () {
+    // Nexperia 74HC160, Rev. 4, стр. 4, фиг. 6.
+    const next = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 9, 4, 9, 0, 9, 0];
+    for (var n = 0; n < 16; n++) {
+      final r = Rig('74HC160')..go('/MR=1 /LOAD=0 ENP=1 ENT=1 D:$n CLK^');
+      expect(r.n('Q0 Q1 Q2 Q3'), n);
+      r.go('/LOAD=1 CLK^');
+      expect(r.n('Q0 Q1 Q2 Q3'), next[n], reason: 'начално състояние $n');
+      expect(r.q('RCO'), next[n] == 9);
+    }
+  });
+
   test('броячи', () {
     for (final (id, mod, clr) in [('74HC160', 10, '/MR'), ('74HC161', 16, '/MR'), ('74HC163', 16, '/SR')]) {
       final r = Rig(id)..go('$clr=1 /LOAD=1 ENP=1 ENT=1');

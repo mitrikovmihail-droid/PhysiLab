@@ -1576,7 +1576,7 @@ final v31Digital = <Entry>[
         R_1|горен резистор|upper resistor|kΩ|220|0|1000
         R_2|долен резистор|lower resistor|kΩ|100|10|1000
         L|полезни байтове в пакета|payload bytes per packet||64|1|1472|int
-        R|скорост на връзката|link rate|MHz|10|1|72''',
+        R|скорост на връзката|link bit rate|Mbit/s|10|1|72''',
         r'''
         U_A|напрежение на извода A0|voltage at the A0 pin|V|U \frac{R_2}{R_1 + R_2}
         n|код от АЦП|ADC code||=

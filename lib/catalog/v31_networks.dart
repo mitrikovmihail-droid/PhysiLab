@@ -349,7 +349,7 @@ final v31Networks = <Entry>[
     r'\frac{E_b}{I_0} = \frac{W / R}{(N - 1) a}',
     '''
       W|чипова скорост|chip rate|MHz|1.2288|0.1|20
-      R|скорост на данните|data rate|kHz|9.6|1|500|log
+      R|скорост на данните|data rate|kbit/s|9.6|1|500|log
       N|потребители|users||20|2|200|int
       a|сила на чуждите спрямо своя|strength of others relative to wanted||1|0.1|20|log
       L|нужно E_b/I_0|required E_b/I_0|dB|6|0|15''',

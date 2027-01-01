@@ -46,7 +46,7 @@ final mechanics = <Entry>[
         ],
         [
           o('a', 'ускорение', 'acceleration', 'm/s²', (v) => v['F'] / v['m']),
-          o('v', 'скорост след 2 s', 'speed after 2 s', 'm/s', (v) => v['v_0'] + v['a'] * 2),
+          o('v', 'проекция на скоростта след 2 s', 'velocity along x after 2 s', 'm/s', (v) => v['v_0'] + v['a'] * 2),
         ],
         (v) => [
           law(
@@ -58,11 +58,15 @@ final mechanics = <Entry>[
           ),
           st('Ускорение от резултантната сила', 'Acceleration from the net force', r'a = \frac{F}{m}'),
           st(
-            'Скорост след 2 s',
-            'Speed after 2 s',
+            'Проекция на скоростта след 2 s',
+            'Velocity along x after 2 s',
             r'v = v_0 + a·2',
-            v['F'] == 0 ? 'Скоростта не се променя: това е първият закон.' : 'Има резултантна сила, затова скоростта се променя.',
-            v['F'] == 0 ? 'The speed does not change: this is the first law.' : 'There is a net force, so the speed changes.',
+            v['F'] == 0
+                ? 'Векторът на скоростта не се променя: това е първият закон.'
+                : 'Силата променя проекцията на скоростта; при смяна на знака посоката се обръща.',
+            v['F'] == 0
+                ? 'The velocity does not change: this is the first law.'
+                : 'The force changes the velocity component; a sign change means reversal of direction.',
           ),
         ],
         (s) {
@@ -110,7 +114,7 @@ final mechanics = <Entry>[
         [
           o('F_f', 'сила на триене', 'friction force', 'N', (v) => min(v['F'], v['μ'] * v['m'] * _g)),
           o('a', 'ускорение', 'acceleration', 'm/s²', (v) => (v['F'] - v['F_f']) / v['m']),
-          o('v', 'скорост след 2 s', 'speed after 2 s', 'm/s', (v) => v['a'] * 2),
+          o('v', 'проекция на скоростта след 2 s', 'velocity along x after 2 s', 'm/s', (v) => v['a'] * 2),
         ],
         (v) => [
           if (v['F'] > v['μ'] * v['m'] * _g)

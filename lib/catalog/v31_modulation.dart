@@ -170,7 +170,7 @@ final v31Modulation = <Entry>[
     r'P = \frac{1}{2} \e{-γ}',
     '''
       L|отношение E_b/N_0|E_b/N_0 ratio|dB|8|0|14
-      R|скорост|bit rate|kHz|10|1|1000|log''',
+      R|скорост|bit rate|kbit/s|10|1|1000|log''',
     r'''
       γ|отношение като число|ratio as a number||10^{\frac{L}{10}}
       P|вероятност за грешка|error probability||\frac{1}{2} \e{-γ}
@@ -207,7 +207,7 @@ final v31Modulation = <Entry>[
     'Преходите са показани като прави линии между точките.|Transitions are shown as straight lines between points.',
     r'τ = \frac{T_s}{2}',
     '''
-      R|скорост|bit rate|MHz|1|0.01|100|log
+      R|скорост|bit rate|Mbit/s|1|0.01|100|log
       k|вид: 0 QPSK, 1 OQPSK|type: 0 QPSK, 1 OQPSK||1|0|1|int''',
     r'''
       T_s|време за символ|symbol time|s|\frac{2}{R}
@@ -255,7 +255,7 @@ final v31Modulation = <Entry>[
     '''
       b|двойка битове (0–3)|bit pair (0–3)||1|0|3|int
       φ_0|предишна фаза|previous phase|°|0|0|315
-      R|скорост|bit rate|kHz|36|1|1000|log''',
+      R|скорост|bit rate|kbit/s|36|1|1000|log''',
     r'''
       Δφ|завъртане|rotation|°|=
       φ|нова фаза|new phase|°|φ_0 + Δφ
@@ -285,7 +285,7 @@ final v31Modulation = <Entry>[
     r'Δf = \frac{R}{4}',
     '''
       x|произведение BT|BT product||0.3|0.15|2
-      R|скорост|bit rate|kHz|270.833|1|2000|log''',
+      R|скорост|bit rate|kbit/s|270.833|1|2000|log''',
     r'''
       B|лента на филтъра (−3 dB)|filter bandwidth (−3 dB)|Hz|x R
       Δf|отклонение на честотата|frequency deviation|Hz|\frac{R}{4}
@@ -366,7 +366,7 @@ final v31Modulation = <Entry>[
     r'R = R_s \log2 M',
     '''
       k|битове за символ|bits per symbol||2|1|4|int
-      R_s|символна скорост|symbol rate|MHz|10|0.1|50000|log
+      R_s|символна скорост|symbol rate|MBd|10|0.1|50000|log
       β|закръгляне на спектъра|roll-off||0.25|0|1
       U|пълен обхват|full range|V|1|0.1|5''',
     r'''
@@ -578,7 +578,7 @@ final v31Modulation = <Entry>[
     'Приемникът знае поредицата и е точно синхронизиран.|The receiver knows the sequence and is exactly synchronised.',
     r'G = 10 \lg \frac{R_c}{R}',
     '''
-      R|скорост на данните|data rate|kHz|10|1|1000|log
+      R|скорост на данните|data rate|kbit/s|10|1|1000|log
       N|чипове за бит|chips per bit||11|3|1023|int
       L|сигнал/смущение на входа|input signal-to-interference|dB|-5|-30|10''',
     r'''
@@ -787,7 +787,7 @@ final v31Modulation = <Entry>[
     '''
       L|сигнал/шум|signal-to-noise|dB|18|0|40
       Γ|запас|margin|dB|6|0|12
-      W|символна скорост|symbol rate|MHz|10|0.1|100|log''',
+      W|символна скорост|symbol rate|MBd|10|0.1|100|log''',
     r'''
       x|възможни битове|possible bits||\log2(1 + 10^{\frac{L - Γ}{10}})
       b|избран режим|chosen mode||=

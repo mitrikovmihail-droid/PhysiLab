@@ -12,7 +12,7 @@ import 'units.dart';
 
 /// Величина от формула. Стойностите в модела са в [unit] (SI; ъгли – в rad).
 class CalcQuantity {
-  CalcQuantity(this.symbol, this.name, this.unit, this.value, {this.spec});
+  CalcQuantity(this.symbol, this.name, this.unit, this.value, {this.spec, this.physicalMin, this.physicalMax});
   final FSym symbol;
   String get key => symbol.key;
   final Tx name;
@@ -21,6 +21,9 @@ class CalcQuantity {
   /// Начална стойност – от работната точка на модела.
   final double value;
   final PSpec? spec;
+
+  /// Физически граници, специфични за дадения модел, в единиците му.
+  final double? physicalMin, physicalMax;
 
   bool get angle => unit == '°';
   bool get integer => spec?.integer ?? false;
@@ -50,6 +53,7 @@ class CalcQuantity {
   /// Физическа област. Обхватът на плъзгача не е ограничение на закона.
   bool inside(double v) {
     if (!v.isFinite) return false;
+    if (physicalMin != null && v < physicalMin! || physicalMax != null && v > physicalMax!) return false;
     if (unit == 'K' && symbol.base == 'T' && v < 0) return false;
     if (unit == '°C' && v < -273.15) return false;
     final s = spec;
@@ -61,7 +65,13 @@ class CalcQuantity {
   }
 
   /// Дали моделът може да се нарисува с тази стойност.
-  bool drawable(double v) => spec == null || v >= spec!.min * spec!.scale * (1 - 1e-9) - 1e-300 && v <= spec!.max * spec!.scale * (1 + 1e-9);
+  bool drawable(double v) {
+    if (!v.isFinite) return false;
+    final s = spec;
+    if (s == null) return true;
+    final lo = s.min * s.scale, hi = s.max * s.scale;
+    return v >= lo - lo.abs() * 1e-9 - 1e-300 && v <= hi + hi.abs() * 1e-9 + 1e-300;
+  }
 }
 
 /// Изчислима формула, извлечена от модел в каталога.
@@ -122,8 +132,21 @@ class FormulaSpec {
           if (inputs.isEmpty || inputs.any((k) => !names.containsKey(k) || v.map[k] == null || s.vars[k] != v.map[k])) continue;
           if (inputs.length == 1 && FormulaSolver.count(rhs, inputs.single) > 1 && _constant(rhs, inputs.single)) continue;
           if (s.vars[key] != v.map[key] || !v.map[key]!.isFinite) continue;
-          CalcQuantity q(String k) =>
-              CalcQuantity(symbols[k]!, names[k]!.$1, k == key && s.unit.isNotEmpty ? s.unit : units[k]!, v.map[k]!, spec: names[k]!.$2);
+          CalcQuantity q(String k) {
+            // Ъглите на падане и пречупване се мерят от нормалата в
+            // съответната полуплоскост, а не като произволен периодичен ъгъл.
+            final fresnel = e.id == 'op.fresneleq' && const {'α', 'β', 'α_B'}.contains(k);
+            return CalcQuantity(
+              symbols[k]!,
+              names[k]!.$1,
+              k == key && s.unit.isNotEmpty ? s.unit : units[k]!,
+              v.map[k]!,
+              spec: names[k]!.$2,
+              physicalMin: fresnel ? 0 : null,
+              physicalMax: fresnel ? math.pi / 2 : null,
+            );
+          }
+
           final r = q(key);
           var id = '${e.id}/$key';
           for (var n = 2; out.any((x) => x.id == id); n++) {
@@ -180,7 +203,7 @@ class FormulaSpec {
     }
     final s = u.spec;
     final w = u.value.abs() > 0 ? u.value.abs() * 100 : 1.0;
-    final lo = s == null ? -w : s.min * s.scale, hi = s == null ? w : s.max * s.scale;
+    final lo = u.physicalMin ?? (s == null ? -w : s.min * s.scale), hi = u.physicalMax ?? (s == null ? w : s.max * s.scale);
     List<Root> roots;
     try {
       roots = solver.solve(unknown, known, lo: lo, hi: hi, inside: (v) => u.inside(v) && (!u.angle || s == null || v >= lo - 1e-9 && v <= hi + 1e-9));
