@@ -1299,6 +1299,7 @@ final v31Parts1 = <Entry>[
           ];
         },
         n: 3000,
+        alignKnownEdges: true,
         knobs: const ['R1.R', 'VT1.β'],
         probes: const [
           Probe.i('R1', scale: 1000),

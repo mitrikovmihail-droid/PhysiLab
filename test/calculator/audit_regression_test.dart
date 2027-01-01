@@ -1,9 +1,12 @@
 import 'dart:math' as math;
+import 'dart:ui' show Canvas, PictureRecorder;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/app/app_state.dart';
 import 'package:physilab/calculator/spec.dart';
 import 'package:physilab/storage/store.dart';
+import 'package:physilab/features/demo/session.dart';
+import 'package:physilab/visualizations/pen.dart' show RenderQuality;
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/core/formula_ast.dart';
@@ -140,6 +143,7 @@ void main() {
     expect(gap.resolved(gv).where((q) => !q.lawOnly && q.resultKey == 'U_b'), isEmpty);
     expect(FormulaSpec.byId['ps.sparkgap/U_b']!.solve('U_b', {'p': 5000, 'd': .00005, 'γ': .01}).error, CalcError.domain);
     expect(gap.compute({})['U_b'], greaterThan(0));
+    expect(FormulaSpec.byId['ps.sparkgap/U_b']!.solve('p', {'U_b': -1, 'd': .00005, 'γ': .01}).ok, isFalse);
     final put = scene('sd.put'), pv = put.compute({'U': 5, 'R_1': 1000, 'R_2': 1e6});
     expect(pv['T'].isNaN && pv.unavailable.containsKey('T'), isTrue);
     expect(put.compute({})['T'], greaterThan(0));
@@ -152,6 +156,21 @@ void main() {
     expect(lv['R'].isNaN && lv['G'].isNaN, isTrue);
     expect(lv.unavailable.keys, containsAll(['R', 'G']));
     expect(loop.compute({'f': .5e6})['R'], greaterThan(0));
+    for (final (id, params) in [
+      ('ps.sparkgap', {'p': 5000.0, 'd': .00005, 'γ': .01}),
+      ('sd.put', {'U': 5.0, 'R_1': 1000.0, 'R_2': 1e6}),
+      ('ps.fuelcell', {'i': 14000.0, 'A': .1, 'j': .01, 'r': .00004, 'L': 14500.0}),
+      ('ln.loop', {'f': 30e6, 'D': 1.3}),
+    ]) {
+      final session = SceneSession(Registry.byId(id)!, scene(id))..importParams(params);
+      for (final t in [0.0, .37, 2.9]) {
+        session.controller.seek(t);
+        final recorder = PictureRecorder();
+        session.paint(Canvas(recorder), labels: true, q: const RenderQuality());
+        recorder.endRecording().dispose();
+      }
+      session.dispose();
+    }
   });
 
   test('affine temperature unit offset is retained', () {

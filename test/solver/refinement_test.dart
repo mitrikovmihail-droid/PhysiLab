@@ -23,7 +23,10 @@ void main() {
       addTearDown(x.dispose);
       final s = x.rt.setup!, sim = x.rt.sim, nodes = sim.topo.nodeCount;
       final runs = [
-        for (final m in [1, 2, 4]) sim.transient(TranSetup(s.tStop, steps: s.steps * m, fromDc: s.fromDc, located: s.located)),
+        for (final m in [1, 2, 4])
+          sim.transient(
+            TranSetup(s.tStop, steps: s.steps * m, fromDc: s.fromDc, located: s.located, alignKnownEdges: s.alignKnownEdges, substeps: s.substeps),
+          ),
       ];
       var top = 0.0;
       for (final q in runs.expand((r) => r)) {

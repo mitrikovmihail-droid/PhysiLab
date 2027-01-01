@@ -65,8 +65,9 @@ String? card(Dev d, String type, String id) {
   final p = d.p;
   final n = [for (final k in d.n) node(k)];
   final m = d.model;
+  // Нулева проводимост при отворен ключ, като SwitchModel, без ROFF=1e12.
   String sw(String ctl) =>
-      'S$id ${n[0]} ${n[1]} ${id}c 0 ${id}m\n.model ${id}m SW(VT=0.5 VH=0 RON=${math.max(p['Ron'] ?? 1e-3, 1e-4)} ROFF=1e12)\nV${id}c ${id}c 0 $ctl\n';
+      'B$id ${n[0]} ${n[1]} I=V(${n[0]},${n[1]})*ternary_fcn(V(${id}c)>0.5,${1 / math.max(p['Ron'] ?? 1e-3, 1e-4)},0)\nV${id}c ${id}c 0 $ctl\n';
   if (m is ResistorModel) return 'R$id ${n[0]} ${n[1]} ${m.r(d)}\n';
   switch (type) {
     case 'gnd':
@@ -125,7 +126,7 @@ String? card(Dev d, String type, String id) {
     case 'ammeter':
       return 'V$id ${n[0]} ${n[1]} DC 0\n';
     case 'switch' || 'button':
-      return 'R$id ${n[0]} ${n[1]} ${p['on']! > .5 ? math.max(p['Ron'] ?? 1e-3, 1e-4) : 1e15}\n';
+      return p['on']! > .5 ? 'R$id ${n[0]} ${n[1]} ${math.max(p['Ron'] ?? 1e-3, 1e-4)}\n' : '';
     case 'spdt':
       return 'R$id ${n[0]} ${n[p['pos']! > .5 ? 2 : 1]} 1e-3\n';
     case 'tswitch':

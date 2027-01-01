@@ -297,6 +297,7 @@ final power = <Entry>[
         knobs: const ['S1.D', 'R1.R', 'L1.L', 'C1.C'],
         probes: const [Probe.u('R1'), Probe.i('L1')],
         n: 9000,
+        alignKnownEdges: true,
       ),
       tran(
         'Инвертиращ преобразувател',
@@ -328,6 +329,7 @@ final power = <Entry>[
         knobs: const ['S1.D', 'R1.R', 'L1.L'],
         probes: const [Probe.u('R1'), Probe.i('L1')],
         n: 9000,
+        alignKnownEdges: true,
       ),
     ],
   ),

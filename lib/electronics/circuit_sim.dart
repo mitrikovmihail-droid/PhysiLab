@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../circuit_solver/engine.dart';
+import '../circuit_solver/timed_steps.dart';
 import 'parts.dart';
 import '../digital/coupler.dart';
 import 'schematic.dart';
@@ -11,7 +12,15 @@ enum SimMode { dc, ac, transient }
 
 /// Настройки на времевия анализ.
 class TranSetup {
-  const TranSetup(this.tStop, {this.steps = 2000, this.fromDc = false, this.show, this.located = false});
+  const TranSetup(
+    this.tStop, {
+    this.steps = 2000,
+    this.fromDc = false,
+    this.show,
+    this.located = false,
+    this.alignKnownEdges = false,
+    this.substeps = 1,
+  });
 
   /// Симулиран интервал в секунди.
   final double tStop;
@@ -26,6 +35,10 @@ class TranSetup {
 
   /// Точно намиране на моментите на превключване вътре в стъпката.
   final bool located;
+
+  /// Точни фронтове от зададените източници/ключове и вътрешна мрежа.
+  final bool alignKnownEdges;
+  final int substeps;
 }
 
 /// Компилирана схема: топология + netlist + решения. Един и същ резултат
@@ -63,7 +76,14 @@ class CircuitSim {
 
   /// Целият преходен процес, изчислен предварително – позволява връщане
   /// назад и повторение без натрупване на грешки.
-  List<Snapshot> transient(TranSetup s) {
+  List<Snapshot> transient(TranSetup s) => _transient(s, null);
+
+  /// Независимо сравнение в точно зададени моменти, без интерполация през
+  /// фронт. Редовната мрежа остава част от интеграцията, а се пазят само
+  /// поисканите проби. Всеки момент трябва да е в [0, tStop] по ред.
+  List<Snapshot> transientAt(TranSetup s, List<double> samples) => _transient(s, samples);
+
+  List<Snapshot> _transient(TranSetup s, List<double>? samples) {
     final e = engine();
     if (s.fromDc) {
       e.solveDc();
@@ -72,12 +92,38 @@ class CircuitSim {
     final out = <Snapshot>[];
     // t = 0+: много малка стъпка дава съгласувани начални токове.
     e.ctx.t = 0;
-    e.start(s.dt * 1e-6);
+    e.start(s.dt * 1e-6 / s.substeps);
     e.ctx.first = true;
-    out.add(e.snapshot());
-    for (var i = 0; i < s.steps; i++) {
-      s.located ? e.stepLocated(s.dt) : e.step(s.dt);
+    if (samples == null && !s.alignKnownEdges && s.substeps == 1) {
+      // Оригиналният път за модели без нужда от по-гъста вътрешна мрежа.
       out.add(e.snapshot());
+      for (var i = 0; i < s.steps; i++) {
+        s.located ? e.stepLocated(s.dt) : e.step(s.dt);
+        out.add(e.snapshot());
+      }
+      return out;
+    }
+    final schedule = TimedSteps(e, s.tStop, located: s.located, alignKnownEdges: s.alignKnownEdges);
+    final count = s.steps * s.substeps;
+    final h = s.tStop / count;
+    if (samples == null) {
+      out.add(e.snapshot());
+      for (var i = 1; i <= count; i++) {
+        schedule.advanceTo(i * h);
+        if (i % s.substeps == 0) out.add(e.snapshot());
+      }
+    } else {
+      var tick = 1, previous = 0.0;
+      for (final t in samples) {
+        if (!t.isFinite || t < previous || t > s.tStop) throw ArgumentError.value(t, 'samples');
+        while (tick <= count && tick * h <= t) {
+          schedule.advanceTo(tick++ * h);
+        }
+        // t=0 означава непосредствено след съгласуване на началните условия.
+        if (t > e.ctx.t) schedule.advanceTo(t);
+        out.add(e.snapshot());
+        previous = t;
+      }
     }
     return out;
   }

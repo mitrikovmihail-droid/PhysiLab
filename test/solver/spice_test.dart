@@ -58,7 +58,16 @@ void main() {
         case SimMode.transient:
           final setup = d.tran!(d.build());
           final m = refine[name] ?? 1;
-          final run = sim.transient(TranSetup(setup.tStop, steps: setup.steps * m, fromDc: setup.fromDc, located: setup.located));
+          final run = sim.transient(
+            TranSetup(
+              setup.tStop,
+              steps: setup.steps * m,
+              fromDc: setup.fromDc,
+              located: setup.located,
+              alignKnownEdges: setup.alignKnownEdges,
+              substeps: setup.substeps,
+            ),
+          );
           final pr = pair[name];
           final t = r['t'] as List;
           for (var k = 0; k < t.length; k++) {

@@ -16,7 +16,6 @@ const _known = {
   'an.monostable R3.R=1.0', // 7 A през защитния диод: компараторът се превключва непрекъснато
   'an.monostable R2.R=1.0', 'an.monostable R4.R=1.0',
   'an.monostable R1.R=1000000.0', // β·U < U_D: няма изход, който се задържа
-  'sd.lascr VS1.Ih=100.0', // токът на задържане е над тока на товара
   'sm.gummelpoon UB.U=400.0', // 400 V право през прехода база–емитер
   'pw.acdc C2.U0=-20.0', // стабилизатор без токова защита срещу обратно зареден C
 };
@@ -40,6 +39,7 @@ void sweepCircuits(int part, int of) {
         if (err != null) {
           faults.add('${e.id} $what ${err.fault.name}');
           expect(_known, contains('${e.id} $what'), reason: err.fault.name);
+          if (e.id == 'an.monostable' || e.id == 'sm.gummelpoon') expect(err.fault, CircuitFault.noConvergence);
           expect(faultText(err).bg, isNotEmpty);
           return;
         }

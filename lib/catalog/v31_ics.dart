@@ -302,7 +302,7 @@ final v31Ics = <Entry>[
     'Превръща двоична цифра в сегменти. Изходите са активно ниски и с отворен колектор – за индикатор с общ анод.|Turns a binary digit into segments. Outputs are active-low open-collector, for a common-anode display.',
     r'\v{/a … /g} = f(DCBA)',
     '/LT=1 /RBI=1 /BI=1; A=1; A=0 B=1; A=1; A=0 B=0 C=1; A=1; A=0 B=1; A=1; A=0 B=0 C=0 D=1; A=1; /LT=0; /LT=1 A=0 D=0 /RBI=0',
-    limits: 'За точно 74HC47 не е намерен паспорт на производител. Моделът е на SN74LS47 и не е равностоен на HC версия.|No manufacturer data sheet was found for an exact 74HC47. The model is the SN74LS47 and is not equivalent to an HC version.',
+    limits: 'I-CORE публикува паспорт AiP74HC47; сегментите съвпадат, но общият BI/RBO и електрическите параметри са различни аспекти. Тук моделът остава SN74LS47, не HC.|I-CORE publishes an AiP74HC47 data sheet; segment logic agrees, but shared BI/RBO and electrical characteristics are separate aspects. This model remains SN74LS47, not HC.',
     tags: '74HC47 7447 общ анод',
   ),
   _ic(
@@ -416,7 +416,7 @@ final v31Ics = <Entry>[
     r'N_{n+1} = (N + 1) \t{ mod } 10',
     '/MR=1 /LOAD=1 ENP=1 ENT=1; CLK^10; /LOAD=0 D:7 CLK^; /LOAD=1 CLK^2; /MR=0',
     bus: 'Q0 Q1 Q2 Q3',
-    limits: 'Изводите са сверени с библиотеката на KiCad. Кодове над 9 не се разглеждат.|Pins were checked against the KiCad library. Codes above 9 are not covered.',
+    limits: 'Изводите и всички 16 състояния са по Nexperia 74HC160, Rev. 4, фиг. 6. Времеви и аналогови параметри не се моделират.|Pins and all 16 states follow Nexperia 74HC160, Rev. 4, Fig. 6. Timing and analogue characteristics are not modelled.',
     tags: 'BCD',
   ),
   _ic(
@@ -484,7 +484,7 @@ final v31Ics = <Entry>[
     r'\v{/Q} = \bar{M[A]}',
     '/WE=1; D:6 A:3 /WE=0; /WE=1; D:9 A:5 /WE=0; /WE=1; A:3; A:5; /CS=1',
     z: true,
-    limits: 'Паспортът на 74HC189 не беше достъпен. Изводите следват класическото разположение на 74189 и трябва да се проверят преди реална употреба.|The 74HC189 data sheet was not accessible. Pins follow the classic 74189 layout and must be checked before real use.',
+    limits: 'Изводите, записът, четенето и третото състояние са проверени по архивния каталог на TI SN74HC189 (1983, стр. 3-84). Времевите и електрическите параметри не се моделират.|Pins, write, read and high impedance were checked against the archived TI SN74HC189 data book (1983, p. 3-84). Timing and electrical characteristics are not modelled.',
     tags: 'памет адрес',
   ),
   _ic(

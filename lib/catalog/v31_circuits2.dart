@@ -201,6 +201,7 @@ final v31Circuits2 = <Entry>[
           ];
         },
         n: 9000,
+        alignKnownEdges: true,
         knobs: const ['S1.D', 'RL.R'],
         probes: const [Probe.u('RL'), Probe.i('L1'), Probe.i('L2')],
       ),
@@ -255,6 +256,7 @@ final v31Circuits2 = <Entry>[
             ];
           },
           n: 6000,
+          alignKnownEdges: true,
           knobs: const ['RL.R', 'C1.C'],
           probes: const [Probe.u('RL'), Probe.u('U1')],
         ),
@@ -741,6 +743,7 @@ final v31Circuits2 = <Entry>[
           ];
         },
         n: 9000,
+        substeps: 4,
         knobs: const ['C1.C', 'C2.C', 'R1.R'],
         probes: const [Probe.u('C1'), Probe.u('R2')],
       ),
