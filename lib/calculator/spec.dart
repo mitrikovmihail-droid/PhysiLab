@@ -209,10 +209,11 @@ class FormulaSpec {
     }
     // Наситените min-функции задават интервал, не списък от изолирани корени.
     Solution interval(String bounds) => Solution.interval(this, unknown, known, u, bounds);
-    if (id == 'mc.plc/p' && known['p'] == 1) {
+    if (id == 'mc.plc/p' && unknown != 'p' && known['p'] == 1) {
       if (unknown == 't_p' && known['T_s']! > 0) return interval('t_p ≥ T_s');
       if (unknown == 'T_s' && known['t_p']! > 0) return interval('0 < T_s ≤ t_p');
     }
+    if (id == 'mc.plc/p' && known['T_s'] == 0) return Solution.error(this, unknown, known, CalcError.range, quantity('T_s'));
     if (id == 'em.vecpot/k' && unknown != 'k') {
       final other = unknown == 'r' ? 'R' : 'r';
       final limit = known[other]!;
@@ -237,6 +238,43 @@ class FormulaSpec {
       return domain.valid(x, x[result.key]);
     }
 
+    // Пренасяме двете решения на sin в допустимия интервал след цели периоди.
+    if (id == 'ps.acsource/u' && const {'φ', 'f', 't'}.contains(unknown) && known['U']! > 0) {
+      final ratio = known['u']! / (math.sqrt2 * known['U']!);
+      final rate = unknown == 'φ' ? 1.0 : 2 * math.pi * known[unknown == 't' ? 'f' : 't']!;
+      final shift = unknown == 'φ' ? 2 * math.pi * known['f']! * known['t']! : known['φ']!;
+      if (ratio.abs() <= 1 && rate > 0) {
+        final principal = math.asin(ratio);
+        final phases = <Root>[];
+        for (final phase in [principal, math.pi - principal]) {
+          final cycle = 2 * math.pi;
+          final x = unknown == 'φ' ? (phase - shift + math.pi) % cycle - math.pi : (phase - shift) % cycle / rate;
+          final check = FormulaEvaluator((k) => k == unknown ? x : known[k]).eval(rhs);
+          if (allowed(x) && (check - known['u']!).abs() <= 1e-9 * known['u']!.abs() && phases.every((r) => r.value != x)) {
+            phases.add(Root(x));
+          }
+        }
+        if (phases.isNotEmpty) return Solution(this, unknown, known, phases);
+      }
+    }
+    // Интерференция в тънък слой: решаваме за cos δ в един период.
+    if (id == 'op.thinfilm/R' && unknown == 'δ') {
+      final a = known['r_1']!, b = known['r_2']!, reflectance = known['R']!;
+      final denominator = 2 * a * b * (1 - reflectance);
+      if (denominator != 0) {
+        final cosine = (reflectance * (1 + a * a * b * b) - a * a - b * b) / denominator;
+        if (cosine.abs() <= 1) {
+          final phase = math.acos(cosine);
+          final candidates = [phase, if (phase > 0 && phase < math.pi) 2 * math.pi - phase];
+          final verified = <Root>[];
+          for (final x in candidates) {
+            final back = FormulaEvaluator((k) => k == unknown ? x : known[k]).eval(rhs);
+            if (allowed(x) && (back - reflectance).abs() <= 1e-9 * reflectance.abs()) verified.add(Root(x));
+          }
+          if (verified.isNotEmpty) return Solution(this, unknown, known, verified);
+        }
+      }
+    }
     // Не губим нулата при изваждане на почти равни квадрати.
     if ((id == 'tc.spectrum/U_ef' && unknown.startsWith('A_') || id == 'ln.standing/Γ' && unknown == 'X') && allowed(0)) {
       final value = FormulaEvaluator((k) => k == unknown ? 0.0 : known[k]).eval(rhs);
@@ -252,6 +290,27 @@ class FormulaSpec {
       }
     } on FormulaError {
       roots = const [];
+    }
+    if (id == 'qu.bornoppenheimer/E_n' && unknown == 'n') {
+      // Свързаните нива на Морз са целочислени и са преди върха на параболата.
+      final limit = 2 * known['D']! / (K.hbar * known['ω']!);
+      roots = [
+        for (final r in roots)
+          if (r.value >= 0 && (r.value - r.value.round()).abs() < 1e-9 && r.value.round() + .5 < limit) Root(r.value.roundToDouble()),
+      ];
+    }
+    if (entry.id == 'em.laplace' && unknown == 'q' && result.key.startsWith('φ_')) {
+      final order = int.parse(result.key.substring(2));
+      final positions = <double>[];
+      for (final root in roots) {
+        for (var i = -order; i <= order; i++) {
+          for (final x in [root.value + 2 * i / order, (1 + 2 * i) / order - root.value]) {
+            if (x >= 0 && x <= 1 && positions.every((v) => (v - x).abs() > 1e-10)) positions.add(x);
+          }
+        }
+      }
+      positions.sort();
+      roots = [for (final x in positions) Root(x)];
     }
     if (roots.isEmpty) {
       // 0 = 0·x: всяка стойност удовлетворява равенството.

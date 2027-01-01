@@ -21,6 +21,7 @@ Entry _nt(
   String? limits,
   String tags = '',
   Map<String, double Function(Vals v)> fn = const {},
+  Map<String, DomainRule> domains = const {},
   String? x,
   String? y,
 }) => en(
@@ -34,7 +35,7 @@ Entry _nt(
   src: src,
   formula: formula,
   tags: tags,
-  demos: [sc(ps, os, fn: fn, draw: draw, x: x, y: y)],
+  demos: [sc(ps, os, fn: fn, draw: draw, x: x, y: y, domains: domains)],
 );
 
 double _cdm(Vals v) {
@@ -840,6 +841,13 @@ final v31Networks = <Entry>[
       },
     },
     limits: 'Редът се сумира само за ¦z¦ > r. Системата е устойчива, когато всички останали след съкращаване полюси са вътре в единичния кръг.|The series converges only for ¦z¦ > r. The system is stable when all poles left after cancellation lie inside the unit circle.',
+    domains: {
+      for (final key in ['A', 'm'])
+        key: DomainRule(
+          const Tx('Затихване и установен отклик изискват 0 < r < 1.', 'Decay and steady response require 0 < r < 1.'),
+          (v, _) => v['r'] > 0 && v['r'] < 1,
+        ),
+    },
     tags: 'дискретен филтър полюс устойчивост ROC',
   ),
 ];

@@ -6,6 +6,7 @@ import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/circuit_solver/engine.dart' show CircuitFault;
 import 'package:physilab/features/demo/session.dart';
+import 'package:physilab/visualizations/pen.dart' show RenderQuality;
 
 void main() {
   test('F07: saturated inverses give intervals, not arbitrary samples', () {
@@ -26,6 +27,40 @@ void main() {
     }
   });
 
+  test('F07: bounded fifth harmonic and physical vibration levels', () {
+    final sp = FormulaSpec.byId['em.laplace/φ_5']!;
+    final known = {for (final q in sp.quantities) q.key: q.value}..remove('q');
+    final roots = sp.solve('q', known).roots;
+    for (final x in [.1, .5, .9]) {
+      expect(roots.any((r) => (r.value - x).abs() < 1e-8), isTrue);
+    }
+    final vibration = FormulaSpec.byId['qu.bornoppenheimer/E_n']!;
+    final data = {for (final q in vibration.quantities) q.key: q.value}..remove('n');
+    expect(vibration.solve('n', data).roots.single.value, 0);
+  });
+
+  test('F07: recover phase after many complete AC periods', () {
+    final sp = FormulaSpec.byId['ps.acsource/u']!;
+    final values = {'U': 230.0, 't': .30001, 'f': 10000.0, 'φ': -1.4221366970809661};
+    final u = sp.solve('u', values).roots.single.value;
+    final inverse = sp.solve('φ', {...values, 'u': u}..remove('φ'));
+    expect(inverse.roots.any((r) => (r.value - values['φ']!).abs() < 1e-9), isTrue);
+  });
+
+  test('F07: periodic representatives reproduce the observable', () {
+    for (final (id, key) in [('op.thinfilm/R', 'δ'), ('op.michelson/I', 'φ'), ('op.fabryperot/T', 'δ'), ('wv.interference/k', 'n')]) {
+      final sp = FormulaSpec.byId[id]!;
+      final known = {for (final q in sp.quantities) q.key: q.value}..remove(key);
+      final roots = sp.solve(key, known).roots;
+      expect(roots, isNotEmpty, reason: id);
+      for (final root in roots) {
+        final input = {...known, key: root.value}..remove(sp.result.key);
+        final back = sp.solve(sp.result.key, input);
+        expect(back.roots.single.value, closeTo(sp.result.value, 1e-9 * sp.result.value.abs()), reason: id);
+      }
+    }
+  });
+
   test('F07: dual slope rejection at full periods', () {
     final sp = FormulaSpec.byId['an.dualslope/k']!;
     final result = sp.solve('T_1', {'k': 0, 'f_n': 50});
@@ -35,7 +70,7 @@ void main() {
     }
   });
 
-  for (final (id, key, input, outputs) in [
+  const boundaries = [
     ('em.lorentz', 'Z', 0.0, 'r,T'),
     ('op.prism', 'φ', 65.0, 'δ'),
     ('op.prism', 'α', 40.0, 'δ'),
@@ -47,23 +82,92 @@ void main() {
     ('tc.erlangc', 'A', 50.0, 'W,L'),
     ('tc.erlangc', 'A', 25.05, 'W,L'),
     ('tc.erlangc', 'n', 1.0, 'W,L'),
-    ('tc.ztransform', 'r', 1.1, 'A'),
+    ('tc.ztransform', 'r', 1.1, 'A,m'),
     ('ln.waveguide', 'a', 2.0, 'λ_g'),
     ('ln.waveguide', 'f', 0.5, 'λ_g'),
     ('th.leidenfrost', 'T_p', 373.0, 't'),
-  ]) {
+  ];
+  test('BOUNDS: all one-parameter scenes, no unexplained nonfinite outputs', () {
+    var scenes = 0, cases = 0;
+    for (final e in Registry.all) {
+      for (final (index, d) in e.demos.indexed) {
+        if (d is! SceneDemo) continue;
+        scenes++;
+        for (final p in d.params) {
+          final samples = {p.min, p.max, if (!p.integer) (p.min + p.max) / 2, if (p.min <= 0 && p.max >= 0) 0.0};
+          for (final a in samples) {
+            cases++;
+            final v = d.compute({p.key: a * p.scale});
+            for (final o in d.outs) {
+              if (v[o.key].isFinite) continue;
+              if (v.unavailable.containsKey(o.key)) {
+                expect(d.domains, contains(o.key));
+                continue;
+              }
+              final matched = boundaries.any((b) => b.$1 == e.id && index == 0 && b.$2 == p.key && b.$3 == a && b.$4.split(',').contains(o.key));
+              expect(matched, isTrue, reason: '${e.id}/$index ${p.key}=$a → ${o.key}');
+            }
+          }
+        }
+      }
+    }
+    expect(scenes, greaterThanOrEqualTo(790));
+    expect(cases, greaterThanOrEqualTo(8017));
+  });
+
+  for (final (id, key, input, outputs) in boundaries) {
     test('BOUNDS $id $key=$input', () {
       final demo = Registry.byId(id)!.demos.first as SceneDemo;
       final p = demo.params.singleWhere((p) => p.key == key);
-      final values = demo.compute({key: input * p.scale});
+      final session = SceneSession(Registry.byId(id)!, demo)..importParams({key: input * p.scale});
+      addTearDown(session.dispose);
+      final values = session.vals;
+      expect(session.limitNotes, isNotEmpty);
       expect(demo.outs.where((o) => !values[o.key].isFinite).map((o) => o.key), outputs.split(','));
       for (final t in [0.0, .37, 2.9]) {
         final recorder = PictureRecorder();
-        demo.paint(Pen(Canvas(recorder), values, t, units: demo.units));
+        session.controller.seek(t);
+        session.paint(Canvas(recorder), labels: true, q: const RenderQuality());
         recorder.endRecording().dispose();
       }
     });
   }
+
+  test('A growing pole has no decay time or stationary sinusoidal gain', () {
+    final d = Registry.byId('tc.ztransform')!.demos.first as SceneDemo;
+    for (final r in [1.0, 1.1]) {
+      final v = d.compute({'r': r});
+      expect(v.unavailable.keys, containsAll(['A', 'm']));
+      expect(v['h'].isFinite, isTrue);
+    }
+    expect(d.compute({'r': .5})['m'], closeTo(1.4426950408889634, 1e-12));
+  });
+
+  test('74HC189 DIP and disabled write', () {
+    final c = (Registry.byId('ics.74hc189')!.demos.first as LogicDemo).build();
+    expect(c.inputs, ['1-A0', '15-A1', '14-A2', '13-A3', '2-/CS', '3-/WE', '4-D1', '6-D2', '10-D3', '12-D4']);
+    expect(c.outputs, ['5-/Q1', '7-/Q2', '9-/Q3', '11-/Q4', 'Z']);
+    c.apply({'2-/CS': false, '3-/WE': false, '4-D1': true});
+    c.apply({'2-/CS': true, '4-D1': false});
+    expect(c['Z'], isTrue);
+    c.apply({'2-/CS': false, '3-/WE': true});
+    expect(c['Z'], isFalse);
+    expect(c['5-/Q1'], isFalse);
+    expect(c['7-/Q2'], isTrue);
+  });
+
+  test('Shockley zero-bias slope and weak forward emission', () {
+    for (final id in ['sd.diode', 'sd.schottky', 'sd.led']) {
+      final d = Registry.byId(id)!.demos[1] as SceneDemo;
+      final zero = d.compute({'U': 0});
+      expect(zero['I'], 0);
+      final resistance = zero['n'] * zero['U_T'] / zero['Is'] + zero['Rs'];
+      expect(zero['r_d'], closeTo(resistance, resistance * 1e-14));
+      final weak = d.compute({'U': .001});
+      expect(weak['I'], greaterThan(0));
+      expect(d.resolved(weak).any((step) => step.title.en == 'Reverse bias'), isFalse);
+    }
+  });
 
   test('SPECIAL: 73 original circuit, logic and ADC vectors', () {
     for (final (id, key, high) in [

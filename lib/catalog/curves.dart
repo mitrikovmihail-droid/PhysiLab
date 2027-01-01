@@ -2,12 +2,12 @@ import '../circuit_solver/semiconductors.dart' show junction;
 import '../electronics/parts.dart';
 import 'kit.dart';
 
-/// Ток през двуполюсник при напрежение [u] – решава се със същия модел и
-/// решавател, които движат и схемите.
+/// Ток през двуполюсник при напрежение [u] със същия модел като в схемите.
+/// За прост p-n преход използваме скаларно уравнение по напрежението.
 double deviceCurrent(String type, Map<String, double> p, double u) {
   // При много малък ток U − Uj се губи при закръгляне. Решаваме
   // монотонното уравнение по Uj и четем тока от самия преход.
-  if (type == 'led') {
+  if (type == 'led' || type == 'diode' || type == 'schottky') {
     double current(double v) => junction(v, p['Is']!, p['n']! * thermalVoltage).$1;
     var lo = min(0.0, u), hi = max(0.0, u);
     for (var i = 0; i < 80; i++) {
@@ -92,7 +92,7 @@ SceneDemo ivScene(
       deco?.call(s, g);
       g.pts(pts, c, w: 2.6);
       final i = (s['I'] * k).clamp(i0 * k, i1 * k).toDouble();
-      g.dot(s['U'], i, C.yellow, guides: true, label: '${fq(s['U'], 'V', 3)}, ${fq(z0(s['I'], 1e-12), 'A', 3)}');
+      g.dot(s['U'], i, C.yellow, guides: true, label: '${fq(s['U'], 'V', 3)}, ${fq(s['I'], 'A', 3)}');
     },
     title: const Tx('Волт-амперна характеристика', 'Current–voltage characteristic'),
   );

@@ -416,7 +416,13 @@ final advanced = <Entry>[
             )
           else
             law('Нормално състояние', 'Normal state', r'T ≥ T_c', 'Материалът е обикновен проводник.', 'The material is an ordinary conductor.'),
-          st('Енергийна междина по теорията БКШ', 'BCS energy gap', r'Δ = 1.7638769888620456 k_B T_c'),
+          st(
+            'Енергийна междина по теорията БКШ',
+            'BCS energy gap',
+            r'Δ = 1.7638769888620456 k_B T_c',
+            'При слабо свързване множителят е π/exp(γ), където γ е константата на Ойлер–Маскерони.',
+            'In weak coupling the factor is π/exp(γ), where γ is the Euler–Mascheroni constant.',
+          ),
         ],
         (s) {
           final sc = s['T'] < s['T_c'] && s['B'] < s['B_c'];

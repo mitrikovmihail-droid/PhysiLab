@@ -71,6 +71,30 @@ class SceneSession extends DemoSession {
 
   static const stepTime = 3.0;
 
+  // Гранични случаи, при които ∞ е предел или липсва краен резултат.
+  static const _limits = {
+    'em.lorentz': Tx('При q = 0 няма циклотронна орбита.', 'There is no cyclotron orbit at q = 0.'),
+    'op.prism': Tx('При пълно вътрешно отражение няма изходящ пречупен лъч.', 'Total internal reflection leaves no transmitted ray.'),
+    'qu.bohr': Tx('При еднакви енергии няма излъчен фотон.', 'Equal energies give no emitted photon.'),
+    'ad.materials': Tx('При нулево напрежение отношението няма крайна стойност.', 'The ratio has no finite value at zero stress.'),
+    'ad.atmosphere': Tx('Моделът изключва |f| < 10⁻⁶ s⁻¹ близо до екватора.', 'The model excludes |f| < 10⁻⁶ s⁻¹ near the equator.'),
+    'ad.lorenz': Tx('Краен праг на Хопф изисква σ > 11/3.', 'A finite Hopf threshold requires σ > 11/3.'),
+    'cn.trs': Tx('При нулев шум отношението сигнал/шум е неограничено.', 'The signal-to-noise ratio is unbounded at zero noise.'),
+    'tc.erlangc': Tx('При A ≥ n няма стационарна опашка.', 'No stationary queue exists when A ≥ n.'),
+    'ln.waveguide': Tx('Под отсечката няма разпространяваща се мода.', 'Below cutoff the mode does not propagate.'),
+    'th.leidenfrost': Tx('При нулев топлинен поток няма крайно време за изпарение.', 'Zero heat flux gives no finite evaporation time.'),
+  };
+
+  Set<String> get limitNotes {
+    final notes = <String>{};
+    for (final o in demo.outs) {
+      if (vals[o.key].isFinite) continue;
+      final note = vals.unavailable[o.key] ?? _limits[entry.id];
+      if (note != null) notes.add(note.s);
+    }
+    return notes;
+  }
+
   void _recompute() {
     vals = demo.compute(_p);
     final o = demo.ode;

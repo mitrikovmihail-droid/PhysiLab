@@ -17,7 +17,7 @@ const _fetl = Tx(
 
 const ledGreen = {'Is': 5.8e-27, 'λ': 525e-9}, ledBlue = {'Is': 8.6e-28, 'λ': 465e-9};
 
-List<CalcStep> _shockley(Vals v) => v['I'] <= 1e-12
+List<CalcStep> _shockley(Vals v) => v['U_j'] < -10 * v['n'] * v['U_T']
     ? [
         law(
           'Обратна поляризация',
@@ -44,7 +44,10 @@ List<Out> _shOut(String type) => [
   o('R_s', 'серийно съпротивление', 'series resistance', 'Ω', (v) => v['Rs'], show: false),
   o('U_T', 'топлинно напрежение', 'thermal voltage', 'V', (v) => K.kB * 300 / K.e),
   o('U_j', 'напрежение върху прехода', 'junction voltage', 'V', (v) => v['U'] - v['I'] * v['Rs']),
-  o('r_d', 'диференциално съпротивление', 'differential resistance', 'Ω', (v) => v['n'] * v['U_T'] / max(v['I'] + v['Is'], 1e-15) + v['Rs']),
+  o('r_d', 'диференциално съпротивление', 'differential resistance', 'Ω', (v) {
+    final nvt = v['n'] * v['U_T'];
+    return nvt * exp(-v['U_j'] / nvt) / v['Is'] + v['Rs'];
+  }),
 ];
 
 PSpec _ib(double d, double m) => p('I_B', 'базов ток', 'base current', 'µA', d, 0, m, scale: 1e-6);

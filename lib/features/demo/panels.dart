@@ -439,6 +439,7 @@ class ValuesPanel extends StatelessWidget {
       animation: Listenable.merge([session, session.controller]),
       builder: (context, _) {
         final q = session.quantities();
+        final notes = session is SceneSession ? (session as SceneSession).limitNotes : const <String>{};
         return Panel(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Column(
@@ -462,6 +463,11 @@ class ValuesPanel extends StatelessWidget {
                   ),
                 ),
               ],
+              for (final note in notes)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(note, style: TextStyle(color: scheme.onSurface, fontSize: 13)),
+                ),
             ],
           ),
         );

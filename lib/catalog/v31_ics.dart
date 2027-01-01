@@ -66,7 +66,11 @@ Entry _ic(
   final (wb, we) = _two(what);
   final (cb, ce) = _two(cond);
   final (zb, ze) = _two(z ? _z : '|');
-  final (db, de) = _two(p.doc.isEmpty ? 'няма достъпен паспорт|no data sheet available' : 'TI ${p.doc}|TI ${p.doc}');
+  final (db, de) = switch (id) {
+    '74HC160' => ('Nexperia 74HC160 Rev. 4', 'Nexperia 74HC160 Rev. 4'),
+    '74HC189' => ('TI D2684 (1982)', 'TI D2684 (1982)'),
+    _ => _two(p.doc.isEmpty ? 'няма достъпен паспорт|no data sheet available' : 'TI ${p.doc}|TI ${p.doc}'),
+  };
   final sample = p.build(), gates = sample.gates.every((g) => g.kind != GateKind.block);
   List<Map<String, bool>> all() => [
     // Всеки канал показва различна комбинация, а с времето минава през всички.
@@ -83,7 +87,7 @@ Entry _ic(
     '$id – $nb|$id – $ne',
     '$wb|$we',
     '$cb$zb|$ce$ze',
-    limits: limits ?? 'Токовете, нивата и закъсненията са от паспорта.|Currents, levels and delays come from the data sheet.',
+    limits: limits ?? 'Идеален логически модел. За токове, прагове и закъснения използвайте паспорта на конкретния корпус.|Ideal logic model. Consult the specific device data sheet for currents, thresholds and delays.',
     src: 'mano aoe',
     formula: formula,
     tags: '$id корпус DIP изводи pinout логическа ИС $tags',

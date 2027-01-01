@@ -91,7 +91,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   /// Число за редактиране – без разделители и с десетичния знак на езика.
   static String _plain(double v) {
-    var s = double.parse(v.toStringAsPrecision(10)).toString();
+    var s = v.toString();
     if (s.endsWith('.0')) s = s.substring(0, s.length - 2);
     s = s.replaceFirst('.0e', 'e').replaceFirst('e+', 'e');
     return Lang.bg ? s.replaceAll('.', ',') : s;
@@ -117,7 +117,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     if (key == _unknown) return;
     setState(() {
       // Досегашният резултат става известна величина.
-      if (_s.ok) _text[_unknown]!.text = _plain(double.parse(toUnit(_s.roots[_root].value, _unit[_unknown]!).toStringAsPrecision(8)));
+      if (_s.ok) _text[_unknown]!.text = _plain(toUnit(_s.roots[_root].value, _unit[_unknown]!));
       _unknown = key;
       _root = 0;
       _touched = true;
@@ -625,7 +625,23 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               ],
             ),
           ],
-          if (_unknown != spec.result.key && FormulaSolver.periodic(spec.rhs, _unknown))
+          if (spec.id == 'ad.semiconductor/σ_e' && (_unknown == 'p_h' || _unknown == 'n'))
+            Text(
+              const Tx(
+                'Ако единият вид носители преобладава, малки грешки в проводимостта могат силно да променят изчислената концентрация на другия вид.',
+                'If one carrier dominates, small conductivity errors can greatly change the inferred concentration of the other carrier.',
+              ).s,
+              style: const TextStyle(color: ink, fontSize: 12.5),
+            ),
+          if (spec.id == 'an.dualslope/k' && _unknown != 'k' && _s.known['k'] == 0)
+            Text(
+              const Tx(
+                'Всички решения удовлетворяват fₙT₁ = 1, 2, 3, … Показани са първите шест.',
+                'All solutions satisfy fₙT₁ = 1, 2, 3, … The first six are shown.',
+              ).s,
+              style: const TextStyle(color: ink, fontSize: 12.5),
+            )
+          else if (_unknown != spec.result.key && FormulaSolver.periodic(spec.rhs, _unknown))
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(

@@ -2329,8 +2329,9 @@ def _ztr(r, θ, ω, n):
     h = [1.0, 2 * r * cos(θ)]
     for i in range(2, int(n) + 1):
         h.append(2 * r * cos(θ) * h[-1] - r * r * h[-2])
-    o = dict(h=h[int(n)], m=-1 / log(r))
-    if r < 1:
+    o = dict(h=h[int(n)], m=None, A=None)
+    if 0 < r < 1:
+        o["m"] = -1 / log(r)
         z = np.exp(-1j * ω)
         o["A"] = float(abs(1 / (1 - 2 * r * cos(θ) * z + r * r * z * z)))
     return o
