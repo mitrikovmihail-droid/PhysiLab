@@ -107,6 +107,16 @@ void main() {
     pwm.p['D'] = 1;
     expect(prescribedEdges([pwm], 2e-5), isEmpty);
   });
+  test('shifted native reverse breakdown keeps the exact physical knee and zero CJO', () {
+    final diode = Dev('D', const DiodeModel(), {'Is': 1e-9, 'n': 1.5, 'Rs': .1, 'Uz': 15.0})..n = [-1, 1];
+    final net = card(diode, 'tvs', 'x1')!;
+    expect(net, contains('Vx1b n2 x1b 15.0'));
+    expect(net, contains('Dx1b x1b x1j x1bm'));
+    expect(net, contains('IS=0.005 N=${2 * ngspice44EmissionScale} RS=0 CJO=0'));
+    expect(net, contains('Ix1b n2 x1j DC 0.005'));
+    expect(net, contains('Bx1bc x1b x1j I=ternary_fcn'));
+    expect(net, contains(')-1e-13*(v(x1b)-v(x1j))'));
+  });
   test('exact native switch and SI diode normalization', () {
     final pwm = Dev('S', const SwitchModel(pwmClosed), {'f': 1e5, 'D': .4, 'Ron': .01})..n = [0, -1];
     final sw = card(pwm, 'pwm', 's')!;

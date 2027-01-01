@@ -28,6 +28,20 @@ def numerical_decks(folder):
         m = json.loads((root / f"{name}.json").read_text())
         if m["mode"] != mode or type(m["nodes"]) is not int or m["nodes"] < 2:
             raise ValueError(f"Invalid metadata: {name}")
+        branches = m.get("breakdownBranches", [])
+        if not isinstance(branches, list) or any(
+            not isinstance(pair, list) or len(pair) != 2 or
+            any(not isinstance(node, str) or not re.fullmatch(r"x\d+[bj]", node) for node in pair) or
+            pair[0][:-1] != pair[1][:-1] or not pair[0].endswith("b") or not pair[1].endswith("j")
+            for pair in branches
+        ) or len({tuple(pair) for pair in branches}) != len(branches):
+            raise ValueError(f"Invalid breakdown branch metadata: {name}")
+        # Every generated reverse model must have a declared domain probe.
+        if not (root / f"{name}.cir").is_file():
+            raise ValueError(f"Missing native deck: {name}")
+        card_ids = set(re.findall(r"^\.model (x\d+)bm D\(IS=0\.005 N=", (root / f"{name}.cir").read_text(), re.M))
+        if card_ids != {pair[0][:-1] for pair in branches}:
+            raise ValueError(f"Breakdown branch metadata differs from native cards: {name}")
         if mode == "ac" and not (math.isfinite(m["f"]) and m["f"] > 0):
             raise ValueError(f"Invalid frequency: {name}")
         if mode == "transient":
