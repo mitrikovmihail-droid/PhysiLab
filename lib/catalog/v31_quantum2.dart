@@ -394,20 +394,34 @@ final v31Quantum2 = <Entry>[
         D_0|енергия на разпадане|dissociation energy|J|D - \frac{ħ ω}{2} + \frac{(ħ ω)^2}{16 D}
         B|ротационна константа|rotational constant|J|\frac{ħ^2 N_A}{2 μ r_0^2}
         k|отношение на масите m_e/μ|mass ratio m_e/μ||\frac{m_e N_A}{μ}|Колкото е по-малко, толкова приближението е по-добро.|The smaller, the better the approximation.''',
+        domains: {
+          'E_n': DomainRule(
+            const Tx('Избраното ниво не е свързано състояние на ямата на Морс.', 'The selected level is not a bound state of the Morse well.'),
+            (v, _) => v['D'] > 0 && v['ω'] > 0 && v['n'] >= 0 && K.hbar * v['ω'] * (v['n'] + .5) < 2 * v['D'],
+          ),
+          'D_0': DomainRule(
+            const Tx('Ямата няма свързано основно състояние.', 'The well has no bound ground state.'),
+            (v, _) => v['D'] > 0 && v['ω'] > 0 && K.hbar * v['ω'] * .5 < 2 * v['D'],
+          ),
+        },
         draw: (s) {
           final a = s['a'], r0 = s['r_0'], D = s['D'], pl = s.plot(const Rect.fromLTWH(56, 90, 324, 172), .45, 4.5, 0, 1.25, x: 'r / r₀', y: 'E / D');
           pl.fn((x) => min(1.3, sq(1 - exp(-a * r0 * (x - 1)))), C.teal);
           pl.hline(1, C.dim);
           double inv(double e, int q) => 1 - log(1 + q * sqrt(e)) / (a * r0);
           for (var n = 0; n <= 5; n++) {
-            final h = 1.0545718e-34 * s['ω'] * (n + .5), e = (h - h * h / 4 / D) / D;
-            if (e >= 1 || h > 2 * D) break;
+            final h = K.hbar * s['ω'] * (n + .5);
+            if (h >= 2 * D) break;
+            final e = (h - h * h / 4 / D) / D;
+            if (e >= 1) break;
             s.line(pl.at(inv(e, 1), e), pl.at(min(4.5, inv(e, -1)), e), n == s['n'].round() ? C.yellow : C.line, n == s['n'].round() ? 2.5 : 1);
           }
-          final e = clamp01(s['E_n'] / D) * .98, x = lerp(inv(e, 1), min(4.5, inv(e, -1)), .5 - .5 * cos(s.t * 6)), d = 26.0 * x;
-          for (final q in [-1.0, 1.0]) {
-            s.circle(Offset(270 + q * d, 48), 24, C.blue.withValues(alpha: .25), fill: true);
-            s.ball(Offset(270 + q * d, 48), 7, C.red);
+          if (s['E_n'].isFinite) {
+            final e = clamp01(s['E_n'] / D) * .98, x = lerp(inv(e, 1), min(4.5, inv(e, -1)), .5 - .5 * cos(s.t * 6)), d = 26.0 * x;
+            for (final q in [-1.0, 1.0]) {
+              s.circle(Offset(270 + q * d, 48), 24, C.blue.withValues(alpha: .25), fill: true);
+              s.ball(Offset(270 + q * d, 48), 7, C.red);
+            }
           }
           s.text(qv(s, 'E_n'), const Offset(12, 10), c: C.yellow);
           s.text(qv(s, 'D_0'), const Offset(12, 28), c: C.dim);

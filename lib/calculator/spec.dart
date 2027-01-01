@@ -238,9 +238,11 @@ class FormulaSpec {
       return domain.valid(x, x[result.key]);
     }
 
+    const doubleEpsilon = 2.220446049250313e-16;
     // Пренасяме двете решения на sin в допустимия интервал след цели периоди.
     if (id == 'ps.acsource/u' && const {'φ', 'f', 't'}.contains(unknown) && known['U']! > 0) {
-      final ratio = known['u']! / (math.sqrt2 * known['U']!);
+      final amplitude = math.sqrt2 * known['U']!;
+      final ratio = known['u']! / amplitude;
       final rate = unknown == 'φ' ? 1.0 : 2 * math.pi * known[unknown == 't' ? 'f' : 't']!;
       final shift = unknown == 'φ' ? 2 * math.pi * known['f']! * known['t']! : known['φ']!;
       if (ratio.abs() <= 1 && rate > 0) {
@@ -250,26 +252,43 @@ class FormulaSpec {
           final cycle = 2 * math.pi;
           final x = unknown == 'φ' ? (phase - shift + math.pi) % cycle - math.pi : (phase - shift) % cycle / rate;
           final check = FormulaEvaluator((k) => k == unknown ? x : known[k]).eval(rhs);
-          if (allowed(x) && (check - known['u']!).abs() <= 1e-9 * known['u']!.abs() && phases.every((r) => r.value != x)) {
+          // Умножението и редукцията на фазата губят знаци след много
+          // периоди. |du/dφ| ≤ U_m, включително при точно нулево u.
+          final phaseRoundoff = 16 * doubleEpsilon * (shift.abs() + (rate * x).abs() + cycle);
+          final voltageRoundoff = amplitude * (phaseRoundoff + 8 * doubleEpsilon);
+          if (allowed(x) && phaseRoundoff < 1e-3 && (check - known['u']!).abs() <= voltageRoundoff && phases.every((r) => r.value != x)) {
             phases.add(Root(x));
           }
         }
         if (phases.isNotEmpty) return Solution(this, unknown, known, phases);
       }
     }
-    // Интерференция в тънък слой: решаваме за cos δ в един период.
+    // Тънък слой: близо до гасене cos δ е почти ±1; решаваме за
+    // квадрата на синуса/косинуса от полуфазата, без загуба при изваждане.
     if (id == 'op.thinfilm/R' && unknown == 'δ') {
-      final a = known['r_1']!, b = known['r_2']!, reflectance = known['R']!;
-      final denominator = 2 * a * b * (1 - reflectance);
-      if (denominator != 0) {
-        final cosine = (reflectance * (1 + a * a * b * b) - a * a - b * b) / denominator;
-        if (cosine.abs() <= 1) {
-          final phase = math.acos(cosine);
+      final a = known['r_1']!, b = known['r_2']!, reflectance = known['R']!, ab = a * b;
+      if (a.abs() < 1 && b.abs() < 1 && reflectance >= 0 && reflectance < 1 && ab != 0) {
+        final sameSign = ab > 0;
+        final minNum = math.pow(sameSign ? a - b : a + b, 2).toDouble();
+        final minDen = math.pow(sameSign ? 1 - ab : 1 + ab, 2).toDouble();
+        final numerator = reflectance * minDen - minNum, divisor = 4 * ab.abs() * (1 - reflectance);
+        final y = numerator / divisor;
+        final yRoundoff = 16 * doubleEpsilon * (reflectance * minDen + minNum + numerator.abs()) / divisor;
+        if (y >= -yRoundoff && y <= 1 + yRoundoff) {
+          final halfAngle = math.asin(math.sqrt(y.clamp(0.0, 1.0)));
+          final phase = sameSign ? math.pi - 2 * halfAngle : 2 * halfAngle;
           final candidates = [phase, if (phase > 0 && phase < math.pi) 2 * math.pi - phase];
           final verified = <Root>[];
           for (final x in candidates) {
             final back = FormulaEvaluator((k) => k == unknown ? x : known[k]).eval(rhs);
-            if (allowed(x) && (back - reflectance).abs() <= 1e-9 * reflectance.abs()) verified.add(Root(x));
+            final c = math.cos(x / 2), sn = math.sin(x / 2);
+            final denominator = math.pow((1 + ab) * c, 2) + math.pow((1 - ab) * sn, 2);
+            final phaseRoundoff = 16 * doubleEpsilon * (2 * math.pi + x.abs());
+            // Производната на отношението и оценка на загубата при
+            // представянето на фазата, включително при екстремум.
+            final slope = 2 * ab.abs() * (math.sin(x).abs() + phaseRoundoff) * (1 + back.abs()) / denominator;
+            final residualBound = 32 * doubleEpsilon * (reflectance.abs() + back.abs()) + slope * phaseRoundoff;
+            if (allowed(x) && (back - reflectance).abs() <= residualBound) verified.add(Root(x));
           }
           if (verified.isNotEmpty) return Solution(this, unknown, known, verified);
         }
@@ -398,7 +417,8 @@ class Solution {
           continue;
         }
         final x = FormulaEvaluator((k) => v[k]).eval(s.rhs);
-        if (!x.isFinite) continue;
+        final domain = s.demo.domains[s.result.key];
+        if (!x.isFinite || domain != null && !domain.valid(Vals({...v, s.result.key: x}), x)) continue;
         v[s.result.key] = x;
         out.add((s.result, x));
         again = true;

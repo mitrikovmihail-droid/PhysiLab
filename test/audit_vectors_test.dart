@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show Canvas, PictureRecorder;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +46,63 @@ void main() {
     final u = sp.solve('u', values).roots.single.value;
     final inverse = sp.solve('φ', {...values, 'u': u}..remove('φ'));
     expect(inverse.roots.any((r) => (r.value - values['φ']!).abs() < 1e-9), isTrue);
+  });
+
+  test('F07: exact AC zero crossing after thousands of periods', () {
+    final sp = FormulaSpec.byId['ps.acsource/u']!;
+    final known = {'U': 230.0, 't': .30001, 'f': 10000.0, 'u': 0.0};
+    final inverse = sp.solve('φ', known);
+    expect(inverse.ok, isTrue);
+    expect(inverse.roots, hasLength(2));
+    expect(inverse.roots.any((r) => (r.value + .2 * math.pi).abs() < 1e-10), isTrue);
+    for (final root in inverse.roots) {
+      expect(root.value, inInclusiveRange(-math.pi, math.pi));
+      final direct = sp.solve('u', {...known, 'φ': root.value}..remove('u'));
+      // This is a voltage roundoff at accumulated phase ≈18850 rad, not a
+      // percentage of the exact zero target.
+      expect(direct.roots.single.value.abs(), lessThan(3e-8));
+    }
+    expect(sp.solve('φ', {...known, 'u': 500.0}).ok, isFalse);
+  });
+
+  test('F07: thin-film destructive interference retains small reflectance', () {
+    final sp = FormulaSpec.byId['op.thinfilm/R']!;
+    for (final b in [.2, -.2]) {
+      for (final target in [0.0, 1e-12, 1e-18]) {
+        final known = {'r_1': .2, 'r_2': b, 'R': target};
+        final solution = sp.solve('δ', known);
+        expect(solution.ok, isTrue, reason: '$b/$target');
+        expect(solution.roots, hasLength(target == 0 ? 1 : 2));
+        for (final root in solution.roots) {
+          final direct = sp.solve('R', {...known, 'δ': root.value}..remove('R'));
+          final v = direct.roots.single.value;
+          // The tiny nonzero value is resolved rather than replaced by zero.
+          if (target > 0) expect(v, closeTo(target, 1e-6 * target));
+          if (target == 0) expect(v, lessThan(1e-30));
+        }
+      }
+    }
+  });
+
+  test('Morse well: unsupported bound levels have no modeled energy or animation', () {
+    final entry = Registry.byId('qu.bornoppenheimer')!, demo = entry.demos.first as SceneDemo;
+    final inputs = {'D': 1.602176634e-19, 'a': 40e9, 'μ': .0004};
+    final valid = demo.compute({...inputs, 'n': 2.0});
+    expect(valid['E_n'].isFinite, isTrue);
+    final invalid = demo.compute({...inputs, 'n': 5.0});
+    expect(invalid['E_n'].isNaN, isTrue);
+    expect(invalid.unavailable, contains('E_n'));
+    expect(invalid['D_0'].isFinite, isTrue);
+    final formula = FormulaSpec.byId['qu.bornoppenheimer/E_n']!;
+    final known = {'D': inputs['D']!, 'ω': invalid['ω'], 'n': 5.0};
+    expect(formula.solve('E_n', known).error, CalcError.domain);
+    expect(formula.solve('E_n', {...known, 'n': 2.0}).ok, isTrue);
+    final session = SceneSession(entry, demo)..importParams({...inputs, 'n': 5.0});
+    addTearDown(session.dispose);
+    expect(session.limitNotes, contains(demo.domains['E_n']!.reason.s));
+    final recorder = PictureRecorder();
+    session.paint(Canvas(recorder), labels: true, q: const RenderQuality());
+    recorder.endRecording().dispose();
   });
 
   test('F07: periodic representatives reproduce the observable', () {
