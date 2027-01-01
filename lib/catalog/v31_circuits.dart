@@ -1,3 +1,5 @@
+import '../circuit_solver/dc_diagnosis.dart';
+import '../circuit_solver/engine.dart' show CircuitError, CircuitFault;
 import 'compact.dart';
 import 'kit.dart';
 
@@ -962,6 +964,12 @@ final v31Circuits = <Entry>[
                 'Expected: ${fq(th, 's', 3)}.',
               ),
           ];
+        },
+        classifyFault: (sim, error) {
+          if (error.fault == CircuitFault.noConvergence && contradictoryComparatorDc(sim.devs, sim.topo.nodeCount, sim.ties, 'DA1')) {
+            return CircuitError(CircuitFault.noStableDc, ['DA1']);
+          }
+          return error;
         },
         fromDc: true,
         n: 6000,

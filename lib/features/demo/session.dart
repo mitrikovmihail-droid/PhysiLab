@@ -128,6 +128,8 @@ class CircuitSession extends DemoSession {
       sch,
       demo.mode,
       tran: demo.tran,
+      validate: demo.validate,
+      classifyFault: demo.classifyFault,
       stepBuilder: demo.steps == null
           ? null
           : (sim, env, ac, run) => demo.steps!(CircuitCtx(sim, env, run: run, ac: ac == null ? null : _acView(sim, ac))),
@@ -217,7 +219,7 @@ class CircuitSession extends DemoSession {
 }
 
 /// Паразитната проводимост 1 pS на решавача не се показва като ток.
-double _noLeak(PartState s) => s.cur.abs() < 2e-12 * (1 + s.v.fold(0.0, (m, v) => math.max(m, v.abs())) * 10) ? 0 : s.cur;
+double _noLeak(PartState s) => s.nodeLeak > 0 && s.cur.abs() < 2 * s.nodeLeak * (1 + s.v.fold(0.0, (m, v) => math.max(m, v.abs())) * 10) ? 0 : s.cur;
 
 /// Показанията на един компонент от решението на изчислителното ядро.
 List<Quantity> quantitiesOf(PartState st) => [
@@ -328,5 +330,13 @@ Tx faultText(CircuitError e) {
     CircuitFault.unsupportedAc => Tx('Компонентът $p няма линеен модел за променлив ток.', 'Component $p has no linear AC model.'),
     CircuitFault.open => const Tx('Веригата е отворена.', 'The circuit is open.'),
     CircuitFault.badValue => Tx('Недопустима стойност на параметър: $p.', 'Invalid parameter value: $p.'),
+    CircuitFault.noStableDc => const Tx(
+      'Няма устойчива постояннотокова точка: и двете фиксирани нива на компаратора водят до превключване. Променете параметрите.',
+      'No stable DC operating point: both fixed comparator output levels lead to switching. Change the parameters.',
+    ),
+    CircuitFault.modelDomain => Tx(
+      'Извън областта на учебния модел ($p). Няма достоверен резултат при тези стойности.',
+      'Outside the teaching model’s domain ($p). No reliable result for these values.',
+    ),
   };
 }

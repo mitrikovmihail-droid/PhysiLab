@@ -17,13 +17,13 @@ typedef StepBuilder = List<CalcStep> Function(CircuitSim sim, Map<String, double
 /// всяка промяна и предоставя състоянието за произволен момент от
 /// демонстрацията.
 class CircuitRuntime {
-  CircuitRuntime(this.sch, this.mode, {this.tran, this.stepBuilder}) {
+  CircuitRuntime(this.sch, this.mode, {this.tran, this.stepBuilder, this.validate, this.classifyFault}) {
     recompute();
   }
 
   /// Само топологията и графът на тока – за непрекъснатата симулация в
   /// лабораторията, където времето се придвижва стъпка по стъпка.
-  CircuitRuntime.live(this.sch) : mode = SimMode.transient, tran = null, stepBuilder = null {
+  CircuitRuntime.live(this.sch) : mode = SimMode.transient, tran = null, stepBuilder = null, validate = null, classifyFault = null {
     sim = CircuitSim(sch);
     graph = FlowGraph(sim);
     flow = ContinuousFlow(graph);
@@ -33,6 +33,8 @@ class CircuitRuntime {
   final SimMode mode;
   final TranSetup Function(Schematic s)? tran;
   final StepBuilder? stepBuilder;
+  final CircuitError? Function(CircuitSim sim)? validate;
+  final CircuitError Function(CircuitSim sim, CircuitError error)? classifyFault;
 
   late CircuitSim sim;
   late FlowGraph graph;
@@ -69,10 +71,13 @@ class CircuitRuntime {
     steps = const [];
     cues = const [0];
     end = double.infinity;
+    CircuitSim? built;
     try {
-      sim = CircuitSim(sch);
+      sim = built = CircuitSim(sch);
       graph = FlowGraph(sim);
       flow = ContinuousFlow(graph);
+      final invalid = validate?.call(sim);
+      if (invalid != null) throw invalid;
       switch (mode) {
         case SimMode.dc:
           _dc();
@@ -82,7 +87,7 @@ class CircuitRuntime {
           _tran();
       }
     } on CircuitError catch (e) {
-      error = e;
+      error = built == null ? e : classifyFault?.call(built, e) ?? e;
     }
   }
 

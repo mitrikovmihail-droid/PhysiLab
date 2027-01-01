@@ -29,12 +29,35 @@ const seven = 'a b c d e f g';
 String bus(String p, int from, int to) => [for (var i = from; i <= to; i++) '$p$i'].join(' ');
 
 void main() {
+  test('package family labels separate HC, HCT, LS and standard TTL', () {
+    String family(String id) => packages.singleWhere((p) => p.id == id).family;
+    expect(family('74HC160'), 'HC');
+    expect(family('74HCT32'), 'HCT');
+    expect(family('74LS47'), 'LS');
+    expect(LogicPackage('74121', 'TTL monostable', packages.first.build).family, 'TTL');
+  });
+
   test('нови прости елементи: пълни таблици и независими канали', () {
     const kinds = {
-      '74HC03': ('nand', 2, 4), '74HC05': ('not', 1, 6), '74HC11': ('and', 3, 3), '74HC21': ('and', 4, 2), '74HC27': ('nor', 3, 3), //
-      '74HC132': ('nand', 2, 4), 'CD4002': ('nor', 4, 2), 'CD4012': ('nand', 4, 2), 'CD4023': ('nand', 3, 3), 'CD4025': ('nor', 3, 3),
-      'CD4049': ('not', 1, 6), 'CD4050': ('and', 1, 6), 'CD4070': ('xor', 2, 4), 'CD4071': ('or', 2, 4), 'CD4072': ('or', 4, 2),
-      'CD4073': ('and', 3, 3), 'CD4081': ('and', 2, 4), 'CD4082': ('and', 4, 2), 'CD4093': ('nand', 2, 4),
+      '74HC03': ('nand', 2, 4),
+      '74HC05': ('not', 1, 6),
+      '74HC11': ('and', 3, 3),
+      '74HC21': ('and', 4, 2),
+      '74HC27': ('nor', 3, 3), //
+      '74HC132': ('nand', 2, 4),
+      'CD4002': ('nor', 4, 2),
+      'CD4012': ('nand', 4, 2),
+      'CD4023': ('nand', 3, 3),
+      'CD4025': ('nor', 3, 3),
+      'CD4049': ('not', 1, 6),
+      'CD4050': ('and', 1, 6),
+      'CD4070': ('xor', 2, 4),
+      'CD4071': ('or', 2, 4),
+      'CD4072': ('or', 4, 2),
+      'CD4073': ('and', 3, 3),
+      'CD4081': ('and', 2, 4),
+      'CD4082': ('and', 4, 2),
+      'CD4093': ('nand', 2, 4),
     };
     kinds.forEach((id, k) {
       final (kind, ins, count) = k;
@@ -158,9 +181,22 @@ void main() {
     final c = Rig('74HC85'), a = Rig('74HC283'), u = Rig('74HC181');
     const logic = <int Function(int, int)>[_na, _nor, _nab, _zero, _nand, _nb, _xor, _anb, _nao, _xnor, _b, _and, _one, _onb, _or, _a];
     final sums = <int Function(int, int)>[
-      (a, b) => a, (a, b) => a | b, (a, b) => a | 15 - b, (a, b) => -1, (a, b) => a + (a & 15 - b), (a, b) => (a | b) + (a & 15 - b), //
-      (a, b) => a - b - 1, (a, b) => (a & 15 - b) - 1, (a, b) => a + (a & b), (a, b) => a + b, (a, b) => (a | 15 - b) + (a & b),
-      (a, b) => (a & b) - 1, (a, b) => a + a, (a, b) => (a | b) + a, (a, b) => (a | 15 - b) + a, (a, b) => a - 1,
+      (a, b) => a,
+      (a, b) => a | b,
+      (a, b) => a | 15 - b,
+      (a, b) => -1,
+      (a, b) => a + (a & 15 - b),
+      (a, b) => (a | b) + (a & 15 - b), //
+      (a, b) => a - b - 1,
+      (a, b) => (a & 15 - b) - 1,
+      (a, b) => a + (a & b),
+      (a, b) => a + b,
+      (a, b) => (a | 15 - b) + (a & b),
+      (a, b) => (a & b) - 1,
+      (a, b) => a + a,
+      (a, b) => (a | b) + a,
+      (a, b) => (a | 15 - b) + a,
+      (a, b) => a - 1,
     ];
     for (var x = 0; x < 16; x++) {
       for (var y = 0; y < 16; y++) {

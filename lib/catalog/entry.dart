@@ -1,7 +1,7 @@
 import '../core/numerics.dart';
 import '../core/step.dart';
 import '../core/tx.dart';
-import '../circuit_solver/engine.dart' show Snapshot;
+import '../circuit_solver/engine.dart' show Snapshot, CircuitError;
 import '../digital/logic.dart';
 import '../electronics/circuit_sim.dart';
 import '../electronics/parts.dart';
@@ -368,6 +368,8 @@ class CircuitDemo extends Demo {
     this.steps,
     this.knobs = const [],
     this.note,
+    this.validate,
+    this.classifyFault,
   });
   final Schematic Function() build;
   final SimMode mode;
@@ -382,6 +384,10 @@ class CircuitDemo extends Demo {
 
   /// Волт-амперна характеристика под схемата: компонент и обхват.
   final Tx? note;
+
+  /// Физическа област и доказана диагноза, специфични за учебната схема.
+  final CircuitError? Function(CircuitSim sim)? validate;
+  final CircuitError Function(CircuitSim sim, CircuitError error)? classifyFault;
 }
 
 /// Цифрова схема с входове, които потребителят превключва.

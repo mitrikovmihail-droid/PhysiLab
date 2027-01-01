@@ -1,4 +1,5 @@
 import 'dsl.dart';
+import '../circuit_solver/engine.dart' show CircuitError;
 
 export '../circuit_solver/devices.dart' show ntcResistance, ptcResistance, ldrResistance;
 export '../electronics/circuit_sim.dart' show CircuitSim, SimMode, TranSetup;
@@ -16,8 +17,15 @@ import '../electronics/sp_layout.dart';
 typedef StepsOf = List<CalcStep> Function(CircuitCtx c);
 
 /// Кратки конструктори на готови схеми за трите режима.
-CircuitDemo dc(String bg, String en, Schematic Function() b, {List<String> knobs = const [], StepsOf? steps, Tx? note}) =>
-    CircuitDemo(Tx(bg, en), b, knobs: knobs, steps: steps, note: note);
+CircuitDemo dc(
+  String bg,
+  String en,
+  Schematic Function() b, {
+  List<String> knobs = const [],
+  StepsOf? steps,
+  Tx? note,
+  CircuitError? Function(CircuitSim sim)? validate,
+}) => CircuitDemo(Tx(bg, en), b, knobs: knobs, steps: steps, note: note, validate: validate);
 
 CircuitDemo acs(
   String bg,
@@ -45,6 +53,7 @@ CircuitDemo tran(
   bool alignKnownEdges = false,
   int substeps = 1,
   Tx? note,
+  CircuitError Function(CircuitSim sim, CircuitError error)? classifyFault,
 }) => CircuitDemo(
   Tx(bg, en),
   b,
@@ -62,6 +71,7 @@ CircuitDemo tran(
   steps: steps,
   probes: probes,
   note: note,
+  classifyFault: classifyFault,
 );
 
 /// Общ закон като стъпка на схема.

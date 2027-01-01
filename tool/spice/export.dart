@@ -38,8 +38,10 @@ void main() => test('export', () {
       for (final t in sim.ties) {
         cards.writeln('Rtie$t n${t + 1} 0 1');
       }
-      for (var i = 1; i < sim.topo.nodeCount; i++) {
-        cards.writeln('Rleak$i n$i 0 1e12');
+      if (d.mode != SimMode.dc || sim.engine().dcNodeLeak != 0) {
+        for (var i = 1; i < sim.topo.nodeCount; i++) {
+          cards.writeln('Rleak$i n$i 0 1e12');
+        }
       }
       final setup = d.mode == SimMode.transient ? d.tran!(s) : null;
       final name = '${e.id}_$k';

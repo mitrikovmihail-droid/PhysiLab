@@ -157,6 +157,12 @@ abstract class DeviceModel {
   int get stateSize => 0;
   bool get nonlinear => false;
 
+  /// A guaranteed two-terminal conductive branch at DC, independent of
+  /// Newton or switching state. Only supported static resistors/voltage sources
+  /// opt in; all other model families keep the existing stabilization.
+  bool exactDcBranch(Dev d) => false;
+  double? exactDcResistance(Dev d) => null;
+
   /// Начално състояние преди анализ.
   void init(Dev d) {}
 
@@ -197,7 +203,7 @@ abstract class TwoTerminal extends DeviceModel {
   double vd(Ctx c, Dev d) => c.v(d.n[0]) - c.v(d.n[1]);
 }
 
-enum CircuitFault { empty, noGround, singular, noConvergence, shortCircuit, unsupportedAc, open, badValue }
+enum CircuitFault { empty, noGround, singular, noConvergence, shortCircuit, unsupportedAc, open, badValue, noStableDc, modelDomain }
 
 class CircuitError implements Exception {
   CircuitError(this.fault, [this.parts = const []]);
@@ -209,7 +215,7 @@ class CircuitError implements Exception {
 
 /// Моментно решение: потенциали, токове през изводите и състояния.
 class Snapshot {
-  Snapshot(this.t, this.v, this.pins, this.states, this.x);
+  Snapshot(this.t, this.v, this.pins, this.states, this.x, {this.nodeLeak = 1e-12});
   final double t;
 
   /// Потенциали по номер на възел; v[0] = 0.
@@ -221,6 +227,9 @@ class Snapshot {
 
   /// Пълният вектор неизвестни (вкл. вътрешните величини).
   final Float64List x;
+
+  /// Artificial nodal conductance used for this solved snapshot, not a physical load.
+  final double nodeLeak;
 }
 
 /// Решавател за един списък елементи (netlist).
@@ -263,6 +272,27 @@ class CircuitEngine {
   /// Дял от шунта при началната стъпка: при h → 0 импедансът L/h на бобините
   /// става сравним с шунта и би изкривил делението на напрежението.
   double _leakScale = 1;
+  double _solvedLeak = _leak;
+
+  /// High-impedance purely resistive DC networks with an actual reference
+  /// path on every node do not need an artificial parallel resistor.
+  /// Other models (dynamic, nonlinear, floating or singular) are unaffected.
+  double get dcNodeLeak {
+    if (!devs.every((d) => d.model.exactDcBranch(d))) return _leak;
+    final high = devs.any((d) => (d.model.exactDcResistance(d) ?? 0) >= 1e9);
+    if (!high) return _leak;
+    final seen = <int>{-1, ...ties};
+    bool changed;
+    do {
+      changed = false;
+      for (final d in devs) {
+        final a = d.n[0], b = d.n[1];
+        if (seen.contains(a) && seen.add(b)) changed = true;
+        if (seen.contains(b) && seen.add(a)) changed = true;
+      }
+    } while (changed);
+    return [for (var i = 0; i < nodeCount - 1; i++) i].every(seen.contains) ? 0 : _leak;
+  }
 
   void _assemble() {
     ctx.clear();
@@ -341,7 +371,10 @@ class CircuitEngine {
         for (final d in devs) {
           if (d.model.region(c, d)) changed = true;
         }
-        if (!changed) return true;
+        if (!changed) {
+          _solvedLeak = _leak * _leakScale;
+          return true;
+        }
       }
     }
     return false;
@@ -357,16 +390,22 @@ class CircuitEngine {
   Snapshot solveDc() {
     ctx.dc = true;
     ctx.h = 0;
-    for (var pass = 0; pass < 25; pass++) {
-      if (!_newton(200) && !_calm()) _continuation();
-      var changed = false;
-      for (final d in devs) {
-        if (d.model.transition(ctx, d)) changed = true;
-        if (d.model.accept(ctx, d)) changed = true;
+    final before = _leakScale;
+    _leakScale = dcNodeLeak / _leak;
+    try {
+      for (var pass = 0; pass < 25; pass++) {
+        if (!_newton(200) && !_calm()) _continuation();
+        var changed = false;
+        for (final d in devs) {
+          if (d.model.transition(ctx, d)) changed = true;
+          if (d.model.accept(ctx, d)) changed = true;
+        }
+        if (!changed) return snapshot();
       }
-      if (!changed) return snapshot();
+      throw CircuitError(CircuitFault.noConvergence);
+    } finally {
+      _leakScale = before;
     }
-    throw CircuitError(CircuitFault.noConvergence);
   }
 
   /// Втори опит отначало с четвърт стъпка на Нютон: спира люлеенето между
@@ -537,6 +576,7 @@ class CircuitEngine {
       pins,
       [for (final d in devs) Float64List.fromList(d.s)],
       Float64List.fromList(ctx.x),
+      nodeLeak: _solvedLeak,
     );
   }
 }

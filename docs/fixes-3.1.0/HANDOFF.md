@@ -1,0 +1,35 @@
+# PhysiLab 3.1.0 independent remediation checkpoints
+
+Base: signed 3.1.0 release commit `14f1d7c4071c95a6ac990e9e26cb9d38051c2c88`.
+Audit evidence remains on `07c311ec7193b0becd5ec634ff977b46bcdd8eb3`.
+Work is isolated on `codex/physilab-3.1.0-fixes`. This is not a release or a declaration that all audit items are closed.
+
+## Changes and evidence
+
+- F01/F02 signed velocity and drawable bounds; F03 reference comparison now uses a real relative criterion rather than a blanket 0.1 absolute floor; F05 retains tangent and zero roots; F06 excludes the inadmissible Fresnel beta range; F09 correct rate labels; 74HC160 recovers from all six invalid states per Nexperia Fig. 6. Pure Dart root/counter probes checked the counters' entire state space and the previously missing zero and tangent solutions. New Flutter regression tests remain unexecuted.
+- F10 corrected Hz/V and dBm; reviewed all 140 partial dimensional items individually (see DIMENSION_REVIEW.md). This is an interpretation crosswalk, not an automated proof of dimensional conformance. Normalized and dimension-bearing literals remain visible to the auditor. Improved board ideal-model caveats and corrected PMT and angular wording.
+- Fixed calculator display units and absolute input/output conversion, including charge, raw-degree legacy scenes, scaled manual inputs and percent. Added one-time migration for old degree-valued saved scene parameters, affine unit regression, and Smith chart percentage checks. Full Flutter app-state migration tests are pending.
+- CC/CV battery model starts directly in CV when required by its input values; its educational model remains within 4.2 V and valid charge fraction. Corrected four additional domain cases (PUT threshold, Paschen denominator, fuel-cell generator voltage, small-loop approximation) using declared unavailability rather than fabricated values. Updated independent numeric fixture rows only where the physical contract changed, with explicit null values denoting unavailable quantities. Domain draw and inverse regressions require full Flutter tests.
+- SCR positive-gate holding behavior corrected (ST AN4607/AN4608); actual pure-Dart reconstructed LASCR netlists checked holding thresholds .010, .099 and .100 A with and without gate illumination. Continuous positive gate conducts about .094855 A in all three; with gate removed only the .010 A threshold stays latched. Negative gate no longer falsely triggers SCR; TRIAC behavior untouched.
+- F12 known prescribed pulse/PWM/switch edges now split solver steps with BE restart on nonuniform steps; affected demos opt in. Fourfold internal AM subdivision uses the original display frame count. A pure-Dart reconstructed run on the historical audit reference gives same-model worst relative differences AM .015253%, boost .038899%, chargepump .124078%, SCS .085323%. SEPIC .413733% was against a reference with changed CJO and is **not** a same-model pass. See SPICE_REVIEW.md. Fixed exporter ideal-open representation and retained located options in comparisons; strict synchronized comparison added. Fresh ngspice verification pending. In particular, do not treat a fallback which changes CJO or solver tolerances as same-model proof.
+- F11 monostable: when initial DC fails, both fixed comparator states must independently converge and contradict their own input-sign stability before showing a new explicit no-stable-DC status. Otherwise retain general error. Complete reconstructed netlist including trigger source and both open-at-DC capacitors reproduced the nominal false, and all eight abnormal corner true cases. Gummel–Poon active-model demonstration explicitly rejects bias outside 0≤UBE≤1 V and UBE≤UCE≤20 V (educational model domain, not real device ratings); UI/session regression unexecuted.
+- High-impedance purely resistive referenced DC subset: remove fictitious 1 TΩ shunt only if every component is an explicitly supported static resistor/voltage-source branch, there is at least one ≥1 GΩ resistance, all nodes have a reference path, and resistance is finite and ≤1 PΩ. Pure-Dart unloaded 1 TΩ series resistor: V=1.0, I=0; equal 1 TΩ divider: V=.5, I=5e-13 A; both shunt=0. Ordinary and floating branches retain existing numerical stabilization. This is deliberately not a general nonlinear/AC/transient shunt redesign. Exact-current UI path and KCL tests track the actual snapshot shunt.
+- Logic family identifier corrected (HC/HCT/LS/TTL). No rename of genuine TTL 74121 to unverified 74HC121. Full datasheet/IEC conformity is not claimed. IEC symbol database access was not available.
+
+## Executable reproducible checks available here
+
+With a standalone Dart 3.14 SDK, from the repository root:
+
+```sh
+dart tool/spice/dc_diagnosis_probe.dart
+dart tool/spice/known_edge_probe.dart > probe.jsonl
+```
+
+The first probe passed 9 comparator states, 4 family identifiers, high-Z unloaded and divider values, and ordinary/floating stabilization. The second probe reconstructs audit netlists; compare reference using the instructions in SPICE_REVIEW.md and `tool/spice/compare_known_edges.py`. These are separate from the Flutter suite. Formatting (150-column project style) and git diff checks completed; formatting warnings reflect unavailable Flutter dependency resolution.
+
+## Required before releasing
+
+1. Use a supported Flutter toolchain, restore dependencies, run full static analysis and all tests (including all newly added regressions); this run was not able to initialize Flutter because its bootstrap was blocked by the environment's security policy. Fix errors, never relax a global test tolerance to hide them. In particular scrutinize exact-zero reference cases using physically justified, formula-specific limits and preserve unrelated archive/user state.
+2. Run the independent audit on the actual resulting source, with complete nominal/edge/coupled-domain sweeps (including invalid chart/paint/inverse paths), current dimension crosswalk and actual hardware references; classify all non-finite prior outcomes by explicit physical domain or actual bug, not blanket exceptions. Check all remaining findings with the original findings matrix; 1077 law and 1295 animation coverage is not reverified here. Remaining solver exceptions must be individually proved or repaired.
+3. Re-export and run fresh ngspice on the unchanged model parameterizations, verify exact time alignment and compare physically observable differential quantities on floating regions. The known open-switch exporter change and SI-vs-ngspice diode constants analysis have not been independently rerun. SEPIC requires same-model convergence; no fallback-modified junction capacitance reference qualifies. Exercise discontinuities and convergence with refined timesteps rather than widening the 1% criterion.
+4. Verify the complete app on Android, including prior 3.1.0 upgrade and saved parameters, and produce a signed update retaining the same package and existing signing identity only after all release gates are satisfied. Main, CI, application ID, release workflow and signing were not changed during remediation.

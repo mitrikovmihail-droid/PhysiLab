@@ -29,8 +29,12 @@ class LogicPackage {
       ? 'CMOS'
       : id.contains('HCT')
       ? 'HCT'
-      : id.startsWith('74')
+      : id.startsWith('74LS')
+      ? 'LS'
+      : id.startsWith('74HC')
       ? 'HC'
+      : id.startsWith('74')
+      ? 'TTL'
       : '';
 }
 

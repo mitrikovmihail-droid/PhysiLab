@@ -140,6 +140,7 @@ class CircuitSim {
       s.states.isEmpty ? const [] : s.states[k],
       s.t,
       x: ex > 0 && s.x.isNotEmpty ? Float64List.sublistView(s.x, d.br, d.br + ex) : const [],
+      nodeLeak: s.nodeLeak,
     );
   }
 
