@@ -1,5 +1,6 @@
 # PhysiLab 3.1.0 independent remediation checkpoints
 
+Актуален преглед на български в [REVIEW_BG.md](REVIEW_BG.md), маршрутизация на доказателствата в [TRACE_BG.tsv](TRACE_BG.tsv) и нативни резултати в [NATIVE_BG.tsv](NATIVE_BG.tsv). По-долните записи са исторически.
 Base: signed 3.1.0 release commit `14f1d7c4071c95a6ac990e9e26cb9d38051c2c88`.
 Audit evidence remains on `07c311ec7193b0becd5ec634ff977b46bcdd8eb3`.
 Work is isolated on `codex/physilab-3.1.0-fixes`. This is not a release or a declaration that all audit items are closed.
