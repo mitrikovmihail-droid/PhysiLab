@@ -167,6 +167,11 @@ abstract class DeviceModel {
   bool exactDcOpen(Dev d) => false;
   double? exactDcResistance(Dev d) => null;
 
+  /// A guaranteed static resistive or independent voltage branch at AC.
+  /// Other (including reactive, controlled and nonlinear) devices opt out.
+  bool exactAcBranch(Dev d) => false;
+  double? exactAcResistance(Dev d) => null;
+
   /// Начално състояние преди анализ.
   void init(Dev d) {}
 
@@ -603,10 +608,11 @@ class CircuitEngine {
 
 /// Решение в комплексни амплитуди (върхови стойности).
 class AcSolution {
-  AcSolution(this.w, this.v, this.pins);
+  AcSolution(this.w, this.v, this.pins, {this.nodeLeak = 1e-12});
   final double w;
   final List<Complex> v;
   final List<List<Complex>> pins;
+  final double nodeLeak;
 
   /// Моментни стойности x(t) = Re(X·e^{jωt}).
   Snapshot at(double t) {
@@ -620,8 +626,29 @@ class AcSolution {
       ],
       const [],
       Float64List(0),
+      nodeLeak: nodeLeak,
     );
   }
+}
+
+/// For high-impedance static AC networks, every node must be connected
+/// to reference by a guaranteed conductive or ideal voltage branch.
+/// Floating, reactive and unclassified cases retain the original shunt.
+double _acNodeLeak(List<Dev> devs, int nodeCount, double w, List<int> ties) {
+  const leak = 1e-12;
+  if (!(w.isFinite && w > 0) || !devs.every((d) => d.model.exactAcBranch(d))) return leak;
+  if (!devs.any((d) => (d.model.exactAcResistance(d) ?? 0) >= 1e9)) return leak;
+  final seen = <int>{-1, ...ties};
+  bool changed;
+  do {
+    changed = false;
+    for (final d in devs) {
+      final a = d.n[0], b = d.n[1];
+      if (seen.contains(a) && seen.add(b)) changed = true;
+      if (seen.contains(b) && seen.add(a)) changed = true;
+    }
+  } while (changed);
+  return [for (var i = 0; i < nodeCount - 1; i++) i].every(seen.contains) ? 0 : leak;
 }
 
 AcSolution solveAc(List<Dev> devs, int nodeCount, double w, [List<int> ties = const []]) {
@@ -634,8 +661,11 @@ AcSolution solveAc(List<Dev> devs, int nodeCount, double w, [List<int> ties = co
   for (final d in devs) {
     d.model.stampAc(c, d);
   }
-  for (var i = 0; i < nodeCount - 1; i++) {
-    c.m(i, i, const Complex(1e-12));
+  final nodeLeak = _acNodeLeak(devs, nodeCount, w, ties);
+  if (nodeLeak != 0) {
+    for (var i = 0; i < nodeCount - 1; i++) {
+      c.m(i, i, Complex(nodeLeak));
+    }
   }
   for (final t in ties) {
     c.m(t, t, const Complex(1));
@@ -646,5 +676,5 @@ AcSolution solveAc(List<Dev> devs, int nodeCount, double w, [List<int> ties = co
   } on SingularMatrix {
     throw CircuitError(CircuitFault.singular);
   }
-  return AcSolution(w, [Complex.zero, ...x.take(nodeCount - 1)], [for (final d in devs) d.model.acCurrents(c, d, x)]);
+  return AcSolution(w, [Complex.zero, ...x.take(nodeCount - 1)], [for (final d in devs) d.model.acCurrents(c, d, x)], nodeLeak: nodeLeak);
 }

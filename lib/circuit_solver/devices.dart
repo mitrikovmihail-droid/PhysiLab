@@ -21,6 +21,10 @@ class ResistorModel extends TwoTerminal {
   @override
   double? exactDcResistance(Dev d) => r(d);
   @override
+  bool exactAcBranch(Dev d) => exactDcBranch(d);
+  @override
+  double? exactAcResistance(Dev d) => r(d);
+  @override
   void stamp(Ctx c, Dev d) => c.g(d.n[0], d.n[1], 1 / r(d));
   @override
   double current(Ctx c, Dev d) => vd(c, d) / r(d);
@@ -297,6 +301,15 @@ class VSourceModel extends TwoTerminal {
   bool exactDcBranch(Dev d) => wave == dcWave && (d.p['r'] ?? 0).isFinite && (d.p['r'] ?? 0) >= 0 && (d.p['r'] ?? 0) <= 1e15;
   @override
   double? exactDcResistance(Dev d) => d.p['r'];
+  @override
+  bool exactAcBranch(Dev d) {
+    final r = d.p['r'] ?? 0;
+    final sine = wave == sineWave && acAmp == sineAmp && d.p['U']?.isFinite == true && (d.p['φ'] ?? 0).isFinite;
+    return r.isFinite && r >= 0 && r <= 1e15 && (wave == dcWave && acAmp == null || sine);
+  }
+
+  @override
+  double? exactAcResistance(Dev d) => d.p['r'];
 
   /// Комплексна амплитуда за синусоидален режим.
   final Complex Function(Map<String, double> p)? acAmp;
