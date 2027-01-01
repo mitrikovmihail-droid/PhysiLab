@@ -75,6 +75,49 @@ void main() {
     await t.close();
   });
 
+  testWidgets('F07: changing the unknown preserves the computed double', (t) async {
+    await t.start(w: 400, h: 860);
+    final sp = FormulaSpec.byId['em.ohm/I']!;
+    t.push(CalculatorScreen(sp));
+    await t.run(.5);
+    await t.enterText(find.byKey(const ValueKey('calc-U')), '1');
+    await t.enterText(find.byKey(const ValueKey('calc-R')), '3');
+    await t.run(.2);
+    await t.tapAnd(find.textContaining('съпротивление').first);
+    final text = t.widget<TextField>(find.byKey(const ValueKey('calc-I'))).controller!.text;
+    expect(double.parse(text.replaceAll(',', '.')), 1 / 3);
+    await t.close();
+  });
+
+  testWidgets('F07: saturated PLC pulse width shows an interval', (t) async {
+    await t.start(w: 360, h: 720);
+    final sp = FormulaSpec.byId['mc.plc/p']!;
+    t.push(CalculatorScreen(sp));
+    await t.run(.5);
+    final q = sp.quantity('t_p');
+    await t.tapAnd(find.text('${q.name.s} ${plainFormula(q.symbol)}').first);
+    expect(find.textContaining('t_p ≥ T_s'), findsOneWidget);
+    expect(find.byKey(const ValueKey('calc-result')), findsNothing);
+    await t.close();
+  });
+
+  testWidgets('Morse well: invalid bound level explains domain instead of a result', (t) async {
+    await t.start(w: 400, h: 860);
+    final sp = FormulaSpec.byId['qu.bornoppenheimer/E_n']!;
+    t.push(CalculatorScreen(sp));
+    await t.run(.5);
+    await t.enterText(find.byKey(const ValueKey('calc-D')), '1');
+    await t.enterText(find.byKey(const ValueKey('calc-ω')), '8.785685272000586e14');
+    await t.enterText(find.byKey(const ValueKey('calc-n')), '5');
+    await t.run(.2);
+    expect(find.byKey(const ValueKey('calc-result')), findsNothing);
+    expect(find.textContaining(sp.demo.domains['E_n']!.reason.s), findsOneWidget);
+    await t.enterText(find.byKey(const ValueKey('calc-n')), '2');
+    await t.run(.2);
+    expect(find.byKey(const ValueKey('calc-result')), findsOneWidget);
+    await t.close();
+  });
+
   testWidgets('Възстановяване от историята и бутон в страницата на закона', (t) async {
     final app = await t.start(w: 400, h: 860);
     t.push(CalculatorScreen(FormulaSpec.byId['em.ohm/I']!));

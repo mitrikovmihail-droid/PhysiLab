@@ -41,6 +41,7 @@ Entry _ln(
   String? limits,
   String tags = '',
   Map<String, double Function(Vals v)> fn = const {},
+  Map<String, DomainRule> domains = const {},
 }) => en(
   'ln.$id',
   Cat.links,
@@ -52,7 +53,7 @@ Entry _ln(
   src: src,
   formula: formula,
   tags: tags,
-  demos: [sc(ps, os, fn: fn, draw: draw)],
+  demos: [sc(ps, os, fn: fn, domains: domains, draw: draw)],
 );
 
 const _f = 'f|честота|frequency|MHz';
@@ -156,10 +157,18 @@ final v31Antennas = <Entry>[
         s.arrow(Offset(100 - 24 * sin(a), 160 + x), Offset(100 + 24 * sin(a), 160 + x), C.violet, w: 2);
       }
       s.mid('B', const Offset(150, 146), c: C.violet);
-      _pat(s, (t) => sin(t - pi / 2), name: tr('малка рамка: нула по оста', 'small loop: null on the axis'));
+      if (s['k'] < .1) {
+        _pat(s, (t) => sin(t - pi / 2), name: tr('малка рамка: нула по оста', 'small loop: null on the axis'));
+      } else {
+        s.mid(tr('Извън областта C < λ/10', 'Outside C < λ/10 domain'), const Offset(290, 140), c: C.red);
+      }
       vals(s, ['k', 'R']);
     },
-    limits: 'При k ≈ 1 формулата не важи: токът вече не е равномерен. Загубите в проводника често са по-големи от R.|At k ≈ 1 the formula fails: the current is no longer uniform. Wire losses are often larger than R.',
+    limits: 'При k ≥ 0,1 стойностите R и G не се изчисляват извън областта на малка рамка. Загубите в проводника често са по-големи от R.|At k ≥ 0.1, R and G are not evaluated outside the small-loop approximation. Wire losses are often larger than R.',
+    domains: {
+      for (final key in ['R', 'G'])
+        key: DomainRule(const Tx('Моделът на малка рамка изисква C/λ < 0,1.', 'The small-loop model requires C/λ < 0.1.'), (v, _) => v['k'] < .1),
+    },
     tags: 'антена магнитна рамка пеленгатор loop',
   ),
   _ln(

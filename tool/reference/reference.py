@@ -38,7 +38,7 @@ def junction(U, Is, n, Rs, brk=None):
     f = lambda v: v + Rs * cur(v) - U
     lo, hi = min(U, 0) - 1e-9, max(U, 0) + 1e-9
     v = optimize.brentq(f, lo, hi, xtol=1e-16, rtol=1e-15)
-    return (U - v) / Rs, v
+    return cur(v), v
 
 
 # ───────────── Механика ─────────────
@@ -575,7 +575,7 @@ S["ps.battery/1"] = lambda Q_0, ℰ, r, R: (lambda I: dict(I=I, U=I * R, t=Q_0 /
 S["ps.button/1"] = lambda t_b, R, C: dict(τ=R * C)
 S["me.dcmotor/1"] = lambda U, k, R_a, M: (lambda I: dict(I=I, ω=(U - I * R_a) / k, P=M * (U - I * R_a) / k, η=(U - I * R_a) / U))(M / k) if U > M / k * R_a else {}
 S["me.brushed/0"] = lambda N, B, S, I, **k: dict(M_m=N * B * S * I, M_sr=quad(lambda x: N * B * S * I * sin(x), 0, pi) / pi)
-S["me.stepper/0"] = lambda N_r, m, f: dict(α=360 / (2 * m * N_r), N=2 * m * N_r, n=60 * f / (2 * m * N_r))
+S["me.stepper/0"] = lambda N_r, m, f: dict(α=2 * pi / (2 * m * N_r), N=2 * m * N_r, n=60 * f / (2 * m * N_r))
 S["me.speaker/0"] = lambda Bl, I, f, m, k, b: (lambda w: dict(F=Bl * I, f_0=sqrt(k / m) / 2 / pi, x_m=abs(Bl * I / (k - m * w * w + 1j * w * b))))(2 * pi * f)
 S["me.solenoid/0"] = lambda N, I, l, R: dict(B=quad(lambda z: m0 * N / l * I * R * R / 2 / (R * R + z * z) ** 1.5, -l / 2, l / 2), B_d=m0 * N * I / l)
 S["me.microphone/0"] = lambda Bl, x_m, f: dict(v_m=2 * pi * f * x_m, U_m=Bl * 2 * pi * f * x_m)
@@ -1127,7 +1127,7 @@ def _lang(r, ρ, η, T, t):
 
 
 S["st.langevin/0"] = _lang
-S["st.fokkerplanck/0"] = lambda x_0, k, D, t: (lambda y: dict(a=y[0], σ=sqrt(max(0, y[1]))))(integrate.solve_ivp(lambda _, y: [-k * y[0], (2 * D - 2 * k * y[1])], (0, t), [x_0, 0], rtol=1e-11, atol=1e-24, method="DOP853").y[:, -1]) if t > 0 else {}
+S["st.fokkerplanck/0"] = lambda x_0, k, D, t: (lambda y: dict(a=x_0 * exp(-k * t), σ=sqrt(max(0, y[1]))))(integrate.solve_ivp(lambda _, y: [-k * y[0], (2 * D - 2 * k * y[1])], (0, t), [x_0, 0], rtol=1e-11, atol=1e-24, method="DOP853").y[:, -1]) if t > 0 else {}
 S["st.johnson/0"] = lambda R, T, B: dict(V_n=sqrt(integrate.quad(lambda x: 4 * kB * T * R * B, 0, 1)[0]), P=kB * T * B, I_n=sqrt(4 * kB * T * B / R))
 def _cyl(U, a, θ, ρ):
     z = a * np.exp(1j * θ)
@@ -1742,7 +1742,7 @@ S["sd.pin/0"] = lambda I, W, τ, μ, f: (lambda R: dict(Q=I * τ, R=R, A=-20 * l
 S["sd.apd/0"] = lambda U, U_B, n, P, S, k: (lambda M: dict(M=M, I=M * S * P, F=M * (1 - (1 - k) * ((M - 1) / M) ** 2)))(U_B**n / (U_B**n - U**n))
 S["sd.srd/0"] = lambda I_F, I_R, τ, t_r: dict(Q=I_F * τ, t_s=optimize.brentq(lambda t: (I_F + I_R) * τ * exp(-t / τ) - I_R * τ, 0, 100 * τ, xtol=1e-18), f_m=0.35 / t_r)
 S["sd.ujt/0"] = lambda U, η, R, C, U_v: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), U_v, p)[0]))(η * U + 0.6)
-S["sd.put/0"] = lambda U, R_1, R_2, R, C: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), 1, p)[0]))(U * R_1 / (R_1 + R_2) + 0.6)
+S["sd.put/0"] = lambda U, R_1, R_2, R, C: (lambda p: dict(U_p=p, T=integrate.quad(lambda u: R * C / (U - u), 1, p)[0] if 1 < p < U else None))(U * R_1 / (R_1 + R_2) + 0.6)
 S["sd.sith/0"] = lambda U_G, μ, U_D, Q, I_G: dict(U_m=μ * U_G, k=μ * U_G / U_D, t_s=Q / I_G)
 S["sd.depletion/0"] = lambda U_G, U_t, K, U_D: dict(I_0=K / 2 * U_t**2, I=integrate.quad(lambda v: K * max(0, U_G - U_t - v), 0, U_D, points=[min(U_D, max(0, U_G - U_t))] if U_D else None)[0])
 S["sd.ldmos/0"] = lambda U, U_k, R_L, G, θ, T_c: (lambda I: (lambda po, dc, pi_: dict(P_o=po, P_0=dc, η=(po - pi_) / dc, T_j=T_c + θ * (dc + pi_ - po)))(I * (U - U_k) / 2, 2 * I / pi * U, I * (U - U_k) / 2 * 10 ** (-G / 10)))((U - U_k) / R_L)
@@ -1790,11 +1790,11 @@ S["vt.dekatron/0"] = lambda f, k: dict(f_o=f / 10, N=int("9" * int(k)), T=10**k 
 S["vt.plasma/0"] = lambda n, f, m: dict(k=sum((int(n) >> i & 1) * 2**i for i in range(8)) / 255, N=n * m * f)
 S["vt.microled/0"] = lambda N, I, d, a: dict(I_p=I * N / d, j=I * N / d / a / a, I_a=I / d)
 S["vt.flipdisc/0"] = lambda U, R, t, n, T: dict(W=(U / R) ** 2 * R * t, P=n * U * U / R * t / T)
-S["ps.fuelcell/0"] = lambda i, A, j, r, L, S, n: (lambda U: dict(U=U, P=n * U * i * S, η=U / 1.48, m=n * i * S / (2 * sc.physical_constants["Faraday constant"][0]) * 2.016e-3))(1.2 - A * (log(i) - log(j)) - i * r + 0.05 * log1p(-i / L))
+S["ps.fuelcell/0"] = lambda i, A, j, r, L, S, n: (lambda U: dict(U=U if U > 0 else None, P=n * U * i * S if U > 0 else None, η=U / 1.48 if U > 0 else None, m=n * i * S / (2 * sc.physical_constants["Faraday constant"][0]) * 2.016e-3))(1.2 - A * (log(i) - log(j)) - i * r + 0.05 * log1p(-i / L))
 S["ps.teg/0"] = lambda α, T_h, T_c, r, R, K: (lambda I: dict(I=I, P=I * I * R, Q=I * I * (R + r / 2) + α * T_c * I + K * (T_h - T_c), η=I * I * R / (α * T_h * I + K * (T_h - T_c) - I * I * r / 2)))(α * (T_h - T_c) / (r + R))
 S["ps.vandegraaff/0"] = lambda r, σ, b, v, R: dict(C=r / 8.9875517923e9, I=σ * b * v, U_m=3e6 * r, U_R=σ * b * v * R, τ=R * r / 8.9875517923e9)
 S["ps.polyfuse/0"] = lambda I_h, T_a, T_t, U, P_d: dict(I_1=I_h * sqrt((T_t - T_a) / (T_t - 293)), I_L=P_d / U, R=U / (P_d / U))
-S["ps.sparkgap/0"] = lambda d, p, γ: (lambda U: dict(U_b=U, E=U / d))(273.8 * p * d / log(11.25 * p * d / log(1 + 1 / γ)))
+S["ps.sparkgap/0"] = lambda d, p, γ: (lambda U: dict(U_b=273.8 * p * d / U, E=273.8 * p / U) if U > 0 else dict(U_b=None,E=None))(log(11.25 * p * d / log(1 + 1 / γ)))
 S["ps.arrester/0"] = lambda U_0, α, I_p, t: (lambda U: dict(U_p=U, k=U / U_0, W=U * I_p * t, I_w=1e-3 * 10 ** (α * log10(0.7))))(U_0 * 10 ** (log10(I_p / 1e-3) / α))
 S["ps.afci/0"] = lambda U_d, U, q, f: dict(θ=optimize.brentq(lambda x: sqrt(2) * U * sin(x) - U_d, 0, pi / 2), N=2 * f * 0.5 * q)
 
@@ -1877,7 +1877,7 @@ def _ms(k, re):
     return f
 
 
-S["ics.74121/0"] = _ms(log(2), False)
+S["ics.74121/0"] = lambda R, C, T: _ms(log(2), False)(R, C, T) if 2000 <= R <= 40000 and 1e-11 <= C <= 1e-5 else dict(t_w=None, t_o=None)
 S["ics.74hc123/0"] = _ms(0.45, True)
 S["ics.74hc221/0"] = _ms(0.7, False)
 S["ics.cd4098/0"] = _ms(0.5, True)
@@ -1928,7 +1928,7 @@ S["sq.modn/2"] = lambda N, f: dict(k=ceil(log2(N) - 1e-12), z=2 ** ceil(log2(N) 
 S["an.flashadc/0"] = lambda U, U_r, N: dict(M=2**N - 1, q=U_r / 2**N, n=sum(U >= i * U_r / 2**N - 1e-12 for i in range(1, int(2**N))))
 S["an.rampadc/0"] = lambda U, U_r, N, f: (lambda n: dict(q=U_r / 2**N, n=n, t=n / f, t_m=(2**N - 1) / f))(next(i for i in range(int(2**N)) if i * U_r / 2**N >= U - 1e-9 or i == 2**N - 1))
 S["an.trackadc/0"] = lambda A, f, N, f_C: dict(q=5 / 2**N, S=5 * f_C / 2**N, f_m=5 * f_C / 2**N / (2 * pi * A))
-S["an.dualslope/0"] = lambda U, U_r, T_1, f_n, f: dict(t_2=U * T_1 / U_r, n=floor(U * T_1 / U_r * f + 1e-6), k=abs(np.sinc(f_n * T_1)))
+S["an.dualslope/0"] = lambda U, U_r, T_1, f_n, f: dict(t_2=U * T_1 / U_r, n=floor(U * T_1 / U_r * f + 1e-6), k=0 if f_n * T_1 != 0 and (f_n * T_1).is_integer() else abs(np.sinc(f_n * T_1)))
 S["an.deltasigma/0"] = lambda x, f_s, B: (lambda o: (lambda q: dict(OSR=o, SNR=q, N=(q - 1.76) / 6.02, d=0.5 + x / 2))(6.02 + 1.76 - 5.17 + 30 * log10(o)))(f_s / B / 2)
 S["sq.eeprom/0"] = lambda B, P, t_w, n, T: (lambda k: dict(k=k, t=k * t_w, t_1=B * t_w, L=n * T))(-(-int(B) // int(P)))
 S["sq.flash/0"] = lambda D, S, t_e, t_p: (lambda k: (lambda p: dict(k=k, p=p, t=k * t_e + p * t_p, a=k * S / D))(ceil(k * S / 256 - 1e-9)))(ceil(D / S - 1e-9))
@@ -2329,8 +2329,9 @@ def _ztr(r, θ, ω, n):
     h = [1.0, 2 * r * cos(θ)]
     for i in range(2, int(n) + 1):
         h.append(2 * r * cos(θ) * h[-1] - r * r * h[-2])
-    o = dict(h=h[int(n)], m=-1 / log(r))
-    if r < 1:
+    o = dict(h=h[int(n)], m=None, A=None)
+    if 0 < r < 1:
+        o["m"] = -1 / log(r)
         z = np.exp(-1j * ω)
         o["A"] = float(abs(1 / (1 - 2 * r * cos(θ) * z + r * r * z * z)))
     return o
@@ -2340,7 +2341,7 @@ S["tc.ztransform/0"] = _ztr
 _E0 = 376.730313412
 S["ln.monopole/0"] = lambda f, k: dict(λ=c / f, l=k * c / f / 4, R=73.13 / 2, G=10 * log10(2 * 1.641))
 S["ln.foldeddipole/0"] = lambda f, n, k, Z_0: (lambda R: dict(l=k * c / f / 2, R=R, Γ=abs(R - Z_0) / (R + Z_0), S=max(R / Z_0, Z_0 / R)))(73.13 * n * n)
-S["ln.loop/0"] = lambda f, D, N: (lambda k: dict(k=k, R=20 * pi**2 * N**2 * k**4, G=10 * log10(1.5)))(pi * D * f / c)
+S["ln.loop/0"] = lambda f, D, N: (lambda k: dict(k=k, R=20 * pi**2 * N**2 * k**4 if k < .1 else None, G=10 * log10(1.5) if k < .1 else None))(pi * D * f / c)
 S["ln.ferriterod/0"] = lambda f, E, N, d, μ_e, Q, θ: (lambda A, k: dict(h=k * N * A * μ_e, U=k * N * A * μ_e * E * Q * cos(θ), R=20 * k**4 * (N * A * μ_e) ** 2))(pi * d * d / 4, 2 * pi * f / c)
 
 
@@ -2480,7 +2481,7 @@ S["mt.thermocam/0"] = _tcam
 
 def _smith(R, X, Z_0):
     g = (complex(R, X) - Z_0) / (complex(R, X) + Z_0)
-    return {"Γ_r": g.real, "Γ_i": g.imag, "Γ": abs(g), "P_r": abs(g) ** 2}
+    return {"Γ_r": g.real, "Γ_i": g.imag, "Γ": abs(g), "P_r": 100 * abs(g) ** 2}
 
 
 S["mt.vna/1"] = _smith
@@ -2515,7 +2516,7 @@ def main(src, dst):
                 r = f(**{n(a): b for a, b in p.items()})
             except (ZeroDivisionError, OverflowError):  # граничен случай без крайна стойност
                 r = {}
-            r = {names[n(a)]: float(b) for a, b in r.items() if math.isfinite(b)}
+            r = {names[n(a)]: None if b is None else float(b) for a, b in r.items() if b is None or math.isfinite(b)}
             cnt += len(r)
             rows.append({"in": p, "out": r})
         if not any(row["out"] for row in rows):

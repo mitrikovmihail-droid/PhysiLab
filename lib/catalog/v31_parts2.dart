@@ -194,13 +194,13 @@ final v31Parts2 = <Entry>[
         r'''
         U|общо напрежение|total voltage|V|1000|400|2000
         N|брой диноди|dynodes||10|4|14|int
-        a|константа на материала|material constant||0.2|0.05|0.4
+        a|константа при нормировка към 1 V|constant normalised to 1 V||0.2|0.05|0.4
         k|показател|exponent||0.7|0.6|0.8
         q|квантов добив|quantum efficiency||0.25|0.01|0.45
         n|фотони за секунда|photons per second|1/s|1000|1|1e8|log''',
         r'''
         U_d|напрежение на стъпало|voltage per stage|V|\frac{U}{N + 1}
-        δ|умножение на един динод|gain per dynode||a U_d^k
+        δ|умножение на един динод|gain per dynode||a U_d^k|U_d е числовата стойност на напрежението във V, т.е. нормировка U_d/(1 V).|U_d is the numerical voltage in V, i.e. normalised as U_d/(1 V).
         G|общо усилване|total gain||δ^N
         I|среден аноден ток|mean anode current|A|q n G e''',
         draw: (s) {
@@ -846,7 +846,24 @@ final v31Parts2 = <Entry>[
         U|напрежение на клетка|cell voltage|V|1.2 - A \ln(\frac{i}{j}) - i r + 0.05 \ln(1 - \frac{i}{L})
         P|мощност на батерията|stack power|W|n U i S
         η|КПД спрямо горната топлина на изгаряне|efficiency (higher heating value)||\frac{U}{1.48}
-        m|разход на водород|hydrogen consumption|kg/s|\frac{n i S}{2 e N_A} · 0.002016''',
+        m|теоретичен разход при зададения ток|theoretical consumption at requested current|kg/s|\frac{n i S}{2 e N_A} · 0.002016''',
+        domains: {
+          'U': DomainRule(
+            const Tx(
+              'Извън областта на генераторния режим: необходимо е 0 < i < L и положително клетъчно напрежение.',
+              'Outside generator operation: 0 < i < L and positive cell voltage are required.',
+            ),
+            (v, u) => v['i'] > 0 && v['i'] < v['L'] && !(u <= 0),
+          ),
+          'P': DomainRule(
+            const Tx('Мощност на генератор няма при тази работна точка.', 'No valid generator power at this operating point.'),
+            (v, _) => v['U'].isFinite && v['U'] > 0,
+          ),
+          'η': DomainRule(
+            const Tx('КПД на генератора няма извън генераторния режим.', 'Generator efficiency is undefined outside generator operation.'),
+            (v, _) => v['U'].isFinite && v['U'] > 0,
+          ),
+        },
         x: 'i',
         y: 'U',
       ),
@@ -1020,6 +1037,19 @@ final v31Parts2 = <Entry>[
         #Въздух|Air|A = 11.25 \t{ 1/(Pa·m)},  B = 273.8 \t{ V/(Pa·m)}
         U_b|пробивно напрежение|breakdown voltage|V|\frac{273.8 p d}{\ln(11.25 p d) - \ln(\ln(1 + \frac{1}{γ}))}
         E|средно поле при пробив|mean field at breakdown|V/m|\frac{U_b}{d}''',
+        domains: {
+          'U_b': DomainRule(
+            const Tx(
+              'Липсва положително напрежение на пробив според закона на Пашен: A p d трябва да е над ln(1+1/γ).',
+              'There is no positive breakdown voltage in Paschen’s law: A p d must exceed ln(1+1/γ).',
+            ),
+            (v, _) => v['γ'] > 0 && 11.25 * v['p'] * v['d'] > log(1 + 1 / v['γ']),
+          ),
+          'E': DomainRule(
+            const Tx('Няма поле на пробив извън областта на закона.', 'No breakdown field outside the law’s domain.'),
+            (v, _) => v['U_b'].isFinite && v['U_b'] > 0 && v['d'] > 0,
+          ),
+        },
         x: 'd',
         y: 'U_b',
       ),

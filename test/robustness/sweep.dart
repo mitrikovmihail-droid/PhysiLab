@@ -9,15 +9,16 @@ import 'package:physilab/features/demo/session.dart';
 
 /// Нереалистични крайности без решение; потребителят получава обяснение.
 const _known = {
-  'an.pushpull U4.U=400.0', 'an.pushpull U5.U=400.0', // 400 V право през p-n преходи
+  'an.pushpull U4.U=400.0',
+  'an.pushpull U5.U=400.0', // 400 V право през p-n преходи
   'an.ceamp C3.C=100000000.0', // 100 F при стъпка под 1 ps: C/h надхвърля точността на double
   'an.oscillator R3.R=1.0', // усилване ≈ 20 000 в моста на Вин
   // Без устойчиво постояннотоково състояние:
   'an.monostable R3.R=1.0', // 7 A през защитния диод: компараторът се превключва непрекъснато
   'an.monostable R2.R=1.0', 'an.monostable R4.R=1.0',
   'an.monostable R1.R=1000000.0', // β·U < U_D: няма изход, който се задържа
-  'sd.lascr VS1.Ih=100.0', // токът на задържане е над тока на товара
-  'sm.gummelpoon UB.U=400.0', // 400 V право през прехода база–емитер
+  'sm.gummelpoon UB.U=400.0', // извън изрично обявената област на учебния модел
+  'sm.gummelpoon UC.U=0.0', 'sm.gummelpoon UC.U=400.0',
   'pw.acdc C2.U0=-20.0', // стабилизатор без токова защита срещу обратно зареден C
 };
 
@@ -40,6 +41,8 @@ void sweepCircuits(int part, int of) {
         if (err != null) {
           faults.add('${e.id} $what ${err.fault.name}');
           expect(_known, contains('${e.id} $what'), reason: err.fault.name);
+          if (e.id == 'an.monostable') expect(err.fault, CircuitFault.noStableDc);
+          if (e.id == 'sm.gummelpoon') expect(err.fault, CircuitFault.modelDomain);
           expect(faultText(err).bg, isNotEmpty);
           return;
         }
@@ -95,8 +98,10 @@ void _kcl(CircuitSession x, Snapshot s, String what) {
   for (var n = 1; n < sums.length; n++) {
     // Включени са числените шунтове на MNA. При крайни параметри
     // разрешаваме и относителната грешка на нелинейните итерации.
-    final r = sums[n] + s.v[n] * (1e-12 + (sim.ties.contains(n - 1) ? 1 : 0));
-    if (!r.isFinite || r.abs() > 1e-6 + scales[n] * 1e-6) fail('$what: node $n, t=${s.t}, residual=$r A, scale=${scales[n]}');
+    final r = sums[n] + s.v[n] * (s.nodeLeak + (sim.ties.contains(n - 1) ? 1 : 0));
+    if (!r.isFinite || r.abs() > (s.nodeLeak == 0 ? 1e-18 : 1e-6) + scales[n] * 1e-6) {
+      fail('$what: node $n, t=${s.t}, residual=$r A, scale=${scales[n]}');
+    }
   }
   for (var k = 0; k < s.pins.length; k++) {
     final p = s.pins[k];

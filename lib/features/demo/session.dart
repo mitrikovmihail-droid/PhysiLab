@@ -71,6 +71,30 @@ class SceneSession extends DemoSession {
 
   static const stepTime = 3.0;
 
+  // Гранични случаи, при които ∞ е предел или липсва краен резултат.
+  static const _limits = {
+    'em.lorentz': Tx('При q = 0 няма циклотронна орбита.', 'There is no cyclotron orbit at q = 0.'),
+    'op.prism': Tx('При пълно вътрешно отражение няма изходящ пречупен лъч.', 'Total internal reflection leaves no transmitted ray.'),
+    'qu.bohr': Tx('При еднакви енергии няма излъчен фотон.', 'Equal energies give no emitted photon.'),
+    'ad.materials': Tx('При нулево напрежение отношението няма крайна стойност.', 'The ratio has no finite value at zero stress.'),
+    'ad.atmosphere': Tx('Моделът изключва |f| < 10⁻⁶ s⁻¹ близо до екватора.', 'The model excludes |f| < 10⁻⁶ s⁻¹ near the equator.'),
+    'ad.lorenz': Tx('Краен праг на Хопф изисква σ > 11/3.', 'A finite Hopf threshold requires σ > 11/3.'),
+    'cn.trs': Tx('При нулев шум отношението сигнал/шум е неограничено.', 'The signal-to-noise ratio is unbounded at zero noise.'),
+    'tc.erlangc': Tx('При A ≥ n няма стационарна опашка.', 'No stationary queue exists when A ≥ n.'),
+    'ln.waveguide': Tx('Под отсечката няма разпространяваща се мода.', 'Below cutoff the mode does not propagate.'),
+    'th.leidenfrost': Tx('При нулев топлинен поток няма крайно време за изпарение.', 'Zero heat flux gives no finite evaporation time.'),
+  };
+
+  Set<String> get limitNotes {
+    final notes = <String>{};
+    for (final o in demo.outs) {
+      if (vals[o.key].isFinite) continue;
+      final note = vals.unavailable[o.key] ?? _limits[entry.id];
+      if (note != null) notes.add(note.s);
+    }
+    return notes;
+  }
+
   void _recompute() {
     vals = demo.compute(_p);
     final o = demo.ode;
@@ -128,6 +152,8 @@ class CircuitSession extends DemoSession {
       sch,
       demo.mode,
       tran: demo.tran,
+      validate: demo.validate,
+      classifyFault: demo.classifyFault,
       stepBuilder: demo.steps == null
           ? null
           : (sim, env, ac, run) => demo.steps!(CircuitCtx(sim, env, run: run, ac: ac == null ? null : _acView(sim, ac))),
@@ -217,7 +243,7 @@ class CircuitSession extends DemoSession {
 }
 
 /// Паразитната проводимост 1 pS на решавача не се показва като ток.
-double _noLeak(PartState s) => s.cur.abs() < 2e-12 * (1 + s.v.fold(0.0, (m, v) => math.max(m, v.abs())) * 10) ? 0 : s.cur;
+double _noLeak(PartState s) => s.nodeLeak > 0 && s.cur.abs() < 2 * s.nodeLeak * (1 + s.v.fold(0.0, (m, v) => math.max(m, v.abs())) * 10) ? 0 : s.cur;
 
 /// Показанията на един компонент от решението на изчислителното ядро.
 List<Quantity> quantitiesOf(PartState st) => [
@@ -328,5 +354,13 @@ Tx faultText(CircuitError e) {
     CircuitFault.unsupportedAc => Tx('Компонентът $p няма линеен модел за променлив ток.', 'Component $p has no linear AC model.'),
     CircuitFault.open => const Tx('Веригата е отворена.', 'The circuit is open.'),
     CircuitFault.badValue => Tx('Недопустима стойност на параметър: $p.', 'Invalid parameter value: $p.'),
+    CircuitFault.noStableDc => const Tx(
+      'Няма устойчива постояннотокова точка: и двете фиксирани нива на компаратора водят до превключване. Променете параметрите.',
+      'No stable DC operating point: both fixed comparator output levels lead to switching. Change the parameters.',
+    ),
+    CircuitFault.modelDomain => Tx(
+      'Извън областта на учебния модел ($p). Няма достоверен резултат при тези стойности.',
+      'Outside the teaching model’s domain ($p). No reliable result for these values.',
+    ),
   };
 }

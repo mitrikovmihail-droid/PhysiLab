@@ -17,6 +17,14 @@ class ResistorModel extends TwoTerminal {
 
   double r(Dev d) => math.max(res(d.p), 1e-6);
   @override
+  bool exactDcBranch(Dev d) => r(d).isFinite && r(d) <= 1e15;
+  @override
+  double? exactDcResistance(Dev d) => r(d);
+  @override
+  bool exactAcBranch(Dev d) => exactDcBranch(d);
+  @override
+  double? exactAcResistance(Dev d) => r(d);
+  @override
   void stamp(Ctx c, Dev d) => c.g(d.n[0], d.n[1], 1 / r(d));
   @override
   double current(Ctx c, Dev d) => vd(c, d) / r(d);
@@ -77,6 +85,8 @@ class PotModel extends DeviceModel {
 /// Кондензатор; състояние: u, u₋₁, ток. Начално напрежение – параметър U0.
 class CapacitorModel extends TwoTerminal {
   const CapacitorModel();
+  @override
+  bool exactDcOpen(Dev d) => d['C'].isFinite && d['C'] >= 0;
   @override
   int get stateSize => 3;
   @override
@@ -287,6 +297,19 @@ class VSourceModel extends TwoTerminal {
 
   /// Моментна стойност в зависимост от времето.
   final double Function(Map<String, double> p, double t) wave;
+  @override
+  bool exactDcBranch(Dev d) => wave == dcWave && (d.p['r'] ?? 0).isFinite && (d.p['r'] ?? 0) >= 0 && (d.p['r'] ?? 0) <= 1e15;
+  @override
+  double? exactDcResistance(Dev d) => d.p['r'];
+  @override
+  bool exactAcBranch(Dev d) {
+    final r = d.p['r'] ?? 0;
+    final sine = wave == sineWave && acAmp == sineAmp && d.p['U']?.isFinite == true && (d.p['φ'] ?? 0).isFinite;
+    return r.isFinite && r >= 0 && r <= 1e15 && (wave == dcWave && acAmp == null || sine);
+  }
+
+  @override
+  double? exactAcResistance(Dev d) => d.p['r'];
 
   /// Комплексна амплитуда за синусоидален режим.
   final Complex Function(Map<String, double> p)? acAmp;

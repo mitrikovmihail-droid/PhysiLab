@@ -29,12 +29,66 @@ const seven = 'a b c d e f g';
 String bus(String p, int from, int to) => [for (var i = from; i <= to; i++) '$p$i'].join(' ');
 
 void main() {
+  test('SN74LS47: TI SDLS111 p. 3 full input/control truth table', () {
+    final r = Rig('74LS47');
+    const on = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67, 0x58, 0x4c, 0x62, 0x69, 0x78, 0x00];
+    for (var d = 0; d < 16; d++) {
+      for (var lt = 0; lt < 2; lt++) {
+        for (var rbi = 0; rbi < 2; rbi++) {
+          for (var bi = 0; bi < 2; bi++) {
+            r.go('A=${d & 1} B=${d >> 1 & 1} C=${d >> 2 & 1} D=${d >> 3 & 1} /LT=$lt /RBI=$rbi /BI=$bi');
+            final blank = bi == 0 || (lt == 1 && rbi == 0 && d == 0);
+            expect(r.n('/a /b /c /d /e /f /g'), blank ? 127 : (lt == 0 ? 0 : 127 ^ on[d]));
+            expect(r.q('RBO'), !blank);
+          }
+        }
+      }
+    }
+  });
+
+  test('SN74HC189: write and deselected outputs are Z, deselected write does not mutate RAM', () {
+    final r = Rig('74HC189')..go('/CS=0 /WE=1 A:3 D:6');
+    r.go('/WE=0');
+    expect(r.q('Z'), isTrue);
+    r.go('/WE=1');
+    expect(r.q('Z'), isFalse);
+    expect(r.n('/Q1 /Q2 /Q3 /Q4'), 9);
+    r.go('/CS=1 /WE=0 D:10');
+    expect(r.q('Z'), isTrue);
+    r.go('/WE=1 /CS=0');
+    expect(r.q('Z'), isFalse);
+    expect(r.n('/Q1 /Q2 /Q3 /Q4'), 9);
+  });
+
+  test('package family labels separate HC, HCT, LS and standard TTL', () {
+    String family(String id) => packages.singleWhere((p) => p.id == id).family;
+    expect(family('74HC160'), 'HC');
+    expect(family('74HCT32'), 'HCT');
+    expect(family('74LS47'), 'LS');
+    expect(LogicPackage('74121', 'TTL monostable', packages.first.build).family, 'TTL');
+  });
+
   test('нови прости елементи: пълни таблици и независими канали', () {
     const kinds = {
-      '74HC03': ('nand', 2, 4), '74HC05': ('not', 1, 6), '74HC11': ('and', 3, 3), '74HC21': ('and', 4, 2), '74HC27': ('nor', 3, 3), //
-      '74HC132': ('nand', 2, 4), 'CD4002': ('nor', 4, 2), 'CD4012': ('nand', 4, 2), 'CD4023': ('nand', 3, 3), 'CD4025': ('nor', 3, 3),
-      'CD4049': ('not', 1, 6), 'CD4050': ('and', 1, 6), 'CD4070': ('xor', 2, 4), 'CD4071': ('or', 2, 4), 'CD4072': ('or', 4, 2),
-      'CD4073': ('and', 3, 3), 'CD4081': ('and', 2, 4), 'CD4082': ('and', 4, 2), 'CD4093': ('nand', 2, 4),
+      '74HC03': ('nand', 2, 4),
+      '74HC05': ('not', 1, 6),
+      '74HC11': ('and', 3, 3),
+      '74HC21': ('and', 4, 2),
+      '74HC27': ('nor', 3, 3), //
+      '74HC132': ('nand', 2, 4),
+      'CD4002': ('nor', 4, 2),
+      'CD4012': ('nand', 4, 2),
+      'CD4023': ('nand', 3, 3),
+      'CD4025': ('nor', 3, 3),
+      'CD4049': ('not', 1, 6),
+      'CD4050': ('and', 1, 6),
+      'CD4070': ('xor', 2, 4),
+      'CD4071': ('or', 2, 4),
+      'CD4072': ('or', 4, 2),
+      'CD4073': ('and', 3, 3),
+      'CD4081': ('and', 2, 4),
+      'CD4082': ('and', 4, 2),
+      'CD4093': ('nand', 2, 4),
     };
     kinds.forEach((id, k) {
       final (kind, ins, count) = k;
@@ -158,9 +212,22 @@ void main() {
     final c = Rig('74HC85'), a = Rig('74HC283'), u = Rig('74HC181');
     const logic = <int Function(int, int)>[_na, _nor, _nab, _zero, _nand, _nb, _xor, _anb, _nao, _xnor, _b, _and, _one, _onb, _or, _a];
     final sums = <int Function(int, int)>[
-      (a, b) => a, (a, b) => a | b, (a, b) => a | 15 - b, (a, b) => -1, (a, b) => a + (a & 15 - b), (a, b) => (a | b) + (a & 15 - b), //
-      (a, b) => a - b - 1, (a, b) => (a & 15 - b) - 1, (a, b) => a + (a & b), (a, b) => a + b, (a, b) => (a | 15 - b) + (a & b),
-      (a, b) => (a & b) - 1, (a, b) => a + a, (a, b) => (a | b) + a, (a, b) => (a | 15 - b) + a, (a, b) => a - 1,
+      (a, b) => a,
+      (a, b) => a | b,
+      (a, b) => a | 15 - b,
+      (a, b) => -1,
+      (a, b) => a + (a & 15 - b),
+      (a, b) => (a | b) + (a & 15 - b), //
+      (a, b) => a - b - 1,
+      (a, b) => (a & 15 - b) - 1,
+      (a, b) => a + (a & b),
+      (a, b) => a + b,
+      (a, b) => (a | 15 - b) + (a & b),
+      (a, b) => (a & b) - 1,
+      (a, b) => a + a,
+      (a, b) => (a | b) + a,
+      (a, b) => (a | 15 - b) + a,
+      (a, b) => a - 1,
     ];
     for (var x = 0; x < 16; x++) {
       for (var y = 0; y < 16; y++) {
@@ -263,6 +330,18 @@ void main() {
     expect(a.run('1Q /1Q', ['1CLK=0', '1CLK=1', '1CLK=0', '1K=0 1CLK^', '1CLK^', '/1R=0']), [1, 1, 2, 1, 1, 2]);
     final b = Rig('CD4027')..go('1J=1 1K=1');
     expect(b.run('1Q /1Q', ['1CLK=1', '1CLK=0', '1CLK=1', '1S=1', '1R=1', '1S=0']), [1, 1, 2, 1, 3, 2]);
+  });
+
+  test('74HC160: всички преходи след паралелно зареждане на 4 бита', () {
+    // Nexperia 74HC160, Rev. 4, стр. 4, фиг. 6.
+    const next = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 9, 4, 9, 0, 9, 0];
+    for (var n = 0; n < 16; n++) {
+      final r = Rig('74HC160')..go('/MR=1 /LOAD=0 ENP=1 ENT=1 D:$n CLK^');
+      expect(r.n('Q0 Q1 Q2 Q3'), n);
+      r.go('/LOAD=1 CLK^');
+      expect(r.n('Q0 Q1 Q2 Q3'), next[n], reason: 'начално състояние $n');
+      expect(r.q('RCO'), next[n] == 9);
+    }
   });
 
   test('броячи', () {

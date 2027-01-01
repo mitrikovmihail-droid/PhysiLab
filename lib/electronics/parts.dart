@@ -121,7 +121,7 @@ class Readout {
 /// Моментно състояние на компонент – единствен вход за изобразяване,
 /// показания и обяснения.
 class PartState {
-  const PartState(this.id, this.type, this.p, this.v, this.i, this.s, this.t, {this.x = const []});
+  const PartState(this.id, this.type, this.p, this.v, this.i, this.s, this.t, {this.x = const [], this.nodeLeak = 1e-12});
   final String id;
   final PartType type;
   final Map<String, double> p;
@@ -130,6 +130,7 @@ class PartState {
   final List<double> v, i;
   final List<double> s;
   final double t;
+  final double nodeLeak;
 
   /// Допълнителни неизвестни на модела.
   final List<double> x;

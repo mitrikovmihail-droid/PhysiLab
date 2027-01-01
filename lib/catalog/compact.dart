@@ -23,6 +23,7 @@ SceneDemo sc(
   OdeModel? ode,
   bool is3d = false,
   Map<String, double Function(Vals v)> fn = const {},
+  Map<String, DomainRule> domains = const {},
 }) {
   final ps = [for (final l in _lines(params)) _param(l)];
   final outs = <Out>[], steps = <CalcStep>[];
@@ -65,6 +66,7 @@ SceneDemo sc(
     rate: rate,
     ode: ode,
     is3d: is3d,
+    domains: domains,
   );
 }
 

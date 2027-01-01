@@ -66,7 +66,11 @@ Entry _ic(
   final (wb, we) = _two(what);
   final (cb, ce) = _two(cond);
   final (zb, ze) = _two(z ? _z : '|');
-  final (db, de) = _two(p.doc.isEmpty ? 'няма достъпен паспорт|no data sheet available' : 'TI ${p.doc}|TI ${p.doc}');
+  final (db, de) = switch (id) {
+    '74HC160' => ('Nexperia 74HC160 Rev. 4', 'Nexperia 74HC160 Rev. 4'),
+    '74HC189' => ('TI D2684 (1982)', 'TI D2684 (1982)'),
+    _ => _two(p.doc.isEmpty ? 'няма достъпен паспорт|no data sheet available' : 'TI ${p.doc}|TI ${p.doc}'),
+  };
   final sample = p.build(), gates = sample.gates.every((g) => g.kind != GateKind.block);
   List<Map<String, bool>> all() => [
     // Всеки канал показва различна комбинация, а с времето минава през всички.
@@ -83,7 +87,7 @@ Entry _ic(
     '$id – $nb|$id – $ne',
     '$wb|$we',
     '$cb$zb|$ce$ze',
-    limits: limits ?? 'Токовете, нивата и закъсненията са от паспорта.|Currents, levels and delays come from the data sheet.',
+    limits: limits ?? 'Идеален логически модел. За токове, прагове и закъснения използвайте паспорта на конкретния корпус.|Ideal logic model. Consult the specific device data sheet for currents, thresholds and delays.',
     src: 'mano aoe',
     formula: formula,
     tags: '$id корпус DIP изводи pinout логическа ИС $tags',
@@ -191,6 +195,13 @@ Entry _mono(
   double c = 100,
 }) {
   final (tb, te) = _two(title);
+  final ttl121 = id == '74121';
+  // Retain the old upper slider bound so a saved invalid value is not silently
+  // clamped on import. Only the manufacturer-supported domain yields results.
+  final ttlDomain = DomainRule(
+    const Tx('SN74121 изисква R = 2–40 kΩ и C = 10 pF–10 µF.', 'SN74121 requires R = 2–40 kΩ and C = 10 pF–10 µF.'),
+    (v, _) => v['R'] >= 2000 && v['R'] <= 40000 && v['C'] >= 1e-11 && v['C'] <= 1e-5,
+  );
   return en(
     'ics.${id.toLowerCase()}',
     Cat.ics,
@@ -205,15 +216,21 @@ Entry _mono(
     demos: [
       sc(
         '''
-        R|резистор|resistor|kΩ|$r|5|1000|log
+        R|резистор|resistor|kΩ|$r|${ttl121 ? 2 : 5}|1000|log
         C|кондензатор|capacitor|nF|$c|10|10000|log
         T|време между двата пуска|time between the two triggers|ms|3|0.1|1000|log''',
         '''
         t_w|широчина на един импулс|single pulse width|s|$k R C|Документ: TI $doc.|Document: TI $doc.
         t_o|обща продължителност след двата пуска|total high time after both triggers|s|=''',
+        domains: ttl121 ? {'t_w': ttlDomain, 't_o': ttlDomain} : const {},
         fn: {'t_o': (v) => v['T'] >= v['t_w'] ? 2 * v['t_w'] : (retrigger ? v['T'] + v['t_w'] : v['t_w'] * 1.0)},
         draw: (s) {
-          final w = s['t_w'], T = s['T'], span = (T + w) * 1.4, a = span * .08;
+          final w = s['t_w'];
+          if (!w.isFinite) {
+            s.text(tr('SN74121 извън обхвата на R или C', 'SN74121 R or C out of range'), const Offset(195, 100), align: 0, c: C.yellow);
+            return;
+          }
+          final T = s['T'], span = (T + w) * 1.4, a = span * .08;
           double q(double t) {
             final x = t - a;
             if (x < 0) return 0;
@@ -302,7 +319,7 @@ final v31Ics = <Entry>[
     'Превръща двоична цифра в сегменти. Изходите са активно ниски и с отворен колектор – за индикатор с общ анод.|Turns a binary digit into segments. Outputs are active-low open-collector, for a common-anode display.',
     r'\v{/a … /g} = f(DCBA)',
     '/LT=1 /RBI=1 /BI=1; A=1; A=0 B=1; A=1; A=0 B=0 C=1; A=1; A=0 B=1; A=1; A=0 B=0 C=0 D=1; A=1; /LT=0; /LT=1 A=0 D=0 /RBI=0',
-    limits: 'За точно 74HC47 не е намерен паспорт на производител. Моделът е на SN74LS47 и не е равностоен на HC версия.|No manufacturer data sheet was found for an exact 74HC47. The model is the SN74LS47 and is not equivalent to an HC version.',
+    limits: 'Модел SN74LS47. Извод 4 е представен като вход BI и отделно показание RBO. Няма обща двупосочна линия или електрически модел на AiP74HC47.|SN74LS47 model. Pin 4 is shown as BI input and separate RBO indication. A shared bidirectional line and AiP74HC47 electrical behavior are not modeled.',
     tags: '74HC47 7447 общ анод',
   ),
   _ic(
@@ -322,12 +339,12 @@ final v31Ics = <Entry>[
   _mono(
     '74121',
     'едновибратор без повторно пускане|non-retriggerable one-shot',
-    'Всеки валиден фронт дава един импулс с точна дължина. Нов пуск по време на импулса не променя нищо.|Each valid edge gives one pulse of exact length. A new trigger during the pulse changes nothing.',
-    'Един канал; времето се задава от R и C.|One channel; timing is set by R and C.',
+    'Валиден фронт задейства импулс с приблизителна широчина, определена от външните R и C. Нов пуск по време на импулса не го изменя.|A valid edge triggers a pulse of approximate width set by external R and C. Another trigger during the pulse does not change it.',
+    'Един канал, TTL 5 V. A1/A2: спадащ фронт при B=1 и другия A=1 (или двата A едновременно); B: нарастващ фронт при поне един A=0. Сцената предполага валидни пускове.|Single channel, TTL 5 V. A1/A2: falling edge with B=1 and the other A=1 (or both A inputs falling together); B: rising edge with at least one A=0. The scene assumes valid triggers.',
     r'\ln(2)',
     retrigger: false,
     doc: 'SDLS042A',
-    limits: 'За точно 74HC121 не е намерен паспорт на производител. Описан е SN74121 от TTL семейството.|No manufacturer data sheet was found for an exact 74HC121. The TTL SN74121 is described.',
+    limits: 'Модел на TTL SN74121 (TI SDLS042, стр. 1): външен R 2–40 kΩ, C 10 pF–10 µF. Формулата е учебно приближение, не гаранция за точност. Извън областта резултатите не се изчисляват. Няма модел на 74HC121.|TTL SN74121 model (TI SDLS042, p. 1): external R 2–40 kΩ, C 10 pF–10 µF. The formula is a teaching approximation, not a guaranteed accuracy. Results are unavailable outside this domain. No 74HC121 model.',
     tags: '74HC121 SN74121',
     r: 20,
   ),
@@ -416,7 +433,7 @@ final v31Ics = <Entry>[
     r'N_{n+1} = (N + 1) \t{ mod } 10',
     '/MR=1 /LOAD=1 ENP=1 ENT=1; CLK^10; /LOAD=0 D:7 CLK^; /LOAD=1 CLK^2; /MR=0',
     bus: 'Q0 Q1 Q2 Q3',
-    limits: 'Изводите са сверени с библиотеката на KiCad. Кодове над 9 не се разглеждат.|Pins were checked against the KiCad library. Codes above 9 are not covered.',
+    limits: 'Изводите и всички 16 състояния са по Nexperia 74HC160, Rev. 4, фиг. 6. Времеви и аналогови параметри не се моделират.|Pins and all 16 states follow Nexperia 74HC160, Rev. 4, Fig. 6. Timing and analogue characteristics are not modelled.',
     tags: 'BCD',
   ),
   _ic(
@@ -484,7 +501,7 @@ final v31Ics = <Entry>[
     r'\v{/Q} = \bar{M[A]}',
     '/WE=1; D:6 A:3 /WE=0; /WE=1; D:9 A:5 /WE=0; /WE=1; A:3; A:5; /CS=1',
     z: true,
-    limits: 'Паспортът на 74HC189 не беше достъпен. Изводите следват класическото разположение на 74189 и трябва да се проверят преди реална употреба.|The 74HC189 data sheet was not accessible. Pins follow the classic 74189 layout and must be checked before real use.',
+    limits: 'Учебен модел на SN74HC189 по TI D2684. Z е показание за изключени изходи. Няма електрическа симулация на обща шина или времена на достъп.|Educational SN74HC189 model based on TI D2684. Z indicates disabled outputs. Shared bus electrical behavior and access timing are not simulated.',
     tags: 'памет адрес',
   ),
   _ic(

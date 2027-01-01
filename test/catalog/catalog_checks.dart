@@ -6,6 +6,7 @@ import 'package:physilab/catalog/kit.dart' show agreements;
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/catalog/sources.dart';
+import 'package:physilab/circuit_solver/engine.dart' show CircuitFault;
 import 'package:physilab/core/formula_ast.dart';
 import 'package:physilab/electronics/parts.dart';
 import 'package:physilab/features/demo/session.dart';
@@ -87,7 +88,13 @@ void _scene(Entry e, SceneDemo d) {
   for (final m in sets) {
     final v = d.compute(m), w = '${e.id} $m';
     for (final o in d.outs) {
-      expect(v[o.key].isNaN, isFalse, reason: '$w: ${o.key}');
+      if (v[o.key].isNaN) {
+        expect(d.domains.containsKey(o.key) && v.unavailable.containsKey(o.key), isTrue, reason: '$w: unexpected NaN ${o.key}');
+        expect(v.unavailable[o.key]!.bg, isNotEmpty);
+        expect(v.unavailable[o.key]!.en, isNotEmpty);
+      } else {
+        expect(v.unavailable.containsKey(o.key), isFalse, reason: '$w: ${o.key}');
+      }
     }
     _checkSteps(w, d.resolved(v));
     final session = SceneSession(e, d)..importParams(m);
@@ -123,6 +130,10 @@ void _circuit(Entry e, CircuitDemo d) {
     final old = p.get();
     for (final x in [p.spec.min, p.spec.max]) {
       p.set(x * p.spec.scale);
+      if (e.id == 'sm.gummelpoon' && (p.id == 'UB.U' && x > 1 || p.id == 'UC.U' && (x < .65 || x > 20))) {
+        expect(s.rt.error?.fault, CircuitFault.modelDomain, reason: '${p.id}=$x');
+        continue;
+      }
       if (s.rt.error == null) _checkSteps('${e.id}/${d.title.bg} ${p.id}=$x', s.steps);
       expect(s.rt.error, isNull, reason: '${e.id}/${d.title.bg} ${p.id}=$x');
     }

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
+import 'package:physilab/circuit_solver/devices.dart';
+import 'package:physilab/circuit_solver/engine.dart';
 import 'package:physilab/electronics/circuit_sim.dart';
 import 'package:physilab/features/demo/session.dart';
 
@@ -22,8 +24,23 @@ void main() {
       final x = CircuitSession(e, d);
       addTearDown(x.dispose);
       final s = x.rt.setup!, sim = x.rt.sim, nodes = sim.topo.nodeCount;
+      final residual = <String, double>{};
+      void verifyHistory(Ctx c, List<Dev> devices) {
+        for (final d in devices) {
+          if (d.model is! CapacitorModel) continue;
+          final u = c.v(d.n[0]) - c.v(d.n[1]);
+          final delta = c.first ? u - d.s[0] : 1.5 * u - 2 * d.s[0] + .5 * d.s[1];
+          final miss = (c.x[d.br] * c.h / d['C'] - delta).abs();
+          residual[d.id] = math.max(residual[d.id] ?? 0.0, miss);
+        }
+      }
+
       final runs = [
-        for (final m in [1, 2, 4]) sim.transient(TranSetup(s.tStop, steps: s.steps * m, fromDc: s.fromDc, located: s.located)),
+        for (final m in [1, 2, 4])
+          sim.transient(
+            TranSetup(s.tStop, steps: s.steps * m, fromDc: s.fromDc, located: s.located, alignKnownEdges: s.alignKnownEdges, substeps: s.substeps),
+            beforeAccept: verifyHistory,
+          ),
       ];
       var top = 0.0;
       for (final q in runs.expand((r) => r)) {
@@ -79,16 +96,7 @@ void main() {
       // Историята на кондензаторите: i·h = C·ΔU по BDF2, а в първата стъпка след
       // събитие – по обратния Ойлер. Без изключения.
       for (final p in x.sch.parts.where((p) => p.type == 'capacitor')) {
-        final c = p.p['C']!, h = s.tStop / s.steps / 4, r = runs[2];
-        final u = [for (final q in r) sim.stateOf(p.id, q).u];
-        var split = 0;
-        for (var n = 2; n < r.length; n++) {
-          final q = sim.stateOf(p.id, r[n]).cur * h / c;
-          final miss = math.min((q - u[n] + u[n - 1]).abs(), (q - 1.5 * u[n] + 2 * u[n - 1] - .5 * u[n - 2]).abs());
-          if (miss > 1e-8 * top) split++;
-        }
-        // При локализирани превключвания стъпката със събитие е съставна.
-        expect(split, s.located ? lessThan(r.length ~/ 100) : 0, reason: p.id);
+        expect(residual[p.id], lessThanOrEqualTo(1e-8 * top), reason: p.id);
         caps++;
       }
     });

@@ -28,6 +28,25 @@ class CountingStore extends MemoryStore {
 }
 
 void main() {
+  test('Legacy angles convert once across save, restart and reset', () async {
+    final disk = MemoryStore();
+    await disk.write('params/other/0', {'φ': 180});
+    for (final entry in {'me.servo/0': 'θ_0', 'cp.varcap/0': 'φ'}.entries) {
+      final key = entry.key, angle = entry.value;
+      await disk.write('params/$key', {angle: 90, 'x': 7});
+      final app = AppState(disk);
+      final params = app.savedParams(key);
+      expect(params[angle], closeTo(1.5707963267948966, 1e-15));
+      expect(app.savedParams(key), params);
+      app.saveParams(key, params);
+      final restarted = AppState(disk);
+      expect(restarted.savedParams(key), {angle: params[angle], 'x': 7});
+      expect(restarted.savedParams('other/0'), {'φ': 180});
+      restarted.saveParams(key, null);
+      expect(AppState(disk).savedParams(key), isEmpty);
+    }
+  });
+
   test('Legacy storage, archive, conflict and rollback', () async {
     final src = AppState(MemoryStore())
       ..toggleFavorite('em.ohm')

@@ -1668,7 +1668,7 @@ final v31Parts3 = <Entry>[
         i|ток на извод|current per pin|A|\frac{I}{n}|Обикновено до 3 A.|Usually up to 3 A.
         ΔU|общ пад (плюс и минус)|total drop (plus and minus)|V|\frac{2 I R_c}{n}
         P|топлина|heat|W|ΔU I
-        l|дължина на реда (два полюса)|row length (both poles)|m|2 n · 0.00254''',
+        l|приблизително място за реда (два полюса)|approximate row allocation (both poles)|m|2 n · 0.00254|Половин стъпка от всеки край; между центровете на първия и последния извод е (2n−1) стъпки.|Half a pitch at each end; first-to-last pin centre distance is (2n−1) pitches.''',
         draw: (s) {
           final n = s['n'].round();
           for (var i = 0; i < 2 * n; i++) {

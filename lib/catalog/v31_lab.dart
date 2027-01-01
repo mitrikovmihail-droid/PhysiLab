@@ -1,4 +1,5 @@
 import '../circuit_solver/bench_devices.dart';
+import '../circuit_solver/engine.dart' show CircuitError, CircuitFault;
 import 'compact.dart';
 import 'kit.dart';
 
@@ -318,7 +319,7 @@ final v31Lab = <Entry>[
     'Модел на Гумел–Пун|Gummel–Poon model',
     'Подробен модел на биполярен транзистор. Токът расте леко с напрежението на колектора, а усилването пада при много малък и много голям ток.|A detailed bipolar transistor model. The current rises slightly with collector voltage, and the gain falls at very low and very high current.',
     'Активен режим, еднаква температура на целия кристал.|Active mode, uniform chip temperature.',
-    limits: 'Съпротивленията на изводите, пробивът и модулацията на базата не се моделират.|Terminal resistances, breakdown and base-width effects on transit time are not modelled.',
+    limits: 'Учебен активен модел: 0 ≤ U_BE ≤ 1 V и U_BE ≤ U_CE ≤ 20 V (не е паспортен работен диапазон). Съпротивленията на изводите, пробивът и модулацията на базата не се моделират.|Teaching active-mode model: 0 ≤ U_BE ≤ 1 V and U_BE ≤ U_CE ≤ 20 V (not a device-rated operating range). Terminal resistances, breakdown and base-width effects on transit time are not modelled.',
     src: 'sedra sze',
     part: 'npnGP',
     formula: r'I_C = I_S e^{\frac{U_{BE}}{φ_T}} (1 + \frac{U_{CE}}{U_A})',
@@ -334,6 +335,13 @@ final v31Lab = <Entry>[
           UC vdc 21,15,1 c 0 ; U=5''',
           rails: const {'0': 20},
         ),
+        validate: (sim) {
+          final ub = sim.sch.part('UB').p['U']!, uc = sim.sch.part('UC').p['U']!;
+          // Обхват само за опростения учебен активен модел на този опит.
+          // Не е спецификация за безопасно реално захранване на транзистор.
+          if (ub < 0 || ub > 1 || uc < ub || uc > 20) return CircuitError(CircuitFault.modelDomain, ['0 ≤ U_BE ≤ 1 V, U_BE ≤ U_CE ≤ 20 V']);
+          return null;
+        },
         knobs: const ['UB.U', 'UC.U', 'Q1.Ua', 'Q1.T'],
         steps: (c) {
           final p = c.sim.sch.part('Q1').p, q = c.dcAt('Q1'), i = GummelPoon.isAt(p) * exp(c.p('UB', 'U') / GummelPoon.vt(p));

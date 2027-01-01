@@ -33,7 +33,7 @@ const _extra = <String, Map<String, double>>{
   'm³/s': {'L/s': 1e-3, 'L/min': 1e-3 / 60, 'm³/h': 1 / 3600},
   'Pa': {'hPa': 1e2, 'GPa': 1e9},
   'J': {'Wh': 3600, 'MeV': 1.602176634e-13, 'meV': 1.602176634e-22, 'keV': 1.602176634e-16, 'GeV': 1.602176634e-10},
-  'C': {'nC': 1e-9, 'pC': 1e-12},
+  'C': {'nC': 1e-9, 'pC': 1e-12, 'A·h': 3600, 'mA·h': 3.6, 'mAh': 3.6},
   'J/(kg·K)': {'kJ/(kg·K)': 1e3},
   'mol/m³': {'mol/L': 1e3, 'mmol/L': 1},
   'kg/mol': {'g/mol': 1e-3},

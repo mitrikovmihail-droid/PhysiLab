@@ -1,7 +1,7 @@
 import '../core/numerics.dart';
 import '../core/step.dart';
 import '../core/tx.dart';
-import '../circuit_solver/engine.dart' show Snapshot;
+import '../circuit_solver/engine.dart' show Snapshot, CircuitError;
 import '../digital/logic.dart';
 import '../electronics/circuit_sim.dart';
 import '../electronics/parts.dart';
@@ -140,6 +140,14 @@ class OdeModel {
   final double dt;
 }
 
+/// Изрично условие, при което формулата е физически приложима.
+/// Не променя числената стойност; извън областта моделът няма резултат.
+class DomainRule {
+  const DomainRule(this.reason, this.valid);
+  final Tx reason;
+  final bool Function(Vals v, double result) valid;
+}
+
 /// Научна сцена: параметри → изчислени величини → стъпки и рисунка.
 class SceneDemo extends Demo {
   const SceneDemo(
@@ -151,6 +159,7 @@ class SceneDemo extends Demo {
     this.ode,
     this.rate = 1,
     this.is3d = false,
+    this.domains = const {},
   }) : super(title);
   final List<PSpec> params;
   final List<Out> outs;
@@ -161,11 +170,18 @@ class SceneDemo extends Demo {
   /// Симулирани секунди за една реална секунда.
   final double rate;
   final bool is3d;
+  final Map<String, DomainRule> domains;
 
   Vals compute(Map<String, double> p) {
     final v = Vals({for (final s in params) s.key: p[s.key] ?? s.si});
     for (final o in outs) {
-      v.map[o.key] = o.f(v);
+      final result = o.f(v), rule = domains[o.key];
+      if (rule != null && !rule.valid(v, result)) {
+        v.unavailable[o.key] = rule.reason;
+        v.map[o.key] = double.nan;
+      } else {
+        v.map[o.key] = result;
+      }
     }
     return v;
   }
@@ -182,10 +198,10 @@ class SceneDemo extends Demo {
         CalcStep(
           s.title,
           formula: s.formula,
-          note: s.note,
+          note: v.unavailable[s.resultKey] ?? s.note,
           focus: s.focus,
           at: s.at,
-          lawOnly: s.lawOnly,
+          lawOnly: s.lawOnly || v.unavailable.containsKey(s.resultKey),
           tol: s.tol, //
           vars: s.vars.isEmpty ? v.map : {...v.map, ...s.vars},
           angles: ang,
@@ -207,7 +223,7 @@ String siUnitOf(String u) => switch (u) {
   'mA' || 'µA' || 'nA' || 'kA' => 'A',
   'µV' || 'mV' || 'kV' || 'MV' => 'V',
   'mΩ' || 'kΩ' || 'MΩ' || 'GΩ' => 'Ω',
-  'µF' || 'nF' || 'pF' => 'F',
+  'µF' || 'nF' || 'pF' || 'fF' => 'F',
   'mH' || 'µH' || 'nH' => 'H',
   'kHz' || 'MHz' || 'GHz' || 'THz' => 'Hz',
   'kPa' || 'MPa' || 'GPa' || 'hPa' || 'bar' || 'atm' => 'Pa',
@@ -218,7 +234,7 @@ String siUnitOf(String u) => switch (u) {
   'mC' || 'µC' || 'nC' || 'pC' => 'C',
   'cm²' || 'mm²' => 'm²',
   'L' || 'cm³' || 'mL' => 'm³',
-  'mW' || 'kW' || 'µW' || 'nW' || 'MW' => 'W',
+  'mW' || 'kW' || 'µW' || 'nW' || 'pW' || 'MW' => 'W',
   'km/s' || 'c' || 'km/h' || 'mm/s' => 'm/s',
   'kN' || 'mN' || 'MN' => 'N',
   'mol/L' => 'mol/m³',
@@ -229,6 +245,28 @@ String siUnitOf(String u) => switch (u) {
   'kbit' || 'Mbit' => 'bit',
   'mPa·s' => 'Pa·s',
   'kbit/s' || 'Mbit/s' || 'Gbit/s' => 'bit/s',
+  'kBd' || 'MBd' || 'GBd' => 'Bd',
+  'A·h' || 'mA·h' || 'Ah' || 'mAh' => 'C',
+  'Pa/km' => 'Pa/m',
+  'mN·m' => 'N·m',
+  'mN·m·s' => 'N·m·s',
+  'kN/m' => 'N/m',
+  'pC/N' => 'C/N',
+  'pm/V' => 'm/V',
+  '1/cm³' || '10²⁸/m³' || '10¹¹ m⁻³' || '10²² m⁻³' => '1/m³',
+  'mWb' => 'Wb',
+  'nC/m³' => 'C/m³',
+  'GV/(m·s)' => 'V/(m·s)',
+  'nH/m' => 'H/m',
+  'pF/m' => 'F/m',
+  'µV/K' => 'V/K',
+  '°/s' => 'rad/s',
+  '10⁻⁹ m²/s' => 'm²/s',
+  'g/m' => 'kg/m',
+  'g·m²' => 'kg·m²',
+  'km/(s·Mpc)' => '1/s',
+  '%' || '10⁻⁶' || '10⁻³' => '',
+  '10⁻⁵ eV²' => 'J²',
   _ => siAliases[u] ?? u,
 };
 
@@ -330,6 +368,8 @@ class CircuitDemo extends Demo {
     this.steps,
     this.knobs = const [],
     this.note,
+    this.validate,
+    this.classifyFault,
   });
   final Schematic Function() build;
   final SimMode mode;
@@ -344,6 +384,10 @@ class CircuitDemo extends Demo {
 
   /// Волт-амперна характеристика под схемата: компонент и обхват.
   final Tx? note;
+
+  /// Физическа област и доказана диагноза, специфични за учебната схема.
+  final CircuitError? Function(CircuitSim sim)? validate;
+  final CircuitError Function(CircuitSim sim, CircuitError error)? classifyFault;
 }
 
 /// Цифрова схема с входове, които потребителят превключва.

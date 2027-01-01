@@ -211,7 +211,7 @@ final v31Lab2 = <Entry>[
         Γ_r|реална част на отражението|real part of reflection||\frac{R^2 - Z_0^2 + X^2}{(R + Z_0)^2 + X^2}
         Γ_i|имагинерна част|imaginary part||\frac{2 X Z_0}{(R + Z_0)^2 + X^2}
         Γ|модул на отражението|reflection magnitude||\sqrt{Γ_r^2 + Γ_i^2}
-        P_r|отразена мощност|reflected power|%|Γ^2|При R = Z₀ и X = 0 няма отражение.|With R = Z₀ and X = 0 nothing is reflected.''',
+        P_r|отразена мощност|reflected power|%|100 Γ^2|При R = Z₀ и X = 0 няма отражение.|With R = Z₀ and X = 0 nothing is reflected.''',
         title: 'Диаграма на Смит|Smith chart',
         x: 'X',
         y: 'Γ',
@@ -249,7 +249,7 @@ final v31Lab2 = <Entry>[
         r'''
         R|чувствителност|responsivity|A/W|\frac{η e λ}{h c}
         I|ток на фотодиода|photodiode current|A|R P
-        L|ниво спрямо 1 mW|level relative to 1 mW|dB|10 \lg(1000 P)|Това е dBm.|This is dBm.
+        L|ниво спрямо 1 mW|level relative to 1 mW|dBm|10 \lg(1000 P)|Това е dBm.|This is dBm.
         P_m|показана мощност|displayed power|W|\frac{P λ}{λ_s}|Грешна настройка на λ дава грешна мощност.|A wrong λ setting gives a wrong power.
         D|грешка на показанието|reading error|dB|10 \lg(\frac{λ}{λ_s})''',
         x: 'λ',

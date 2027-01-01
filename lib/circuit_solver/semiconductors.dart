@@ -315,11 +315,17 @@ class ThyristorModel extends DeviceModel {
   bool transition(Ctx c, Dev d) {
     final v = c.v(d.n[0]) - c.v(d.n[1]);
     final old = d.s[0];
+    final ig = gate ? (c.v(d.n[2]) - c.v(d.n[1])) / _rg : 0.0;
+    final trig = gate ? (bidirectional ? ig.abs() : ig) >= d['Igt'] : v.abs() >= d['Ubo'];
     if (old == 0) {
-      final trig = gate ? (c.v(d.n[2]) - c.v(d.n[1])).abs() / _rg >= d['Igt'] : v.abs() >= d['Ubo'];
       if (trig && v.abs() > _vf + 0.1 && (bidirectional || v > 0)) d.s[0] = v.sign;
-    } else if (_i(c, d) * old < d['Ih']) {
-      d.s[0] = 0;
+    } else {
+      final forward = _i(c, d) * old;
+      // SCR: Ih се определя без ток на гейта (ST AN4608, стр. 2).
+      // Учебен модел: активен положителен гейт поддържа проводимостта
+      // при положителен аноден ток. Обратният ток гаси и при активен гейт.
+      final sustained = gate && !bidirectional && trig;
+      if (forward < d['Ih'] && (!sustained || forward <= 0)) d.s[0] = 0;
     }
     return d.s[0] != old;
   }

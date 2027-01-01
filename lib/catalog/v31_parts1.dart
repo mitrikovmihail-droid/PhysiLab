@@ -1210,7 +1210,16 @@ final v31Parts1 = <Entry>[
         r'''
         η|програмирано отношение|programmed ratio||\frac{R_1}{R_1 + R_2}
         U_p|праг|threshold|V|U η + 0.6
-        T|период (при изгасване на 1 V)|period (turn-off at 1 V)|s|R C \ln \frac{U - 1}{U (1 - η) - 0.6}|Ако U_p надвиши захранването, няма отпушване.|If U_p exceeds the supply it never fires.''',
+        T|период (при изгасване на 1 V)|period (turn-off at 1 V)|s|R C \ln \frac{U - 1}{U (1 - η) - 0.6}|Период съществува само за 1 V < U_p < U.|A period exists only for 1 V < U_p < U.''',
+        domains: {
+          'T': DomainRule(
+            const Tx(
+              'Няма периодично трептене в този модел: необходимо е 1 V < U_p < U.',
+              'No periodic oscillation in this model: 1 V < U_p < U is required.',
+            ),
+            (v, _) => 1 < v['U'] * v['η'] + .6 && v['U'] * v['η'] + .6 < v['U'],
+          ),
+        },
         draw: (s) => _relax(s, s['U'], 1, s['U_p']),
       ),
     ],
@@ -1290,6 +1299,7 @@ final v31Parts1 = <Entry>[
           ];
         },
         n: 3000,
+        alignKnownEdges: true,
         knobs: const ['R1.R', 'VT1.β'],
         probes: const [
           Probe.i('R1', scale: 1000),
@@ -1869,7 +1879,7 @@ void _relax(Pen s, double u, double lo, double hi) {
   pl.dot(x, v(x), C.yellow);
   if (ok && x % 1 < .08) s.glow(const Offset(360, 40), 26, C.orange);
   s.text(
-    ok ? tr('генерира', 'oscillates') : tr('не достига прага', 'never reaches the threshold'),
+    ok ? tr('генерира', 'oscillates') : tr('няма периодично трептене', 'no periodic oscillation'),
     const Offset(390, 14),
     align: 1,
     c: ok ? C.green : C.red,

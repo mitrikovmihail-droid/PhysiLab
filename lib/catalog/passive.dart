@@ -637,25 +637,25 @@ final passive = <Entry>[
     demos: [
       SceneDemo(
         [
-          p('φ', 'ъгъл на завъртане', 'rotation angle', '°', 100, 5, 180),
+          ang('φ', 'ъгъл на завъртане', 'rotation angle', 100, 5, 180),
           p('r', 'радиус на плочите', 'plate radius', 'mm', 20, 10, 40, scale: 1e-3),
           p('d', 'разстояние', 'gap', 'mm', .4, .2, 1, scale: 1e-3),
           p('N', 'брой междини', 'number of gaps', '', 18, 2, 40, integer: true),
           p('L', 'индуктивност на кръга', 'circuit inductance', 'µH', 200, 10, 1000, scale: 1e-6, log: true),
         ],
         [
-          o('S', 'припокрита площ', 'overlap area', 'm²', (v) => pi * sq(v['r']) * v['φ'] / 360),
+          o('S', 'припокрита площ', 'overlap area', 'm²', (v) => sq(v['r']) * v['φ'] / 2),
           o('C', 'капацитет', 'capacitance', 'F', (v) => v['N'] * K.eps0 * v['S'] / v['d']),
           o('f_0', 'резонансна честота', 'resonant frequency', 'Hz', (v) => 1 / (2 * pi * sqrt(v['L'] * v['C']))),
         ],
         (v) => [
-          st('Припокрита площ', 'Overlap area', r'S = π r^2 \frac{φ}{360}'),
+          st('Припокрита площ', 'Overlap area', r'S = \frac{r^2 φ}{2}'),
           st('Капацитет', 'Capacitance', r'C = \frac{N ε_0 S}{d}'),
           st('Честота на настройката', 'Tuned frequency', r'f_0 = \frac{1}{2π\sqrt{L C}}'),
         ],
         (s) {
           const o = Offset(120, 140);
-          final a = s['φ'] * pi / 180, r = 40 + s['r'] * 1000 * .9;
+          final a = s['φ'], r = 40 + s['r'] * 1000 * .9;
           void half(double from, Color c, double al) {
             final q = Path()
               ..moveTo(o.dx, o.dy)
@@ -680,7 +680,7 @@ final passive = <Entry>[
             y: 'C, pF',
           );
           g.fn((q) => s['N'] * K.eps0 * pi * sq(s['r']) * q / 360 / s['d'] * 1e12, C.teal);
-          g.dot(s['φ'], s['C'] * 1e12, C.yellow, guides: true, label: fq(s['C'], 'F', 3));
+          g.dot(s['φ'] * 180 / pi, s['C'] * 1e12, C.yellow, guides: true, label: fq(s['C'], 'F', 3));
           s.mid('f_0 = ${fq(s['f_0'], 'Hz', 4)}', const Offset(308, 245), c: C.yellow, bold: true, size: 15);
           final w = [for (var i = 0; i <= 140; i++) Offset(238.0 + i, 40 + 13 * sin(i * .12 * min(9.0, sqrt(s['f_0'] / 1e6) * 2) - s.t * 5))];
           s.poly(w, C.yellow, w: 1.6);

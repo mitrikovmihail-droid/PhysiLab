@@ -201,6 +201,7 @@ final v31Circuits2 = <Entry>[
           ];
         },
         n: 9000,
+        alignKnownEdges: true,
         knobs: const ['S1.D', 'RL.R'],
         probes: const [Probe.u('RL'), Probe.i('L1'), Probe.i('L2')],
       ),
@@ -255,6 +256,7 @@ final v31Circuits2 = <Entry>[
             ];
           },
           n: 6000,
+          alignKnownEdges: true,
           knobs: const ['RL.R', 'C1.C'],
           probes: const [Probe.u('RL'), Probe.u('U1')],
         ),
@@ -531,7 +533,7 @@ final v31Circuits2 = <Entry>[
     'Зарядно устройство за батерии|Battery charger',
     'Първо се подава постоянен ток, после напрежението се държи постоянно и токът сам намалява.|First a constant current is applied, then the voltage is held constant and the current tapers off.',
     'Режим CC/CV за опростена литиево-йонна клетка: линейна E(z) и постоянно вътрешно съпротивление.|CC/CV mode for a simplified lithium-ion cell: linear E(z) and constant internal resistance.',
-    limits: 'Не е универсален алгоритъм: други химии се зареждат различно. Реалното зарядно следи температура и време.|Not a universal algorithm: other chemistries charge differently. A real charger monitors temperature and time.',
+    limits: 'Учебният модел е само за 0 ≤ z ≤ 1 и зададено крайно напрежение до 4,2 V. Не е универсален алгоритъм: другите химии се зареждат различно; реалното зарядно следи температура и време.|The teaching model is limited to 0 ≤ z ≤ 1 and a set voltage up to 4.2 V. Not a universal algorithm: other chemistries charge differently; a real charger monitors temperature and time.',
     src: 'aoe:9',
     formula: r'U = E(z) + I R',
     tags: 'CC CV литиево-йонна TP4056 заряд',
@@ -541,11 +543,11 @@ final v31Circuits2 = <Entry>[
         Q|капацитет|capacity|A·h|2|0.5|10
         I_0|ток на заряд|charge current|A|1|0.1|5
         R|вътрешно съпротивление|internal resistance|Ω|0.1|0.02|0.4
-        U_m|крайно напрежение|end voltage|V|4.2|4|4.25
+        U_m|крайно напрежение|end voltage|V|4.2|4|4.2
         τ|изминало време|elapsed time|h|1.5|0|8''',
         r'''
         #ЕДН на клетката при заряд z (от 0 до 1)|Cell EMF at charge z (0 to 1)|E = 3 + 1.2 z
-        z_1|заряд в края на етап CC|charge at the end of CC||\frac{U_m - I_0 R - 3}{1.2}
+        z_1|заряд в края на етап CC|charge at the end of CC||\frac{U_m - I_0 R - 3 + ¦U_m - I_0 R - 3¦}{2.4}|При отрицателен числител зарядното започва направо в CV.|When the unclamped numerator is negative, charging begins directly in CV.
         t_1|продължителност на етап CC|CC stage duration|s|\frac{Q z_1}{I_0}
         θ|времеконстанта на етап CV|CV stage time constant|s|\frac{Q R}{1.2}
         z|заряд|state of charge||=
@@ -741,6 +743,7 @@ final v31Circuits2 = <Entry>[
           ];
         },
         n: 9000,
+        substeps: 4,
         knobs: const ['C1.C', 'C2.C', 'R1.R'],
         probes: const [Probe.u('C1'), Probe.u('R2')],
       ),
@@ -1612,7 +1615,8 @@ final v31Circuits2 = <Entry>[
     final z = i0 * t / q;
     return (z, i0, 3 + 1.2 * z + i0 * r);
   }
-  final i = i0 * exp(-(t - t1) * 1.2 / (q * r));
+  final start = min(i0, (um - 3) / r);
+  final i = start * exp(-(t - t1) * 1.2 / (q * r));
   return ((um - i * r - 3) / 1.2, i, um);
 }
 

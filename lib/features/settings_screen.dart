@@ -258,15 +258,15 @@ class SettingsScreen extends StatelessWidget {
                   head(const Tx('За приложението', 'About')),
                   Text(
                     Tx(
-                      'PhysiLab 3.1.0 · ${Registry.all.length} записа в каталога. Работи изцяло офлайн, без регистрация, реклами и събиране на данни. Симулациите са образователни модели; условията и ограниченията им са описани в раздел „Теория“ на всеки запис.',
-                      'PhysiLab 3.1.0 · ${Registry.all.length} catalogue entries. Works fully offline, with no registration, ads or data collection. The simulations are educational models; their conditions and limits are described in the “Theory” tab of each entry.',
+                      'PhysiLab 3.1.1 · ${Registry.all.length} записа в каталога. Работи изцяло офлайн, без регистрация, реклами и събиране на данни. Симулациите са образователни модели; условията и ограниченията им са описани в раздел „Теория“ на всеки запис.',
+                      'PhysiLab 3.1.1 · ${Registry.all.length} catalogue entries. Works fully offline, with no registration, ads or data collection. The simulations are educational models; their conditions and limits are described in the “Theory” tab of each entry.',
                     ).s,
                     style: TextStyle(color: l.dim, height: 1.45),
                   ),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton(
-                      onPressed: () => showLicensePage(context: context, applicationName: 'PhysiLab', applicationVersion: '3.1.0'),
+                      onPressed: () => showLicensePage(context: context, applicationName: 'PhysiLab', applicationVersion: '3.1.1'),
                       child: Text(const Tx('Лицензи', 'Licences').s),
                     ),
                   ),

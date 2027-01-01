@@ -313,6 +313,7 @@ class FormulaSolver {
       final v = span * math.pow(10, i / 24).toDouble();
       grid.addAll([v, -v]);
     }
+    grid.add(0); // Нулата може да е физически допустим корен.
     final xs = grid.where((x) => inside?.call(x) ?? true).toList()..sort();
     double? a, fa, before, fBefore;
     for (final x in xs) {
@@ -332,7 +333,10 @@ class FormulaSolver {
           _residual(known, key, p).abs() < _residual(known, key, q).abs() ? r = q : l = p;
         }
         final v = (l + r) / 2, res = _residual(known, key, v).abs();
-        if (res <= 1e-12 * math.max(lhs(), 1e-300) && (inside?.call(v) ?? true) && isNew(v)) out.add(Root(v));
+        // При нулево ляво число (например |Γ|=0) остатъкът се
+        // сравнява с локалния мащаб на уравнението, не с 10^-300.
+        final scale = math.max(lhs(), _scale(known, key, v));
+        if (res <= 1e-12 * scale && valid(v) && isNew(v)) out.add(Root(v));
       }
       before = a;
       fBefore = fa;
@@ -341,7 +345,7 @@ class FormulaSolver {
         continue;
       }
       if (f == 0) {
-        if (isNew(x) && x != 0) out.add(Root(x));
+        if (valid(x) && isNew(x)) out.add(Root(x));
         a = null;
         continue;
       }

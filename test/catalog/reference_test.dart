@@ -1,15 +1,27 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 
+// Критерият се проверява и със специално подменени резултати.
+bool referenceMatches(double x, double w, double tol) {
+  if (!x.isFinite || !w.isFinite) return false;
+  if (w == 0) return x == 0;
+  return (x - w).abs() / w.abs() < tol;
+}
+
 /// Стойностите на моделите се сверяват с независимо пресмятане на Python
 /// (`tool/reference/reference.py`): други формули или числен метод и
 /// константи от SciPy. За всеки модел – началната точка и 5 случайни.
 void main() {
+  test('F03: tiny nonzero reference does not accept zero or opposite sign', () {
+    const w = 1.7509771055718887e-22;
+    expect(referenceMatches(w, w, 1e-3), isTrue);
+    expect(referenceMatches(0, w, 1e-3), isFalse);
+    expect(referenceMatches(-w, w, 1e-3), isFalse);
+  });
   final ref = (jsonDecode(File('test/fixtures/reference.json').readAsStringSync()) as Map).cast<String, List>();
 
   /// По-груб допуск само там, където константата или методът се различават:
@@ -30,9 +42,12 @@ void main() {
         }
         final v = d.compute(p);
         for (final MapEntry(:key, :value) in (row['out'] as Map).entries) {
+          if (value == null) {
+            expect(v[key].isNaN && v.unavailable.containsKey(key), isTrue, reason: '$id $key: expected declared domain exclusion');
+            continue;
+          }
           final w = (value as num).toDouble(), x = v[key];
-          final e = (x - w).abs() / math.max(w.abs(), 1e-300);
-          final ok = e < (tol[id] ?? 2e-6) || (x - w).abs() < 1e-12 && w.abs() < 1e-6 && x.abs() < 1e-12;
+          final ok = referenceMatches(x, w, tol[id] ?? 2e-6);
           if (report) {
             if (!ok) stdout.writeln('REF $id $key: наше $x, еталон $w при $p');
           } else {

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
@@ -166,17 +168,29 @@ class AppState extends ChangeNotifier {
   }
 
   /// Запазени параметри на експеримент (по запис и демонстрация).
+  // Преди поправката два стари модела пазят ъглите в градуси, а не в
+  // радиани. Мигрираме само при четене на стария запис; маркерът се
+  // записва атомарно заедно с новите стойности и не достига до модела.
+  static const _legacyAngleParams = {'me.servo/0': 'θ_0', 'cp.varcap/0': 'φ'};
+  static const _angleSchema = '__anglesRadiansV1';
+
   Map<String, double> savedParams(String key) {
     final v = store.read('params/$key');
-    return v is Map
+    final result = v is Map
         ? {
             for (final e in v.entries)
               if (e.value is num) '${e.key}': (e.value as num).toDouble(),
           }
-        : {};
+        : <String, double>{};
+    final angle = _legacyAngleParams[key], marker = result.remove(_angleSchema);
+    if (angle != null && marker != 1 && result.containsKey(angle)) {
+      result[angle] = result[angle]! * math.pi / 180;
+    }
+    return result;
   }
 
-  void saveParams(String key, Map<String, double>? p) => store.write('params/$key', p);
+  void saveParams(String key, Map<String, double>? p) =>
+      store.write('params/$key', p != null && _legacyAngleParams.containsKey(key) ? {...p, _angleSchema: 1} : p);
 
   // ── Схеми от лабораторията ──
 
