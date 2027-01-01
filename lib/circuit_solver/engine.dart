@@ -161,6 +161,10 @@ abstract class DeviceModel {
   /// Newton or switching state. Only supported static resistors/voltage sources
   /// opt in; all other model families keep the existing stabilization.
   bool exactDcBranch(Dev d) => false;
+
+  /// A guaranteed ideal open branch at DC, with a nonsingular local stamp.
+  /// It may be present but must never connect nodes in the DC reference graph.
+  bool exactDcOpen(Dev d) => false;
   double? exactDcResistance(Dev d) => null;
 
   /// Начално състояние преди анализ.
@@ -277,11 +281,12 @@ class CircuitEngine {
   double _leakScale = 1;
   double _solvedLeak = _leak;
 
-  /// High-impedance purely resistive DC networks with an actual reference
-  /// path on every node do not need an artificial parallel resistor.
-  /// Other models (dynamic, nonlinear, floating or singular) are unaffected.
+  /// High-impedance DC networks with an actual conductive reference path
+  /// on every node do not need an artificial parallel resistor. Ideal DC
+  /// opens (capacitors) contribute no branch to this graph; floating or
+  /// unclassified models retain the existing stabilization.
   double get dcNodeLeak {
-    if (!devs.every((d) => d.model.exactDcBranch(d))) return _leak;
+    if (!devs.every((d) => d.model.exactDcBranch(d) || d.model.exactDcOpen(d))) return _leak;
     final high = devs.any((d) => (d.model.exactDcResistance(d) ?? 0) >= 1e9);
     if (!high) return _leak;
     final seen = <int>{-1, ...ties};
@@ -289,6 +294,7 @@ class CircuitEngine {
     do {
       changed = false;
       for (final d in devs) {
+        if (!d.model.exactDcBranch(d)) continue;
         final a = d.n[0], b = d.n[1];
         if (seen.contains(a) && seen.add(b)) changed = true;
         if (seen.contains(b) && seen.add(a)) changed = true;

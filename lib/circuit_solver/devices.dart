@@ -82,6 +82,8 @@ class PotModel extends DeviceModel {
 class CapacitorModel extends TwoTerminal {
   const CapacitorModel();
   @override
+  bool exactDcOpen(Dev d) => d['C'].isFinite && d['C'] >= 0;
+  @override
   int get stateSize => 3;
   @override
   void init(Dev d) => d.s[0] = d.s[1] = d.p['U0'] ?? 0;
