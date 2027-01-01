@@ -99,8 +99,9 @@ void _kcl(CircuitSession x, Snapshot s, String what) {
     // Включени са числените шунтове на MNA. При крайни параметри
     // разрешаваме и относителната грешка на нелинейните итерации.
     final r = sums[n] + s.v[n] * (s.nodeLeak + (sim.ties.contains(n - 1) ? 1 : 0));
-    if (!r.isFinite || r.abs() > (s.nodeLeak == 0 ? 1e-18 : 1e-6) + scales[n] * 1e-6)
+    if (!r.isFinite || r.abs() > (s.nodeLeak == 0 ? 1e-18 : 1e-6) + scales[n] * 1e-6) {
       fail('$what: node $n, t=${s.t}, residual=$r A, scale=${scales[n]}');
+    }
   }
   for (var k = 0; k < s.pins.length; k++) {
     final p = s.pins[k];

@@ -39,7 +39,9 @@ void main() {
       switch (d.mode) {
         case SimMode.dc:
           final s = sim.dc();
-          for (var n = 1; n < sim.topo.nodeCount; n++) cmp('node $n', s.v[n], num_(v[n - 1]));
+          for (var n = 1; n < sim.topo.nodeCount; n++) {
+            cmp('node $n', s.v[n], num_(v[n - 1]));
+          }
         case SimMode.ac:
           final s = sim.ac();
           for (var n = 1; n < sim.topo.nodeCount; n++) {

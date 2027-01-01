@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 
-import '../../lib/circuit_solver/devices.dart';
-import '../../lib/circuit_solver/timed_steps.dart';
-import '../../lib/circuit_solver/engine.dart';
-import '../../lib/circuit_solver/semiconductors.dart';
+import 'package:physilab/circuit_solver/devices.dart';
+import 'package:physilab/circuit_solver/timed_steps.dart';
+import 'package:physilab/circuit_solver/engine.dart';
+import 'package:physilab/circuit_solver/semiconductors.dart';
 
 Dev d(String id, DeviceModel m, List<int> n, Map<String, double> p) => Dev(id, m, p)..n = n;
 Dev r(String id, int p, int n, double val) => d(id, ResistorModel(), [p, n], {'R': val});
@@ -108,9 +109,9 @@ void main() {
           schedule.advanceTo(t);
           vals.add(e.snapshot().v.skip(1).toList());
         }
-        print(jsonEncode({'id': entry.key, 'm': m, 'v': vals}));
+        stdout.writeln(jsonEncode({'id': entry.key, 'm': m, 'v': vals}));
       } catch (err) {
-        print(jsonEncode({'id': entry.key, 'm': m, 'error': err.toString()}));
+        stdout.writeln(jsonEncode({'id': entry.key, 'm': m, 'error': err.toString()}));
       }
     }
   }
