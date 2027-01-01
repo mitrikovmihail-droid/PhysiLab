@@ -335,7 +335,7 @@ final waves = <Entry>[
             formula: r'v = \sqrt{\frac{γ R T}{M}}',
             vars: const {'γ': 1.4, 'M': .0289644},
             unit: 'm/s',
-            note: const Tx('γ = 1,4; M = 0,02896 kg/mol', 'γ = 1.4; M = 0.02896 kg/mol'),
+            note: const Tx('γ = 1,4; M = 0,0289644 kg/mol', 'γ = 1.4; M = 0.0289644 kg/mol'),
           ),
           st('Дължина на вълната', 'Wavelength', r'λ = \frac{v}{f}'),
         ],

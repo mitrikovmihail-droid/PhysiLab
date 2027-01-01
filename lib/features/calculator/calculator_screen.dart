@@ -630,8 +630,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               padding: const EdgeInsets.only(top: 6),
               child: Text(
                 const Tx(
-                  'Функцията е периодична: има и други решения с добавен цял период.',
-                  'The function is periodic: further solutions differ by whole periods.',
+                  'Показани са примери за решения. Допустимите стойности зависят от областта на модела.',
+                  'The solutions shown are examples. Valid values depend on the model domain.',
                 ).s,
                 style: const TextStyle(color: ink, fontSize: 12.5),
               ),

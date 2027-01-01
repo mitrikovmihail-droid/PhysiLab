@@ -145,10 +145,9 @@ void main() {
         // Насищане: 10 % промяна не личи в резултата – данните не определят величината.
         double at(double k) => FormulaEvaluator((x) => x == q.key ? m[x]! * k : m[x]).eval(sp.rhs);
         if (q.key != sp.result.key && (at(1.1) - at(1)).abs() < 1e-9 * at(1).abs()) continue;
-        final periodic = q.key != sp.result.key && sp.formula.contains(RegExp(r'\\(sin|cos|tan)'));
         final hit = s.roots.any((r) => (r.value - m[q.key]!).abs() <= 1e-5 * m[q.key]!.abs());
         expect(
-          hit || periodic || s.roots.isNotEmpty && q.key != sp.result.key && _satisfies(sp, s, m[sp.result.key]!),
+          hit || s.roots.isNotEmpty && q.key != sp.result.key && _satisfies(sp, s, m[sp.result.key]!),
           isTrue,
           reason: '${sp.id} ${sp.formula} → ${q.key} = ${m[q.key]}, намерено ${s.ok ? [for (final r in s.roots) r.value] : s.error}',
         );

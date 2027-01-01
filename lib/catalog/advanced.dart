@@ -401,7 +401,7 @@ final advanced = <Entry>[
         ],
         [
           o('B_c', 'критично поле', 'critical field', 'T', (v) => v['T'] < v['T_c'] ? v['B_0'] * (1 - sq(v['T'] / v['T_c'])) : 0),
-          o('Δ', 'енергийна междина (БКШ, 0 K)', 'energy gap (BCS, 0 K)', 'J', (v) => 1.764 * K.kB * v['T_c']),
+          o('Δ', 'енергийна междина (БКШ, 0 K)', 'energy gap (BCS, 0 K)', 'J', (v) => 1.7638769888620456 * K.kB * v['T_c']),
         ],
         (v) => [
           if (v['T'] < v['T_c'])
@@ -416,7 +416,7 @@ final advanced = <Entry>[
             )
           else
             law('Нормално състояние', 'Normal state', r'T ≥ T_c', 'Материалът е обикновен проводник.', 'The material is an ordinary conductor.'),
-          st('Енергийна междина по теорията БКШ', 'BCS energy gap', r'Δ = 1.764 k_B T_c'),
+          st('Енергийна междина по теорията БКШ', 'BCS energy gap', r'Δ = 1.7638769888620456 k_B T_c'),
         ],
         (s) {
           final sc = s['T'] < s['T_c'] && s['B'] < s['B_c'];
@@ -858,13 +858,13 @@ final advanced = <Entry>[
           p('G', 'градиент на налягането', 'pressure gradient', 'Pa/km', 1.5, .2, 5, scale: 1e-3),
         ],
         [
-          o('f', 'параметър на Кориолис', 'Coriolis parameter', '1/s', (v) => 2 * 7.2921e-5 * sin(v['φ'])),
+          o('f', 'параметър на Кориолис', 'Coriolis parameter', '1/s', (v) => 2 * 7.292115e-5 * sin(v['φ'])),
           o('a_K', 'ускорение', 'acceleration', 'm/s²', (v) => v['f'].abs() * v['v']),
           o('v_g', 'геострофичен вятър', 'geostrophic wind', 'm/s', (v) => v['f'].abs() < 1e-6 ? double.infinity : v['G'] / (1.225 * v['f'].abs())),
           o('R', 'радиус на инерционния кръг', 'inertial-circle radius', 'm', (v) => v['f'].abs() < 1e-6 ? double.infinity : v['v'] / v['f'].abs()),
         ],
         (v) => [
-          CalcStep(const Tx('Параметър на Кориолис', 'Coriolis parameter'), formula: r'f = 2 Ω \sin φ', vars: const {'Ω': 7.2921e-5}, unit: '1/s'),
+          CalcStep(const Tx('Параметър на Кориолис', 'Coriolis parameter'), formula: r'f = 2 Ω \sin φ', vars: const {'Ω': 7.292115e-5}, unit: '1/s'),
           st('Ускорение', 'Acceleration', r'a_K = |f| v'),
           if (v['f'].abs() > 1e-6) ...[
             st('Геострофичен вятър (ρ = 1,225)', 'Geostrophic wind (ρ = 1.225)', r'v_g = \frac{G}{1.225 |f|}'),

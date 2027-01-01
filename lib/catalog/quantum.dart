@@ -1156,15 +1156,15 @@ final quantum = <Entry>[
         ],
         [
           o('F', 'сила', 'force', 'N', (v) => K.muB * v['G']),
-          o('a', 'ускорение', 'acceleration', 'm/s²', (v) => v['F'] / (107.87 * K.u)),
+          o('a', 'ускорение', 'acceleration', 'm/s²', (v) => v['F'] / (107.8682 * K.u)),
           o('z', 'отклонение на екрана', 'deflection on the screen', 'm', (v) => v['a'] * v['L'] / sq(v['v']) * (v['L'] / 2 + v['D'])),
         ],
         (v) => [
           st('Сила върху атома', 'Force on the atom', r'F = μ_B G'),
           CalcStep(
-            const Tx('Ускорение (Ag, 107,87 u)', 'Acceleration (Ag, 107.87 u)'),
+            const Tx('Ускорение (Ag, 107,8682 u)', 'Acceleration (Ag, 107.8682 u)'),
             formula: r'a = \frac{F}{m}',
-            vars: const {'m': 107.87 * K.u},
+            vars: const {'m': 107.8682 * K.u},
             unit: 'm/s²',
           ),
           st(

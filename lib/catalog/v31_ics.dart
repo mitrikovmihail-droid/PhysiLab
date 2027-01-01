@@ -302,7 +302,7 @@ final v31Ics = <Entry>[
     'Превръща двоична цифра в сегменти. Изходите са активно ниски и с отворен колектор – за индикатор с общ анод.|Turns a binary digit into segments. Outputs are active-low open-collector, for a common-anode display.',
     r'\v{/a … /g} = f(DCBA)',
     '/LT=1 /RBI=1 /BI=1; A=1; A=0 B=1; A=1; A=0 B=0 C=1; A=1; A=0 B=1; A=1; A=0 B=0 C=0 D=1; A=1; /LT=0; /LT=1 A=0 D=0 /RBI=0',
-    limits: 'I-CORE публикува паспорт AiP74HC47; сегментите съвпадат, но общият BI/RBO и електрическите параметри са различни аспекти. Тук моделът остава SN74LS47, не HC.|I-CORE publishes an AiP74HC47 data sheet; segment logic agrees, but shared BI/RBO and electrical characteristics are separate aspects. This model remains SN74LS47, not HC.',
+    limits: 'Модел SN74LS47. Извод 4 е представен като вход BI и отделно показание RBO. Няма обща двупосочна линия или електрически модел на AiP74HC47.|SN74LS47 model. Pin 4 is shown as BI input and separate RBO indication. A shared bidirectional line and AiP74HC47 electrical behavior are not modeled.',
     tags: '74HC47 7447 общ анод',
   ),
   _ic(
@@ -484,7 +484,7 @@ final v31Ics = <Entry>[
     r'\v{/Q} = \bar{M[A]}',
     '/WE=1; D:6 A:3 /WE=0; /WE=1; D:9 A:5 /WE=0; /WE=1; A:3; A:5; /CS=1',
     z: true,
-    limits: 'Изводите, записът, четенето и третото състояние са проверени по архивния каталог на TI SN74HC189 (1983, стр. 3-84). Времевите и електрическите параметри не се моделират.|Pins, write, read and high impedance were checked against the archived TI SN74HC189 data book (1983, p. 3-84). Timing and electrical characteristics are not modelled.',
+    limits: 'Учебен модел на SN74HC189 по TI D2684. Z е показание за изключени изходи. Няма електрическа симулация на обща шина или времена на достъп.|Educational SN74HC189 model based on TI D2684. Z indicates disabled outputs. Shared bus electrical behavior and access timing are not simulated.',
     tags: 'памет адрес',
   ),
   _ic(

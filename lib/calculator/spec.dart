@@ -141,7 +141,7 @@ class FormulaSpec {
           CalcQuantity q(String k) {
             // Ъглите на падане и пречупване се мерят от нормалата в
             // съответната полуплоскост, а не като произволен периодичен ъгъл.
-            final fresnel = e.id == 'op.fresneleq' && const {'α', 'β', 'α_B'}.contains(k);
+            final fresnel = const {'op.fresneleq', 'op.fresnellens'}.contains(e.id) && const {'α', 'β', 'α_B'}.contains(k);
             return CalcQuantity(
               symbols[k]!,
               names[k]!.$1,
@@ -207,6 +207,25 @@ class FormulaSpec {
       if (!q.inside(v)) return Solution.error(this, unknown, known, CalcError.range, q);
       if (q.integer && v != v.roundToDouble()) return Solution.error(this, unknown, known, CalcError.integer, q);
     }
+    // Наситените min-функции задават интервал, не списък от изолирани корени.
+    Solution interval(String bounds) => Solution.interval(this, unknown, known, u, bounds);
+    if (id == 'mc.plc/p' && known['p'] == 1) {
+      if (unknown == 't_p' && known['T_s']! > 0) return interval('t_p ≥ T_s');
+      if (unknown == 'T_s' && known['t_p']! > 0) return interval('0 < T_s ≤ t_p');
+    }
+    if (id == 'em.vecpot/k' && unknown != 'k') {
+      final other = unknown == 'r' ? 'R' : 'r';
+      final limit = known[other]!;
+      if ((known['k']! - limit).abs() <= limit.abs() * 4e-16) return interval('$unknown ≥ $other');
+    }
+    if (id == 'an.dualslope/k' && unknown != 'k' && known['k'] == 0) {
+      final frequencyOrTime = known[unknown == 'T_1' ? 'f_n' : 'T_1']!;
+      if (frequencyOrTime <= 0) return Solution.error(this, unknown, known, CalcError.none, u);
+      final samples = [for (var n = 1; n <= 6; n++) Root(n / frequencyOrTime)];
+      final finite = samples.where((r) => u.inside(r.value)).toList();
+      if (finite.isEmpty) return Solution.error(this, unknown, known, CalcError.none, u);
+      return Solution(this, unknown, known, finite);
+    }
     final s = u.spec;
     final w = u.value.abs() > 0 ? u.value.abs() * 100 : 1.0;
     final lo = u.physicalMin ?? (s == null ? -w : s.min * s.scale), hi = u.physicalMax ?? (s == null ? w : s.max * s.scale);
@@ -218,6 +237,11 @@ class FormulaSpec {
       return domain.valid(x, x[result.key]);
     }
 
+    // Не губим нулата при изваждане на почти равни квадрати.
+    if ((id == 'tc.spectrum/U_ef' && unknown.startsWith('A_') || id == 'ln.standing/Γ' && unknown == 'X') && allowed(0)) {
+      final value = FormulaEvaluator((k) => k == unknown ? 0.0 : known[k]).eval(rhs);
+      if (value == known[result.key]) return Solution(this, unknown, known, const [Root(0)]);
+    }
     List<Root> roots;
     try {
       roots = solver.solve(unknown, known, lo: lo, hi: hi, inside: allowed);
@@ -262,8 +286,10 @@ class FormulaSpec {
 enum CalcError { missing, range, integer, infinite, none, indeterminate, domain }
 
 class Solution {
-  Solution(this.spec, this.unknown, this.known, this.roots) : error = null, about = null;
-  Solution.error(this.spec, this.unknown, this.known, CalcError this.error, this.about) : roots = const [];
+  Solution(this.spec, this.unknown, this.known, this.roots) : error = null, about = null, bounds = null;
+  Solution.error(this.spec, this.unknown, this.known, CalcError this.error, this.about) : roots = const [], bounds = null;
+  Solution.interval(this.spec, this.unknown, this.known, this.about, this.bounds) : error = CalcError.indeterminate, roots = const [];
+  final String? bounds;
   final FormulaSpec spec;
   final String unknown;
   final Map<String, double> known;
@@ -278,6 +304,7 @@ class Solution {
   String get message {
     final n = about!.name.s;
     final bg = Lang.bg;
+    if (bounds != null) return bg ? 'Интервал от решения: $bounds.' : 'Solution interval: $bounds.';
     return switch (error!) {
       CalcError.missing => bg ? 'Въведете стойност: $n.' : 'Enter a value: $n.',
       CalcError.range => bg ? 'Недопустима стойност: $n.' : 'Value outside the physical range: $n.',
