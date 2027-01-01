@@ -44,3 +44,15 @@ class ManifestTest(unittest.TestCase):
         self.manifest.write_text(json.dumps(self.rows))
         with self.assertRaises(ValueError):
             numerical_decks(self.root)
+
+    def test_breakdown_model_requires_domain_probe(self):
+        (self.root / "sample_0.cir").write_text("* fixture\n.model x1bm D(IS=0.005 N=2 RS=0 CJO=0)\n")
+        with self.assertRaisesRegex(ValueError, "metadata differs"):
+            numerical_decks(self.root)
+        (self.root / "sample_0.json").write_text('{"mode":"dc","nodes":2,"breakdownBranches":[["x1b","x1j"]]}')
+        self.assertEqual(len(numerical_decks(self.root)), 1)
+
+    def test_wrong_breakdown_branch_rejected(self):
+        (self.root / "sample_0.json").write_text('{"mode":"dc","nodes":2,"breakdownBranches":[["x1b","x2j"]]}')
+        with self.assertRaisesRegex(ValueError, "Invalid breakdown"):
+            numerical_decks(self.root)

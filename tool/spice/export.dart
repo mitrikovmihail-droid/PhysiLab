@@ -30,9 +30,13 @@ void exportCatalog(Directory out) {
       final sim = CircuitSim(s);
       final cards = StringBuffer('* ${e.id}/$k\n.options temp=26.85 tnom=26.85 reltol=1e-6 abstol=1e-14 vntol=1e-9 gmin=1e-13 numdgt=12\n');
       String? why;
+      final breakdownBranches = <List<String>>[];
       for (var i = 0; i < sim.devs.length && why == null; i++) {
         final c = card(sim.devs[i], s.parts[i].type, 'x$i');
         c == null ? why = s.parts[i].type : cards.write(c);
+        if (c != null && sim.devs[i].model is DiodeModel && sim.devs[i].p['Uz'] != null) {
+          breakdownBranches.add(['x${i}b', 'x${i}j']);
+        }
       }
       final name = '${e.id}_$k';
       manifest.add({
@@ -59,6 +63,7 @@ void exportCatalog(Directory out) {
           'mode': d.mode.name,
           'nodes': sim.topo.nodeCount,
           'f': sim.frequency,
+          if (breakdownBranches.isNotEmpty) 'breakdownBranches': breakdownBranches,
           if (setup != null) ...{'stop': setup.tStop, 'dt': setup.dt, 'fromDc': setup.fromDc, 'events': prescribedEdges(sim.devs, setup.tStop)},
         }),
       );
@@ -154,6 +159,20 @@ List<double> prescribedEdges(List<Dev> devices, double stop) {
   return events.toList()..sort();
 }
 
+/// Native shifted Shockley breakdown: I_D + Is, with exact correction for
+/// ngspice 44.2's reverse cubic approximation and specified gmin. The runner
+/// checks x <= 80 at every native point: the Dart model's artificial tangent
+/// extension above that numerical domain is not represented by this card.
+String breakdownCard(String id, String cathode, String junction, double uz) {
+  final v = '(v(${id}b)-v($junction))';
+  final x = '($v/${2 * thermalVoltage})';
+  return 'V${id}b $cathode ${id}b $uz\n'
+      'D${id}b ${id}b $junction ${id}bm\n'
+      '.model ${id}bm D(IS=0.005 N=${2 * ngspice44EmissionScale} RS=0 CJO=0)\n'
+      'I${id}b $cathode $junction DC 0.005\n'
+      'B${id}bc ${id}b $junction I=ternary_fcn($x < -3,0.005*(ternary_fcn($x < -40,0,exp(min($x,80)))-(3/(2.718281828459045*max(-$x,3)))^3),0)-1e-13*$v\n';
+}
+
 String node(int n) => n < 0 ? '0' : 'n${n + 1}';
 
 /// Един компонент; null – няма еквивалент в SPICE със същия модел.
@@ -189,7 +208,7 @@ String? card(Dev d, String type, String id) {
       if (q.iph(d) != 0) b.writeln('I$id ${n[1]} $j DC ${q.iph(d)}');
       if (p['Rsh'] != null) b.writeln('R${id}h $j ${n[1]} ${p['Rsh']}');
       if (p['Uz'] != null) {
-        b.writeln('B$id ${n[1]} $j I=5e-3*exp(min((v(${n[1]})-v($j)-${p['Uz']})/${2 * thermalVoltage},80))');
+        b.write(breakdownCard(id, n[1], j, p['Uz']!));
       }
       return '$b';
     case 'npn' || 'pnp':
