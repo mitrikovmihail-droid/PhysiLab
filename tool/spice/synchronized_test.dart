@@ -14,10 +14,16 @@ void main() {
   final path = Platform.environment['REF'];
   if (path == null) throw StateError('Set REF to a fresh independent reference generated from the same model.');
   final ref = (jsonDecode(File(path).readAsStringSync()) as Map).cast<String, dynamic>();
+  if (ref.isEmpty) throw StateError('Fresh independent reference must not be empty.');
   const tol = {'dc': 2e-6, 'ac': 2e-4, 'transient': 1e-2};
   const pair = {'pw.bridge_1': (2, 3)};
   for (final MapEntry(key: name, value: r) in ref.entries) {
     test('$name synchronized ${r['mode']}', () {
+      expect(r['ngspice_version'], '44.2', reason: 'Fresh reference must come from the verified native preflight.');
+      if (r['mode'] == 'transient') {
+        expect(r['maxstep_divisor'], greaterThanOrEqualTo(4));
+        expect(r['prescribed_edges_checked'], isTrue);
+      }
       expect(r['try'], 0, reason: 'Different model or relaxed ngspice settings; repeat with the same model.');
       final sep = name.lastIndexOf('_');
       final d = Registry.byId(name.substring(0, sep))!.demos[int.parse(name.substring(sep + 1))] as CircuitDemo;
