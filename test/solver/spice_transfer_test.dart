@@ -45,6 +45,13 @@ Map<String, Object> _sample(String id) {
 }
 
 void main() {
+  test('Wien bridge retains phase after 38 periods at the exact last sample', () {
+    // Native ngspice 44.2, run 53125528095 decks, dt/16. Scale is the 10.5 V clipping level.
+    final result = _sample('an.oscillator_0');
+    expect((result['t'] as List).last, closeTo(.03882438844369134, 1e-15));
+    expect(((result['v'] as List).last as List)[1], closeTo(-1.8011211531558164, .01 * 10.5));
+  });
+
   test('Reject partial reference even if every supplied case matches', () {
     expect(() => requireCoverage({'a_0', 'b_0'}, ['b_0']), throwsStateError);
     expect(() => requireCoverage({'a_0'}, ['a_0', 'b_0']), throwsStateError);

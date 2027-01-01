@@ -1006,6 +1006,8 @@ final analog = <Entry>[
         knobs: const ['R4.R', 'R1.R', 'C1.C'],
         probes: const [Probe.u('DA1', pins: (2, -1), label: 'u(OUT)')],
         n: 6000,
+        // Phase error accumulates over 40 periods. Keep the display grid and refine integration.
+        substeps: 6,
       ),
       tran(
         'Релаксационен осцилатор',
