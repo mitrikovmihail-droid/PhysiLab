@@ -227,8 +227,8 @@ Entry _mono(
         draw: (s) {
           final w = s['t_w'];
           if (!w.isFinite) {
-            s.text(tr('Извън областта на SN74121: R = 2–40 kΩ', 'Outside SN74121 model domain: R = 2–40 kΩ'), const Offset(195, 100), align: 0, c: C.yellow);
             s.text(tr('SN74121 извън обхвата на R или C', 'SN74121 R or C out of range'), const Offset(195, 100), align: 0, c: C.yellow);
+            return;
           }
           final T = s['T'], span = (T + w) * 1.4, a = span * .08;
           double q(double t) {
