@@ -1,0 +1,38 @@
+$`A = -g_m (R_C ∥ R_L)`$	an.ceamp,an.cascode
+$`C = 1: B = A`$	ics.cd4016,ics.cd4066
+$`I = \frac{U_{ref}}{R_S}`$	pw.load,pw.leddriver
+$`I = \frac{U}{R}`$	an.vtoi,mt.labsupply,ps.knife,em.ohm
+$`I_C = β I_B`$	sd.npn,sd.pnp
+$`I_k = K (μ_2 U_{g1} + U_{g2})^{3/2}`$	vt.tetrode,vt.pentode
+$`N → N ± 1`$	ics.74hc190,ics.cd4029
+$`N_{n+1} = (N + 1) \text{ mod } 10`$	ics.74hc160,ics.cd4026,ics.cd4518
+$`N_{n+1} = (N + 1) \text{ mod } 16`$	ics.74hc161,ics.cd4520
+$`P = U I \cos φ`$	ac.power,mt.wattmeter
+$`P = U I`$	mt.smu,em.power
+$`Q_1 = D,  Q_{i+1} = Q_i`$	ics.cd4015,ics.cd4094
+$`Q_{n+1} = J \bar{Q} + \bar{K} Q`$	ics.74hc73,ics.cd4027
+$`U_2 = U_1 \frac{N_2}{N_1}`$	pw.acdc,cp.autotransformer,cp.vt
+$`W = \frac{C U^2}{2}`$	cp.electrolytic,cp.supercap
+$`Y = A + B`$	gt.or,ics.cd4071
+$`Y = A B C D`$	ics.74hc21,ics.cd4082
+$`Y = A B C`$	ics.74hc11,ics.cd4073
+$`Y = A`$	gt.buf,ics.cd4050
+$`Y = I_{S}`$	ics.74hc151,ics.74hc153
+$`Y = \bar{A + B + C}`$	ics.74hc27,ics.cd4025
+$`Y = \bar{A B}`$	gt.ttl,gt.cmosnand,ics.74hc03,ics.74hc132,ics.cd4093
+$`Y = \bar{A}`$	gt.not,ics.74hc05,ics.cd4049
+$`Y = \bar{S} I_0 + S I_1`$	ics.74hc157,ics.74hc257
+$`\frac{1}{f} = \frac{1}{a} + \frac{1}{b}`$	op.converging,op.diverging,op.concave,op.convex
+$`\v{/OE} = 0 ⇒ Y = A`$	ics.74hc125,ics.74hc244
+$`\v{LE} = 1 ⇒ Q = D`$	ics.74hc373,ics.74hc573
+$`f = F / N`$	cb.pic16f84a,cb.pic18f452,cb.atmega328p
+$`f_m = R`$	lc.rz,lc.manchester,lc.diffmanchester,lc.cmi
+$`f_m = \frac{R}{2}`$	lc.nrz,lc.nrzi,lc.ami,lc.hdb3,lc.b8zs,lc.miller
+$`f_m = \frac{R}{4}`$	lc.mlt3,lc.2b1q
+$`f_n = \frac{n v}{2 L}`$	wv.standing,wv.pipe
+$`f_s = 1/(2 π \sqrt{L C})`$	cp.quartz,cp.ceramicRes,cp.saw
+$`f_{Qn} = \frac{f}{2^n}`$	ics.cd4020,ics.cd4024,ics.cd4040
+$`t = τ \ln \frac{X_m - X_1}{X_m - X_2}`$	ps.thermostat,ps.humidistat
+$`t_s = τ \ln(1 + \frac{I_F}{I_R})`$	sd.srd,sm.recovery
+$`λ_{min} = \frac{h c}{e U}`$	vt.xray,qu.xray
+$`↑ ⇒ Q = D`$	ics.74hc174,ics.74hc273,ics.74hc374,ics.74hc574
