@@ -1,0 +1,7 @@
+ID	описание
+cp.quartz,cp.ceramicRes	Sweep frequency. Compare current at series resonance and near antiresonance.
+cb.segment,cb.matrix	Change pin levels and observe the light pattern and total current.
+cb.lcd,cb.oled	Power-up sends command 2, then writes each address. Select the final command and compare the display.
+ics.74hc11,ics.cd4073	The output is 1 only if all three inputs are 1.
+ics.74hc21,ics.cd4082	The output is 1 only if all four inputs are 1.
+ics.74hc27,ics.cd4025	The output is 1 only if all three inputs are 0.
