@@ -373,7 +373,7 @@ final electromech = <Entry>[
       'Всеки импулс завърта ротора на точно определен ъгъл, затова положението се знае без датчик.',
       'Each pulse turns the rotor by an exact angle, so its position is known without a sensor.',
     ),
-    formula: r'α = \frac{360°}{2 m N_r}',
+    formula: r'α = \frac{2π}{2 m N_r}',
     tags: 'стъпка импулс 3D принтер CNC step pulse',
     part: 'stepper',
     src: ['chapman'],
@@ -391,13 +391,13 @@ final electromech = <Entry>[
           p('f', 'честота на импулсите', 'pulse rate', 'Hz', 400, 10, 2000),
         ],
         [
-          o('α', 'стъпка', 'step angle', '°', (v) => 360 / (2 * v['m'] * v['N_r'])),
+          o('α', 'стъпка', 'step angle', '°', (v) => 2 * pi / (2 * v['m'] * v['N_r'])),
           o('N', 'стъпки за оборот', 'steps per revolution', '', (v) => 2 * v['m'] * v['N_r']),
           o('n', 'обороти', 'speed', 'min⁻¹', (v) => 60 * v['f'] / v['N']),
         ],
         (v) => [
           st('Стъпки за оборот', 'Steps per revolution', r'N = 2 m N_r'),
-          st('Ъгъл на стъпката', 'Step angle', r'α = \frac{360}{N}'),
+          st('Ъгъл на стъпката', 'Step angle', r'α = \frac{2π}{N}'),
           st('Обороти', 'Speed', r'n = \frac{60 f}{N}'),
         ],
         (s) {
@@ -436,7 +436,7 @@ final electromech = <Entry>[
             C.teal,
             w: 2.2,
           );
-          s.mid('α = ${fmt(s['α'], 3)}°', const Offset(318, 220), c: C.teal, bold: true, size: 15);
+          s.mid('α = ${fmt(s['α'] * 180 / pi, 3)}°', const Offset(318, 220), c: C.teal, bold: true, size: 15);
           s.mid('n = ${fq(s['n'], 'min⁻¹', 3)}', const Offset(318, 242), c: C.yellow, size: 13);
           s.caption(
             tr(
@@ -468,7 +468,7 @@ final electromech = <Entry>[
     demos: [
       SceneDemo(
         [
-          p('θ_0', 'зададен ъгъл', 'target angle', '°', 90, 10, 180),
+          ang('θ_0', 'зададен ъгъл', 'target angle', 90, 10, 180),
           p('K', 'коефициент на регулатора', 'controller gain', 'N·m/rad', .5, .05, 5, log: true),
           p('D', 'затихване', 'damping', 'mN·m·s', 20, 1, 100, scale: 1e-3, log: true),
           p('J', 'инерционен момент', 'moment of inertia', 'g·m²', 1, .1, 5, scale: 1e-6 * 1e3, log: true),
@@ -505,25 +505,25 @@ final electromech = <Entry>[
           const o0 = Offset(95, 165);
           s.rect(const Rect.fromLTWH(50, 150, 90, 60), C.blue.withValues(alpha: .35), fill: true, round: 6);
           s.circle(o0, 60, C.line, w: 1);
-          final a0 = s['θ_0'] * pi / 180, a = th * pi / 180;
+          final a0 = s['θ_0'], a = th;
           s.line(o0, _pol(o0, 66, a0), C.dim, 1.5, true);
           s.line(o0, _pol(o0, 60, a), C.teal, 9);
           s.circle(o0, 12, C.steel, fill: true);
-          s.mid('θ = ${fmt(th, 3)}°', const Offset(95, 235), c: C.teal, bold: true, size: 15);
-          final g = s.plot(const Rect.fromLTWH(210, 45, 170, 185), 0, T, 0, s['θ_0'] * 2, x: 't, s', y: 'θ, °');
-          g.fn((x) => s['θ_0'] * y(x), C.teal, w: 2.2, n: 260);
-          g.hline(s['θ_0'], C.dim);
-          if (t < T) g.dot(t, th, C.yellow);
+          s.mid('θ = ${fmt(th * 180 / pi, 3)}°', const Offset(95, 235), c: C.teal, bold: true, size: 15);
+          final g = s.plot(const Rect.fromLTWH(210, 45, 170, 185), 0, T, 0, s['θ_0'] * 2 * 180 / pi, x: 't, s', y: 'θ, °');
+          g.fn((x) => s['θ_0'] * y(x) * 180 / pi, C.teal, w: 2.2, n: 260);
+          g.hline(s['θ_0'] * 180 / pi, C.dim);
+          if (t < T) g.dot(t, th * 180 / pi, C.yellow);
         },
       ),
       SceneDemo(
         [p('t_p', 'ширина на импулса', 'pulse width', 'ms', 1.5, 1, 2, scale: 1e-3)],
-        [o('α', 'ъгъл', 'angle', '°', (v) => (v['t_p'] - 1e-3) / 1e-3 * 90)],
+        [o('α', 'ъгъл', 'angle', '°', (v) => (v['t_p'] - 1e-3) / 1e-3 * pi / 2)],
         (v) => [
           st(
             'Ъгъл според импулса',
             'Angle from the pulse',
-            r'α = 90 \frac{t_p - 0.001}{0.001}',
+            r'α = \frac{π}{2} \frac{t_p - 0.001}{0.001}',
             'Обичайна зависимост за моделни серва: 1 ms → 0°, 2 ms → 90°.',
             'The usual convention for hobby servos: 1 ms → 0°, 2 ms → 90°.',
           ),
@@ -542,11 +542,11 @@ final electromech = <Entry>[
           g.vline(cyc(s.t, 4) * 10, C.red);
           const o0 = Offset(200, 235);
           s.circle(o0, 60, C.line, w: 1);
-          final a = s['α'] * pi / 180;
+          final a = s['α'];
           s.line(o0, _pol(o0, 62, 0), C.dim, 1.2, true);
           s.line(o0, _pol(o0, 60, a), C.teal, 9);
           s.circle(o0, 12, C.steel, fill: true);
-          s.mid('${fmt(s['α'], 3)}°', const Offset(300, 205), c: C.teal, bold: true, size: 17);
+          s.mid('${fmt(s['α'] * 180 / pi, 3)}°', const Offset(300, 205), c: C.teal, bold: true, size: 17);
         },
         title: const Tx('Управление с импулси (период 20 ms)', 'Pulse control (20 ms period)'),
       ),

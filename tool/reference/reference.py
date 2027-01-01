@@ -575,7 +575,7 @@ S["ps.battery/1"] = lambda Q_0, ℰ, r, R: (lambda I: dict(I=I, U=I * R, t=Q_0 /
 S["ps.button/1"] = lambda t_b, R, C: dict(τ=R * C)
 S["me.dcmotor/1"] = lambda U, k, R_a, M: (lambda I: dict(I=I, ω=(U - I * R_a) / k, P=M * (U - I * R_a) / k, η=(U - I * R_a) / U))(M / k) if U > M / k * R_a else {}
 S["me.brushed/0"] = lambda N, B, S, I, **k: dict(M_m=N * B * S * I, M_sr=quad(lambda x: N * B * S * I * sin(x), 0, pi) / pi)
-S["me.stepper/0"] = lambda N_r, m, f: dict(α=360 / (2 * m * N_r), N=2 * m * N_r, n=60 * f / (2 * m * N_r))
+S["me.stepper/0"] = lambda N_r, m, f: dict(α=2 * pi / (2 * m * N_r), N=2 * m * N_r, n=60 * f / (2 * m * N_r))
 S["me.speaker/0"] = lambda Bl, I, f, m, k, b: (lambda w: dict(F=Bl * I, f_0=sqrt(k / m) / 2 / pi, x_m=abs(Bl * I / (k - m * w * w + 1j * w * b))))(2 * pi * f)
 S["me.solenoid/0"] = lambda N, I, l, R: dict(B=quad(lambda z: m0 * N / l * I * R * R / 2 / (R * R + z * z) ** 1.5, -l / 2, l / 2), B_d=m0 * N * I / l)
 S["me.microphone/0"] = lambda Bl, x_m, f: dict(v_m=2 * pi * f * x_m, U_m=Bl * 2 * pi * f * x_m)
@@ -2480,7 +2480,7 @@ S["mt.thermocam/0"] = _tcam
 
 def _smith(R, X, Z_0):
     g = (complex(R, X) - Z_0) / (complex(R, X) + Z_0)
-    return {"Γ_r": g.real, "Γ_i": g.imag, "Γ": abs(g), "P_r": abs(g) ** 2}
+    return {"Γ_r": g.real, "Γ_i": g.imag, "Γ": abs(g), "P_r": 100 * abs(g) ** 2}
 
 
 S["mt.vna/1"] = _smith

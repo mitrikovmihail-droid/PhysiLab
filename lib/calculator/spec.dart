@@ -31,9 +31,15 @@ class CalcQuantity {
     final l = unitsFor(unit, difference: symbol.base != 'T' && symbol.base != 't', dimensionless: _ratio);
     // Мащабът на модела може да е извън общите единици (маса на Земята …).
     final p = spec;
-    return p == null || l.any((u) => u.symbol == p.unit) ? l : [...l, Unit(p.unit, const Tx('единица', 'unit'), p.scale)];
+    if (p == null) return l;
+    // Мащабът на плъзгача е авторитетен за числата, въвеждани със
+    // същата единица. Не допускаме неизвестна представка с множител 1.
+    if (l.any((u) => u.symbol == p.unit)) {
+      return [for (final u in l) u.symbol == p.unit ? Unit(u.symbol, u.name, p.scale) : u];
+    }
+    return [...l, Unit(p.unit, const Tx('единица', 'unit'), p.scale)];
   }();
-  bool get _ratio => unit.isEmpty && spec != null && spec!.max <= 1 && spec!.min >= 0;
+  bool get _ratio => unit.isEmpty && spec != null && spec!.max * spec!.scale <= 1 && spec!.min >= 0;
 
   /// Показваната по подразбиране единица.
   late final Unit unit0 = units.firstWhere((u) => u.symbol == (spec?.unit ?? unit), orElse: () => _comfortable(value));
@@ -59,8 +65,8 @@ class CalcQuantity {
     final s = spec;
     if (s == null) return true;
     if (s.min >= 0 && v < 0) return false;
-    if (_ratio && s.max == 1 && v > 1 + 1e-12) return false;
-    if (unit == '%' && s.min >= 0 && s.max == 100 && v > 100 + 1e-9) return false;
+    if (_ratio && s.max * s.scale == 1 && v > 1 + 1e-12) return false;
+    if (s.unit == '%' && s.min >= 0 && v > 100 * s.scale + 1e-9) return false;
     return true;
   }
 

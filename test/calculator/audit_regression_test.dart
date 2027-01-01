@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:physilab/app/app_state.dart';
 import 'package:physilab/calculator/spec.dart';
+import 'package:physilab/storage/store.dart';
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/core/formula_ast.dart';
@@ -76,6 +78,52 @@ void main() {
       expect(v['z'], inInclusiveRange(0, 1));
       expect(v['i'], inInclusiveRange(0, 5));
     }
+  });
+
+  test('scaled calculator inputs use absolute physical values', () {
+    final amdahl = FormulaSpec.byId['cb.amdahl/S']!;
+    final percent = amdahl.quantity('p');
+    expect(percent.unit0.symbol, '%');
+    expect(toUnit(percent.value, percent.unit0), closeTo(90, 1e-12));
+    expect(fromUnit(90, percent.unit0), closeTo(.9, 1e-12));
+    expect(amdahl.solve('S', {'p': fromUnit(90, percent.unit0), 'N': 8}).roots.single.value, closeTo(1 / (.1 + .9 / 8), 1e-9));
+    expect(amdahl.solve('S', {'p': 1.01, 'N': 8}).error, CalcError.range);
+    final accu = FormulaSpec.of('ps.accumulator').firstWhere((s) => s.quantities.any((q) => q.key == 'Q' && q.spec?.unit == 'mA·h'));
+    final capacity = accu.quantity('Q');
+    expect(toUnit(capacity.value, capacity.unit0), closeTo(capacity.spec!.def, 1e-10));
+    expect(fromUnit(3000, capacity.unit0), closeTo(10800, 1e-9));
+  });
+
+  test('servo, stepper, variable capacitor use radians internally', () {
+    final servo = FormulaSpec.byId['me.servo/α']!;
+    final a = servo.solve('α', {'t_p': .0015}).roots.single.value;
+    expect(a, closeTo(math.pi / 4, 1e-12));
+    expect(toUnit(a, servo.result.unit0), closeTo(45, 1e-10));
+    final stepper = FormulaSpec.byId['me.stepper/α']!;
+    expect(toUnit(stepper.solve('α', {'N': 200}).roots.single.value, stepper.result.unit0), closeTo(1.8, 1e-10));
+    final varcap = FormulaSpec.byId['cp.varcap/S']!;
+    final phi = varcap.quantity('φ');
+    expect(fromUnit(100, phi.unit0), closeTo(100 * math.pi / 180, 1e-12));
+    expect(varcap.solve('S', {'φ': fromUnit(100, phi.unit0), 'r': .02}).roots.single.value, closeTo(.02 * .02 * 100 * math.pi / 360, 1e-12));
+  });
+
+  test('old stored angles migrate once without altering unrelated data', () async {
+    final store = MemoryStore();
+    await store.write('params/me.servo/0', {'θ_0': 90, 'K': .5});
+    await store.write('params/cp.varcap/0', {'φ': 100, 'r': .02});
+    final app = AppState(store);
+    final old = app.savedParams('me.servo/0');
+    expect(old['θ_0'], closeTo(math.pi / 2, 1e-12));
+    expect(old['K'], .5);
+    expect(app.savedParams('cp.varcap/0')['φ'], closeTo(100 * math.pi / 180, 1e-12));
+    app.saveParams('me.servo/0', old);
+    expect(AppState(store).savedParams('me.servo/0')['θ_0'], closeTo(math.pi / 2, 1e-12));
+  });
+
+  test('Smith chart full reflection is 100 percent', () {
+    final d = Registry.byId('mt.vna')!.demos[1] as SceneDemo;
+    expect(d.compute({'R': 0, 'X': 0, 'Z_0': 50})['P_r'], closeTo(100, 1e-10));
+    expect(d.compute({'R': 50, 'X': 0, 'Z_0': 50})['P_r'], 0);
   });
 
   test('F09: ESP8266 packet time uses bit rate, not carrier frequency', () {

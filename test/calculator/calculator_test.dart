@@ -169,7 +169,10 @@ void main() {
         expect(q.name.bg.trim(), isNotEmpty, reason: '${s.id} ${q.key}');
         expect(RegExp('[А-Яа-я]').hasMatch(q.name.en), isFalse, reason: '${s.id} ${q.name.en}');
         expect(q.units, isNotEmpty);
-        if (q.spec != null) expect(q.unit0.symbol, q.spec!.unit, reason: '${s.id} ${q.key}');
+        if (q.spec != null) {
+          expect(q.unit0.symbol, q.spec!.unit, reason: '${s.id} ${q.key}');
+          expect(toUnit(q.value, q.unit0), near(q.spec!.def), reason: 'absolute default ${s.id} ${q.key}');
+        }
       }
     }
     expect(calculatorModels.keys.where((k) => Registry.byId(k) == null), isEmpty);

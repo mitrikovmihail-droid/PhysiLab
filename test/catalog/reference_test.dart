@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/catalog/entry.dart';
@@ -10,7 +9,7 @@ import 'package:physilab/catalog/registry.dart';
 bool referenceMatches(double x, double w, double tol) {
   if (!x.isFinite || !w.isFinite) return false;
   if (w == 0) return x == 0;
-  return (x - w).abs() / math.max(w.abs(), 1e-300) < tol;
+  return (x - w).abs() / w.abs() < tol;
 }
 
 /// Стойностите на моделите се сверяват с независимо пресмятане на Python
