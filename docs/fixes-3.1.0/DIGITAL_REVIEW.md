@@ -1,0 +1,9 @@
+# Focused digital review of e987f88
+
+Manufacturer source TI SDLS042 p. 1: https://www.ti.com/lit/ds/symlink/sn74121.pdf . For the SN74121 TTL, the verified full-temperature/full-supply timing range is external R 2–40 kΩ, C 10 pF–10 µF. Chart is an educational approximation with assumed valid triggers. Former slider allowed 1 MΩ and displayed a precise numerical pulse width; three independent fixture inputs fell outside the manufacturer's range. Preserve historical parameter values (no silent clamp), return explicit unavailable results outside the domain, and guard the drawing. Three fixture rows retain their inputs and now assert domain exclusion; the independent generator has matching domain criteria. The existing displayed capacitance range is a subset of the specified range.
+
+TI SDLS111 p. 3 table T1: https://www.ti.com/lit/ds/symlink/sn74ls47.pdf . All sixteen segment bit patterns agree with current SN74LS47 code, as do blanking priority and lamp test when BI is high. A separately represented RBO indication is not an electrical bidirectional open-collector pin. The catalog correctly describes the limitation. Add regression for all 128 input/control combinations, not change correct logic.
+
+TI original 1982 D2684, archived in High Speed CMOS Logic Data Book p. 113: https://bitsavers.trailing-edge.com/components/ti/_dataBooks/1983_TI_High_Speed_CMOS_Logic_Data_Book.pdf#page=113 . The SN74HC189 selected write/read and deselected controls match the bit-level model with inverted readouts and explicit Z status. Add write/deselected nonmutation regression; shared bus electrical behavior is not modeled. Neither SN74LS47 nor SN74121 is asserted to be HC-family equivalent.
+
+No IDs changed. No CI/release/signing changes. Full Flutter verification is pending for this proposed patch.

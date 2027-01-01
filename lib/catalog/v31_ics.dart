@@ -195,6 +195,14 @@ Entry _mono(
   double c = 100,
 }) {
   final (tb, te) = _two(title);
+  final ttl121 = id == '74121';
+  // Retain the old upper slider bound so a saved invalid value is not silently
+  // clamped on import. Only the manufacturer-supported domain yields results.
+  final ttlDomain = DomainRule(
+    const Tx('SN74121: моделът изисква външен R от 2 до 40 kΩ и C от 10 pF до 10 µF.',
+        'SN74121: this model requires external R of 2–40 kΩ and C of 10 pF–10 µF.'),
+    (v, _) => v['R'] >= 2000 && v['R'] <= 40000 && v['C'] >= 1e-11 && v['C'] <= 1e-5,
+  );
   return en(
     'ics.${id.toLowerCase()}',
     Cat.ics,
@@ -209,15 +217,21 @@ Entry _mono(
     demos: [
       sc(
         '''
-        R|резистор|resistor|kΩ|$r|5|1000|log
+        R|резистор|resistor|kΩ|$r|${ttl121 ? 2 : 5}|1000|log
         C|кондензатор|capacitor|nF|$c|10|10000|log
         T|време между двата пуска|time between the two triggers|ms|3|0.1|1000|log''',
         '''
         t_w|широчина на един импулс|single pulse width|s|$k R C|Документ: TI $doc.|Document: TI $doc.
         t_o|обща продължителност след двата пуска|total high time after both triggers|s|=''',
+        domains: ttl121 ? {'t_w': ttlDomain, 't_o': ttlDomain} : const {},
         fn: {'t_o': (v) => v['T'] >= v['t_w'] ? 2 * v['t_w'] : (retrigger ? v['T'] + v['t_w'] : v['t_w'] * 1.0)},
         draw: (s) {
-          final w = s['t_w'], T = s['T'], span = (T + w) * 1.4, a = span * .08;
+          final w = s['t_w'];
+          if (!w.isFinite) {
+            s.text(tr('Извън областта на SN74121: R = 2–40 kΩ', 'Outside SN74121 model domain: R = 2–40 kΩ'), const Offset(195, 100), align: 0, c: C.yellow);
+            return;
+          }
+          final T = s['T'], span = (T + w) * 1.4, a = span * .08;
           double q(double t) {
             final x = t - a;
             if (x < 0) return 0;
@@ -326,12 +340,12 @@ final v31Ics = <Entry>[
   _mono(
     '74121',
     'едновибратор без повторно пускане|non-retriggerable one-shot',
-    'Всеки валиден фронт дава един импулс с точна дължина. Нов пуск по време на импулса не променя нищо.|Each valid edge gives one pulse of exact length. A new trigger during the pulse changes nothing.',
-    'Един канал; времето се задава от R и C.|One channel; timing is set by R and C.',
+    'Валиден фронт задейства импулс с приблизителна широчина, определена от външните R и C. Нов пуск по време на импулса не го изменя.|A valid edge triggers a pulse of approximate width set by external R and C. Another trigger during the pulse does not change it.',
+    'Един канал, TTL 5 V. A1/A2: спадащ фронт при B=1 и другия A=1 (или двата A едновременно); B: нарастващ фронт при поне един A=0. Сцената предполага валидни пускове.|Single channel, TTL 5 V. A1/A2: falling edge with B=1 and the other A=1 (or both A inputs falling together); B: rising edge with at least one A=0. The scene assumes valid triggers.',
     r'\ln(2)',
     retrigger: false,
     doc: 'SDLS042A',
-    limits: 'За точно 74HC121 не е намерен паспорт на производител. Описан е SN74121 от TTL семейството.|No manufacturer data sheet was found for an exact 74HC121. The TTL SN74121 is described.',
+    limits: 'Модел на TTL SN74121 (TI SDLS042, стр. 1): външен R 2–40 kΩ, C 10 pF–10 µF. Формулата е учебно приближение, не гаранция за точност. Извън областта резултатите не се изчисляват. Няма модел на 74HC121.|TTL SN74121 model (TI SDLS042, p. 1): external R 2–40 kΩ, C 10 pF–10 µF. The formula is a teaching approximation, not a guaranteed accuracy. Results are unavailable outside this domain. No 74HC121 model.',
     tags: '74HC121 SN74121',
     r: 20,
   ),
