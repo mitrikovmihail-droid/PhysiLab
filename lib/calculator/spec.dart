@@ -66,7 +66,7 @@ class CalcQuantity {
     if (s == null) return true;
     if (s.min >= 0 && v < 0) return false;
     if (_ratio && s.max * s.scale == 1 && v > 1 + 1e-12) return false;
-    if (s.unit == '%' && s.min >= 0 && v > 100 * s.scale + 1e-9) return false;
+    if (s.unit == '%' && s.min >= 0 && s.max <= 100 && v > 100 * s.scale + 1e-9) return false;
     return true;
   }
 

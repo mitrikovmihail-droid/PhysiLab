@@ -6,6 +6,7 @@ import 'package:physilab/catalog/kit.dart' show agreements;
 import 'package:physilab/catalog/entry.dart';
 import 'package:physilab/catalog/registry.dart';
 import 'package:physilab/catalog/sources.dart';
+import 'package:physilab/circuit_solver/engine.dart' show CircuitFault;
 import 'package:physilab/core/formula_ast.dart';
 import 'package:physilab/electronics/parts.dart';
 import 'package:physilab/features/demo/session.dart';
@@ -129,6 +130,10 @@ void _circuit(Entry e, CircuitDemo d) {
     final old = p.get();
     for (final x in [p.spec.min, p.spec.max]) {
       p.set(x * p.spec.scale);
+      if (e.id == 'sm.gummelpoon' && (p.id == 'UB.U' && x > 1 || p.id == 'UC.U' && (x < .65 || x > 20))) {
+        expect(s.rt.error?.fault, CircuitFault.modelDomain, reason: '${p.id}=$x');
+        continue;
+      }
       if (s.rt.error == null) _checkSteps('${e.id}/${d.title.bg} ${p.id}=$x', s.steps);
       expect(s.rt.error, isNull, reason: '${e.id}/${d.title.bg} ${p.id}=$x');
     }

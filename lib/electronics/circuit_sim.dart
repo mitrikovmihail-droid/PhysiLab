@@ -76,15 +76,15 @@ class CircuitSim {
 
   /// Целият преходен процес, изчислен предварително – позволява връщане
   /// назад и повторение без натрупване на грешки.
-  List<Snapshot> transient(TranSetup s) => _transient(s, null);
+  List<Snapshot> transient(TranSetup s, {void Function(Ctx, List<Dev>)? beforeAccept}) => _transient(s, null, beforeAccept);
 
   /// Независимо сравнение в точно зададени моменти, без интерполация през
   /// фронт. Редовната мрежа остава част от интеграцията, а се пазят само
   /// поисканите проби. Всеки момент трябва да е в [0, tStop] по ред.
   List<Snapshot> transientAt(TranSetup s, List<double> samples) => _transient(s, samples);
 
-  List<Snapshot> _transient(TranSetup s, List<double>? samples) {
-    final e = engine();
+  List<Snapshot> _transient(TranSetup s, List<double>? samples, [void Function(Ctx, List<Dev>)? beforeAccept]) {
+    final e = engine()..beforeAccept = beforeAccept;
     if (s.fromDc) {
       e.solveDc();
       e.ctx.first = true;

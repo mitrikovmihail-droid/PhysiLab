@@ -1,9 +1,25 @@
+import '../circuit_solver/semiconductors.dart' show junction;
 import '../electronics/parts.dart';
 import 'kit.dart';
 
 /// Ток през двуполюсник при напрежение [u] – решава се със същия модел и
 /// решавател, които движат и схемите.
 double deviceCurrent(String type, Map<String, double> p, double u) {
+  // При много малък ток U − Uj се губи при закръгляне. Решаваме
+  // монотонното уравнение по Uj и четем тока от самия преход.
+  if (type == 'led') {
+    double current(double v) => junction(v, p['Is']!, p['n']! * thermalVoltage).$1;
+    var lo = min(0.0, u), hi = max(0.0, u);
+    for (var i = 0; i < 80; i++) {
+      final mid = (lo + hi) / 2;
+      if (mid + p['Rs']! * current(mid) < u) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    return current((lo + hi) / 2);
+  }
   final s = Schematic()
     ..add('U', 'vdc', 0, 4, rot: 1, p: {'U': u})
     ..add('X', type, 6, 4, rot: 1, p: p)
@@ -109,6 +125,7 @@ SceneDemo outScene(
       o(uk, 'изходно напрежение', 'output voltage', 'V', (v) {
         var a = 0.0, b = v['U_0'];
         final m = par(v);
+        if (type == 'nmos' && v['U_GS'] <= v['Ut']) return b;
         for (var i = 0; i < 40; i++) {
           final x = (a + b) / 2;
           if (outputCurrent(type, m, v[ctl.key], x) < (v['U_0'] - x) / v['R']) {

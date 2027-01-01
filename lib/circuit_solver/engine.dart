@@ -234,6 +234,9 @@ class Snapshot {
 
 /// Решавател за един списък елементи (netlist).
 class CircuitEngine {
+  // Диагностичен наблюдател преди преместването на историята на C и L.
+  void Function(Ctx, List<Dev>)? beforeAccept;
+
   CircuitEngine(this.devs, this.nodeCount, [this.ties = const []]) {
     if (devs.isEmpty) throw CircuitError(CircuitFault.empty);
     var k = nodeCount - 1;
@@ -336,6 +339,16 @@ class CircuitEngine {
         a[i] = c.a[i];
       }
       final sol = Float64List.fromList(c.b);
+      // Нормализиране на редовете с голямо L/h само при елиминиране.
+      // Проверяваме невязките по оригиналните уравнения в _balanced.
+      for (var i = nodeCount - 1; i < c.size; i++) {
+        final z = a[i][i].abs();
+        if (z <= 1e8) continue;
+        for (var j = 0; j < c.size; j++) {
+          a[i][j] /= z;
+        }
+        sol[i] /= z;
+      }
       try {
         solveInPlace(a, sol);
       } on SingularMatrix catch (e) {
@@ -508,6 +521,7 @@ class CircuitEngine {
       ctx.first = true;
       if (!_newton(200) && !(_nonlinear && _newton(400, .25))) throw CircuitError(CircuitFault.noConvergence);
     }
+    beforeAccept?.call(ctx, devs);
     // C, L, температура и механика се приемат само от крайното решение.
     for (final d in devs) {
       if (d.model.accept(ctx, d)) jump = true;

@@ -38,7 +38,7 @@ def junction(U, Is, n, Rs, brk=None):
     f = lambda v: v + Rs * cur(v) - U
     lo, hi = min(U, 0) - 1e-9, max(U, 0) + 1e-9
     v = optimize.brentq(f, lo, hi, xtol=1e-16, rtol=1e-15)
-    return (U - v) / Rs, v
+    return cur(v), v
 
 
 # ───────────── Механика ─────────────
@@ -1127,7 +1127,7 @@ def _lang(r, ρ, η, T, t):
 
 
 S["st.langevin/0"] = _lang
-S["st.fokkerplanck/0"] = lambda x_0, k, D, t: (lambda y: dict(a=y[0], σ=sqrt(max(0, y[1]))))(integrate.solve_ivp(lambda _, y: [-k * y[0], (2 * D - 2 * k * y[1])], (0, t), [x_0, 0], rtol=1e-11, atol=1e-24, method="DOP853").y[:, -1]) if t > 0 else {}
+S["st.fokkerplanck/0"] = lambda x_0, k, D, t: (lambda y: dict(a=x_0 * exp(-k * t), σ=sqrt(max(0, y[1]))))(integrate.solve_ivp(lambda _, y: [-k * y[0], (2 * D - 2 * k * y[1])], (0, t), [x_0, 0], rtol=1e-11, atol=1e-24, method="DOP853").y[:, -1]) if t > 0 else {}
 S["st.johnson/0"] = lambda R, T, B: dict(V_n=sqrt(integrate.quad(lambda x: 4 * kB * T * R * B, 0, 1)[0]), P=kB * T * B, I_n=sqrt(4 * kB * T * B / R))
 def _cyl(U, a, θ, ρ):
     z = a * np.exp(1j * θ)
@@ -1928,7 +1928,7 @@ S["sq.modn/2"] = lambda N, f: dict(k=ceil(log2(N) - 1e-12), z=2 ** ceil(log2(N) 
 S["an.flashadc/0"] = lambda U, U_r, N: dict(M=2**N - 1, q=U_r / 2**N, n=sum(U >= i * U_r / 2**N - 1e-12 for i in range(1, int(2**N))))
 S["an.rampadc/0"] = lambda U, U_r, N, f: (lambda n: dict(q=U_r / 2**N, n=n, t=n / f, t_m=(2**N - 1) / f))(next(i for i in range(int(2**N)) if i * U_r / 2**N >= U - 1e-9 or i == 2**N - 1))
 S["an.trackadc/0"] = lambda A, f, N, f_C: dict(q=5 / 2**N, S=5 * f_C / 2**N, f_m=5 * f_C / 2**N / (2 * pi * A))
-S["an.dualslope/0"] = lambda U, U_r, T_1, f_n, f: dict(t_2=U * T_1 / U_r, n=floor(U * T_1 / U_r * f + 1e-6), k=abs(np.sinc(f_n * T_1)))
+S["an.dualslope/0"] = lambda U, U_r, T_1, f_n, f: dict(t_2=U * T_1 / U_r, n=floor(U * T_1 / U_r * f + 1e-6), k=0 if f_n * T_1 != 0 and (f_n * T_1).is_integer() else abs(np.sinc(f_n * T_1)))
 S["an.deltasigma/0"] = lambda x, f_s, B: (lambda o: (lambda q: dict(OSR=o, SNR=q, N=(q - 1.76) / 6.02, d=0.5 + x / 2))(6.02 + 1.76 - 5.17 + 30 * log10(o)))(f_s / B / 2)
 S["sq.eeprom/0"] = lambda B, P, t_w, n, T: (lambda k: dict(k=k, t=k * t_w, t_1=B * t_w, L=n * T))(-(-int(B) // int(P)))
 S["sq.flash/0"] = lambda D, S, t_e, t_p: (lambda k: (lambda p: dict(k=k, p=p, t=k * t_e + p * t_p, a=k * S / D))(ceil(k * S / 256 - 1e-9)))(ceil(D / S - 1e-9))
