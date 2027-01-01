@@ -249,7 +249,7 @@ final v31Lab2 = <Entry>[
         r'''
         R|чувствителност|responsivity|A/W|\frac{η e λ}{h c}
         I|ток на фотодиода|photodiode current|A|R P
-        L|ниво спрямо 1 mW|level relative to 1 mW|dB|10 \lg(1000 P)|Това е dBm.|This is dBm.
+        L|ниво спрямо 1 mW|level relative to 1 mW|dBm|10 \lg(1000 P)|Това е dBm.|This is dBm.
         P_m|показана мощност|displayed power|W|\frac{P λ}{λ_s}|Грешна настройка на λ дава грешна мощност.|A wrong λ setting gives a wrong power.
         D|грешка на показанието|reading error|dB|10 \lg(\frac{λ}{λ_s})''',
         x: 'λ',

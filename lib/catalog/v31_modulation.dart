@@ -431,7 +431,7 @@ final v31Modulation = <Entry>[
     '''
       U|входно напрежение|input voltage|V|1|0|5
       f_0|честота при 0 V|frequency at 0 V|kHz|2|0|10
-      K|чувствителност|sensitivity|1/V·s|4000|100|20000
+      K|чувствителност|sensitivity|Hz/V|4000|100|20000
       w|ширина на импулса|pulse width|µs|5|0.5|9''',
     r'''
       f|честота на импулсите|pulse frequency|Hz|f_0 + K U

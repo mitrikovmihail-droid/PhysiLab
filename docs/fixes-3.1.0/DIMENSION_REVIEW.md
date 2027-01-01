@@ -1,0 +1,158 @@
+# PhysiLab 3.1.0: independent review of all 140 dimension signals
+Read-only review of audit DIMENSIONS.tsv and CALC.tsv at 07c311e, catalog at release 14f1d7c. The audit dimensions.py treats every numeric literal as dimensionless and °C as K, so dimensional PARTIAL does not itself prove a wrong numerical model. Reviewed every warning's actual formula and input/output metadata; this is static dimensional interpretation, not a Flutter test or full independent scientific validation. No code or branch edits.
+
+## Actual corrective actions
+- tc.pfm/f: input K unit `1/V·s` ambiguous, dimension parser reads s/V. Use `Hz/V`, keep K scale 1. lib/catalog/v31_modulation.dart:434.
+- mt.optpower/L: output level relative to 1 mW incorrectly labeled dB, note says it is dBm. Change only this level to dBm; reading error D remains dB. lib/catalog/v31_lab2.dart:251.
+- vt.pmt/δ: explicitly say U_d is normalized by 1 V or a has unit V^(-k); do not change numerical scale. lib/catalog/v31_parts2.dart:182–204.
+- mech.newton1/v: signed velocity projection should be labeled signed velocity along axis, not speed, as existing finding F01.
+- re.framedrag/φ: Bulgarian text says 'хилядни от секундата', missing angular reference: clarify 'милидъгови секунди за година' or 'mas/година'. v31_astro.dart:8–26.
+
+## Actual separate model boundary findings discovered while reviewing
+- pw.charger: z1 negative and CC duration negative for allowed I0=5 A, R=.4 Ω, Um=4 V. Helper _cccv clamps z1 to zero but still initializes CV current to I0, yielding z(0)=-0.8333; Um=4.25 lets equilibrium SOC exceed 1. For stated E(z)=3+1.2z, restrict Um≤4.2 V (or explicitly model unsupported overcharge as not valid), z1=max(0,(Um−I0 R−3)/1.2), t1=Q z1/I0. At CV onset i_start=min(I0,(Um−3)/R), i=i_start exp(−(t−t1)/θ), z=(Um−iR−3)/1.2. Test t=0 at above point for z=0,i=2.5 A,t1=0. lib/catalog/v31_circuits2.dart:542–568, _cccv ~1609.
+- ps.sparkgap: p=5 kPa,d=.05 mm,γ=.01 gives negative Paschen denominator (~−0.496) and negative breakdown. Valid positive solution requires 11.25*p*d>ln(1+1/γ). Mark outside model domain explicitly (not a fabricated finite voltage) with solver and combined-boundary regression. lib/catalog/v31_parts2.dart:1015–1023.
+- sd.put: U=5 V,R1=1kΩ,R2=1000kΩ gives threshold ~.605 V below specified 1V turn-off, hence negative T. Require 1 V<U_p<U in the specified relaxation model; explicit no modeled relaxation oscillation outside both bounds. lib/catalog/v31_parts1.dart:1207–1217.
+- ps.fuelcell: allowed i=1.4 A/cm²,A=.1 V,j=.001 mA/cm²,r=.4 Ω·cm²,L=1.45 A/cm² gives U≈−.943 V, negative stack power and negative 'efficiency'. Polarization model valid as generator only while modeled U>0. Show clearly outside-generation-domain, not silently clamp or claim negative efficiency. lib/catalog/v31_parts2.dart:836–851.
+
+## 140-item dimensional interpretation crosswalk
+Format: ID | source | explanation. Units listed for numerical literals are physical meanings; normalized numeric conversion equations must explicitly say so. For audit closure, keep per-row typed source evidence rather than marking PASS by blanket ignore. Bilingual notes can clarify physical constants if production formula parser cannot represent units directly.
+- mech.newton1/v | lib/catalog/mechanics.dart:24 | 2 s duration; signed projection label F01
+- mech.newton2/v | lib/catalog/mechanics.dart:88 | 2 s duration
+- op.microscope/M_2 | lib/catalog/optics.dart:879 | 0.25 m conventional near point
+- op.telescope/G | lib/catalog/optics.dart:923 | 0.007 m reference pupil diameter
+- qu.bohr/E_f | lib/catalog/quantum.dart:239 | numeric eV conversion divide joules by 1.602176634e−19 J/eV, not charge C alone
+- qu.planck/E_v | lib/catalog/quantum.dart:404 | numeric eV conversion J/(J/eV)
+- qu.xray/E_K | lib/catalog/quantum.dart:610 | hc/λ energy converted J→eV, use J/eV coefficient in displayed explanation
+- qu.well/E_v | lib/catalog/quantum.dart:786 | numeric eV conversion J/(J/eV)
+- qu.orbitals/E_n | lib/catalog/quantum.dart:993 | numeric eV conversion J/(J/eV)
+- nu.binding/E_b | lib/catalog/nuclear.dart:588 | 931.49410 MeV/u mass energy equivalence
+- nu.fission/Q | lib/catalog/nuclear.dart:657 | 931.49410 MeV/u
+- nu.fission/n_f | lib/catalog/nuclear.dart:657 | 200 MeV=200e6·1.602176634e−19 J
+- nu.fusion/Q | lib/catalog/nuclear.dart:752 | 931.49410 MeV/u
+- re.general/δ_v | lib/catalog/relativity.dart:443 | 86400 s per day
+- re.kepler3/T_a | lib/catalog/relativity.dart:609 | 31557600 s per Julian year; result numerical Julian years
+- re.gwaves/ΔL | lib/catalog/relativity.dart:1104 | 4000 m 4km interferometer arm
+- re.stars/L_s | lib/catalog/relativity.dart:1385 | 3.828e26 W nominal solar luminosity
+- ad.semiconductor/E_g | lib/catalog/advanced.dart:204 | Varshni fit for Si: 1.17 eV, 4.73e−4 eV/K, 636 K
+- ad.semiconductor/σ_e | lib/catalog/advanced.dart:204 | mobility coefficients .135,.048 m²/(V·s), T normalized /300K
+- ad.nano/E | lib/catalog/advanced.dart:701 | 1.74 eV + convert J difference to eV
+- ad.nano/λ | lib/catalog/advanced.dart:701 | convert E numerical eV back to J
+- ad.geo/E | lib/catalog/advanced.dart:762 | empirical Gutenberg energy E[J]=10^(4.8+1.5M) J
+- ad.atmosphere/v_g | lib/catalog/advanced.dart:841 | air density 1.225 kg/m³; Pa/km input converted to Pa/m
+- ad.particles/E | lib/catalog/advanced.dart:995 | natural units c=1; show physical E²=(pc)²+(mc²)², evaluate p[MeV/c],m[MeV/c²] numbers
+- ad.particles/β | lib/catalog/advanced.dart:995 | physical β=pc/E; numeric natural units
+- ad.particles/r | lib/catalog/advanced.dart:995 | p numerical MeV/c; r=p_SI/(eB); 1e6*e/c converts momentum, charge cancels
+- cp.resistor/R_n | lib/catalog/passive.dart:55 | result resistance in Ω by color code, numbers are Ω
+- cp.ntc/T | lib/catalog/passive.dart:250 | Celsius offset 273.15 K; Celsius value is affine not absolute K
+- cp.ntc/R_T | lib/catalog/passive.dart:250 | 298.15 K reference denominator
+- ps.accumulator/s_1 | lib/catalog/supply.dart:126 | 4.2,3.4,.8 are volts; SoC fraction
+- ps.accumulator/τ | lib/catalog/supply.dart:126 | .8 V voltage span; Q SI coulomb from mAh
+- me.servo/α | lib/catalog/electromech.dart:453 | 1 ms offset and span; numerical 90° gain in manual raw-degree scene
+- an.lm317/U_o | lib/catalog/ics.dart:229 | 1.25 V reference
+- sn.temperature/R | lib/catalog/sensors.dart:85 | 100 Ω nominal, .0039083 K⁻¹, −.0000005775 K⁻² Pt100 polynomial; t numerical °C relative 0°C
+- sn.temperature/U | lib/catalog/sensors.dart:85 | .001 A sensor current
+- sn.ultrasonic/v | lib/catalog/sensors.dart:564 | 331.3 m/s and 273.15°C-to-K reference; t numerical Celsius
+- sn.ultrasonic/d_20 | lib/catalog/sensors.dart:564 | 343.2 m/s fixed speed
+- sn.infrared/t_m | lib/catalog/sensors.dart:703 | Celsius conversion from absolute K
+- sn.motion/Δq | lib/catalog/sensors.dart:917 | Celsius offsets 273.15 K
+- mt.spectrum/L_1 | lib/catalog/meters.dart:884 | divide RMS voltage by 1V before log, amplitude √2 conversion
+- mt.spectrum/L_2 | lib/catalog/meters.dart:884 | same 1V ref
+- cb.mcu/U | lib/catalog/digital.dart:1284 | LM35 10 mV/°C (temperature measured relative 0°C)
+- tc.noise/L_n | lib/catalog/telecom.dart:675 | .001 W reference dBm
+- ln.radio/p_t | lib/catalog/links.dart:130 | 1000 W⁻¹ (inverse 1mW reference)
+- ln.radio/P_r | lib/catalog/links.dart:130 | .001 W dBm reference
+- ln.mobile/Δf | lib/catalog/links.dart:648 | 15000 Hz numerology base
+- ln.mobile/T | lib/catalog/links.dart:648 | .001 s base 1 ms frame slot scale; average 14 symbols
+- em.resistivity/ρ | lib/catalog/experiments.dart:34 | T−20°C difference in kelvin
+- em.conductance/ρ | factory-generated ID; source in relevant catalog | same Celsius reference
+- em.localOhm/ρ | factory-generated ID; source in relevant catalog | same Celsius reference
+- cb.segment/I | factory-generated ID; source in relevant catalog | 5 and 2 volts; 330 Ω
+- cb.matrix/I | factory-generated ID; source in relevant catalog | 5 and 2 volts; 330 Ω
+- op.scattering/k | lib/catalog/v31_mechanics2.dart:519 | 650e−9 m reference wavelength
+- fl.rossby/β | lib/catalog/v31_statphys.dart:913 | 7.2921e−5 rad/s rotation, 6.371e6 m Earth radius
+- fl.kelvinhelmholtz/q | lib/catalog/v31_statphys.dart:1041 | 9.81 m/s² gravity
+- fl.benard/ΔT_c | lib/catalog/v31_statphys.dart:1143 | 9.80665 m/s² gravity; 1708 dimensionless critical Rayleigh
+- qu.selection/λ | lib/catalog/v31_quantum2.dart:279 | 1.0967758e7 m⁻¹ Rydberg constant
+- re.perihelion/n | lib/catalog/v31_numeric.dart:7 | 3.15576e9 s per Julian century
+- re.tidal/k | lib/catalog/v31_numeric.dart:48 | 9.80665 m/s² standard gravity
+- nu.nilsson/w | lib/catalog/v31_numeric.dart:348 | 41 MeV·1.602176634e−13 J/MeV, A mass number
+- re.starstructure/T | lib/catalog/v31_numeric.dart:411 | atomic mass constant 1.66053907e−27 kg
+- re.jeans/ρ | lib/catalog/v31_numeric.dart:461 | same atomic mass constant kg
+- ac.protection/t | lib/catalog/v31_electro.dart:1832 | IEC inverse-time coefficient 0.14 s (k dimensionless TMS)
+- ac.protection/t_u | lib/catalog/v31_electro.dart:1832 | same 0.14 s
+- pw.charger/z_1 | lib/catalog/v31_circuits2.dart:528 | 3 and1.2 V; separate actual endpoint/domain defect
+- pw.charger/θ | lib/catalog/v31_circuits2.dart:528 | 1.2 V slope; separate charger boundary defect
+- cp.tantalum/I_L | lib/catalog/v31_parts1.dart:146 | 100 s effective illustrative leakage factor
+- sd.tunnel/I | lib/catalog/v31_parts1.dart:864 | .03878 V exponential voltage scale
+- sd.tunnel/g | lib/catalog/v31_parts1.dart:864 | same .03878 V => I_s/V conductance
+- sd.pin/A | lib/catalog/v31_parts1.dart:911 | 100 Ω = 2*50 Ω reference
+- sd.ujt/U_p | lib/catalog/v31_parts1.dart:1165 | 0.6 V junction approximation
+- sd.put/U_p | lib/catalog/v31_parts1.dart:1192 | 0.6 V junction approximation; actual domain warning in T
+- sd.put/T | lib/catalog/v31_parts1.dart:1192 | 1 V turn-off reference and .6 V threshold; require 1V<U_p<U
+- vt.pmt/δ | lib/catalog/v31_parts2.dart:182 | a has units V^−k OR normalize U_d/(1V) so a dimensionless. F10
+- vt.xray/E_α | lib/catalog/v31_parts2.dart:268 | 13.6057 eV converted using J/eV coefficient
+- ps.fuelcell/U | lib/catalog/v31_parts2.dart:825 | 1.2 and .05 volts; invalid generator domain when U<=0
+- ps.fuelcell/η | lib/catalog/v31_parts2.dart:825 | 1.48 V thermoneutral HHV voltage; invalid if U<=0
+- ps.fuelcell/m | lib/catalog/v31_parts2.dart:825 | .002016 kg/mol hydrogen molar mass
+- ps.vandegraaff/U_m | lib/catalog/v31_parts2.dart:886 | 3e6 V/m empirical air field
+- ps.polyfuse/I_1 | lib/catalog/v31_parts2.dart:974 | 293 K reference
+- ps.sparkgap/U_b | lib/catalog/v31_parts2.dart:1003 | 11.25/(Pa m) and 273.8 V/(Pa m); actual domain denominator must >0
+- ps.arrester/U_p | lib/catalog/v31_parts2.dart:1029 | .001 A current reference
+- ps.arrester/I_w | lib/catalog/v31_parts2.dart:1029 | .001 A current reference
+- ps.afci/N | lib/catalog/v31_parts2.dart:1057 | 2f * 0.5 s * q; expected count over window
+- ps.mercury/a | lib/catalog/v31_parts3.dart:131 | 9.80665 m/s² gravity
+- me.fan/ΔT | lib/catalog/v31_parts3.dart:633 | 1.2 kg/m³ density,1005 J/(kg K) cp
+- cp.heatpipe/p | lib/catalog/v31_parts3.dart:717 | .06 N/m surface tension
+- cp.heatpipe/h | lib/catalog/v31_parts3.dart:717 | 960 kg/m³ density,9.80665 m/s²
+- cp.heatpipe/Q | lib/catalog/v31_parts3.dart:717 | 960 kg/m³ density,2260000 J/kg latent heat,.00028 Pa*s viscosity; positive-part pressure
+- cp.heatpipe/k | lib/catalog/v31_parts3.dart:717 | 400 W/(m·K) conductivity,5K ΔT
+- sn.inclinometer/a_x | lib/catalog/v31_parts3.dart:886 | 9.80665 m/s²
+- sn.inclinometer/a_z | lib/catalog/v31_parts3.dart:886 | 9.80665 m/s²
+- sn.loadcell/F | lib/catalog/v31_parts3.dart:1074 | 9.80665 m/s²
+- sn.level/p | lib/catalog/v31_parts3.dart:1281 | 9.80665 m/s²
+- sn.level/t | lib/catalog/v31_parts3.dart:1281 | 343 m/s sound speed
+- sn.pulse/T | lib/catalog/v31_parts3.dart:1396 | n numerical beats/min, 60s per minute
+- cn.dsub/m | lib/catalog/v31_parts3.dart:1525 | 3V RS-232 threshold in receiver model
+- cn.pinheader/l | lib/catalog/v31_parts3.dart:1650 | .00254m pitch; approximate row length incl half pitch each end
+- cn.ribbon/t_d | lib/catalog/v31_parts3.dart:1869 | 299792458 m/s speed of light,1.5 effective refractive index
+- cp.isolator/T | lib/catalog/v31_parts3.dart:2083 | f_b numerical Mbit/s, 1µs per Mbit/s period scale
+- cp.isolator/I | lib/catalog/v31_parts3.dart:2083 | 100π rad/s at f=50Hz
+- an.trackadc/q | lib/catalog/v31_digital.dart:905 | 5V reference
+- sq.rtc/ε | lib/catalog/v31_digital.dart:1486 | 3.5e−8 K⁻² parabolic quartz coefficient
+- sq.rtc/d | lib/catalog/v31_digital.dart:1486 | 86400 s
+- cb.pico/f | lib/catalog/v31_digital.dart:1608 | 125MHz clock
+- cb.pico/T | lib/catalog/v31_digital.dart:1608 | 300.15 K, .706 V, .001721 V/K RP2040 sensor reference
+- tc.polar/P | factory-generated ID; source in relevant catalog | 100Ω=2*50Ω mean-square amplitude normalization
+- tc.pfm/f | factory-generated ID; source in relevant catalog | actual ambiguous K unit 1/V·s→Hz/V
+- tc.pfm/U_m | factory-generated ID; source in relevant catalog | 5 V pulse amplitude
+- tc.fdma/P_n | factory-generated ID; source in relevant catalog | 290 K thermal noise temperature
+- tc.csma/L | factory-generated ID; source in relevant catalog | 2e8 m/s cable propagation speed
+- tc.erlang/N | factory-generated ID; source in relevant catalog | 3600 s per hour; count/hour expressed numerically
+- ln.foldeddipole/R | factory-generated ID; source in relevant catalog | 73.13 Ω half-wave dipole radiation resistance
+- ln.loop/R | factory-generated ID; source in relevant catalog | 20Ω coefficient, or η₀/6π≈20Ω
+- ln.ferriterod/R | factory-generated ID; source in relevant catalog | 20 Ω coefficient; squared area and wave number cancel
+- ln.helical/R | factory-generated ID; source in relevant catalog | 140 Ω empirical Kraus coefficient
+- ln.lna/T | factory-generated ID; source in relevant catalog | 290 K reference
+- ln.lna/P | factory-generated ID; source in relevant catalog | 290 K reference
+- mt.optpower/L | lib/catalog/v31_lab2.dart:232 | actual metadata dB→dBm, reference 1mW
+- re.framedrag/φ | lib/catalog/v31_astro.dart:8 | 31557600 s/year,206264806.2 milliarcsec/rad; BG label should say angular
+- re.colour/T | lib/catalog/v31_astro.dart:139 | 4600K Ballesteros empirical fit
+- re.colour/λ | lib/catalog/v31_astro.dart:139 | Wien 0.002897771955 m*K
+- re.chandrasekhar/M_C | lib/catalog/v31_astro.dart:175 | 1.66053907e−27 kg atomic mass unit
+- re.chandrasekhar/R | lib/catalog/v31_astro.dart:175 | same kg atomic mass unit
+- re.parallax/d_m | lib/catalog/v31_astro.dart:335 | 149597870700 m AU, p numerical arcseconds, π/648000 rad/arcsec
+- re.parallax/d_y | lib/catalog/v31_astro.dart:335 | 9.4607304725808e15 m/ly
+- qu.clock/y | lib/catalog/v31_quantum.dart:591 | 9192631770 Hz Cs-133 reference
+- qu.clock/d | lib/catalog/v31_quantum.dart:591 | 86400 s/day
+- nu.dose/E~2 | lib/catalog/v31_quantum.dart:629 | dimensionless inverse square ratio (1m/r)^2, P explicitly dose rate at 1m
+- qu.neutrino/N | lib/catalog/v31_quantum.dart:890 | 500 mol/kg electrons per mass (Y_e=.5)
+- qu.neutrino/A | lib/catalog/v31_quantum.dart:890 | 1.435851e−62 J·m³ (G_F converted to SI energy-volume)
+- wv.sabine/T_60 | lib/catalog/v31_waves.dart:262 | 0.161 s/m empirical Sabine coefficient
+- op.cherenkov/N | lib/catalog/v31_waves.dart:576 | 400nm & 700nm wavelength limits in m; reciprocal wavelengths
+- th.henry/V_g | lib/catalog/v31_heat.dart:114 | 1e5 Pa pressure reference
+- th.gibbs/ΔU | lib/catalog/v31_heat.dart:384 | zero energy per mol for isothermal ideal gas; ΔU=0*n with 0 J/mol
+- th.leidenfrost/q | lib/catalog/experiments.dart:27 | 373 K vapor temp
+- th.leidenfrost/d | lib/catalog/experiments.dart:27 | 997 kg/m³ assumed liquid density
+- th.leidenfrost/t | lib/catalog/experiments.dart:27 | 2257000 J/kg latent heat
+- th.wall/R_t | lib/catalog/v31_heat.dart:793 | 0.13 and .04 m² K/W surface heat resistances
+- th.wall/T_m | lib/catalog/v31_heat.dart:793 | 0.13 m² K/W internal surface resistance

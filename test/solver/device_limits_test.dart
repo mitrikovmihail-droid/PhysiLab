@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:physilab/circuit_solver/engine.dart';
+import 'package:physilab/circuit_solver/semiconductors.dart';
 import 'package:physilab/electronics/parts.dart';
 import 'package:physilab/laboratory/acquisition.dart';
 
@@ -11,6 +12,31 @@ Dev item(String key, List<int> n, [Map<String, double> p = const {}]) {
 }
 
 void main() {
+  test('F11: SCR positive gate sustains conduction below holding current', () {
+    const model = ThyristorModel(bidirectional: false, gate: true);
+    for (final ih in [0.099, 0.1]) {
+      final d = Dev('scr', model, {'Igt': .0005, 'Ih': ih, 'Ron': .05})..n = [0, -1, 1];
+      final c = Ctx(2);
+      void at(double va, double vg) {
+        c.x[0] = va;
+        c.x[1] = vg;
+        model.transition(c, d);
+      }
+
+      at(24, -.275);
+      expect(d.s[0], 0, reason: 'negative gate does not trigger an SCR');
+      at(24, .275);
+      expect(d.s[0], 1);
+      at(.904742762, .275);
+      expect(d.s[0], 1, reason: 'positive gate sustains current below Ih');
+      at(.904742762, 0);
+      expect(d.s[0], 0, reason: 'gate removed, below Ih');
+      at(24, .275);
+      at(-1, .275);
+      expect(d.s[0], 0, reason: 'reverse current turns SCR off even with positive gate');
+    }
+  });
+
   group('§23 · постояннотоков двигател', () {
     const k = .05, r = 2.0, j = 2e-5, b = 2e-5, la = 1e-3;
     ({CircuitEngine e, Dev m, Dev u}) rig(double load) {

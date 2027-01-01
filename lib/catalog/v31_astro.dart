@@ -22,7 +22,7 @@ final v31Astro = <Entry>[
         r|радиус на орбитата|orbit radius|Mm|7.02|6.4|50''',
         r'''
         Ω|прецесия|precession|rad/s|\frac{G J}{2 c^2 r^3}
-        φ|за една година, хилядни от секундата|per year, milliarcseconds||Ω · 31557600 · 206264806.2|Gravity Probe B: измерено 37 ± 7, предсказано 39 (за точната орбита и J).|Gravity Probe B: measured 37 ± 7, predicted 39 (for the exact orbit and J).''',
+        φ|за една година, милидъгови секунди|per year, milliarcseconds||Ω · 31557600 · 206264806.2|Gravity Probe B: измерено 37 ± 7, предсказано 39 (за точната орбита и J).|Gravity Probe B: measured 37 ± 7, predicted 39 (for the exact orbit and J).''',
         x: 'r',
         y: 'φ',
         draw: (s) {

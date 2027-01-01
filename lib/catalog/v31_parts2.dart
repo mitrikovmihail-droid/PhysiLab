@@ -194,13 +194,13 @@ final v31Parts2 = <Entry>[
         r'''
         U|общо напрежение|total voltage|V|1000|400|2000
         N|брой диноди|dynodes||10|4|14|int
-        a|константа на материала|material constant||0.2|0.05|0.4
+        a|константа при нормировка към 1 V|constant normalised to 1 V||0.2|0.05|0.4
         k|показател|exponent||0.7|0.6|0.8
         q|квантов добив|quantum efficiency||0.25|0.01|0.45
         n|фотони за секунда|photons per second|1/s|1000|1|1e8|log''',
         r'''
         U_d|напрежение на стъпало|voltage per stage|V|\frac{U}{N + 1}
-        δ|умножение на един динод|gain per dynode||a U_d^k
+        δ|умножение на един динод|gain per dynode||a U_d^k|U_d е числовата стойност на напрежението във V, т.е. нормировка U_d/(1 V).|U_d is the numerical voltage in V, i.e. normalised as U_d/(1 V).
         G|общо усилване|total gain||δ^N
         I|среден аноден ток|mean anode current|A|q n G e''',
         draw: (s) {

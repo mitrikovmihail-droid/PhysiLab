@@ -1531,7 +1531,7 @@ final v31Digital = <Entry>[
     'ESP32|ESP32',
     'Микроконтролер с Wi-Fi и Bluetooth. Показано е как измерено напрежение управлява яркостта на светодиод.|A microcontroller with Wi-Fi and Bluetooth. A measured voltage controls the brightness of an LED here.',
     'Оригиналният ESP32: 12-битов АЦП и ШИМ с такт 80 MHz. АЦП е приет за линеен.|The original ESP32: 12-bit ADC and PWM with an 80 MHz clock. The ADC is taken as linear.',
-    limits: 'Учебен модел на поведението, не емулатор. ESP32-S3, C3 и други варианти имат различни изводи и възможности.|A teaching model of behaviour, not an emulator. ESP32-S3, C3 and other variants differ in pins and features.',
+    limits: 'Учебен линеен АЦП с регулируем идеален обхват, не реален калибриран обхват 0–3,3 V. Реалният ESP32 зависи от затихване и калибриране; не е гарантирана безопасност или точност. ESP32-S3 и C3 имат различни характеристики.|An ideal linear teaching ADC with adjustable full-scale range, not a calibrated real 0–3.3 V range. Actual ESP32 behaviour depends on attenuation and calibration; safety and accuracy are not guaranteed. ESP32-S3 and C3 differ.',
     src: 'aoe',
     formula: r'N ≤ \log2 \frac{f_0}{f}',
     tags: 'микроконтролер Wi-Fi Bluetooth LEDC ADC GPIO Espressif',
@@ -1539,7 +1539,7 @@ final v31Digital = <Entry>[
       sc(
         '''
         U|напрежение на входа|input voltage|V|1.4|0|3.3
-        U_m|обхват на АЦП|ADC range|V|3.3|1|3.3
+        U_m|идеален учебен обхват на АЦП|ideal teaching ADC full-scale|V|3.3|1|3.3
         f|честота на ШИМ|PWM frequency|kHz|5|0.1|1000|log''',
         r'''
         n|код от АЦП|ADC code||=
@@ -1563,7 +1563,7 @@ final v31Digital = <Entry>[
     Cat.combinational,
     Level.school,
     'ESP8266|ESP8266',
-    'Евтин микроконтролер с Wi-Fi. Аналоговият му вход приема само до 1 V, затова се ползва делител.|A low-cost Wi-Fi microcontroller. Its analog input accepts only up to 1 V, so a divider is used.',
+    'Евтин микроконтролер с Wi-Fi. Изводът TOUT на самия чип приема до 1 V; на платките A0 може да има вграден делител.|A low-cost Wi-Fi microcontroller. The raw chip TOUT accepts up to 1 V; development boards may include a divider on A0.',
     '10-битов АЦП; пакетът UDP по IPv4 добавя 28 байта заглавия.|10-bit ADC; a UDP packet over IPv4 adds 28 bytes of headers.',
     limits: 'Връзката е модел без реален интернет; чакането за ефира и повторенията не са включени.|The link is a model without a real network; waiting for the channel and retries are not included.',
     src: 'aoe',
@@ -1578,7 +1578,7 @@ final v31Digital = <Entry>[
         L|полезни байтове в пакета|payload bytes per packet||64|1|1472|int
         R|скорост на връзката|link bit rate|Mbit/s|10|1|72''',
         r'''
-        U_A|напрежение на извода A0|voltage at the A0 pin|V|U \frac{R_2}{R_1 + R_2}
+        U_A|напрежение на суровия извод TOUT|voltage at raw chip TOUT|V|U \frac{R_2}{R_1 + R_2}
         n|код от АЦП|ADC code||=
         t|време за пакета|packet time|s|\frac{8 (L + 28)}{R}
         η|полезна част|useful fraction||\frac{L}{L + 28}''',

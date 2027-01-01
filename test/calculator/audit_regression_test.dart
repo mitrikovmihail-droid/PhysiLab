@@ -62,6 +62,22 @@ void main() {
     }
   });
 
+  test('CC/CV starts from zero charge at immediately voltage-limited input', () {
+    final d = Registry.byId('pw.charger')!.demos.first as SceneDemo;
+    final v = d.compute({'I_0': 5, 'R': .4, 'U_m': 4, 'τ': 0});
+    expect(v['z_1'], 0);
+    expect(v['t_1'], 0);
+    expect(v['z'], closeTo(0, 1e-14));
+    expect(v['i'], closeTo(2.5, 1e-12));
+    expect(v['u'], 4);
+    expect(d.params.singleWhere((p) => p.key == 'U_m').max, 4.2);
+    for (final t in [0.0, 1, 300, 3600, 28800]) {
+      final v = d.compute({'I_0': 5, 'R': .4, 'U_m': 4.2, 'τ': t.toDouble()});
+      expect(v['z'], inInclusiveRange(0, 1));
+      expect(v['i'], inInclusiveRange(0, 5));
+    }
+  });
+
   test('F09: ESP8266 packet time uses bit rate, not carrier frequency', () {
     final demo = Registry.byId('cb.esp8266')!.demos.first as SceneDemo;
     expect(demo.params.singleWhere((p) => p.key == 'R').unit, 'Mbit/s');
