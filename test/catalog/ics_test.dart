@@ -29,6 +29,26 @@ double swing(CircuitSession s, String part, int a, int b) {
 }
 
 void main() {
+  test('SN74121 timing domain preserves old input and rejects extrapolation', () {
+    final entry = Registry.byId('ics.74121')!;
+    final demo = entry.demos.single as SceneDemo;
+    final session = SceneSession(entry, demo);
+    addTearDown(session.dispose);
+    for (final r in [2000.0, 20000.0, 40000.0]) {
+      final v = demo.compute({'R': r, 'C': 1e-7, 'T': .003});
+      expect(v['t_w'], closeTo(log(2) * r * 1e-7, 1e-12));
+      expect(v.unavailable, isEmpty);
+    }
+    session.importParams({'R': 100000});
+    expect(session.exportParams()['R'], 100000);
+    expect(session.vals['t_w'].isNaN, isTrue);
+    expect(session.vals['t_o'].isNaN, isTrue);
+    expect(session.limitNotes, isNotEmpty);
+    session.importParams({'R': 40000});
+    expect(session.vals['t_w'], closeTo(log(2) * 40000 * 1e-7, 1e-12));
+    expect(session.limitNotes, isEmpty);
+  });
+
   test('LM317 · урокът дава 5 V и диагноза при малък запас', () {
     final s = open('an.lm317', 0);
     final x = s.rt.sim.stateOf('RL', s.rt.snapshotAt(0));

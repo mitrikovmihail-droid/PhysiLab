@@ -29,6 +29,37 @@ const seven = 'a b c d e f g';
 String bus(String p, int from, int to) => [for (var i = from; i <= to; i++) '$p$i'].join(' ');
 
 void main() {
+  test('SN74LS47: TI SDLS111 p. 3 full input/control truth table', () {
+    final r = Rig('74LS47');
+    const on = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67, 0x58, 0x4c, 0x62, 0x69, 0x78, 0x00];
+    for (var d = 0; d < 16; d++) {
+      for (var lt = 0; lt < 2; lt++) {
+        for (var rbi = 0; rbi < 2; rbi++) {
+          for (var bi = 0; bi < 2; bi++) {
+            r.go('A=${d & 1} B=${d >> 1 & 1} C=${d >> 2 & 1} D=${d >> 3 & 1} /LT=$lt /RBI=$rbi /BI=$bi');
+            final blank = bi == 0 || (lt == 1 && rbi == 0 && d == 0);
+            expect(r.n('/a /b /c /d /e /f /g'), blank ? 127 : (lt == 0 ? 0 : 127 ^ on[d]));
+            expect(r.q('RBO'), !blank);
+          }
+        }
+      }
+    }
+  });
+
+  test('SN74HC189: write and deselected outputs are Z, deselected write does not mutate RAM', () {
+    final r = Rig('74HC189')..go('/CS=0 /WE=1 A:3 D:6');
+    r.go('/WE=0');
+    expect(r.q('Z'), isTrue);
+    r.go('/WE=1');
+    expect(r.q('Z'), isFalse);
+    expect(r.n('/Q1 /Q2 /Q3 /Q4'), 9);
+    r.go('/CS=1 /WE=0 D:10');
+    expect(r.q('Z'), isTrue);
+    r.go('/WE=1 /CS=0');
+    expect(r.q('Z'), isFalse);
+    expect(r.n('/Q1 /Q2 /Q3 /Q4'), 9);
+  });
+
   test('package family labels separate HC, HCT, LS and standard TTL', () {
     String family(String id) => packages.singleWhere((p) => p.id == id).family;
     expect(family('74HC160'), 'HC');

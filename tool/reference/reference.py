@@ -1877,7 +1877,7 @@ def _ms(k, re):
     return f
 
 
-S["ics.74121/0"] = _ms(log(2), False)
+S["ics.74121/0"] = lambda R, C, T: _ms(log(2), False)(R, C, T) if 2000 <= R <= 40000 and 1e-11 <= C <= 1e-5 else dict(t_w=None, t_o=None)
 S["ics.74hc123/0"] = _ms(0.45, True)
 S["ics.74hc221/0"] = _ms(0.7, False)
 S["ics.cd4098/0"] = _ms(0.5, True)
