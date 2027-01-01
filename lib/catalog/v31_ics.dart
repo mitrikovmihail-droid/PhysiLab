@@ -199,8 +199,7 @@ Entry _mono(
   // Retain the old upper slider bound so a saved invalid value is not silently
   // clamped on import. Only the manufacturer-supported domain yields results.
   final ttlDomain = DomainRule(
-    const Tx('SN74121: моделът изисква външен R от 2 до 40 kΩ и C от 10 pF до 10 µF.',
-        'SN74121: this model requires external R of 2–40 kΩ and C of 10 pF–10 µF.'),
+    const Tx('SN74121 изисква R = 2–40 kΩ и C = 10 pF–10 µF.', 'SN74121 requires R = 2–40 kΩ and C = 10 pF–10 µF.'),
     (v, _) => v['R'] >= 2000 && v['R'] <= 40000 && v['C'] >= 1e-11 && v['C'] <= 1e-5,
   );
   return en(
@@ -229,7 +228,7 @@ Entry _mono(
           final w = s['t_w'];
           if (!w.isFinite) {
             s.text(tr('Извън областта на SN74121: R = 2–40 kΩ', 'Outside SN74121 model domain: R = 2–40 kΩ'), const Offset(195, 100), align: 0, c: C.yellow);
-            return;
+            s.text(tr('SN74121 извън обхвата на R или C', 'SN74121 R or C out of range'), const Offset(195, 100), align: 0, c: C.yellow);
           }
           final T = s['T'], span = (T + w) * 1.4, a = span * .08;
           double q(double t) {
